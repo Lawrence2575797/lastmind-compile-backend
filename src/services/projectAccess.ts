@@ -53,8 +53,16 @@ export async function hasFootballSubscription(userId: string): Promise<boolean> 
   if (hit && Date.now() - hit.at < 60_000) return hit.ok;
   let ok = false;
   try {
-    const { data } = await supabaseAdmin.from('project_access').select('status,current_period_end').eq('user_id', userId).eq('project', 'football').maybeSingle();
-    ok = !!data && ['active', 'trialing'].includes(String(data.status)) && (!data.current_period_end || Date.parse(data.current_period_end) > Date.now());
+    // The owner's own accounts have the football plan (and so its monthly Locks) without a subscription, as they have the game itself.
+    if (ALL_PROJECT_IDS.has(userId)) ok = true;
+    else {
+      const e = await emailOf(userId);
+      if (e && ALL_PROJECT_EMAILS.has(e) && (await emailIsConfirmed(userId))) ok = true;
+    }
+    if (!ok) {
+      const { data } = await supabaseAdmin.from('project_access').select('status,current_period_end').eq('user_id', userId).eq('project', 'football').maybeSingle();
+      ok = !!data && ['active', 'trialing'].includes(String(data.status)) && (!data.current_period_end || Date.parse(data.current_period_end) > Date.now());
+    }
   } catch { ok = false; }
   footballSubCache.set(userId, { ok, at: Date.now() });
   return ok;

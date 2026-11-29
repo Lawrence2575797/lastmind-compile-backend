@@ -1,7 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import { supabaseAdmin } from './supabaseAdmin';
 
-// Private projects: the football manager and the law projects open only for the owner's own accounts, listed below. They are not sold.
+// Private projects: the football manager and the law projects open only for the owner's own accounts, listed below, and for people who already
+// subscribe to them. They are no longer sold to anyone new.
 // The check is made here with the service role: the browser's claim is never trusted.
 export type Project = 'football' | 'law';
 
@@ -60,15 +61,21 @@ export async function hasFootballSubscription(userId: string): Promise<boolean> 
   return ok;
 }
 
-// The football and law projects are private to the owner's accounts: no subscription, purchase or free offer opens them to anyone else.
 export async function isProjectOwner(userId: string, email?: string | null): Promise<boolean> {
   if (ALL_PROJECT_IDS.has(userId)) return true;
   const e = await emailOf(userId, email);
   return !!e && ALL_PROJECT_EMAILS.has(e) && (await emailIsConfirmed(userId));
 }
 
-export async function hasPaidProjectAccess(userId: string, _project: Project, email?: string | null): Promise<boolean> {
-  return isProjectOwner(userId, email);
+// Whether the person may have the project: one of the owner's accounts, or someone with a subscription to it that is still running.
+export async function hasPaidProjectAccess(userId: string, project: Project, email?: string | null): Promise<boolean> {
+  if (await isProjectOwner(userId, email)) return true;
+  const { data, error } = await supabaseAdmin.from('project_access').select('status,current_period_end')
+    .eq('user_id', userId).eq('project', project).maybeSingle();
+  if (error) throw error;
+  if (!data) return false;
+  if (!['active', 'trialing'].includes(String(data.status))) return false;
+  return !data.current_period_end || Date.parse(data.current_period_end) > Date.now();
 }
 
 export async function hasProjectAccess(userId: string, project: Project, email?: string | null): Promise<boolean> {

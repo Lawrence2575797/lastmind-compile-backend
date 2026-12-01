@@ -6,13 +6,34 @@ import { MATHS_NODE_IDS, MATHS_LESSON_LIST } from '../constants/lessons/generate
 // The aim is full marks in every subject, so what matters is what is still wrong and what is still to cover.
 // Kept in tutor_memory (scripts/2026-12-01_create_tutor_memory.sql). Until that table exists, the copy the browser sends is used and handed back updated.
 export interface TutorIssue { id: string; subject: string; node: string; text: string; status: 'open' | 'fixed'; at: string }
-export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[] }
+// The student's calendar. Reviews are scheduled by the server when a lesson is covered, and again at a longer gap each time one is done;
+// everything else is added by LastMind when the student asks, or by the student on the calendar page. Anything not to do with study is kept only as "Busy".
+export const EVENT_KINDS = ['exam', 'test', 'review', 'study', 'busy', 'other'] as const;
+export type EventKind = typeof EVENT_KINDS[number];
+export interface CalEvent { id: string; date: string; time: string; title: string; kind: EventKind; subject: string; lesson: string; step: number; done: boolean; note: string }
+export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; calendar: CalEvent[] }
 
 const NODES = new Set(MATHS_NODE_IDS);
-const MAX_NOTES = 1500, MAX_ISSUES = 80, MAX_COVERED = 400;
+const MAX_NOTES = 1500, MAX_ISSUES = 80, MAX_COVERED = 400, MAX_EVENTS = 300;
+// days from one review of a lesson to the next: each gap is longer than the last
+export const REVIEW_DAYS = [3, 7, 14, 30, 60, 120];
 let tableMissing = false;
 
 const str = (v: unknown, n: number) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(Date.parse(v + 'T00:00:00Z'));
+export function addDays(date: string, n: number): string { const d = new Date(date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+// the student's own date (their device sends it), so "in three days" means their three days
+export function cleanToday(v: unknown): string { return isDate(v) ? v : new Date().toISOString().slice(0, 10); }
+const lessonTitle = (id: string) => (MATHS_LESSON_LIST.find((l) => l.id === id) || { title: id }).title;
+
+function cleanEvent(e: any, k: number): CalEvent | null {
+  if (!e || !isDate(e.date)) return null;
+  const kind: EventKind = (EVENT_KINDS as readonly string[]).includes(e.kind) ? e.kind : 'other';
+  const lesson = NODES.has(e.lesson) ? e.lesson : '';
+  const title = kind === 'busy' ? 'Busy' : str(e.title, 120) || (lesson ? lessonTitle(lesson) : '');
+  if (!title) return null;
+  return { id: str(e.id, 12) || 'e' + (k + 1), date: e.date, time: /^\d{2}:\d{2}$/.test(e.time) ? e.time : '', title, kind, subject: kind === 'busy' ? '' : str(e.subject, 40), lesson, step: Math.max(0, Math.min(REVIEW_DAYS.length - 1, Number(e.step) || 0)), done: e.done === true, note: kind === 'busy' ? '' : str(e.note, 400) };
+}
 
 export function cleanMemory(raw: any): TutorMemory {
   const notes = str(raw?.notes, MAX_NOTES);
@@ -22,7 +43,84 @@ export function cleanMemory(raw: any): TutorMemory {
   const covered = new Set<string>((Array.isArray(raw?.covered) ? raw.covered : []).map((c: unknown) => str(c, 80)).filter(Boolean));
   // an older copy recorded nodes as secure / working / shaky: secure ones count as covered
   if (raw?.topics && typeof raw.topics === 'object') for (const [k, v] of Object.entries(raw.topics)) if (v === 'secure' && NODES.has(k)) covered.add(k);
-  return { notes, issues: issues.slice(-MAX_ISSUES), covered: [...covered].slice(-MAX_COVERED) };
+  const seen = new Set<string>();
+  const calendar = (Array.isArray(raw?.calendar) ? raw.calendar : []).map(cleanEvent)
+    .filter((e: CalEvent | null): e is CalEvent => !!e && !seen.has(e.id) && !!seen.add(e.id))
+    .sort((a: CalEvent, b: CalEvent) => (a.date + a.time).localeCompare(b.date + b.time));
+  return { notes, issues: issues.slice(-MAX_ISSUES), covered: [...covered].slice(-MAX_COVERED), calendar: trimCalendar(calendar) };
+}
+
+// the oldest past events go first when the calendar is long
+function trimCalendar(list: CalEvent[]): CalEvent[] {
+  const out = list.slice();
+  while (out.length > MAX_EVENTS) out.splice(0, 1);
+  return out;
+}
+
+function nextEventId(list: CalEvent[]): () => string {
+  let n = list.reduce((m, e) => Math.max(m, Number(e.id.slice(1)) || 0), 0);
+  return () => 'e' + (++n);
+}
+
+// A change to the calendar, from LastMind or from the calendar page.
+//   add: {op, date, time?, title, kind, subject?, lesson?, note?}   move: {op, id, date, time?}   remove: {op, id}
+//   done: {op, id}: a review is done, so the next one is booked at the next, longer gap   note: {op, id, note}
+// Returns the events changed, or null when nothing did.
+export function applyCalendar(memory: TutorMemory, ops: unknown, today: string): CalEvent[] | null {
+  if (!Array.isArray(ops) || !ops.length) return null;
+  const list = memory.calendar.map((e) => ({ ...e }));
+  const newId = nextEventId(list);
+  let changed = false;
+  for (const op of ops.slice(0, 20) as any[]) {
+    if (!op || typeof op !== 'object') continue;
+    const at = list.findIndex((e) => e.id === op.id);
+    if (op.op === 'add') {
+      const e = cleanEvent({ ...op, id: newId(), done: false, step: 0 }, 0);
+      if (!e) continue;
+      // the same thing on the same day is not added twice
+      if (list.some((x) => x.date === e.date && x.title.toLowerCase() === e.title.toLowerCase() && x.kind === e.kind)) continue;
+      list.push(e); changed = true;
+    } else if (op.op === 'move' && at >= 0 && isDate(op.date)) {
+      list[at].date = op.date; if (typeof op.time === 'string') list[at].time = /^\d{2}:\d{2}$/.test(op.time) ? op.time : '';
+      changed = true;
+    } else if (op.op === 'remove' && at >= 0) {
+      list.splice(at, 1); changed = true;
+    } else if (op.op === 'note' && at >= 0 && list[at].kind !== 'busy') {
+      list[at].note = str(op.note, 400); changed = true;
+    } else if (op.op === 'done' && at >= 0 && !list[at].done) {
+      const e = list[at]; e.done = true; changed = true;
+      if (e.kind === 'review' && e.lesson && e.step + 1 < REVIEW_DAYS.length) {
+        const step = e.step + 1;
+        list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[step]), time: '', title: 'Review: ' + lessonTitle(e.lesson), kind: 'review', subject: 'Maths', lesson: e.lesson, step, done: false, note: '' });
+      }
+    }
+  }
+  if (!changed) return null;
+  return trimCalendar(list.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)));
+}
+
+// When LastMind records a maths lesson as covered, its first review is booked three days on, unless one is already waiting.
+export function scheduleReviews(before: TutorMemory, after: TutorMemory, today: string): CalEvent[] | null {
+  const fresh = after.covered.filter((c) => NODES.has(c) && !before.covered.includes(c));
+  if (!fresh.length) return null;
+  const list = after.calendar.map((e) => ({ ...e }));
+  const newId = nextEventId(list);
+  let changed = false;
+  for (const lesson of fresh) {
+    if (list.some((e) => e.kind === 'review' && e.lesson === lesson && !e.done)) continue;
+    list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[0]), time: '', title: 'Review: ' + lessonTitle(lesson), kind: 'review', subject: 'Maths', lesson, step: 0, done: false, note: '' });
+    changed = true;
+  }
+  return changed ? trimCalendar(list.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))) : null;
+}
+
+// What LastMind is shown of the calendar: today, and what is coming up (with ids, so it can move or remove them).
+export function calendarText(m: TutorMemory, today: string): string {
+  const weekday = new Date(today + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
+  const ahead = m.calendar.filter((e) => e.date >= addDays(today, -7) && !(e.done && e.date < today)).slice(0, 40);
+  return `TODAY is ${weekday} ${today}.
+THE STUDENT'S CALENDAR (from a week ago onwards):
+${ahead.map((e) => `- ${e.id} ${e.date}${e.time ? ' ' + e.time : ''} [${e.kind}${e.done ? ', done' : ''}] ${e.title}${e.lesson ? ' (lesson ' + e.lesson + ')' : ''}${e.note ? ' | note: ' + e.note : ''}`).join('\n') || '- nothing yet'}`;
 }
 
 export async function loadMemory(userId: string, fromBrowser: unknown): Promise<TutorMemory> {
@@ -40,7 +138,7 @@ export async function loadMemory(userId: string, fromBrowser: unknown): Promise<
 // The model sends changes: revised notes, new issues, issue ids now fixed, and what has newly been covered.
 export function mergeMemory(old: TutorMemory, update: any): TutorMemory | null {
   if (!update || typeof update !== 'object') return null;
-  const next: TutorMemory = { notes: old.notes, issues: old.issues.map((i) => ({ ...i })), covered: [...old.covered] };
+  const next: TutorMemory = { notes: old.notes, issues: old.issues.map((i) => ({ ...i })), covered: [...old.covered], calendar: old.calendar };
   let changed = false;
   const notes = str(update.notes, MAX_NOTES);
   if (notes && notes !== old.notes) { next.notes = notes; changed = true; }

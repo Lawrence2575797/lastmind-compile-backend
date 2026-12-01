@@ -6,7 +6,7 @@ import { callClaudeTutor, MODELS } from '../services/claudeClient';
 import { tutorSystemBlocks, TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
 import { MATHS_COURSE, LESSONS } from '../constants/lessons/generated';
-import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory } from '../services/tutorMemoryService';
+import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
 const router = Router();
 
@@ -39,9 +39,14 @@ function sendError(res: Response, err: unknown, label: string) {
   return res.status(500).json({ error: `${label} failed` });
 }
 
-async function remember(userId: string, old: TutorMemory, update: unknown): Promise<TutorMemory> {
-  const next = mergeMemory(old, update);
-  if (!next) return old;
+// Saves what changed: the model's changes to its records, the first review of any lesson now covered, and any changes to the calendar.
+async function remember(userId: string, old: TutorMemory, update: unknown, calendarOps: unknown, today: string): Promise<TutorMemory> {
+  let next = mergeMemory(old, update) || old;
+  const reviews = scheduleReviews(old, next, today);
+  if (reviews) next = { ...next, calendar: reviews };
+  const changed = applyCalendar(next, calendarOps, today);
+  if (changed) next = { ...next, calendar: changed };
+  if (next === old) return old;
   await saveMemory(userId, next);
   return next;
 }
@@ -51,13 +56,19 @@ export const LEVELS = ['KS3', 'GCSE', 'A-level', 'IB', 'BTEC', 'University'];
 export const SUBJECTS = ['Maths', 'Further Maths', 'Statistics', 'Biology', 'Chemistry', 'Physics', 'Combined Science', 'Computer Science', 'Economics', 'Business', 'Psychology', 'Sociology',
   'English Language', 'English Literature', 'History', 'Geography', 'Religious Studies', 'Politics', 'Law', 'French', 'Spanish', 'German', 'Latin', 'Art', 'Design and Technology', 'Drama', 'Music', 'Media Studies', 'Physical Education'];
 
-const HOME_CHAT = `This is the home page chat: the student's general conversation with you, outside a lesson. You opened it by introducing yourself and asking what level they study and which subjects they take, so never introduce yourself again.
-You can talk about anything to do with their studies: explain an idea, plan revision, talk through how a subject is going, motivate them honestly. Maths is the only subject with lessons so far (GCSE Higher, under Learn at the top of the page; the first lesson is Completing the square). Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
-You also keep their profile, which is what the Learn page shows. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet.
-If you do not yet know their level and subjects, find out, one question at a time. Once you know them, if they take maths, ask how it is going and what grade they are getting.
+const HOME_CHAT = `This is the home page chat: the student's general conversation with you, outside a lesson. You opened it by introducing yourself and asking what year group they are in, which subjects they take, and what grades they are hoping for, so never introduce yourself again.
+You can talk about anything to do with their learning: explain an idea, plan revision, talk through how a subject is going, keep them motivated. Maths has a full set of GCSE Higher lessons, under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
+
+GETTING TO KNOW THEM. If you do not yet know their year group, subjects and target grades, find out what is missing, one question at a time. Work out their level from the year group (Years 7 to 9: KS3; 10 and 11: GCSE; 12 and 13: A-level). Using today's date, work out roughly how long they have until their final exams (GCSE and A-level exams run from early May to late June of Year 11 and Year 13) and tell them plainly. Record the year group, the target grades and any current grades in your notes.
+The first time you learn their targets, your reply makes the first step a shift in mindset: from now on they aim for full marks and the top grade, and not as a loose target; the two of you properly aim for it, on every piece of work. Tell them that aiming that high makes them far more likely to reach their goals, and to go beyond them. If their target is below the top grade, treat it as their floor and raise the aim, without making them feel small. Make it warm and fired up, a few sentences, not a lecture, then give them their first concrete step.
+
+PROFILE. You keep their profile, which is what the Learn page shows. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet.
+
+CALENDAR. You keep their calendar (shown below), which they see on the Calendar page. When they ask you to add, move or remove something, or tell you about a test, mock, exam or deadline, do it and say briefly what you did. Give school things a clear title, the subject, and the right kind: "exam" for final exams (one event per paper), "test" for tests and mocks, "study" for a lesson or revision session, "review" for reviewing a lesson, "other" for any other school task. Anything not to do with study (a party, a match, a trip, a family visit) goes in only as kind "busy", with no details and no comment on it. Reviews of covered maths lessons are booked automatically at growing gaps; move one when asked, and mark it done when they tell you they have done it. Do not make up dates they have not given you: if you plan ahead for them, say which dates are estimates, and only add a plan once they agree to it. Use YYYY-MM-DD dates, worked out from today's date.
 ${NEXT_STEP}
 
-Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "memory": ...}.
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "calendar": null, or a list of changes, "memory": ...}.
+"calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a maths lesson id from the course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
 function cleanProfile(p: any): { level: string; subjects: string[] } | null {
@@ -77,15 +88,16 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
   try {
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
+    const today = cleanToday(req.body?.today);
     const now = cleanProfile(req.body?.profile) || { level: '', subjects: [] };
     const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}.`;
     const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [...tutorSystemBlocks(), { type: 'text', text: `${HOME_CHAT}\n\n${profileText}\n\n${memoryText(memory)}` }],
-      messages, maxTokens: 900, userId, meteredReason: 'tutor-chat',
+      system: [...tutorSystemBlocks(), { type: 'text', text: `${HOME_CHAT}\n\n${profileText}\n\n${memoryText(memory)}\n\n${calendarText(memory, today)}` }],
+      messages, maxTokens: 1100, userId, meteredReason: 'tutor-chat',
     });
     const out = parseReply(raw);
-    const kept = await remember(userId, memory, out.memory);
+    const kept = await remember(userId, memory, out.memory, out.calendar, today);
     const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects }) : null;
     res.json({ reply: String(out.reply || '').trim() || '…', memory: kept, ...(profile ? { profile } : {}) });
   } catch (err) { sendError(res, err, 'tutor chat'); }
@@ -169,9 +181,19 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
         .map((a: any) => ({ from: String(a.from), to: String(a.to), label: typeof a.label === 'string' ? a.label.slice(0, 60) : '' }));
       if (items.length) board = { items, arrows };
     }
-    const kept = await remember(userId, memory, out.memory);
+    const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
     res.json({ reply: String(out.reply || '').trim(), notes, board, memory: kept });
   } catch (err) { sendError(res, err, 'tutor lesson'); }
+});
+
+// PUT /tutor/calendar  { ops, today, memory? }  ->  { memory }: the student's own changes on the calendar page (done, move, remove, add).
+router.put('/tutor/calendar', requireAuth, async (req: Request, res: Response) => {
+  if (!req.userEmail) return res.status(401).json({ error: 'sign up to keep a calendar' });
+  try {
+    const userId = req.userId as string;
+    const memory = await loadMemory(userId, req.body?.memory);
+    res.json({ memory: await remember(userId, memory, null, req.body?.ops, cleanToday(req.body?.today)) });
+  } catch (err) { sendError(res, err, 'tutor calendar'); }
 });
 
 // GET /tutor/memory -> { memory }: what LastMind remembers, for the lesson list.

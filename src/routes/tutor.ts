@@ -3,47 +3,160 @@ import { requireAuth } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { InsufficientLocksError } from '../services/lockService';
 import { callClaudeTutor, MODELS } from '../services/claudeClient';
-import { tutorSystemBlocks } from '../constants/tutorPrompt';
+import { tutorSystemBlocks, TUTOR_RULES } from '../constants/tutorPrompt';
+import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
+import { MATHS_KNOWLEDGE_MAP, LESSONS } from '../constants/lessons/generated';
+import { MARK_SCHEMES } from '../constants/lessons/markSchemes';
+import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory } from '../services/tutorMemoryService';
 
 const router = Router();
 
 const MAX_TURNS = 16;
 const MAX_CHARS = 2000;
 
-// What is different about the home chat, as opposed to a lesson. Sent after the cached block.
-const HOME_CHAT = `This is the first chat on the home page, not yet a lesson. You have already introduced yourself, explained how you will help, and asked the student what level they are studying and which subjects they take, so do not introduce yourself again. If either is missing or unclear, ask for it. Maths is the only subject taught so far, and your specification is GCSE Higher: say so honestly if their level or subjects go beyond that. Once you know the level and subjects, tell them their subjects are under Learn at the top of the page, then, if they take maths, ask how it is going and what grade they are getting. Ask one thing at a time. Lessons are still being built, so do not promise what is inside one. Plain text only, with no markdown or LaTeX.`;
+function cleanTurns(given: unknown, max = MAX_TURNS) {
+  const list: unknown[] = Array.isArray(given) ? given : [];
+  return list
+    .slice(-max)
+    .map((m: any) => ({ role: m?.role === 'assistant' ? ('assistant' as const) : ('user' as const), content: typeof m?.content === 'string' ? m.content.slice(0, MAX_CHARS) : '' }))
+    .filter((m) => m.content.trim());
+}
 
-// POST /tutor/chat  { messages: [{ role: 'user' | 'assistant', content }] }  ->  { reply }
-// The server keeps nothing: the page holds the conversation and sends the recent part of it each time.
+// The model answers with one JSON object; anything around it is ignored. If there is no usable object the text itself is the reply.
+function parseReply(raw: string): any {
+  const t = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch { /* fall through */ } }
+  return { reply: t.startsWith('{') ? '' : t };
+}
+
+const MEMORY_FORMAT = `"memory": only when you have learned something lasting about the student, otherwise null. Then {"notes": your full revised notes about them, under 120 words (level, subjects, target or current grade, what they find hard, what they have shown they can do, how they take feedback), "topics": {"node-id": "secure" | "working" | "shaky"}}, using knowledge-map node ids, for nodes whose state you have real evidence about. Keep everything from your earlier notes that is still true.`;
+
+function sendError(res: Response, err: unknown, label: string) {
+  if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
+  console.error(`${label} failed:`, err);
+  return res.status(500).json({ error: `${label} failed` });
+}
+
+async function remember(userId: string, old: TutorMemory, update: unknown): Promise<TutorMemory> {
+  const next = mergeMemory(old, update);
+  if (!next) return old;
+  await saveMemory(userId, next);
+  return next;
+}
+
+// ---------------- the home chat
+const HOME_CHAT = `This is the first chat on the home page, not yet a lesson. You have already introduced yourself, explained how you will help, and asked the student what level they are studying and which subjects they take, so do not introduce yourself again. If either is missing or unclear, ask for it. Maths is the only subject taught so far, and your specification is GCSE Higher: say so honestly if their level or subjects go beyond that. Once you know the level and subjects, tell them their subjects are under Learn at the top of the page, then, if they take maths, ask how it is going and what grade they are getting. Ask one thing at a time.
+
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "memory": ...}.
+${MEMORY_FORMAT}`;
+
+// POST /tutor/chat  { messages, memory? }  ->  { reply, memory }
+// The server keeps no conversation: the page holds it and sends the recent part each time.
 router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   // a guest session has no email address, and every guest would otherwise get a fresh free allowance
   if (!req.userEmail) return res.status(401).json({ error: 'sign up to talk to LastMind' });
-  const given: unknown[] = Array.isArray(req.body?.messages) ? req.body.messages : [];
-  const messages = given
-    .slice(-MAX_TURNS)
-    .map((m: any) => ({ role: m?.role === 'assistant' ? ('assistant' as const) : ('user' as const), content: typeof m?.content === 'string' ? m.content.slice(0, MAX_CHARS) : '' }))
-    .filter((m) => m.content.trim());
-  if (!messages.length || messages[messages.length - 1].role !== 'user') {
-    return res.status(400).json({ error: 'a message is required' });
-  }
+  const messages = cleanTurns(req.body?.messages);
+  if (!messages.length || messages[messages.length - 1].role !== 'user') return res.status(400).json({ error: 'a message is required' });
+  try {
+    const userId = req.userId as string;
+    const memory = await loadMemory(userId, req.body?.memory);
+    const raw = await callClaudeTutor({
+      model: MODELS.chat,
+      system: [...tutorSystemBlocks(), { type: 'text', text: `${HOME_CHAT}\n\n${memoryText(memory)}` }],
+      messages, maxTokens: 600, userId, meteredReason: 'tutor-chat',
+    });
+    const out = parseReply(raw);
+    const kept = await remember(userId, memory, out.memory);
+    res.json({ reply: String(out.reply || '').trim() || '…', memory: kept });
+  } catch (err) { sendError(res, err, 'tutor chat'); }
+});
+
+// ---------------- lessons
+// Everything fixed about a lesson goes in one cached block: rules, specification, knowledge map, the notes, the questions and their mark schemes,
+// and the answer format. It is well over Haiku's 4096-token caching minimum, so repeat turns read it at a tenth of the price.
+function lessonBlock(lessonId: string): string {
+  const l = LESSONS[lessonId], schemes = MARK_SCHEMES[lessonId] || {};
+  return `${TUTOR_RULES}
+
+${MATHS_SPEC_GCSE_HIGHER}
+
+${MATHS_KNOWLEDGE_MAP}
+
+THE LESSON: ${l.title}. These are the notes the student is reading, one block per line, each starting with its block id in square brackets. You did not write them for the student just now; they are the lesson's notes. Explain from them and in their spirit: every step is reasoned from what came before, and prerequisites are explained where the method needs them.
+${l.notes}
+
+PRACTICE QUESTIONS AND MARK SCHEMES (the mark schemes are for you only: never reveal an answer or a step that gives it away):
+${l.questions.map((q) => `${q.id} (${q.marks} marks): ${q.text}\n   Mark scheme: ${schemes[q.id] || 'Mark it on its merits.'}`).join('\n')}
+
+HOW YOU WORK IN A LESSON
+In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building from the prerequisites in the knowledge map when they are missing; you may use fresh examples of your own. A longer reply is fine when they ask for an explanation, but keep it human and direct. Ask them a question back when that will tell you whether they have understood.
+In Practice, the student is answering one question on their own page, and you have your own page beside it. Never give the answer to that question or write a step that gives it away, however they ask; move them on with one question or one pointed observation about their own working.
+When they ask you to check their work, compare it with the mark scheme line by line. Be picky about understanding: point out every flaw of method, notation or reasoning even when the final answer is right (a missing ±, a skipped step, an unstated minimum or maximum, a decimal where an exact value was wanted, the adjustment not multiplied by a). Say plainly how many marks it would get out of the total and what the rest would need. When the work is right and well set out, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
+Use the knowledge map to find the real cause of a mistake: if an error comes from a prerequisite (expanding, signs, square roots, factorising), say which, and explain that idea.
+You only see what the student types. If the work is empty or unrelated to the question, say so briefly.
+
+ANSWER FORMAT. Reply with one JSON object and nothing else:
+{"reply": string, "notes": array, "board": object or null, "memory": object or null}
+"reply": what you say in the chat. Write maths in LaTeX between single dollar signs, like $(x + 3)^2 - 7$. No markdown, headings or lists; **bold** at most once.
+"notes": Notes only, and only when pointing at the page helps (otherwise []). Each item is {"block": a block id from the notes, "highlight": an exact phrase of two to six words copied character for character from that block's ordinary words (never from inside $...$), or "", "text": a margin note under 25 words, which may use $...$}. At most 3.
+"board": Practice only. What you write on your own page, always when you check work, and otherwise only when explaining their working needs it (otherwise null). {"items": [{"id": "a", "kind": "quote" | "note" | "working", "text": "..."}], "arrows": [{"from": "b", "to": "a", "label": "under 5 words"}]}. A quote copies one line of the student's working exactly (rewrite it in LaTeX between $...$). A note is your own handwritten comment, under 20 words. A working line is a short line of maths of your own that illustrates an idea but is never the answer or a step of it. Arrows go from a note to the quote or working it is about. At most 8 items, in reading order.
+${MEMORY_FORMAT}`;
+}
+
+// POST /tutor/lesson  { lessonId, view: 'notes' | 'practice', questionId?, work?, check?, messages, memory? }  ->  { reply, notes?, board?, memory }
+router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
+  if (!req.userEmail) return res.status(401).json({ error: 'sign up to talk to LastMind' });
+  const lessonId = String(req.body?.lessonId || '');
+  const lesson = LESSONS[lessonId];
+  if (!lesson) return res.status(400).json({ error: 'unknown lesson' });
+  const view = req.body?.view === 'practice' ? 'practice' : 'notes';
+  const question = view === 'practice' ? lesson.questions.find((q) => q.id === req.body?.questionId) : undefined;
+  if (view === 'practice' && !question) return res.status(400).json({ error: 'unknown question' });
+  const check = view === 'practice' && req.body?.check === true;
+  const work = typeof req.body?.work === 'string' ? req.body.work.slice(0, 4000) : '';
+  const messages = cleanTurns(req.body?.messages, 14);
+  if (check) messages.push({ role: 'user', content: 'Check my work, please.' });
+  // two turns in a row from the same side are merged, as the API requires turns to alternate
+  const turns: { role: 'user' | 'assistant'; content: string }[] = [];
+  messages.forEach((m) => { const last = turns[turns.length - 1]; if (last && last.role === m.role) last.content += '\n\n' + m.content; else turns.push({ ...m }); });
+  if (!turns.length || turns[turns.length - 1].role !== 'user') return res.status(400).json({ error: 'a message is required' });
 
   try {
-    const reply = await callClaudeTutor({
+    const userId = req.userId as string;
+    const memory = await loadMemory(userId, req.body?.memory);
+    const now = view === 'notes'
+      ? 'The student is in Notes.'
+      : `The student is in Practice, on ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir working so far, line by line (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have asked you to check this work.' : ''}`;
+    const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [...tutorSystemBlocks(), { type: 'text', text: HOME_CHAT }],
-      messages,
-      maxTokens: 400,
-      userId: req.userId as string,
-      meteredReason: 'tutor-chat',
+      system: [{ type: 'text', text: lessonBlock(lessonId), cache_control: { type: 'ephemeral' } }, { type: 'text', text: `${now}\n\n${memoryText(memory)}` }],
+      messages: turns, maxTokens: 1400, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
     });
-    res.json({ reply });
-  } catch (err) {
-    if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
+    const out = parseReply(raw);
+    const blocks = new Set(lesson.blockIds);
+    const notes = view === 'notes' && Array.isArray(out.notes)
+      ? out.notes.filter((n: any) => n && blocks.has(n.block) && typeof n.text === 'string').slice(0, 3)
+        .map((n: any) => ({ block: n.block, highlight: typeof n.highlight === 'string' ? n.highlight.slice(0, 120) : '', text: n.text.slice(0, 600) }))
+      : [];
+    let board = null;
+    if (view === 'practice' && out.board && Array.isArray(out.board.items)) {
+      const items = out.board.items.filter((i: any) => i && typeof i.text === 'string' && i.text.trim()).slice(0, 10)
+        .map((i: any, k: number) => ({ id: String(i.id || 'i' + k).slice(0, 12), kind: ['quote', 'note', 'working'].includes(i.kind) ? i.kind : 'note', text: i.text.slice(0, 500) }));
+      const ids = new Set(items.map((i: any) => i.id));
+      const arrows = (Array.isArray(out.board.arrows) ? out.board.arrows : []).filter((a: any) => a && ids.has(String(a.from)) && ids.has(String(a.to))).slice(0, 12)
+        .map((a: any) => ({ from: String(a.from), to: String(a.to), label: typeof a.label === 'string' ? a.label.slice(0, 60) : '' }));
+      if (items.length) board = { items, arrows };
     }
-    console.error('Tutor chat failed:', err);
-    res.status(500).json({ error: 'tutor chat failed' });
-  }
+    const kept = await remember(userId, memory, out.memory);
+    res.json({ reply: String(out.reply || '').trim(), notes, board, memory: kept });
+  } catch (err) { sendError(res, err, 'tutor lesson'); }
+});
+
+// GET /tutor/memory -> { memory }: what LastMind remembers, for the lesson list.
+router.get('/tutor/memory', requireAuth, async (req: Request, res: Response) => {
+  try { res.json({ memory: await loadMemory(req.userId as string, null) }); }
+  catch (err) { sendError(res, err, 'tutor memory'); }
 });
 
 export default router;

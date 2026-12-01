@@ -1,0 +1,65 @@
+/* Lesson: Food tests (AQA GCSE Biology 8461, 4.2.2.1, Required practical 4). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'food-tests',
+    subject: 'biology',
+    title: 'Food tests',
+    spec: ['4.2.2.1', 'RP4'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Food contains three main groups of large molecules',
+        '><b>carbohydrates</b>: sugars (such as glucose) and starch',
+        '><b>lipids</b>: fats and oils',
+        '><b>proteins</b>',
+        'A <b>qualitative</b> test shows whether something is present, not how much',
+        'A <b>reagent</b> is a chemical added to cause a reaction that shows a result'] },
+
+      { id: 'b-h', type: 'h', text: 'Preparing a food sample' },
+      { id: 'b-box', type: 'box', kind: 'practical', title: 'Method', ordered: true, lines: ['Grind a small amount of the food with a little distilled water, using a pestle and mortar',
+        'Transfer it to a beaker, add more distilled water and stir, to dissolve the soluble molecules',
+        'Filter the mixture through filter paper (or let solids settle), to get a clear solution',
+        'Put the same volume of this solution into separate test tubes, one for each test'] },
+
+      { id: 'c-h', type: 'h', text: 'The tests' },
+      { id: 'c-1', type: 'p', lines: ['<b>Benedict’s test</b> for sugars (such as glucose)',
+        '>add Benedict’s solution and heat in a water bath at about 75 °C for 5 minutes',
+        '>positive: <b>blue → green, yellow or brick red</b>',
+        '>>the more sugar, the further the colour goes: green (a little), yellow, then brick red (a lot)',
+        '<b>Iodine test</b> for starch: add a few drops of iodine solution; no heating',
+        '>positive: <b>orange-brown → blue-black</b>',
+        '<b>Biuret test</b> for protein: add biuret reagent and shake; no heating',
+        '>positive: <b>blue → purple (lilac)</b>',
+        '<b>Sudan III test</b> for lipids: add a few drops and shake',
+        '>positive: a <b>red-stained layer</b> collects on the surface',
+        '>an alternative: the emulsion test, shaking with ethanol then adding water; lipids give a cloudy white emulsion'] },
+      { id: 'c-2', type: 'p', lines: ['Fair comparisons: the same volume of food solution and of reagent in each tube',
+        'A <b>control</b>: test distilled water too, to see the colour of a negative result',
+        'Safety',
+        '>wear eye protection: biuret reagent contains sodium hydroxide, which is corrosive',
+        '>Benedict’s is heated: use a water bath, not a direct flame, and point tubes away from people',
+        '>Sudan III is dissolved in ethanol, which is flammable: keep it away from flames',
+        '>iodine stains skin and is an irritant'] },
+      { id: 'c-ex', type: 'box', kind: 'example', title: 'Reading results', lines: ['A food turns Benedict’s brick red, iodine stays orange-brown, biuret turns purple',
+        '>it contains a lot of sugar and some protein, and no starch',
+        'Benedict’s colour is semi-quantitative: brick red means more sugar than green'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Definitions to learn word for word', lines: ['<b>Qualitative test</b>: a test that shows whether a substance is present, but not how much of it',
+        '<b>Reagent</b>: a substance added to cause a chemical reaction, used to test for another substance'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Give both colours: the starting colour and the positive result (e.g. “blue to brick red”)',
+        'Benedict’s is the only test that needs heating',
+        'Iodine is orange-brown, not “clear”; biuret is blue, not “colourless”'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 2, tex: 'Describe how to test a food solution for starch, and give the positive result.', scheme: 'B1 for add (a few drops of) iodine solution. B1 for orange-brown to blue-black.' },
+      { id: 'q2', marks: 3, tex: 'Describe the test for a reducing sugar such as glucose.', scheme: 'B1 for add Benedict’s solution / reagent. B1 for heat (in a water bath at about 75 °C / for a few minutes). B1 for blue to brick red (accept green / yellow / orange for some sugar).' },
+      { id: 'q3', marks: 2, tex: 'Which reagent tests for protein, and what is a positive result?', scheme: 'B1 for biuret reagent. B1 for (blue to) purple / lilac.' },
+      { id: 'q4', marks: 2, tex: 'Describe a test for lipids.', scheme: 'B1 for add Sudan III (and shake). B1 for a red(-stained) layer forms on top. OR B1 shake with ethanol then add water, B1 cloudy white emulsion.' },
+      { id: 'q5', marks: 3, tex: 'Describe how to prepare a solution from a solid food so that it can be tested.', scheme: 'B1 for grind / crush with a pestle and mortar. B1 for add distilled water and stir / mix. B1 for filter (to remove solids).' },
+      { id: 'q6', marks: 2, tex: 'Give two safety precautions when carrying out food tests.', scheme: 'B1 each, any two with reason or named hazard: eye protection (biuret / sodium hydroxide corrosive); heat Benedict’s in a water bath not a flame; Sudan III / ethanol flammable, keep from flames; avoid skin contact with iodine.' },
+      { id: 'q7', marks: 3, tex: 'A food sample turns Benedict’s green, leaves iodine orange-brown, and turns biuret purple. What does it contain?', scheme: 'B1 for a small amount of sugar (green). B1 for no starch. B1 for protein.' },
+      { id: 'q8', marks: 1, tex: 'Why should you test a tube of distilled water alongside the food samples?', scheme: 'B1 for as a control / to show the colour of a negative result.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

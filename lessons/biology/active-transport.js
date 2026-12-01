@@ -44,7 +44,15 @@
         '>the glucose is then used in respiration'] },
 
       { id: 'd-h', type: 'h', text: 'The three processes compared' },
-      { id: 'd-eq', type: 'eq', tex: '\\begin{array}{l|l|l|l} & \\text{diffusion} & \\text{osmosis} & \\text{active transport} \\\\ \\hline \\text{what moves} & \\text{any particles} & \\text{water only} & \\text{particles (ions, sugars)} \\\\ \\text{direction} & \\text{high} \\to \\text{low concentration} & \\text{dilute} \\to \\text{concentrated solution} & \\text{low} \\to \\text{high concentration} \\\\ \\text{gradient} & \\text{down} & \\text{down (for water)} & \\text{against} \\\\ \\text{energy needed} & \\text{no} & \\text{no} & \\text{yes, from respiration} \\\\ \\text{membrane} & \\text{any} & \\text{partially permeable} & \\text{carrier proteins} \\end{array}' },
+      { id: 'd-eq', type: 'p', lines: ['<b>Diffusion</b>',
+        '>any particles, from a higher to a lower concentration (down the gradient)',
+        '>no energy needed',
+        '<b>Osmosis</b>',
+        '>water only, from a dilute to a concentrated solution, through a partially permeable membrane',
+        '>no energy needed',
+        '<b>Active transport</b>',
+        '>particles such as mineral ions and sugars, from a lower to a higher concentration (against the gradient)',
+        '>needs energy from respiration; uses carrier proteins in the membrane'] },
       { id: 'd-1', type: 'p', lines: ['Diffusion and osmosis are <b>passive</b>; active transport is <b>active</b>, using energy',
         'If respiration is stopped (by a poison, or lack of oxygen), active transport stops, but diffusion carries on'] },
 

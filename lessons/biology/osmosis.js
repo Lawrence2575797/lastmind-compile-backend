@@ -53,7 +53,7 @@
         'Leave them for the same time (e.g. 24 hours) at the same temperature',
         'Remove, blot gently to remove surface water, and reweigh',
         'Calculate the percentage change in mass for each; repeat and take means'] },
-      { id: 'd-eq', type: 'eq', tex: '\\text{percentage change in mass} = \\dfrac{\\text{final mass} - \\text{initial mass}}{\\text{initial mass}} \\times 100' },
+      { id: 'd-eq', type: 'eq', tex: '\\text{\\% change in mass} = \\dfrac{\\text{final mass} - \\text{initial mass}}{\\text{initial mass}} \\times 100' },
       { id: 'd-1', type: 'p', lines: ['Why <b>percentage</b> change? The cylinders do not start at exactly the same mass, so percentages make them comparable',
         'Why blot? Water on the surface would add to the mass without having entered the cells',
         'Variables',

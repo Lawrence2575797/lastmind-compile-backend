@@ -30,7 +30,7 @@
         '>>$= 0.5$ µm'] },
 
       { id: 'c-h', type: 'h', text: 'Light and electron microscopes' },
-      { id: 'c-eq', type: 'eq', tex: '\\begin{array}{l|l|l} & \\text{light microscope} & \\text{electron microscope} \\\\ \\hline \\text{maximum magnification} & \\text{about} \\times 2000 & \\text{about} \\times 2\\,000\\,000 \\\\ \\text{resolution} & \\text{about } 200 \\text{ nm} & \\text{about } 0.2 \\text{ nm} \\\\ \\text{specimens} & \\text{living or dead} & \\text{dead only} \\\\ \\text{image} & \\text{colour} & \\text{black and white} \\\\ \\text{cost and size} & \\text{cheap, portable} & \\text{very expensive, large} \\end{array}' },
+      { id: 'c-eq', type: 'eq', tex: '\\begin{array}{l|l|l} & \\text{light} & \\text{electron} \\\\ \\hline \\text{magnification} & \\times 2000 & \\times 2\\,000\\,000 \\\\ \\text{resolution} & 200 \\text{ nm} & 0.2 \\text{ nm} \\\\ \\text{specimens} & \\text{living or dead} & \\text{dead only} \\\\ \\text{image} & \\text{colour} & \\text{black and white} \\\\ \\text{cost} & \\text{cheap, portable} & \\text{expensive, large} \\end{array}' },
       { id: 'c-1', type: 'p', lines: ['Light microscopes (from the 1600s) showed that living things are made of cells, and showed nuclei and chloroplasts',
         'Electron microscopes (from the 1930s) use a beam of electrons instead of light',
         '>much higher magnification <b>and</b> resolution',

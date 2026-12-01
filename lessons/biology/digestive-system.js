@@ -1,0 +1,90 @@
+/* Lesson: Levels of organisation and the digestive system (AQA GCSE Biology 8461, 4.2.1, 4.2.2.1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var box = function (x, y, w, text, col) { return [{ t: 'rect', x0: x, y0: y, x1: x + w, y1: y + 1.1, fill: col === G ? 'greenSoft' : 'navySoft', color: col, round: 8 }, { t: 'text', at: [x + w / 2, y + 0.55], text: text, color: col }]; };
+  var LESSON = {
+    id: 'digestive-system',
+    subject: 'biology',
+    title: 'Levels of organisation and the digestive system',
+    spec: ['4.2.1', '4.2.2.1'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'Levels of organisation' },
+      { id: 'a-1', type: 'p', lines: ['<b>Cells</b> are the basic building blocks of all living organisms',
+        'A <b>tissue</b> is a group of cells with a similar structure and function',
+        '>e.g. muscular tissue, which contracts; glandular tissue, which makes enzymes',
+        'An <b>organ</b> is a group of different tissues working together to do a specific job',
+        '>e.g. the stomach: muscular tissue churns, glandular tissue makes juices, epithelial tissue covers it',
+        'An <b>organ system</b> is a group of organs working together',
+        '>e.g. the digestive system',
+        'Organ systems work together to form an <b>organism</b>',
+        'Scale: a cell is about 10 µm; a tissue layer may be a millimetre; an organ several centimetres; the digestive system about 9 metres long'] },
+
+      { id: 'b-h', type: 'h', text: 'The digestive system' },
+      { id: 'b-1', type: 'p', lines: ['The digestive system is an organ system in which several organs work together to <b>digest</b> and <b>absorb</b> food',
+        '>digestion breaks large, insoluble food molecules into small, soluble ones',
+        '>>only small soluble molecules can be absorbed into the bloodstream'] },
+      { id: 'b-fig', type: 'fig', geo: {
+        w: 520, h: 360, view: [0, 10, 0, 10.4],
+        items: [].concat(
+          box(0.4, 8.8, 3.6, 'mouth', B), box(0.4, 6.6, 3.6, 'oesophagus', B), box(0.4, 4.4, 3.6, 'stomach', B), box(0.4, 2.2, 3.6, 'small intestine', B), box(5.6, 2.2, 3.6, 'large intestine', B), box(5.6, 0.1, 3.6, 'rectum, anus', B),
+          box(6.2, 8.8, 3.0, 'liver', G), box(6.2, 6.6, 3.0, 'gall bladder', G), box(6.2, 4.4, 3.0, 'pancreas', G),
+          [{ t: 'vec', a: [2.2, 8.8], b: [2.2, 7.8], color: M }, { t: 'vec', a: [2.2, 6.6], b: [2.2, 5.6], color: M }, { t: 'vec', a: [2.2, 4.4], b: [2.2, 3.4], color: M },
+            { t: 'vec', a: [4.0, 2.75], b: [5.5, 2.75], color: M }, { t: 'vec', a: [7.4, 2.2], b: [7.4, 1.3], color: M },
+            { t: 'vec', a: [7.7, 8.8], b: [7.7, 7.8], color: G }, { t: 'vec', a: [6.2, 6.9], b: [4.1, 3.2], color: G }, { t: 'vec', a: [6.2, 4.8], b: [4.1, 3.0], color: G }]) },
+        alt: 'The path of food: mouth, oesophagus, stomach, small intestine, large intestine, rectum and anus. The liver makes bile, stored in the gall bladder and released into the small intestine; the pancreas releases enzymes into the small intestine.' },
+      { id: 'b-2', type: 'p', lines: ['<b>Mouth</b>: teeth chew food into smaller pieces; salivary glands add amylase',
+        '<b>Stomach</b>: its muscular wall churns the food; it makes protease and <b>hydrochloric acid</b>',
+        '>the acid kills bacteria and gives the low pH the stomach protease works best at',
+        '<b>Liver</b> makes bile; the <b>gall bladder</b> stores it and releases it into the small intestine',
+        '<b>Pancreas</b> makes amylase, protease and lipase, released into the small intestine',
+        '<b>Small intestine</b>: enzymes finish digestion; the small soluble products are <b>absorbed</b> into the blood through the villi',
+        '<b>Large intestine</b>: water is absorbed; what is left leaves as faeces'] },
+
+      { id: 'c-h', type: 'h', text: 'The digestive enzymes' },
+      { id: 'c-1', type: 'p', lines: ['Enzymes are biological catalysts: each digests one type of food molecule'] },
+      { id: 'c-3', type: 'p', lines: ['<b>Amylase</b> (a carbohydrase)',
+        '>made in the salivary glands, pancreas and small intestine',
+        '>$$\\text{starch} \\to \\text{sugars}$$',
+        '<b>Protease</b>',
+        '>made in the stomach, pancreas and small intestine',
+        '>$$\\text{proteins} \\to \\text{amino acids}$$',
+        '<b>Lipase</b>',
+        '>made in the pancreas and small intestine',
+        '>$$\\text{lipids} \\to \\text{glycerol} + \\text{fatty acids}$$'] },
+      { id: 'c-2', type: 'p', lines: ['<b>Carbohydrases</b> break carbohydrates down into simple sugars; amylase is the carbohydrase that breaks down starch',
+        'You need word equations only, not symbol equations',
+        'The products are absorbed and used to build new carbohydrates, lipids and proteins',
+        '>some glucose is used in respiration'] },
+
+      { id: 'd-h', type: 'h', text: 'Bile' },
+      { id: 'd-1', type: 'p', lines: ['Bile is made in the <b>liver</b> and stored in the <b>gall bladder</b>; it is released into the small intestine',
+        'It is <b>alkaline</b>: it neutralises the hydrochloric acid from the stomach',
+        '>giving the alkaline conditions that enzymes in the small intestine work best in',
+        'It <b>emulsifies</b> fat: breaks it into small droplets',
+        '>small droplets have a much larger surface area',
+        'Both increase the rate at which lipase breaks down fat',
+        'Bile is not an enzyme: it does not break any chemical bonds'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Definitions to learn word for word', lines: ['<b>Tissue</b>: a group of cells with a similar structure and function',
+        '<b>Organ</b>: a group of tissues performing a specific function',
+        '<b>Organ system</b>: a group of organs working together to perform a function',
+        '<b>Emulsify</b>: to break fat into small droplets, increasing its surface area'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['For each enzyme, know three things: where it is made, what it breaks down, and the products',
+        'Lipids → glycerol <b>and</b> fatty acids: both are needed for the mark',
+        'Bile: two jobs, neutralises acid and emulsifies fat; neither is digestion'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'What is a tissue?', scheme: 'B1 for a group of cells with a similar structure and function.' },
+      { id: 'q2', marks: 2, tex: 'Put these in order of size, smallest first, and give an example of each from the digestive system: organ, cell, organ system, tissue.', scheme: 'B1 for cell, tissue, organ, organ system. B1 for correct examples, e.g. cell: muscle cell / gland cell; tissue: muscular / glandular tissue; organ: stomach / pancreas; system: digestive system (all four for the mark).' },
+      { id: 'q3', marks: 3, tex: 'Name the enzyme that digests starch, the place where it is made, and the products.', scheme: 'B1 for amylase. B1 for salivary glands / pancreas / small intestine. B1 for sugars (maltose / glucose).' },
+      { id: 'q4', marks: 2, tex: 'What are the products of lipid digestion?', scheme: 'B1 for glycerol. B1 for fatty acids.' },
+      { id: 'q5', marks: 4, tex: 'Explain how bile helps the digestion of fats.', scheme: 'B1 for bile is alkaline / neutralises (stomach) acid. B1 for (giving) optimum pH for lipase / enzymes in the small intestine. B1 for bile emulsifies fat / breaks it into small droplets. B1 for increasing the surface area, so faster digestion by lipase.' },
+      { id: 'q6', marks: 2, tex: 'Where is bile made, and where is it stored?', scheme: 'B1 for made in the liver. B1 for stored in the gall bladder.' },
+      { id: 'q7', marks: 2, tex: 'Explain why large food molecules must be digested.', scheme: 'B1 for large molecules are insoluble / too big. B1 for to be absorbed into the bloodstream (they must be small and soluble).' },
+      { id: 'q8', marks: 2, tex: 'Give two functions of the hydrochloric acid in the stomach.', scheme: 'B1 for kills bacteria / pathogens. B1 for provides the (low) optimum pH for (stomach) protease.' },
+      { id: 'q9', marks: 2, tex: 'Describe how the products of digestion are used by the body.', scheme: 'B1 for used to build new carbohydrates, lipids and proteins. B1 for (some) glucose used in respiration.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

@@ -1,0 +1,90 @@
+/* Lesson: Homeostasis and the nervous system (AQA GCSE Biology 8461, 4.5.1, 4.5.2.1, Required practical 7). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var LESSON = {
+    id: 'nervous-system',
+    subject: 'biology',
+    title: 'Homeostasis and the nervous system',
+    spec: ['4.5.1', '4.5.2.1', 'RP7'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'Homeostasis' },
+      { id: 'a-1', type: 'p', lines: ['<b>Homeostasis</b> is the regulation of the internal conditions of a cell or organism to maintain optimum conditions for function, in response to internal and external changes',
+        '>it keeps the conditions right for <b>enzyme action</b> and all cell functions',
+        'In the human body it controls',
+        '>blood glucose concentration; body temperature; water levels',
+        'Control may be by the <b>nervous system</b> or by <b>hormones</b> (chemical)'] },
+      { id: 'a-2', type: 'p', lines: ['Every control system has three parts',
+        '><b>Receptors</b>: cells that detect stimuli (changes in the environment)',
+        '><b>Coordination centres</b> (brain, spinal cord, pancreas): receive and process information from the receptors',
+        '><b>Effectors</b> (muscles or glands): bring about responses that restore optimum levels'] },
+
+      { id: 'b-h', type: 'h', text: 'The nervous system' },
+      { id: 'b-1', type: 'p', lines: ['The nervous system lets humans react to their surroundings and coordinate their behaviour',
+        'Information from receptors passes along nerve cells (<b>neurones</b>) as <b>electrical impulses</b> to the <b>central nervous system</b> (CNS)',
+        '>the CNS is the <b>brain</b> and <b>spinal cord</b>',
+        '>it coordinates the response of effectors: muscles contracting, or glands secreting hormones'] },
+      { id: 'b-eq', type: 'eq', tex: '\\text{stimulus} \\to \\text{receptor} \\to \\text{coordinator} \\to \\text{effector} \\to \\text{response}' },
+
+      { id: 'c-h', type: 'h', text: 'Reflex actions' },
+      { id: 'c-1', type: 'p', lines: ['<b>Reflex actions</b> are <b>automatic and rapid</b>; they do not involve the conscious part of the brain',
+        '>they protect the body from harm: pulling a hand from a hot object, blinking, the pupil narrowing in bright light'] },
+      { id: 'c-fig', type: 'fig', geo: {
+        w: 520, h: 300, view: [0, 18, 0, 10],
+        items: [
+          { t: 'rect', x0: 12.4, y0: 1.2, x1: 17.4, y1: 8.8, fill: 'mutedSoft', color: M, round: 30 }, { t: 'text', at: [14.9, 9.4], text: 'spinal cord', color: M, small: true },
+          { t: 'circle', c: [1.4, 7.4], r: 0.5, fill: 'redSoft', color: 'red' }, { t: 'text', at: [1.4, 8.4], text: 'receptor', color: 'red', small: true },
+          { t: 'poly', pts: [[1.9, 7.4], [7, 7.6], [12.8, 7.0], [13.6, 6.4]], open: true, color: B, w: 2.6 },
+          { t: 'seg', a: [14.0, 6.0], b: [14.0, 3.6], color: G, w: 2.6 },
+          { t: 'poly', pts: [[13.6, 3.2], [12.8, 2.6], [7, 2.4], [2.2, 2.6]], open: true, color: 'red', w: 2.6 },
+          { t: 'rect', x0: 0.4, y0: 1.8, x1: 2.2, y1: 3.4, fill: 'redSoft', color: 'red', round: 20 }, { t: 'text', at: [1.3, 1.0], text: 'muscle (effector)', color: 'red', small: true },
+          { t: 'circle', c: [13.8, 6.2], r: 0.25, fill: 'white', color: 'ink' }, { t: 'circle', c: [13.8, 3.4], r: 0.25, fill: 'white', color: 'ink' },
+          { t: 'vec', a: [6, 8.3], b: [8, 8.3], color: M }, { t: 'vec', a: [8, 1.6], b: [6, 1.6], color: M },
+        ] },
+        callouts: [
+          { at: [7, 7.6], lines: ['<b>Sensory neurone</b>: carries the impulse from the receptor to the CNS'] },
+          { at: [14.0, 4.8], lines: ['<b>Relay neurone</b> in the spinal cord: passes the impulse on, without going to the conscious brain'] },
+          { at: [7, 2.4], lines: ['<b>Motor neurone</b>: carries the impulse to the effector'] },
+          { at: [13.8, 3.4], lines: ['<b>Synapse</b>: a gap between neurones; a chemical diffuses across it to start an impulse in the next neurone'] },
+        ],
+        alt: 'A reflex arc: a receptor in the skin connects by a sensory neurone to the spinal cord, where a relay neurone links across synapses to a motor neurone running to a muscle.' },
+      { id: 'c-2', type: 'p', lines: ['The <b>reflex arc</b>',
+        '>stimulus → receptor → <b>sensory neurone</b> → (synapse) → <b>relay neurone</b> → (synapse) → <b>motor neurone</b> → effector → response',
+        'At a <b>synapse</b>, the impulse arrives at the end of one neurone; a chemical is released, diffuses across the gap, and binds to the next neurone, starting a new impulse',
+        'Neurones are adapted: long, to carry impulses long distances; branched endings to connect with many cells; an insulating layer to speed the impulse'] },
+
+      { id: 'd-h', type: 'h', text: 'Required practical 7: reaction time' },
+      { id: 'd-box', type: 'box', kind: 'practical', title: 'Method: the ruler drop test', ordered: true, lines: ['The person being tested sits with their forearm resting on the edge of a table, hand over the edge',
+        'A partner holds a 30 cm ruler vertically, with the zero mark level with the top of the person’s thumb',
+        'The partner drops the ruler without warning; the person catches it as fast as they can',
+        'Record the distance on the ruler at the top of the thumb',
+        'Repeat several times, and calculate the mean distance',
+        'Convert the distance to a reaction time using a conversion table (a longer distance = a longer reaction time)',
+        'Change one factor (e.g. after drinking caffeine, or using the non-dominant hand) and repeat'] },
+      { id: 'd-1', type: 'p', lines: ['Variables (for caffeine)',
+        '>independent: whether caffeine was drunk (or how much); dependent: reaction time',
+        '>control: the same person, the same hand, the same ruler and drop height, no warning, the same time of day',
+        'Repeats: reaction time varies a lot, so take a mean, and leave out anomalies',
+        'Ethics: get consent; no one should drink large amounts of caffeine'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Definitions to learn word for word', lines: ['<b>Homeostasis</b>: the regulation of the internal conditions of a cell or organism to maintain optimum conditions for function, in response to internal and external changes',
+        '<b>Stimulus</b>: a change in the environment that is detected by a receptor',
+        '<b>Reflex action</b>: an automatic and rapid response to a stimulus that does not involve the conscious part of the brain',
+        '<b>Synapse</b>: the gap between two neurones'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Write the reflex arc in full, in order, naming all three neurones',
+        'Impulses are electrical along neurones but chemical across synapses',
+        'Effectors are muscles or glands: name which in the example'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 2, tex: 'Define homeostasis.', scheme: 'B1 for regulation of the internal conditions (of a cell or organism). B1 for to maintain optimum conditions for function / in response to internal and external changes.' },
+      { id: 'q2', marks: 3, tex: 'Name three conditions in the human body controlled by homeostasis.', scheme: 'B1 each: blood glucose concentration; body temperature; water levels.' },
+      { id: 'q3', marks: 3, tex: 'Describe the roles of receptors, coordination centres and effectors in a control system.', scheme: 'B1 for receptors detect stimuli / changes. B1 for coordination centres receive and process information (from receptors). B1 for effectors (muscles or glands) bring about responses (to restore optimum levels).' },
+      { id: 'q4', marks: 4, tex: 'A person touches a hot plate and pulls their hand away. Describe the pathway of this reflex.', scheme: 'B1 for receptor (in the skin) detects the heat (stimulus). B1 for impulse travels along a sensory neurone to the spinal cord / CNS. B1 for (across a synapse to) relay neurone, then (across a synapse to) motor neurone. B1 for to the effector / muscle, which contracts (to pull the hand away).' },
+      { id: 'q5', marks: 3, tex: 'Explain how an impulse passes across a synapse.', scheme: 'B1 for impulse arrives at the end of the neurone. B1 for a chemical is released and diffuses across the gap. B1 for binds to receptors on the next neurone, starting a new impulse.' },
+      { id: 'q6', marks: 2, tex: 'Explain why reflex actions are important.', scheme: 'B1 for they are rapid / automatic. B1 for so they protect the body from harm / danger (e.g. burns).' },
+      { id: 'q7', marks: 6, tex: 'Plan an investigation into the effect of caffeine on reaction time.', scheme: 'Levels marked. Level 3 (5–6): a detailed, valid plan with variables controlled, repeats and data processing. Level 2 (3–4): a workable plan lacking some control or detail. Level 1 (1–2): some relevant points. Indicative content: ruler drop test; arm resting on table; zero level with thumb; drop without warning; record distance; convert to time with a table; repeat several times and mean; test before and after caffeine drink (fixed dose, fixed wait time); same person / hand / ruler / time of day; control group or decaffeinated drink; ethics / consent; compare means.' },
+      { id: 'q8', marks: 1, tex: 'What makes up the central nervous system?', scheme: 'B1 for the brain and spinal cord.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

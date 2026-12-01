@@ -30,7 +30,9 @@ function parseReply(raw: string): any {
   return { reply: t.startsWith('{') ? '' : t };
 }
 
-const MEMORY_FORMAT = `"memory": only when you have learned something lasting about the student, otherwise null. Then {"notes": your full revised notes about them, under 120 words (level, subjects, target or current grade, what they find hard, what they have shown they can do, how they take feedback), "topics": {"node-id": "secure" | "working" | "shaky"}}, using knowledge-map node ids, for nodes whose state you have real evidence about. Keep everything from your earlier notes that is still true.`;
+const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "node": a knowledge-map node id or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [knowledge-map node ids, or "Subject: topic" for other subjects, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
+
+const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson whose prerequisites are covered (from the coverage summary). For maths say whether a lesson page exists yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
 
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
@@ -54,6 +56,7 @@ const HOME_CHAT = `This is the home page chat: the student's general conversatio
 You can talk about anything to do with their studies: explain an idea, plan revision, talk through how a subject is going, motivate them honestly. Maths is the only subject with lessons so far (GCSE Higher, under Learn at the top of the page; the first lesson is Completing the square). Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
 You also keep their profile, which is what the Learn page shows. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet.
 If you do not yet know their level and subjects, find out, one question at a time. Once you know them, if they take maths, ask how it is going and what grade they are getting.
+${NEXT_STEP}
 
 Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "memory": ...}.
 ${MEMORY_FORMAT}`;
@@ -112,6 +115,8 @@ In Practice, the student is answering one question on their own page, and you ha
 When they ask you to check their work, compare it with the mark scheme line by line. Be picky about understanding: point out every flaw of method, notation or reasoning even when the final answer is right (a missing ±, a skipped step, an unstated minimum or maximum, a decimal where an exact value was wanted, the adjustment not multiplied by a). Say plainly how many marks it would get out of the total and what the rest would need. When the work is right and well set out, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
 Use the knowledge map to find the real cause of a mistake: if an error comes from a prerequisite (expanding, signs, square roots, factorising), say which, and explain that idea.
 You only see what the student types. If the work is empty or unrelated to the question, say so briefly.
+Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through the lesson's ideas and answered questions on them well, record those ideas as covered.
+${NEXT_STEP}
 
 ANSWER FORMAT. Reply with one JSON object and nothing else:
 {"reply": string, "notes": array, "board": object or null, "memory": object or null}

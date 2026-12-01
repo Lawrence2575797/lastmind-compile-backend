@@ -66,6 +66,7 @@ course.topics.forEach((t) => t.lessons.forEach((entry) => {
   l.blocks.forEach((b) => { if (ids.has(b.id)) problems.push(`${entry.id}: duplicate block id ${b.id}`); ids.add(b.id); });
   if (l.id !== entry.id) problems.push(`${entry.id}: the file says its id is ${l.id}`);
   l.questions.forEach((q) => { if (!q.scheme) problems.push(`${entry.id} ${q.id}: no mark scheme`); });
+  l.questions.forEach((q) => { if (/let me|\(correct:|…\s*check/i.test(q.scheme || '')) problems.push(`${entry.id} ${q.id}: the mark scheme still has working notes in it`); });
   checkMaths(l).forEach((m) => problems.push(`${entry.id} ${m}`));
   // the site's copy: the same file without the mark schemes
   const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');

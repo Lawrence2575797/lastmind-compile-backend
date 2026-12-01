@@ -1,0 +1,83 @@
+/* Lesson: Expanding and factorising (Edexcel GCSE Higher, A4). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var LESSON = {
+    id: 'expanding-factorising',
+    subject: 'maths',
+    title: 'Expanding and factorising',
+    spec: ['A4'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'Expanding a single bracket' },
+      { id: 'a-1', type: 'p', lines: ['To <b>expand</b>, multiply everything inside the bracket by the term outside',
+        '>$$3(2x - 5) = 6x - 15$$',
+        '>$$-2(x - 4) = -2x + 8$$',
+        '>>a negative outside changes every sign inside: $-2 \\times -4 = +8$'] },
+      { id: 'a-2', type: 'p', lines: ['Then collect like terms',
+        '>$$\\begin{aligned} 4(x + 3) - 2(x - 1) &= 4x + 12 - 2x + 2 \\\\ &= 2x + 14 \\end{aligned}$$'] },
+
+      { id: 'b-h', type: 'h', text: 'Two brackets' },
+      { id: 'b-1', type: 'p', lines: ['Each term in the first bracket multiplies each term in the second',
+        '>$2$ terms × $2$ terms gives $4$ products'] },
+      { id: 'b-fig', type: 'fig', geo: {
+        w: 420, h: 260, view: [0, 10, 0, 6.2],
+        items: [
+          { t: 'rect', x0: 2, y0: 0.4, x1: 6, y1: 4.4, fill: 'greenSoft', color: G, label: 'x²' },
+          { t: 'rect', x0: 6, y0: 0.4, x1: 9, y1: 4.4, fill: 'navySoft', color: B, label: '3x' },
+          { t: 'rect', x0: 2, y0: 4.4, x1: 6, y1: 5.6, fill: 'navySoft', color: B, label: '2x' },
+          { t: 'rect', x0: 6, y0: 4.4, x1: 9, y1: 5.6, fill: 'mutedSoft', color: M, label: '6' },
+          { t: 'text', at: [4, 6.0], text: 'x', color: M }, { t: 'text', at: [7.5, 6.0], text: '+3', color: M },
+          { t: 'text', at: [1.4, 2.4], text: 'x', color: M }, { t: 'text', at: [1.4, 5.0], text: '+2', color: M },
+        ] },
+        callouts: [
+          { at: [9, 5.0], lines: ['$(x + 2)(x + 3)$ is the area of the whole rectangle'] },
+          { at: [9, 2.4], lines: ['Add the four pieces:', '>$$x^2 + 3x + 2x + 6 = x^2 + 5x + 6$$'] },
+        ],
+        alt: 'A rectangle x + 3 wide and x + 2 tall, split into four pieces of area x², 3x, 2x and 6.' },
+      { id: 'b-2', type: 'p', lines: ['Watch the signs',
+        '>$$\\begin{aligned} (2x - 3)(x + 4) &= 2x^2 + 8x - 3x - 12 \\\\ &= 2x^2 + 5x - 12 \\end{aligned}$$',
+        'A squared bracket is two brackets',
+        '>$$(x - 5)^2 = (x - 5)(x - 5) = x^2 - 10x + 25$$',
+        '>>not $x^2 + 25$: the middle terms are the most common thing to forget'] },
+      { id: 'b-3', type: 'p', lines: ['Three brackets: expand two, then multiply the result by the third',
+        '>$$\\begin{aligned} (x + 1)(x + 2)(x - 3) &= (x^2 + 3x + 2)(x - 3) \\\\ &= x^3 - 3x^2 + 3x^2 - 9x + 2x - 6 \\\\ &= x^3 - 7x - 6 \\end{aligned}$$'] },
+
+      { id: 'c-h', type: 'h', text: 'Factorising' },
+      { id: 'c-1', type: 'p', lines: ['<b>Factorising</b> is expanding in reverse: put the brackets back',
+        'Common factor: take out the HCF of every term',
+        '>$$6x^2y - 9xy^2 = 3xy(2x - 3y)$$',
+        '>>check by expanding'] },
+      { id: 'c-2', type: 'p', lines: ['Quadratics $x^2 + bx + c$: find two numbers that <b>multiply to $c$</b> and <b>add to $b$</b>',
+        '>$x^2 + 7x + 12$: $3 \\times 4 = 12$ and $3 + 4 = 7$',
+        '>>$$x^2 + 7x + 12 = (x + 3)(x + 4)$$',
+        '>$x^2 - 2x - 15$: $-5 \\times 3 = -15$ and $-5 + 3 = -2$',
+        '>>$$x^2 - 2x - 15 = (x - 5)(x + 3)$$'] },
+      { id: 'c-3', type: 'p', lines: ['The <b>difference of two squares</b>',
+        '>$$a^2 - b^2 = (a + b)(a - b)$$',
+        '>>the middle terms $+ab - ab$ cancel',
+        '>$$9x^2 - 16 = (3x + 4)(3x - 4)$$'] },
+      { id: 'c-ex1', type: 'box', kind: 'example', title: 'When $a \\neq 1$', lines: ['Factorise $3x^2 + 10x + 8$',
+        '>multiply $a \\times c = 24$; find two numbers that multiply to $24$ and add to $10$: $4$ and $6$',
+        '>split the middle term and factorise in pairs',
+        '>>' + '$$\\begin{aligned} 3x^2 + 4x + 6x + 8 &= x(3x + 4) + 2(3x + 4) \\\\ &= (3x + 4)(x + 2) \\end{aligned}$$'] },
+      { id: 'c-4', type: 'p', lines: ['Always take out a common factor first',
+        '>$$2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3)$$'] },
+      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', ordered: true, lines: ['Expand: every term times every term, then collect',
+        'Factorise: common factor first',
+        'Then: two numbers that multiply to $c$ and add to $b$; or the difference of two squares',
+        'If $a \\neq 1$: use $a \\times c$ and split the middle term',
+        'Check by expanding'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 2, tex: 'Expand and simplify $5(2x - 3) - 3(x - 4)$.', scheme: 'Answer 7x − 3. M1 for 10x − 15 − 3x + 12 (at least three of four terms correct). A1 for 7x − 3.' },
+      { id: 'q2', marks: 2, tex: 'Expand and simplify $(3x - 2)(2x + 5)$.', scheme: 'Answer 6x² + 11x − 10. M1 for four terms with at least three correct: 6x² + 15x − 4x − 10. A1 for 6x² + 11x − 10.' },
+      { id: 'q3', marks: 3, tex: 'Expand and simplify $(x + 2)(x - 3)(2x + 1)$.', scheme: 'Answer 2x³ − x² − 13x − 6. M1 for expanding two brackets correctly, e.g. x² − x − 6. M1 for multiplying by the third with at least 4 terms correct. A1 for 2x³ − x² − 13x − 6.' },
+      { id: 'q4', marks: 2, tex: 'Factorise fully $12a^2b - 18ab^3$.', scheme: 'Answer 6ab(2a − 3b²). B2 fully correct; B1 for a correct partial factorisation, e.g. 6a(2ab − 3b³).' },
+      { id: 'q5', marks: 2, tex: 'Factorise $x^2 - 3x - 28$.', scheme: 'Answer (x − 7)(x + 4). M1 for (x ± 7)(x ± 4). A1 for (x − 7)(x + 4).' },
+      { id: 'q6', marks: 2, tex: 'Factorise $25y^2 - 49$.', scheme: 'Answer (5y + 7)(5y − 7). B2.' },
+      { id: 'q7', marks: 2, tex: 'Factorise $6x^2 + 7x - 3$.', scheme: 'Answer (3x − 1)(2x + 3). M1 for (3x ± 1)(2x ± 3) or splitting the middle term 9x − 2x. A1 for (3x − 1)(2x + 3).' },
+      { id: 'q8', marks: 3, tex: 'Show that $(2n + 1)^2 - (2n - 1)^2$ is always a multiple of $8$, for any integer $n$.', scheme: 'M1 for expanding both: 4n² + 4n + 1 − (4n² − 4n + 1). M1 for 8n. A1 for concluding 8n = 8 × n, a multiple of 8 for integer n (or using difference of two squares: (4n)(2) = 8n).' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

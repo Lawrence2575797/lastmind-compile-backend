@@ -1,28 +1,25 @@
-// Builds src/constants/lessons/generated.ts from the lesson files the website uses (lastmind-frontend/assets/lessons),
-// so the tutor reads exactly the notes and knowledge map the student sees. Run after changing a lesson:
+// Builds the lessons from their sources in lessons/<subject>/ (course.js plus one file per lesson):
+//  - lastmind-frontend/assets/lessons/<subject>/<id>.js: the lesson for the site, with the mark schemes taken out;
+//  - lastmind-frontend/assets/lessons/<subject>/course.js: the topics and lessons, and which lessons are written;
+//  - src/constants/lessons/generated.ts: the course and every lesson's notes, questions and mark schemes, for the tutor.
+// It stops if a lesson has a duplicate block id, a question without a mark scheme, or maths that does not render.
 //   node scripts/build-lessons.js
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
-const FRONT = path.join(__dirname, '..', '..', 'lastmind-frontend', 'assets', 'lessons');
-const map = require(path.join(FRONT, 'maths-map.js'));
-const lessons = [require(path.join(FRONT, 'completing-the-square.js'))];
+const ROOT = path.join(__dirname, '..');
+const FRONT = path.join(ROOT, '..', 'lastmind-frontend');
+const katex = require(path.join(FRONT, 'assets', 'vendor', 'katex-0.16.11', 'katex.min.js'));
+const SUBJECT = 'maths';
+const SRC = path.join(ROOT, 'lessons', SUBJECT);
+const OUT = path.join(FRONT, 'assets', 'lessons', SUBJECT);
 
 const plain = (html) => String(html)
   .replace(/<span class="lx-eq">([\s\S]*?)<\/span>/g, ' $1 ')
   .replace(/<li>/g, '\n- ').replace(/<br\s*\/?>/g, '\n')
   .replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ').replace(/[ \t]+/g, ' ').trim();
-
-function mapText(m) {
-  const byId = Object.fromEntries(m.nodes.map((n) => [n.id, n]));
-  const lines = [`KNOWLEDGE MAP: ${m.level} ${m.subject}. Each node lists what must be understood first (needs).`, '', 'Lessons, in teaching order:'];
-  m.nodes.filter((n) => n.kind === 'lesson').forEach((n) => lines.push(`- ${n.id}: ${n.title} [${n.spec.join(', ')}]; needs: ${n.needs.join(', ') || 'none'}`));
-  lines.push('', 'Ideas (prerequisites taught inside a lesson):');
-  m.nodes.filter((n) => n.kind === 'idea').forEach((n) => lines.push(`- ${n.id} (in ${byId[n.home].title}): ${n.title}; needs: ${n.needs.join(', ') || 'none'}`));
-  return lines.join('\n');
-}
-
 // lines become indented text: "- " for a point, "  -> " for a sub-point, deeper for deeper ones
 const linesText = (lines) => lines.map((raw) => { const d = (/^>*/.exec(raw) || [''])[0].length; return (d ? '  '.repeat(d) + '-> ' : '- ') + plain(raw.slice(d)); }).join('\n');
 
@@ -30,26 +27,82 @@ function notesText(l) {
   return l.blocks.map((b) => {
     const tag = `[${b.id}]`;
     if (b.type === 'h') return `\n${tag} ## ${b.text}`;
-    if (b.type === 'p') return b.lines ? `${tag}
-${linesText(b.lines)}` : `${tag} ${plain(b.html)}`;
+    if (b.type === 'p') return b.lines ? `${tag}\n${linesText(b.lines)}` : `${tag} ${plain(b.html)}`;
     if (b.type === 'eq') return `${tag} $$${b.tex}$$`;
-    if (b.type === 'fig') return `${tag} (Diagram) ${b.alt}` + (b.callouts ? '\n' + b.callouts.map((c) => `  Explanation beside it, with an arrow to the point (${c.at.join(', ')}):\n` + linesText(c.lines).replace(/^/gm, '  ')).join('\n') : '');
-    if (b.type === 'box') return b.lines ? `${tag} (${b.kind}: ${b.title})
-${linesText(b.lines)}` : `${tag} (${b.kind}: ${b.title}) ${plain(b.html)}`;
+    if (b.type === 'fig') return `${tag} (Diagram) ${b.alt}` + (b.callouts ? '\n' + b.callouts.map((c) => `  Explanation beside it, with an arrow to (${c.at.join(', ')}):\n` + linesText(c.lines).replace(/^/gm, '  ')).join('\n') : '');
+    if (b.type === 'box') return b.lines ? `${tag} (${b.kind}: ${b.title})\n${linesText(b.lines)}` : `${tag} (${b.kind}: ${b.title}) ${plain(b.html)}`;
     return '';
   }).join('\n').trim();
 }
 
+// every piece of maths in a lesson must render
+function checkMaths(l) {
+  const bad = [];
+  const scan = (where, s) => {
+    String(s || '').replace(/\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g, (m, d, i) => {
+      try { katex.renderToString(d != null ? d : i, { displayMode: d != null, throwOnError: true }); } catch (e) { bad.push(`${where}: ${e.message.split('\n')[0]}`); }
+      return '';
+    });
+  };
+  l.blocks.forEach((b) => {
+    if (b.lines) b.lines.forEach((x) => scan(b.id, x));
+    if (b.html) scan(b.id, b.html);
+    if (b.type === 'eq') scan(b.id, '$$' + b.tex + '$$');
+    (b.callouts || []).forEach((c) => c.lines.forEach((x) => scan(b.id + ' callout', x)));
+  });
+  l.questions.forEach((q) => scan(q.id, q.tex));
+  return bad;
+}
+
+const course = require(path.join(SRC, 'course.js'));
+fs.mkdirSync(OUT, { recursive: true });
+const lessons = {}, problems = [];
+course.topics.forEach((t) => t.lessons.forEach((entry) => {
+  const file = path.join(SRC, entry.id + '.js');
+  if (!fs.existsSync(file)) { entry.ready = false; return; }
+  delete require.cache[require.resolve(file)];
+  const l = require(file);
+  const ids = new Set();
+  l.blocks.forEach((b) => { if (ids.has(b.id)) problems.push(`${entry.id}: duplicate block id ${b.id}`); ids.add(b.id); });
+  if (l.id !== entry.id) problems.push(`${entry.id}: the file says its id is ${l.id}`);
+  l.questions.forEach((q) => { if (!q.scheme) problems.push(`${entry.id} ${q.id}: no mark scheme`); });
+  checkMaths(l).forEach((m) => problems.push(`${entry.id} ${m}`));
+  // the site's copy: the same file without the mark schemes
+  const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
+  const site = source.replace(/, scheme: '(?:[^'\\]|\\.)*'/g, '');
+  if (/scheme:/.test(site)) problems.push(`${entry.id}: a mark scheme could not be removed (write each question on one line, scheme last)`);
+  fs.writeFileSync(path.join(OUT, entry.id + '.js'), site);
+  entry.ready = true;
+  entry.v = crypto.createHash('sha1').update(site).digest('hex').slice(0, 8);
+  lessons[entry.id] = { title: l.title, topic: t.title, notes: notesText(l), blockIds: l.blocks.map((b) => b.id), questions: l.questions.map((q) => ({ id: q.id, marks: q.marks, text: plain(q.tex), scheme: q.scheme })) };
+}));
+if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
+
+// the course for the site
+const siteCourse = `/* GENERATED by lastmind-compile-backend/scripts/build-lessons.js from lessons/${SUBJECT}/course.js. Do not edit by hand. */
+(function (root) { root.LM_COURSES = root.LM_COURSES || {}; root.LM_COURSES[${JSON.stringify(SUBJECT)}] = ${JSON.stringify(course)}; })(this);
+`;
+fs.writeFileSync(path.join(OUT, 'course.js'), siteCourse);
+const courseV = crypto.createHash('sha1').update(siteCourse).digest('hex').slice(0, 8);
+const index = path.join(FRONT, 'learn', 'index.html');
+const html = fs.readFileSync(index, 'utf8');
+const nextHtml = html.replace(/\/assets\/lessons\/maths\/course\.js\?v=[a-z0-9]+/, `/assets/lessons/maths/course.js?v=${courseV}`);
+if (nextHtml !== html) fs.writeFileSync(index, nextHtml);
+
+// the tutor's copy
+const all = course.topics.flatMap((t) => t.lessons.map((l) => ({ id: l.id, title: l.title, topic: t.title, spec: l.spec, ready: !!l.ready })));
+const courseText = [`THE COURSE: ${course.level} ${course.title}, by topic, in teaching order. Each lesson teaches its own prerequisites. Lessons marked (written) have a lesson page with notes and practice.`]
+  .concat(course.topics.map((t) => `${t.title}: ` + t.lessons.map((l) => `${l.id} "${l.title}" [${l.spec.join(', ')}]${l.ready ? ' (written)' : ''}`).join('; '))).join('\n');
 const out = [
-  '// GENERATED by scripts/build-lessons.js from lastmind-frontend/assets/lessons. Do not edit by hand.',
-  `export const MATHS_KNOWLEDGE_MAP = ${JSON.stringify(mapText(map))};`,
-  `export const MATHS_NODE_IDS: string[] = ${JSON.stringify(map.nodes.map((n) => n.id))};`,
-  `export const MATHS_LESSON_ORDER: { id: string; title: string; needs: string[]; ideas: string[]; written: boolean }[] = ${JSON.stringify(map.nodes.filter((n) => n.kind === 'lesson').map((n) => ({ id: n.id, title: n.title, needs: n.needs, ideas: map.nodes.filter((x) => x.home === n.id).map((x) => x.id), written: lessons.some((l) => l.id === n.id) })))};`,
-  'export const LESSONS: Record<string, { title: string; notes: string; blockIds: string[]; questions: { id: string; marks: number; text: string }[] }> = {',
-  ...lessons.map((l) => `  ${JSON.stringify(l.id)}: ${JSON.stringify({ title: l.title, notes: notesText(l), blockIds: l.blocks.map((b) => b.id), questions: l.questions.map((q) => ({ id: q.id, marks: q.marks, text: plain(q.tex) })) })},`),
+  '// GENERATED by scripts/build-lessons.js from lessons/. Do not edit by hand.',
+  `export const MATHS_COURSE = ${JSON.stringify(courseText)};`,
+  `export const MATHS_LESSON_LIST: { id: string; title: string; topic: string; spec: string[]; ready: boolean }[] = ${JSON.stringify(all)};`,
+  `export const MATHS_NODE_IDS: string[] = ${JSON.stringify(all.map((l) => l.id))};`,
+  'export const LESSONS: Record<string, { title: string; topic: string; notes: string; blockIds: string[]; questions: { id: string; marks: number; text: string; scheme: string }[] }> = {',
+  ...Object.entries(lessons).map(([id, l]) => `  ${JSON.stringify(id)}: ${JSON.stringify(l)},`),
   '};',
   '',
 ];
-fs.mkdirSync(path.join(__dirname, '..', 'src', 'constants', 'lessons'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, '..', 'src', 'constants', 'lessons', 'generated.ts'), out.join('\n'));
-console.log('wrote src/constants/lessons/generated.ts');
+fs.mkdirSync(path.join(ROOT, 'src', 'constants', 'lessons'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'src', 'constants', 'lessons', 'generated.ts'), out.join('\n'));
+console.log(`built ${Object.keys(lessons).length} of ${all.length} lessons; course ${courseV}`);

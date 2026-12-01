@@ -1,8 +1,8 @@
 import { supabaseAdmin } from './supabaseAdmin';
-import { MATHS_NODE_IDS, MATHS_LESSON_ORDER } from '../constants/lessons/generated';
+import { MATHS_NODE_IDS, MATHS_LESSON_LIST } from '../constants/lessons/generated';
 
 // What LastMind remembers about a student. Not a score: its own short notes, the specific issues it has seen in their work
-// (each tied to a knowledge-map node where there is one, and marked fixed once they have shown it is), and what has been covered.
+// (each tied to the maths lesson it belongs to where there is one, and marked fixed once they have shown it is), and what has been covered.
 // The aim is full marks in every subject, so what matters is what is still wrong and what is still to cover.
 // Kept in tutor_memory (scripts/2026-12-01_create_tutor_memory.sql). Until that table exists, the copy the browser sends is used and handed back updated.
 export interface TutorIssue { id: string; subject: string; node: string; text: string; status: 'open' | 'fixed'; at: string }
@@ -74,17 +74,18 @@ export async function saveMemory(userId: string, memory: TutorMemory): Promise<v
   }
 }
 
-// What is covered and what comes next in maths, worked out from the knowledge map: a lesson counts as covered when it, or all its ideas, are.
+// What is covered and what comes next in maths, from the course: lessons by topic, in teaching order.
 function mathsPlan(m: TutorMemory): string {
   const cov = new Set(m.covered);
-  const done = (l: typeof MATHS_LESSON_ORDER[number]) => cov.has(l.id) || (l.ideas.length > 0 && l.ideas.every((i) => cov.has(i)));
-  const left = MATHS_LESSON_ORDER.filter((l) => !done(l));
-  const ready = left.filter((l) => l.needs.every((id) => { const p = MATHS_LESSON_ORDER.find((x) => x.id === id); return !p || done(p); }));
-  const blocking = m.issues.filter((i) => i.status === 'open' && i.subject === 'Maths');
-  return `MATHS COVERAGE (GCSE Higher map): ${MATHS_LESSON_ORDER.length - left.length} of ${MATHS_LESSON_ORDER.length} lessons covered.
-Not yet covered, in teaching order: ${left.map((l) => l.title + (l.written ? '' : ' (no lesson page yet)')).join('; ') || 'none'}.
-Ready now (everything they need is covered): ${ready.map((l) => l.title + (l.written ? ' [lesson available]' : '')).join('; ') || 'none'}.
-Open maths issues: ${blocking.length}.`;
+  const left = MATHS_LESSON_LIST.filter((l) => !cov.has(l.id));
+  const open = m.issues.filter((i) => i.status === 'open' && i.subject === 'Maths');
+  const byTopic: Record<string, string[]> = {};
+  left.forEach((l) => { (byTopic[l.topic] = byTopic[l.topic] || []).push(l.title + (l.ready ? '' : ' (page not written yet)')); });
+  const next = left.find((l) => l.ready);
+  return `MATHS COVERAGE (GCSE Higher): ${MATHS_LESSON_LIST.length - left.length} of ${MATHS_LESSON_LIST.length} lessons covered.
+Not yet covered, by topic: ${Object.entries(byTopic).map(([t, ls]) => `${t}: ${ls.join('; ')}`).join(' | ') || 'none'}.
+Next written lesson in course order: ${next ? next.title : 'none'}.
+Lessons with open issues: ${[...new Set(open.map((i) => i.node).filter(Boolean))].join(', ') || 'none'}.`;
 }
 
 export function memoryText(m: TutorMemory): string {

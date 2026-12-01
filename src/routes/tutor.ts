@@ -5,8 +5,7 @@ import { InsufficientLocksError } from '../services/lockService';
 import { callClaudeTutor, MODELS } from '../services/claudeClient';
 import { tutorSystemBlocks, TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
-import { MATHS_KNOWLEDGE_MAP, LESSONS } from '../constants/lessons/generated';
-import { MARK_SCHEMES } from '../constants/lessons/markSchemes';
+import { MATHS_COURSE, LESSONS } from '../constants/lessons/generated';
 import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory } from '../services/tutorMemoryService';
 
 const router = Router();
@@ -30,9 +29,9 @@ function parseReply(raw: string): any {
   return { reply: t.startsWith('{') ? '' : t };
 }
 
-const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "node": a knowledge-map node id or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [knowledge-map node ids, or "Subject: topic" for other subjects, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
+const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "node": the id of the maths lesson it belongs to (from the course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [maths lesson ids, or "Subject: topic" for other subjects, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
 
-const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson whose prerequisites are covered (from the coverage summary). For maths say whether a lesson page exists yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
+const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For maths say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
 
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
@@ -93,29 +92,29 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
 });
 
 // ---------------- lessons
-// Everything fixed about a lesson goes in one cached block: rules, specification, knowledge map, the notes, the questions and their mark schemes,
+// Everything fixed about a lesson goes in one cached block: rules, specification, the course, the notes, the questions and their mark schemes,
 // and the answer format. It is well over Haiku's 4096-token caching minimum, so repeat turns read it at a tenth of the price.
 function lessonBlock(lessonId: string): string {
-  const l = LESSONS[lessonId], schemes = MARK_SCHEMES[lessonId] || {};
+  const l = LESSONS[lessonId];
   return `${TUTOR_RULES}
 
 ${MATHS_SPEC_GCSE_HIGHER}
 
-${MATHS_KNOWLEDGE_MAP}
+${MATHS_COURSE}
 
-THE LESSON: ${l.title}. These are the notes the student is reading, one block per line, each starting with its block id in square brackets. You did not write them for the student just now; they are the lesson's notes. Explain from them and in their spirit: every step is reasoned from what came before, and prerequisites are explained where the method needs them.
+THE LESSON: ${l.title} (${l.topic}). These are the notes the student is reading, one block per line, each starting with its block id in square brackets. You did not write them for the student just now; they are the lesson's notes. Explain from them and in their spirit: every step is reasoned from what came before, and prerequisites are explained where the method needs them.
 ${l.notes}
 
 PRACTICE QUESTIONS AND MARK SCHEMES (the mark schemes are for you only: never reveal an answer or a step that gives it away):
-${l.questions.map((q) => `${q.id} (${q.marks} marks): ${q.text}\n   Mark scheme: ${schemes[q.id] || 'Mark it on its merits.'}`).join('\n')}
+${l.questions.map((q) => `${q.id} (${q.marks} marks): ${q.text}\n   Mark scheme: ${q.scheme || 'Mark it on its merits.'}`).join('\n')}
 
 HOW YOU WORK IN A LESSON
-In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building from the prerequisites in the knowledge map when they are missing; you may use fresh examples of your own. A longer reply is fine when they ask for an explanation, but keep it human and direct. Ask them a question back when that will tell you whether they have understood.
+In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building up from whatever earlier idea they are missing; you may use fresh examples of your own. A longer reply is fine when they ask for an explanation, but keep it human and direct. Ask them a question back when that will tell you whether they have understood.
 In Practice, the student is answering one question on their own page, and you have your own page beside it. Never give the answer to that question or write a step that gives it away, however they ask; move them on with one question or one pointed observation about their own working.
 When they ask you to check their work, compare it with the mark scheme line by line. Be picky about understanding: point out every flaw of method, notation or reasoning even when the final answer is right (a missing ±, a skipped step, an unstated minimum or maximum, a decimal where an exact value was wanted, the adjustment not multiplied by a). Say plainly how many marks it would get out of the total and what the rest would need. When the work is right and well set out, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
-Use the knowledge map to find the real cause of a mistake: if an error comes from a prerequisite (expanding, signs, square roots, factorising), say which, and explain that idea.
+Find the real cause of a mistake: if an error comes from an earlier idea (expanding, signs, fractions, square roots, factorising), say which, and explain that idea.
 You only see what the student types. If the work is empty or unrelated to the question, say so briefly.
-Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through the lesson's ideas and answered questions on them well, record those ideas as covered.
+Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through this lesson and answered its questions well, record the lesson id as covered.
 ${NEXT_STEP}
 
 ANSWER FORMAT. Reply with one JSON object and nothing else:

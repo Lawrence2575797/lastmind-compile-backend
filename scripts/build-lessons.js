@@ -33,7 +33,7 @@ function notesText(l) {
     if (b.type === 'p') return b.lines ? `${tag}
 ${linesText(b.lines)}` : `${tag} ${plain(b.html)}`;
     if (b.type === 'eq') return `${tag} $$${b.tex}$$`;
-    if (b.type === 'fig') return `${tag} (Diagram) ${b.alt}`;
+    if (b.type === 'fig') return `${tag} (Diagram) ${b.alt}` + (b.callouts ? '\n' + b.callouts.map((c) => `  Explanation beside it, with an arrow to the point (${c.at.join(', ')}):\n` + linesText(c.lines).replace(/^/gm, '  ')).join('\n') : '');
     if (b.type === 'box') return b.lines ? `${tag} (${b.kind}: ${b.title})
 ${linesText(b.lines)}` : `${tag} (${b.kind}: ${b.title}) ${plain(b.html)}`;
     return '';

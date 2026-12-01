@@ -30,7 +30,7 @@
         ] },
         callouts: [
           { at: [9, 5.0], lines: ['$(x + 2)(x + 3)$ is the area of the whole rectangle'] },
-          { at: [9, 2.4], lines: ['Add the four pieces:', '>$$x^2 + 3x + 2x + 6 = x^2 + 5x + 6$$'] },
+          { at: [9, 2.4], lines: ['Add the four pieces:', '>$$x^2 + 3x + 2x + 6$$', '>$$= x^2 + 5x + 6$$'] },
         ],
         alt: 'A rectangle x + 3 wide and x + 2 tall, split into four pieces of area x², 3x, 2x and 6.' },
       { id: 'b-2', type: 'p', lines: ['Watch the signs',

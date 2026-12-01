@@ -52,7 +52,7 @@
         '>>dividing by a smaller number gives a bigger answer'] },
       { id: 'c-ex1', type: 'box', kind: 'example', title: 'Speed', lines: ['A car travels $200$ m, to the nearest $10$ m, in $8.4$ s, to the nearest $0.1$ s. Find the upper bound of its speed.',
         '>distance: $195 \\le d < 205$; time: $8.35 \\le t < 8.45$',
-        '>>' + '$$\\text{UB speed} = \\frac{\\text{UB distance}}{\\text{LB time}} = \\frac{205}{8.35} = 24.55\\dots \\text{ m/s}$$'] },
+        '>>' + '$$\\text{UB speed} = \\frac{\\text{UB distance}}{\\text{LB time}}$$', '>>' + '$$= \\frac{205}{8.35} = 24.55\\dots \\text{ m/s}$$'] },
       { id: 'c-ex2', type: 'box', kind: 'example', title: 'An answer to a suitable degree of accuracy', lines: ['The same car: lower bound speed $= \\dfrac{195}{8.45} = 23.07\\dots$ m/s',
         '>upper $24.55\\dots$ and lower $23.07\\dots$ both round to $20$ m/s to $1$ significant figure',
         '>>but not to the same value to $2$ significant figures ($25$ and $23$)',

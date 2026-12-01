@@ -35,6 +35,7 @@ import accountDeletionRouter from './routes/accountDeletion';
 import specLessonPlanRouter from './routes/specLessonPlan';
 import specLessonPracticeRouter from './routes/specLessonPractice';
 import mathHelpRouter from './routes/mathHelp';
+import tutorRouter from './routes/tutor';
 import personalNotesRouter from './routes/personalNotes';
 import notesSyncRouter from './routes/notesSync';
 import footballMultiplayerRouter from './routes/footballMultiplayer';
@@ -122,6 +123,7 @@ app.use('/', accountDeletionRouter);
 app.use('/', specLessonPlanRouter);
 app.use('/', specLessonPracticeRouter);
 app.use('/', mathHelpRouter);
+app.use('/', tutorRouter);
 app.use('/', personalNotesRouter);
 app.use('/', notesSyncRouter);
 // The paid projects are gated before their routes run: the football manager's AI routes and its multiplayer, and the criminal-trial builder.

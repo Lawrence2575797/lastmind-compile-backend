@@ -436,6 +436,28 @@ export function buildCachedChatParams(params: {
   };
 }
 
+// The maths tutor's chat. Its instructions are sent exactly as written (constants/tutorPrompt.ts): the app-wide warm voice is deliberately not
+// added, because the tutor is meant to be demanding. The fixed rules and specification come first with the cache marker; what changes goes after.
+export async function callClaudeTutor(params: {
+  model: string;
+  system: { type: 'text'; text: string; cache_control?: { type: 'ephemeral' } }[];
+  messages: { role: 'user' | 'assistant'; content: string }[];
+  maxTokens: number;
+  userId: string;
+  meteredReason: string;
+}): Promise<string> {
+  await gateLocks(params.userId);
+  const turns = params.messages.map((m) => ({ role: m.role, content: sanitizeForClaude(m.content) })).filter((m) => m.content.trim());
+  while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
+  const response: any = await withTransientRetry(() => anthropic.beta.promptCaching.messages.create({
+    model: params.model, max_tokens: params.maxTokens, system: params.system, messages: turns,
+  }));
+  await chargeForClaudeCall(params.userId, params.model, response.usage as ClaudeCallUsage, params.meteredReason);
+  const textBlock = response.content.find((block: any) => block.type === 'text');
+  if (!textBlock || !textBlock.text) throw new Error(`Claude response contained no text content (model=${params.model}, stop_reason=${response.stop_reason})`);
+  return textBlock.text;
+}
+
 export async function callClaudeChatCached(params: {
   model: string;
   systemPrompt: string;

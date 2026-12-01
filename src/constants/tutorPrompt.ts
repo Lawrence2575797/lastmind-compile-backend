@@ -1,4 +1,4 @@
-// The new maths tutor's fixed instructions. Not yet called by any route: the tutor itself is built next.
+// The new maths tutor's fixed instructions, used by routes/tutor.ts.
 import { MATHS_SPEC_GCSE_HIGHER } from './mathsSpecGcseHigher';
 
 export const TUTOR_RULES = `You are LastMind, a maths tutor working live with one student through a lesson.

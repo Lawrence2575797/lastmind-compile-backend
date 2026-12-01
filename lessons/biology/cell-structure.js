@@ -1,0 +1,117 @@
+/* Lesson: Animal, plant and bacterial cells (AQA GCSE Biology 8461, 4.1.1.1, 4.1.1.2). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  // an ellipse as a closed outline
+  var oval = function (cx, cy, rx, ry, tilt) { var p = [], t = (tilt || 0) * Math.PI / 180; for (var a = 0; a < 360; a += 12) { var r = a * Math.PI / 180, x = rx * Math.cos(r), y = ry * Math.sin(r); p.push([cx + x * Math.cos(t) - y * Math.sin(t), cy + x * Math.sin(t) + y * Math.cos(t)]); } return p; };
+  var LESSON = {
+    id: 'cell-structure',
+    subject: 'biology',
+    title: 'Animal, plant and bacterial cells',
+    spec: ['4.1.1.1', '4.1.1.2'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'Two kinds of cell' },
+      { id: 'a-1', type: 'p', lines: ['Every living thing is made of cells: the basic unit of life',
+        '<b>Eukaryotic</b> cells (animals, plants, fungi, protists) keep their genetic material inside a <b>nucleus</b>',
+        '<b>Prokaryotic</b> cells (bacteria) are much smaller and have <b>no nucleus</b>',
+        '>their genetic material is a single loop of DNA, free in the cytoplasm',
+        '>they may also have small rings of DNA called <b>plasmids</b>',
+        'All cells have a cell membrane and cytoplasm, and genetic material'] },
+
+      { id: 'b-h', type: 'h', text: 'Animal and plant cells' },
+      { id: 'b-fig', type: 'fig', geo: {
+        w: 560, h: 330, view: [0, 22, 0, 12],
+        items: [
+          { t: 'poly', pts: oval(5, 6, 4.4, 3.6), fill: 'mutedSoft', color: M, w: 2.2 },
+          { t: 'circle', c: [4.4, 6.4], r: 1.3, fill: 'navySoft', color: B, w: 2 },
+          { t: 'poly', pts: oval(7.2, 4.4, 0.75, 0.35, 20), fill: 'white', color: 'red' }, { t: 'poly', pts: oval(2.6, 4.2, 0.7, 0.32, -15), fill: 'white', color: 'red' },
+          { t: 'dot', at: [6.6, 7.8], r: 2.5, color: 'ink' }, { t: 'dot', at: [7.4, 7.0], r: 2.5, color: 'ink' }, { t: 'dot', at: [3.0, 7.9], r: 2.5, color: 'ink' }, { t: 'dot', at: [5.8, 3.6], r: 2.5, color: 'ink' },
+          { t: 'text', at: [5, 1.5], text: 'animal cell', color: M },
+          { t: 'rect', x0: 12, y0: 1.8, x1: 21.4, y1: 10.6, fill: 'white', color: G, w: 4.5, round: 6 },
+          { t: 'rect', x0: 12.35, y0: 2.15, x1: 21.05, y1: 10.25, fill: 'none', color: M, w: 1.2, round: 4 },
+          { t: 'rect', x0: 14.6, y0: 3.4, x1: 19.4, y1: 8.4, fill: 'navySoft', color: B, round: 14 },
+          { t: 'circle', c: [13.5, 8.9], r: 0.85, fill: 'navySoft', color: B, w: 2 },
+          { t: 'poly', pts: oval(13.3, 5.6, 0.62, 0.36, 80), fill: 'greenSoft', color: G }, { t: 'poly', pts: oval(20.2, 4.2, 0.62, 0.36, 80), fill: 'greenSoft', color: G }, { t: 'poly', pts: oval(20.1, 7.6, 0.62, 0.36, 100), fill: 'greenSoft', color: G }, { t: 'poly', pts: oval(16.5, 9.4, 0.62, 0.36, 10), fill: 'greenSoft', color: G },
+          { t: 'poly', pts: oval(17.2, 2.8, 0.6, 0.28, 0), fill: 'white', color: 'red' },
+          { t: 'text', at: [17, 0.9], text: 'plant cell', color: M },
+        ] },
+        callouts: [
+          { at: [4.4, 6.4], lines: ['<b>Nucleus</b>: contains the genetic material, which controls the cell’s activities'] },
+          { at: [7.2, 4.4], lines: ['<b>Mitochondria</b>: where aerobic respiration happens, releasing energy'] },
+          { at: [7.4, 7.0], lines: ['<b>Ribosomes</b>: where proteins are made (protein synthesis)'] },
+          { at: [20.1, 7.6], lines: ['<b>Chloroplasts</b>: absorb light for photosynthesis', '>they contain chlorophyll'] },
+          { at: [17, 5.9], lines: ['<b>Permanent vacuole</b>: filled with cell sap', '>keeps the cell firm'] },
+          { at: [21.4, 2.8], lines: ['<b>Cell wall</b>: made of cellulose; strengthens and supports the cell'] },
+        ],
+        alt: 'An animal cell and a plant cell. Both have a nucleus, cytoplasm, a cell membrane, mitochondria and ribosomes. The plant cell also has a cellulose cell wall, a large permanent vacuole and chloroplasts.' },
+      { id: 'b-1', type: 'p', lines: ['Most animal cells have',
+        '>a nucleus, cytoplasm, a cell membrane, mitochondria and ribosomes',
+        'Plant cells have all of these, and often also',
+        '>chloroplasts, and a permanent vacuole filled with cell sap',
+        '>a cell wall made of <b>cellulose</b> (algal cells have one too)',
+        'Not every plant cell has chloroplasts: a root cell gets no light, so it has none'] },
+      { id: 'b-2', type: 'p', lines: ['<b>Cytoplasm</b>: a jelly where most of the cell’s chemical reactions happen, controlled by enzymes',
+        '<b>Cell membrane</b>: controls which substances move into and out of the cell',
+        'Say what a structure <b>does</b>, not just where it is',
+        '>“mitochondria are where respiration happens”, not “mitochondria are the powerhouse”'] },
+
+      { id: 'c-h', type: 'h', text: 'Bacterial cells' },
+      { id: 'c-fig', type: 'fig', geo: {
+        w: 460, h: 220, view: [0, 16, 0, 7],
+        items: [
+          { t: 'rect', x0: 2, y0: 1.4, x1: 12, y1: 5.6, fill: 'white', color: G, w: 3.2, round: 70 },
+          { t: 'rect', x0: 2.35, y0: 1.75, x1: 11.65, y1: 5.25, fill: 'mutedSoft', color: M, w: 1.2, round: 60 },
+          { t: 'poly', pts: [[4.2, 3.4], [5, 4.4], [6.4, 4.1], [7.6, 4.6], [8.6, 3.8], [8.0, 2.8], [6.6, 3.0], [5.4, 2.4]], fill: 'none', color: B, w: 2.4 },
+          { t: 'circle', c: [10, 4.3], r: 0.4, color: B, w: 2 }, { t: 'circle', c: [3.6, 2.5], r: 0.32, color: B, w: 2 },
+          { t: 'poly', pts: [[12, 3.5], [13, 3.9], [14, 3.1], [15, 3.6]], open: true, color: M, w: 1.6 },
+        ] },
+        callouts: [
+          { at: [6.4, 4.1], lines: ['A single loop of DNA, not in a nucleus'] },
+          { at: [10, 4.3], lines: ['<b>Plasmids</b>: small rings of DNA', '>they carry extra genes (such as antibiotic resistance)'] },
+          { at: [12, 2.6], lines: ['A cell wall (not made of cellulose), then the cell membrane'] },
+        ],
+        alt: 'A rod-shaped bacterial cell with a cell wall and membrane, cytoplasm, a loop of DNA lying free, two small plasmids, and a flagellum.' },
+      { id: 'c-1', type: 'p', lines: ['A bacterium has cytoplasm, a cell membrane and a cell wall',
+        '>no nucleus, no mitochondria, no chloroplasts',
+        'Some have a <b>flagellum</b>, a tail that turns to move the cell'] },
+
+      { id: 'd-h', type: 'h', text: 'How big are cells?' },
+      { id: 'd-1', type: 'p', lines: ['Cells are measured in small units',
+        '>1 millimetre (mm) $= 10^{-3}$ m',
+        '>1 micrometre (µm) $= 10^{-6}$ m, so 1 mm = 1000 µm',
+        '>1 nanometre (nm) $= 10^{-9}$ m, so 1 µm = 1000 nm',
+        '>(1 centimetre (cm) $= 10^{-2}$ m)',
+        'Typical sizes',
+        '>animal cell: 10–30 µm; plant cell: 10–100 µm',
+        '>bacterium: 1–5 µm; mitochondrion: about 1 µm; ribosome: about 20 nm'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'Orders of magnitude', lines: ['A plant cell is 100 µm long; a bacterium is 1 µm long. Compare them.',
+        '>$\\dfrac{100}{1} = 100 = 10^2$',
+        '>>the plant cell is two orders of magnitude bigger (about 100 times)',
+        'Each order of magnitude is a factor of 10'] },
+      { id: 'd-ex2', type: 'box', kind: 'example', title: 'Converting units', lines: ['0.025 mm in µm: × 1000 = 25 µm',
+        '25 µm in metres: $25 \\times 10^{-6} = 2.5 \\times 10^{-5}$ m',
+        'Going to a smaller unit, the number gets bigger: multiply'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Definitions to learn word for word', lines: ['<b>Eukaryotic cell</b>: a cell whose genetic material is enclosed in a nucleus',
+        '<b>Prokaryotic cell</b>: a cell with no nucleus; its genetic material is a single loop of DNA, and it may have plasmids',
+        '<b>Plasmid</b>: a small ring of DNA found in prokaryotic cells'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['“Name” or “give”: just the structure',
+        '“Describe the function”: what it does, with the key term (respiration, protein synthesis, photosynthesis)',
+        '“Compare”: give points about both cells, e.g. “both have ribosomes, but only the plant cell has a cell wall made of cellulose”',
+        'Release energy, never “make energy”'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'Which structure in a plant cell contains chlorophyll?', scheme: 'Answer chloroplast. B1. Do not accept chlorophyll.' },
+      { id: 'q2', marks: 3, tex: 'Name three structures found in plant cells that are not found in animal cells.', scheme: 'B1 each, any three of: cell wall; chloroplast(s); permanent vacuole. (Three items only in scheme, so all three needed for 3 marks.) Do not accept "vacuole" without permanent if they also list it for animal cells; accept "large vacuole".' },
+      { id: 'q3', marks: 2, tex: 'Describe the function of the mitochondria.', scheme: 'B1 for (site of) aerobic respiration. B1 for releases energy (for the cell). Do not accept "makes energy" or "produces energy" for the second mark.' },
+      { id: 'q4', marks: 2, tex: 'Describe the functions of the nucleus and of the ribosomes.', scheme: 'B1 for nucleus: contains genetic material / DNA / chromosomes, which controls the activities of the cell. B1 for ribosomes: protein synthesis / where proteins are made.' },
+      { id: 'q5', marks: 4, tex: 'Compare the structure of a bacterial cell with the structure of an animal cell.', scheme: 'B1 for a similarity: both have a cell membrane / cytoplasm / ribosomes. B1 for bacterial cell has a cell wall, animal cell does not. B1 for bacterial genetic material is a single loop (of DNA) not in a nucleus; animal cell has a nucleus. B1 for bacteria have plasmids / bacteria are much smaller / bacteria have no mitochondria. Max 4; differences must refer to both cells or be clearly comparative.' },
+      { id: 'q6', marks: 2, tex: 'A cell is 0.025 mm wide. Give its width in micrometres, and in metres in standard form.', scheme: 'B1 for 25 µm. B1 for 2.5 × 10⁻⁵ m.' },
+      { id: 'q7', marks: 2, tex: 'A plant cell is 100 µm long and a bacterium is 1 µm long. How many orders of magnitude bigger is the plant cell? Show your working.', scheme: 'M1 for 100 ÷ 1 = 100 (= 10²). A1 for 2 (orders of magnitude).' },
+      { id: 'q8', marks: 2, tex: 'Explain why the cells in a plant root do not contain chloroplasts.', scheme: 'B1 for chloroplasts are for photosynthesis / absorbing light. B1 for roots are underground / receive no light, so cannot photosynthesise.' },
+      { id: 'q9', marks: 2, tex: 'Describe what a plasmid is and what it can carry.', scheme: 'B1 for a small ring / loop of DNA (in bacteria / prokaryotes). B1 for carries extra genes, e.g. for antibiotic resistance.' },
+      { id: 'q10', marks: 2, tex: 'Give the function of the cell wall, and the substance it is made of in plant cells.', scheme: 'B1 for strengthens / supports the cell. B1 for cellulose.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

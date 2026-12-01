@@ -5,7 +5,8 @@ import { InsufficientLocksError } from '../services/lockService';
 import { callClaudeTutor, MODELS } from '../services/claudeClient';
 import { tutorSystemBlocks, TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
-import { MATHS_COURSE, LESSONS } from '../constants/lessons/generated';
+import { COURSES, LESSONS } from '../constants/lessons/generated';
+import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
 import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
 const router = Router();
@@ -29,9 +30,9 @@ function parseReply(raw: string): any {
   return { reply: t.startsWith('{') ? '' : t };
 }
 
-const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "node": the id of the maths lesson it belongs to (from the course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [maths lesson ids, or "Subject: topic" for other subjects, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
+const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
 
-const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For maths say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
+const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For a subject with a course (maths, biology) say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
 
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
@@ -57,7 +58,7 @@ export const SUBJECTS = ['Maths', 'Further Maths', 'Statistics', 'Biology', 'Che
   'English Language', 'English Literature', 'History', 'Geography', 'Religious Studies', 'Politics', 'Law', 'French', 'Spanish', 'German', 'Latin', 'Art', 'Design and Technology', 'Drama', 'Music', 'Media Studies', 'Physical Education'];
 
 const HOME_CHAT = `This is the home page chat: the student's general conversation with you, outside a lesson. You opened it by introducing yourself and asking what year group they are in, which subjects they take, and what grades they are hoping for, so never introduce yourself again.
-You can talk about anything to do with their learning: explain an idea, plan revision, talk through how a subject is going, keep them motivated. Maths has a full set of GCSE Higher lessons, under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
+You can talk about anything to do with their learning: explain an idea, plan revision, talk through how a subject is going, keep them motivated. Maths (GCSE Higher, Edexcel) and Biology (AQA GCSE 8461) have full sets of lessons, under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
 
 GETTING TO KNOW THEM. If you do not yet know their year group, subjects and target grades, find out what is missing, one question at a time. Work out their level from the year group (Years 7 to 9: KS3; 10 and 11: GCSE; 12 and 13: A-level). Using today's date, work out roughly how long they have until their final exams (GCSE and A-level exams run from early May to late June of Year 11 and Year 13) and tell them plainly. Record the year group, the target grades and any current grades in your notes.
 The first time you learn their targets, your reply makes the first step a shift in mindset: from now on they aim for full marks and the top grade, and not as a loose target; the two of you properly aim for it, on every piece of work. Tell them that aiming that high makes them far more likely to reach their goals, and to go beyond them. If their target is below the top grade, treat it as their floor and raise the aim, without making them feel small. Make it warm and fired up, a few sentences, not a lecture, then give them their first concrete step.
@@ -68,7 +69,7 @@ CALENDAR. You keep their calendar (shown below), which they see on the Calendar 
 ${NEXT_STEP}
 
 Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "calendar": null, or a list of changes, "memory": ...}.
-"calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a maths lesson id from the course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "note", "id": event id, "note": text}.
+"calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a lesson id from a course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
 function cleanProfile(p: any): { level: string; subjects: string[] } | null {
@@ -108,11 +109,12 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
 // and the answer format. It is well over Haiku's 4096-token caching minimum, so repeat turns read it at a tenth of the price.
 function lessonBlock(lessonId: string): string {
   const l = LESSONS[lessonId];
+  const bio = l.subject === 'biology';
   return `${TUTOR_RULES}
 
-${MATHS_SPEC_GCSE_HIGHER}
+${bio ? BIOLOGY_SPEC_AQA : MATHS_SPEC_GCSE_HIGHER}
 
-${MATHS_COURSE}
+${COURSES[l.subject] || ''}
 
 THE LESSON: ${l.title} (${l.topic}). These are the notes the student is reading, one block per line, each starting with its block id in square brackets. You did not write them for the student just now; they are the lesson's notes. Explain from them and in their spirit: every step is reasoned from what came before, and prerequisites are explained where the method needs them.
 ${l.notes}
@@ -124,10 +126,11 @@ HOW YOU WORK IN A LESSON
 In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building up from whatever earlier idea they are missing; you may use fresh examples of your own. A longer reply is fine when they ask for an explanation, but keep it human and direct. Ask them a question back when that will tell you whether they have understood.
 In Practice, the student has their own notes page and the lesson's questions beside it; you have your own page too. Their page is for anything: notes on the lesson in their own words, working for any of the questions (they may have dragged a question onto it), or both. Never give the answer to a question or write a step that gives it away, however they ask; move them on with one question or one pointed observation about their own working.
 When they ask you to check, check what is on their page for being correct, and nothing more.
-Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos or spelling, do not ask for prerequisites they have left out, and do not be pedantic about layout or about anything that does not change the maths. Do correct anything that is actually wrong: a definition that is not quite right, a false statement, a wrong rule or method, a sign or condition that matters.
-Working for a question: compare it with that question's mark scheme. Say whether it is right, how many marks it would get out of the total and what the rest would need, and name any real mistake in the method or reasoning (a missing ±, a decimal where an exact value was wanted, the adjustment not multiplied by a); not presentation nitpicks.
+${bio ? `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos, do not ask for prerequisites they have left out, and do not be pedantic about layout. Do correct anything that is actually wrong or would lose marks: a definition that is incomplete or not exact, a wrong fact, process or sequence, an everyday word used where the key term is needed (the enzyme "dies" rather than is denatured), and a misspelt key term that could be another term (meiosis/mitosis, glucagon/glycogen).
+An answer to a question: compare it with that question's mark scheme point by point. Say how many marks it would get out of the total, which marking points it has, and exactly what the missing ones needed (the key term, the mechanism behind an "explain", the second half of a comparison). For a six-mark answer, say which level it reaches and what would lift it a level. For a practical, check the variables, the control of variables, repeats, and what makes it valid.` : `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos or spelling, do not ask for prerequisites they have left out, and do not be pedantic about layout or about anything that does not change the maths. Do correct anything that is actually wrong: a definition that is not quite right, a false statement, a wrong rule or method, a sign or condition that matters.
+Working for a question: compare it with that question's mark scheme. Say whether it is right, how many marks it would get out of the total and what the rest would need, and name any real mistake in the method or reasoning (a missing ±, a decimal where an exact value was wanted, the adjustment not multiplied by a); not presentation nitpicks.`}
 When everything is right, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
-Find the real cause of a mistake: if an error comes from an earlier idea (expanding, signs, fractions, square roots, factorising), say which, and explain that idea.
+Find the real cause of a mistake: if an error comes from an earlier idea (${bio ? 'diffusion, enzymes, cell structure, what a gene is' : 'expanding, signs, fractions, square roots, factorising'}), say which, and explain that idea.
 You only see what the student types. If their page is empty, say so briefly.
 Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through this lesson and answered its questions well, record the lesson id as covered.
 ${NEXT_STEP}

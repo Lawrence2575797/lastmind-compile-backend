@@ -1,5 +1,5 @@
 import { supabaseAdmin } from './supabaseAdmin';
-import { MATHS_NODE_IDS, MATHS_LESSON_LIST } from '../constants/lessons/generated';
+import { LESSON_IDS, LESSON_LIST, SUBJECT_TITLES } from '../constants/lessons/generated';
 
 // What LastMind remembers about a student. Not a score: its own short notes, the specific issues it has seen in their work
 // (each tied to the maths lesson it belongs to where there is one, and marked fixed once they have shown it is), and what has been covered.
@@ -13,7 +13,7 @@ export type EventKind = typeof EVENT_KINDS[number];
 export interface CalEvent { id: string; date: string; time: string; title: string; kind: EventKind; subject: string; lesson: string; step: number; done: boolean; note: string }
 export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; calendar: CalEvent[] }
 
-const NODES = new Set(MATHS_NODE_IDS);
+const NODES = new Set(LESSON_IDS);
 const MAX_NOTES = 1500, MAX_ISSUES = 80, MAX_COVERED = 400, MAX_EVENTS = 300;
 // days from one review of a lesson to the next: each gap is longer than the last
 export const REVIEW_DAYS = [3, 7, 14, 30, 60, 120];
@@ -24,7 +24,9 @@ const isDate = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{
 export function addDays(date: string, n: number): string { const d = new Date(date + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 // the student's own date (their device sends it), so "in three days" means their three days
 export function cleanToday(v: unknown): string { return isDate(v) ? v : new Date().toISOString().slice(0, 10); }
-const lessonTitle = (id: string) => (MATHS_LESSON_LIST.find((l) => l.id === id) || { title: id }).title;
+const lessonTitle = (id: string) => (LESSON_LIST.find((l) => l.id === id) || { title: id }).title;
+// the subject a lesson belongs to, as the student sees it (Maths, Biology)
+const lessonSubject = (id: string) => { const l = LESSON_LIST.find((x) => x.id === id); return l ? SUBJECT_TITLES[l.subject] || l.subject : ''; };
 
 function cleanEvent(e: any, k: number): CalEvent | null {
   if (!e || !isDate(e.date)) return null;
@@ -91,7 +93,7 @@ export function applyCalendar(memory: TutorMemory, ops: unknown, today: string):
       const e = list[at]; e.done = true; changed = true;
       if (e.kind === 'review' && e.lesson && e.step + 1 < REVIEW_DAYS.length) {
         const step = e.step + 1;
-        list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[step]), time: '', title: 'Review: ' + lessonTitle(e.lesson), kind: 'review', subject: 'Maths', lesson: e.lesson, step, done: false, note: '' });
+        list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[step]), time: '', title: 'Review: ' + lessonTitle(e.lesson), kind: 'review', subject: lessonSubject(e.lesson), lesson: e.lesson, step, done: false, note: '' });
       }
     }
   }
@@ -108,7 +110,7 @@ export function scheduleReviews(before: TutorMemory, after: TutorMemory, today: 
   let changed = false;
   for (const lesson of fresh) {
     if (list.some((e) => e.kind === 'review' && e.lesson === lesson && !e.done)) continue;
-    list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[0]), time: '', title: 'Review: ' + lessonTitle(lesson), kind: 'review', subject: 'Maths', lesson, step: 0, done: false, note: '' });
+    list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[0]), time: '', title: 'Review: ' + lessonTitle(lesson), kind: 'review', subject: lessonSubject(lesson), lesson, step: 0, done: false, note: '' });
     changed = true;
   }
   return changed ? trimCalendar(list.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))) : null;
@@ -172,18 +174,22 @@ export async function saveMemory(userId: string, memory: TutorMemory): Promise<v
   }
 }
 
-// What is covered and what comes next in maths, from the course: lessons by topic, in teaching order.
-function mathsPlan(m: TutorMemory): string {
+// What is covered and what comes next in each subject that has lessons, from its course: lessons by topic, in teaching order.
+function coursePlans(m: TutorMemory): string {
   const cov = new Set(m.covered);
-  const left = MATHS_LESSON_LIST.filter((l) => !cov.has(l.id));
-  const open = m.issues.filter((i) => i.status === 'open' && i.subject === 'Maths');
-  const byTopic: Record<string, string[]> = {};
-  left.forEach((l) => { (byTopic[l.topic] = byTopic[l.topic] || []).push(l.title + (l.ready ? '' : ' (page not written yet)')); });
-  const next = left.find((l) => l.ready);
-  return `MATHS COVERAGE (GCSE Higher): ${MATHS_LESSON_LIST.length - left.length} of ${MATHS_LESSON_LIST.length} lessons covered.
+  return Object.keys(SUBJECT_TITLES).map((subject) => {
+    const list = LESSON_LIST.filter((l) => l.subject === subject);
+    const left = list.filter((l) => !cov.has(l.id));
+    const ids = new Set(list.map((l) => l.id));
+    const open = m.issues.filter((i) => i.status === 'open' && ids.has(i.node));
+    const byTopic: Record<string, string[]> = {};
+    left.forEach((l) => { (byTopic[l.topic] = byTopic[l.topic] || []).push(l.title + (l.ready ? '' : ' (page not written yet)')); });
+    const next = left.find((l) => l.ready);
+    return `${SUBJECT_TITLES[subject].toUpperCase()} COVERAGE: ${list.length - left.length} of ${list.length} lessons covered.
 Not yet covered, by topic: ${Object.entries(byTopic).map(([t, ls]) => `${t}: ${ls.join('; ')}`).join(' | ') || 'none'}.
-Next written lesson in course order: ${next ? next.title : 'none'}.
-Lessons with open issues: ${[...new Set(open.map((i) => i.node).filter(Boolean))].join(', ') || 'none'}.`;
+Next written lesson in course order: ${next ? next.title + ' (' + next.id + ')' : 'none'}.
+Lessons with open issues: ${[...new Set(open.map((i) => i.node))].join(', ') || 'none'}.`;
+  }).join('\n');
 }
 
 export function memoryText(m: TutorMemory): string {
@@ -195,5 +201,5 @@ Open issues (specific things still wrong, with ids):
 ${open.map((i) => `- ${i.id} [${i.subject}${i.node ? ', ' + i.node : ''}] ${i.text}`).join('\n') || '- none recorded'}
 Recently fixed: ${fixed.map((i) => `${i.id} ${i.text}`).join('; ') || 'none'}
 Covered: ${m.covered.join(', ') || 'nothing recorded yet'}
-${mathsPlan(m)}`;
+${coursePlans(m)}`;
 }

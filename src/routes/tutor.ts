@@ -45,13 +45,27 @@ async function remember(userId: string, old: TutorMemory, update: unknown): Prom
   return next;
 }
 
-// ---------------- the home chat
-const HOME_CHAT = `This is the first chat on the home page, not yet a lesson. You have already introduced yourself, explained how you will help, and asked the student what level they are studying and which subjects they take, so do not introduce yourself again. If either is missing or unclear, ask for it. Maths is the only subject taught so far, and your specification is GCSE Higher: say so honestly if their level or subjects go beyond that. Once you know the level and subjects, tell them their subjects are under Learn at the top of the page, then, if they take maths, ask how it is going and what grade they are getting. Ask one thing at a time.
+// ---------------- the home chat: LastMind's general chat
+export const LEVELS = ['KS3', 'GCSE', 'A-level', 'IB', 'BTEC', 'University'];
+export const SUBJECTS = ['Maths', 'Further Maths', 'Statistics', 'Biology', 'Chemistry', 'Physics', 'Combined Science', 'Computer Science', 'Economics', 'Business', 'Psychology', 'Sociology',
+  'English Language', 'English Literature', 'History', 'Geography', 'Religious Studies', 'Politics', 'Law', 'French', 'Spanish', 'German', 'Latin', 'Art', 'Design and Technology', 'Drama', 'Music', 'Media Studies', 'Physical Education'];
 
-Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "memory": ...}.
+const HOME_CHAT = `This is the home page chat: the student's general conversation with you, outside a lesson. You opened it by introducing yourself and asking what level they study and which subjects they take, so never introduce yourself again.
+You can talk about anything to do with their studies: explain an idea, plan revision, talk through how a subject is going, motivate them honestly. Maths is the only subject with lessons so far (GCSE Higher, under Learn at the top of the page; the first lesson is Completing the square). Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
+You also keep their profile, which is what the Learn page shows. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet.
+If you do not yet know their level and subjects, find out, one question at a time. Once you know them, if they take maths, ask how it is going and what grade they are getting.
+
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "memory": ...}.
 ${MEMORY_FORMAT}`;
 
-// POST /tutor/chat  { messages, memory? }  ->  { reply, memory }
+function cleanProfile(p: any): { level: string; subjects: string[] } | null {
+  if (!p || typeof p !== 'object') return null;
+  const level = LEVELS.includes(p.level) ? p.level : '';
+  const subjects = Array.isArray(p.subjects) ? [...new Set(p.subjects.filter((x: unknown) => typeof x === 'string' && SUBJECTS.includes(x)))] as string[] : [];
+  return { level, subjects };
+}
+
+// POST /tutor/chat  { messages, memory?, profile? }  ->  { reply, memory, profile? }
 // The server keeps no conversation: the page holds it and sends the recent part each time.
 router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   // a guest session has no email address, and every guest would otherwise get a fresh free allowance
@@ -61,14 +75,17 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
   try {
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
+    const now = cleanProfile(req.body?.profile) || { level: '', subjects: [] };
+    const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}.`;
     const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [...tutorSystemBlocks(), { type: 'text', text: `${HOME_CHAT}\n\n${memoryText(memory)}` }],
-      messages, maxTokens: 600, userId, meteredReason: 'tutor-chat',
+      system: [...tutorSystemBlocks(), { type: 'text', text: `${HOME_CHAT}\n\n${profileText}\n\n${memoryText(memory)}` }],
+      messages, maxTokens: 900, userId, meteredReason: 'tutor-chat',
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory);
-    res.json({ reply: String(out.reply || '').trim() || '…', memory: kept });
+    const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects }) : null;
+    res.json({ reply: String(out.reply || '').trim() || '…', memory: kept, ...(profile ? { profile } : {}) });
   } catch (err) { sendError(res, err, 'tutor chat'); }
 });
 

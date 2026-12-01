@@ -23,14 +23,19 @@ function mapText(m) {
   return lines.join('\n');
 }
 
+// lines become indented text: "- " for a point, "  -> " for a sub-point, deeper for deeper ones
+const linesText = (lines) => lines.map((raw) => { const d = (/^>*/.exec(raw) || [''])[0].length; return (d ? '  '.repeat(d) + '-> ' : '- ') + plain(raw.slice(d)); }).join('\n');
+
 function notesText(l) {
   return l.blocks.map((b) => {
     const tag = `[${b.id}]`;
     if (b.type === 'h') return `\n${tag} ## ${b.text}`;
-    if (b.type === 'p') return `${tag} ${plain(b.html)}`;
+    if (b.type === 'p') return b.lines ? `${tag}
+${linesText(b.lines)}` : `${tag} ${plain(b.html)}`;
     if (b.type === 'eq') return `${tag} $$${b.tex}$$`;
     if (b.type === 'fig') return `${tag} (Diagram) ${b.alt}`;
-    if (b.type === 'box') return `${tag} (${b.kind}: ${b.title}) ${plain(b.html)}`;
+    if (b.type === 'box') return b.lines ? `${tag} (${b.kind}: ${b.title})
+${linesText(b.lines)}` : `${tag} (${b.kind}: ${b.title}) ${plain(b.html)}`;
     return '';
   }).join('\n').trim();
 }

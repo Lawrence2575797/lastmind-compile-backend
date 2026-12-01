@@ -51,7 +51,7 @@
     questions: [
       { id: 'q1', marks: 3, tex: '£$2500$ is invested at $3.5\\%$ compound interest per year. Find its value after $6$ years.', scheme: 'Answer £3073.14. M1 for 1.035. M1 for 2500 × 1.035⁶. A1 for £3073.14 (accept 3073.1).' },
       { id: 'q2', marks: 3, tex: 'A machine worth £$40\\,000$ depreciates by $12\\%$ each year. Find its value after $4$ years.', scheme: 'Answer £23 987.81. M1 for 0.88. M1 for 40 000 × 0.88⁴. A1 for £23 987.81 (accept £23 988).' },
-      { id: 'q3', marks: 3, tex: 'After $5$ years of $4\\%$ compound interest an investment is worth £$8516.58$. How much was invested?', scheme: 'Answer £7000. M1 for 1.04⁵ = 1.21665… M1 for 8516.58 ÷ 1.04⁵. A1 for £7000.' },
+      { id: 'q3', marks: 3, tex: 'After $5$ years of $4\\%$ compound interest an investment is worth £$8516.57$. How much was invested?', scheme: 'Answer £7000. M1 for 1.04⁵ = 1.21665… M1 for 8516.57 ÷ 1.04⁵. A1 for £7000.' },
       { id: 'q4', marks: 3, tex: 'The number of bacteria doubles every $20$ minutes. There are $300$ at the start. How many are there after $2$ hours?', scheme: 'Answer 19 200. M1 for 6 doublings. M1 for 300 × 2⁶. A1 for 19 200.' },
       { id: 'q5', marks: 3, tex: 'A house increased in value from £$200\\,000$ to £$242\\,000$ in $2$ years, at the same percentage each year. Find the yearly percentage increase.', scheme: 'Answer 10%. M1 for 242 000 ÷ 200 000 = 1.21. M1 for √1.21 = 1.1. A1 for 10%.' },
       { id: 'q6', marks: 3, tex: 'A substance loses $9\\%$ of its mass each day. After how many whole days will it first be less than half its original mass?', scheme: 'Answer 8 days. M1 for 0.91. M1 for 0.91⁷ = 0.517 and 0.91⁸ = 0.470. A1 for 8.' },

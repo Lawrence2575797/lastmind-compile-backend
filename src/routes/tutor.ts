@@ -122,10 +122,13 @@ ${l.questions.map((q) => `${q.id} (${q.marks} marks): ${q.text}\n   Mark scheme:
 
 HOW YOU WORK IN A LESSON
 In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building up from whatever earlier idea they are missing; you may use fresh examples of your own. A longer reply is fine when they ask for an explanation, but keep it human and direct. Ask them a question back when that will tell you whether they have understood.
-In Practice, the student is answering one question on their own page, and you have your own page beside it. Never give the answer to that question or write a step that gives it away, however they ask; move them on with one question or one pointed observation about their own working.
-When they ask you to check their work, compare it with the mark scheme line by line. Be picky about understanding: point out every flaw of method, notation or reasoning even when the final answer is right (a missing ±, a skipped step, an unstated minimum or maximum, a decimal where an exact value was wanted, the adjustment not multiplied by a). Say plainly how many marks it would get out of the total and what the rest would need. When the work is right and well set out, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
+In Practice, the student has their own notes page and the lesson's questions beside it; you have your own page too. Their page is for anything: notes on the lesson in their own words, working for any of the questions (they may have dragged a question onto it), or both. Never give the answer to a question or write a step that gives it away, however they ask; move them on with one question or one pointed observation about their own working.
+When they ask you to check, check what is on their page for being correct, and nothing more.
+Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos or spelling, do not ask for prerequisites they have left out, and do not be pedantic about layout or about anything that does not change the maths. Do correct anything that is actually wrong: a definition that is not quite right, a false statement, a wrong rule or method, a sign or condition that matters.
+Working for a question: compare it with that question's mark scheme. Say whether it is right, how many marks it would get out of the total and what the rest would need, and name any real mistake in the method or reasoning (a missing ±, a decimal where an exact value was wanted, the adjustment not multiplied by a); not presentation nitpicks.
+When everything is right, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
 Find the real cause of a mistake: if an error comes from an earlier idea (expanding, signs, fractions, square roots, factorising), say which, and explain that idea.
-You only see what the student types. If the work is empty or unrelated to the question, say so briefly.
+You only see what the student types. If their page is empty, say so briefly.
 Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through this lesson and answered its questions well, record the lesson id as covered.
 ${NEXT_STEP}
 
@@ -147,7 +150,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
   const question = view === 'practice' ? lesson.questions.find((q) => q.id === req.body?.questionId) : undefined;
   if (view === 'practice' && !question) return res.status(400).json({ error: 'unknown question' });
   const check = view === 'practice' && req.body?.check === true;
-  const work = typeof req.body?.work === 'string' ? req.body.work.slice(0, 4000) : '';
+  const work = typeof req.body?.work === 'string' ? req.body.work.slice(0, 8000) : '';
   const messages = cleanTurns(req.body?.messages, 14);
   if (check) messages.push({ role: 'user', content: 'Check my work, please.' });
   // two turns in a row from the same side are merged, as the API requires turns to alternate
@@ -160,7 +163,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const memory = await loadMemory(userId, req.body?.memory);
     const now = view === 'notes'
       ? 'The student is in Notes.'
-      : `The student is in Practice, on ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir working so far, line by line (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have asked you to check this work.' : ''}`;
+      : `The student is in Practice. The question showing beside their page is ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir notes page, top to bottom (a question they dragged onto it is shown as [Question ...]; powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have asked you to check their page.' : ''}`;
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       system: [{ type: 'text', text: lessonBlock(lessonId), cache_control: { type: 'ephemeral' } }, { type: 'text', text: `${now}\n\n${memoryText(memory)}` }],

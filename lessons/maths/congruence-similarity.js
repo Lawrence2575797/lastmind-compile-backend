@@ -1,0 +1,93 @@
+/* Lesson: Congruence and similarity (Edexcel GCSE Higher, G5, G6, G7, G19). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var LESSON = {
+    id: 'congruence-similarity',
+    subject: 'maths',
+    title: 'Congruence and similarity',
+    spec: ['G5', 'G6', 'G7', 'G19'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'Congruent: exactly the same' },
+      { id: 'a-1', type: 'p', lines: ['Two shapes are <b>congruent</b> if they are identical in shape and size',
+        '>one may be turned or flipped over, but every side and angle matches',
+        'Two triangles are congruent if they match by any one of these',
+        '>SSS: all three sides',
+        '>SAS: two sides and the angle <b>between</b> them',
+        '>ASA or AAS: two angles and a corresponding side',
+        '>RHS: a right angle, the hypotenuse and one other side',
+        'Three angles alone (AAA) is <b>not</b> enough: it fixes the shape but not the size'] },
+      { id: 'a-ex1', type: 'box', kind: 'example', title: 'A congruence proof', lines: ['$ABCD$ is a parallelogram. Prove that triangles $ABC$ and $CDA$ are congruent.',
+        '>$AB = CD$ (opposite sides of a parallelogram are equal)',
+        '>$BC = DA$ (opposite sides of a parallelogram are equal)',
+        '>$AC$ is common to both triangles',
+        '>>so the triangles are congruent (SSS)'] },
+      { id: 'a-2', type: 'p', lines: ['A proof lists three matching facts, each with its reason, then names the condition'] },
+
+      { id: 'b-h', type: 'h', text: 'Similar: same shape, different size' },
+      { id: 'b-1', type: 'p', lines: ['Two shapes are <b>similar</b> if one is an enlargement of the other',
+        '>all angles are equal',
+        '>all lengths are multiplied by the same <b>scale factor</b> $k$',
+        'For triangles, equal angles are enough to prove similarity'] },
+      { id: 'b-fig', type: 'fig', geo: {
+        w: 460, h: 250, view: [-0.5, 12.5, -0.8, 5.6],
+        items: [
+          { t: 'poly', pts: [[0, 0], [4, 0], [1, 2.4]], fill: 'greenSoft', color: G, w: 2.2 },
+          { t: 'poly', pts: [[5.5, 0], [11.5, 0], [7, 3.6]], fill: 'navySoft', color: B, w: 2.2 },
+          { t: 'text', at: [2, -0.45], text: '4', color: G }, { t: 'text', at: [3, 1.5], text: '5', color: G },
+          { t: 'text', at: [8.5, -0.45], text: '6', color: B }, { t: 'text', at: [9.8, 2.2], text: 'x', color: B },
+          { t: 'angle', at: [0, 0], a: [4, 0], b: [1, 2.4], r: 20, color: M }, { t: 'angle', at: [5.5, 0], a: [11.5, 0], b: [7, 3.6], r: 20, color: M },
+        ] },
+        callouts: [
+          { at: [8.5, 0], lines: ['Matching sides: $4 \\to 6$', '>scale factor $k = \\dfrac{6}{4} = 1.5$'] },
+          { at: [9.8, 2.2], lines: ['$x = 5 \\times 1.5 = 7.5$'] },
+        ],
+        alt: 'Two similar triangles. The small one has base 4 and side 5; the large one has base 6 and the matching side x.' },
+      { id: 'b-2', type: 'p', lines: ['Find the scale factor from a pair of sides you know in both shapes',
+        '>bigger shape: multiply by $k$; smaller shape: divide by $k$',
+        '>make sure the sides match: they sit opposite equal angles'] },
+      { id: 'b-ex1', type: 'box', kind: 'example', title: 'A triangle inside a triangle', lines: ['In triangle $ABC$, $D$ is on $AB$ and $E$ on $AC$ with $DE$ parallel to $BC$. $AD = 4$, $DB = 6$, $DE = 5$. Find $BC$.',
+        '>triangles $ADE$ and $ABC$ share angle $A$, and corresponding angles are equal, so they are similar',
+        '>$AB = 4 + 6 = 10$, so $k = \\dfrac{10}{4} = 2.5$',
+        '>>$BC = 5 \\times 2.5 = 12.5$',
+        'Watch out: the scale factor uses the whole side $AB$, not $DB$'] },
+
+      { id: 'c-h', type: 'h', text: 'Areas and volumes' },
+      { id: 'c-1', type: 'p', lines: ['If lengths are multiplied by $k$',
+        '>areas are multiplied by $k^2$',
+        '>volumes are multiplied by $k^3$',
+        '>>double every length of a cube: area $\\times 4$, volume $\\times 8$'] },
+      { id: 'c-fig', type: 'fig', geo: {
+        w: 420, h: 200, view: [-0.5, 10, -0.6, 3.4],
+        items: [
+          { t: 'rect', x0: 0, y0: 0, x1: 1, y1: 1, fill: 'greenSoft', color: G },
+          { t: 'rect', x0: 3, y0: 0, x1: 5, y1: 2, fill: 'greenSoft', color: G },
+          { t: 'seg', a: [4, 0], b: [4, 2], color: G, w: 1 }, { t: 'seg', a: [3, 1], b: [5, 1], color: G, w: 1 },
+          { t: 'rect', x0: 7, y0: 0, x1: 10, y1: 3, fill: 'greenSoft', color: G },
+          { t: 'seg', a: [8, 0], b: [8, 3], color: G, w: 1 }, { t: 'seg', a: [9, 0], b: [9, 3], color: G, w: 1 }, { t: 'seg', a: [7, 1], b: [10, 1], color: G, w: 1 }, { t: 'seg', a: [7, 2], b: [10, 2], color: G, w: 1 },
+          { t: 'text', at: [0.5, -0.35], text: 'k = 1', color: M, small: true }, { t: 'text', at: [4, -0.35], text: 'k = 2: 4 squares', color: M, small: true }, { t: 'text', at: [8.5, -0.35], text: 'k = 3: 9 squares', color: M, small: true },
+        ] },
+        alt: 'A unit square, a square of side 2 made of 4 unit squares, and a square of side 3 made of 9 unit squares.' },
+      { id: 'c-ex1', type: 'box', kind: 'example', title: 'Going backwards from volume', lines: ['Two similar solids have volumes $54$ cm³ and $250$ cm³. The smaller has surface area $36$ cm². Find the larger’s surface area.',
+        '>volume ratio $54 : 250 = 27 : 125$',
+        '>length ratio: cube root, $3 : 5$',
+        '>area ratio: square, $9 : 25$',
+        '>>$36 \\times \\dfrac{25}{9} = 100$ cm²',
+        'Always go through the length ratio'] },
+      { id: 'k-box', type: 'box', kind: 'key', title: 'Remember', ordered: true, lines: ['Congruent: SSS, SAS, ASA/AAS, RHS (never AAA)',
+        'Similar: equal angles, lengths in one ratio $k$',
+        'Areas $k^2$; volumes $k^3$',
+        'From areas or volumes, take the root to get $k$ first'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 2, tex: 'Triangle $P$ has sides $5$, $8$ and $10$ cm. Triangle $Q$ is similar, and its longest side is $25$ cm. Find the shortest side of $Q$.', scheme: 'Answer 12.5 cm. M1 for scale factor 25/10 = 2.5. A1 for 12.5.' },
+      { id: 'q2', marks: 2, tex: 'Two similar shapes have matching lengths $3$ cm and $12$ cm. The smaller has area $18$ cm². Find the area of the larger.', scheme: 'Answer 288 cm². M1 for area factor 4² = 16. A1 for 288.' },
+      { id: 'q3', marks: 3, tex: 'Two similar cylinders have heights $6$ cm and $9$ cm. The smaller has volume $80$ cm³. Find the volume of the larger.', scheme: 'Answer 270 cm³. M1 for length factor 1.5. M1 for 80 × 1.5³. A1 for 270.' },
+      { id: 'q4', marks: 4, tex: 'Two similar solids have volumes $54$ cm³ and $250$ cm³. The smaller has surface area $36$ cm². Find the surface area of the larger.', scheme: 'Answer 100 cm². M1 for length ratio 3 : 5 (cube root of 27 : 125). M1 for area ratio 9 : 25. M1 for 36 × 25/9. A1 for 100.' },
+      { id: 'q5', marks: 3, tex: '$D$ is on $AB$ and $E$ is on $AC$, with $DE$ parallel to $BC$. $AD = 3$, $AB = 9$ and $BC = 12$. Find $DE$.', scheme: 'Answer 4. B1 for similar triangles (equal corresponding angles). M1 for scale factor 3/9 or 9/3. A1 for 4.' },
+      { id: 'q6', marks: 3, tex: '$ABCD$ is a square. $M$ is the midpoint of $AB$ and $N$ the midpoint of $AD$. Prove that triangles $MBC$ and $NDC$ are congruent.', scheme: 'B1 for BC = DC (sides of a square). B1 for MB = ND (half of equal sides) and angle MBC = angle NDC = 90°. B1 for congruent by SAS.' },
+      { id: 'q7', marks: 2, tex: 'Explain why two triangles with the same three angles need not be congruent.', scheme: 'B1 for one can be an enlargement of the other: same shape, different size. B1 for AAA gives similarity only / no side is fixed.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

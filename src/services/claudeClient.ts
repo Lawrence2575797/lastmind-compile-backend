@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { outputLimit } from '../constants/modelPricing';
 import { currentUserId } from './requestContext';
 import Anthropic from '@anthropic-ai/sdk';
@@ -269,6 +270,18 @@ export interface ClaudeCallUsage {
   cache_read_input_tokens?: number | null;
 }
 
+// Prompts this server has sent in the last five minutes, which is how long the cache keeps one. The first use in a while is sent plainly, so a
+// one-off call never pays to write something nobody reads; a second use within five minutes writes it, and later ones read it.
+const CACHE_MS = 5 * 60 * 1000;
+const lastUsed = new Map<string, number>();
+export function usedRecently(model: string, prompt: string, now = Date.now()): boolean {
+  const key = model + ':' + createHash('sha256').update(prompt).digest('base64');
+  const before = lastUsed.get(key);
+  if (lastUsed.size > 500) for (const [k, at] of lastUsed) if (now - at > CACHE_MS) lastUsed.delete(k);
+  lastUsed.set(key, now);
+  return before !== undefined && now - before < CACHE_MS;
+}
+
 async function makeMessageRequest(
   model: string,
   systemPrompt: string,
@@ -287,14 +300,9 @@ async function makeMessageRequest(
     ...NO_THINKING,
     messages: [{ role: 'user' as const, content }],
   };
-  // Only worth marking cacheable for the handful of large, FIXED prompts
-  // (chain generation, encoding lesson batch generation) that are
-  // byte-identical across every concept and every student — the whole
-  // point of a prefix cache. Below Claude's per-model minimum (1024
-  // tokens on the Opus/Sonnet models this codebase uses) a cache_control
-  // marker silently does nothing, so opt-in per call rather than always-on
-  // to avoid spending the write premium on prompts too small to benefit
-  // (fact-check, step repair, diagram verification are all under it).
+  // Writing to the cache costs 25% more than plain input and reading it back costs a tenth, so a prompt is marked when its caller says it is
+  // worth it, or when the same prompt has been used in the last few minutes (see usedRecently). A marker on a prompt below the model's minimum
+  // does nothing.
   // Streamed rather than a single blocking request, even though nothing
   // here consumes the incremental events — .stream().finalMessage() waits
   // for the same complete Message this used to get from .create(), but
@@ -305,7 +313,8 @@ async function makeMessageRequest(
   // guard or a platform-level idle-connection timeout (this runs on
   // Render) — streaming sidesteps both, which is what actually makes a
   // generous max_tokens (see callers like cortexService.ts) safe to use.
-  if (cacheSystemPrompt) {
+  const repeated = usedRecently(model, systemPrompt);
+  if (cacheSystemPrompt || repeated) {
     return anthropic.beta.promptCaching.messages
       .stream({
         ...params,
@@ -392,7 +401,7 @@ export async function callClaudeJSON(params: {
 }
 
 // A chat about one piece of text (the Notes page's side panel): the same page is sent with every question, so the page and the conversation so far
-// are marked cacheable and only the newest question is new. Haiku 4.5 only caches a prefix of at least 4096 tokens (Anthropic's per-model minimum),
+// are marked cacheable and only the newest question is new. Haiku 5.5 only caches a prefix of at least 512 tokens (Anthropic's per-model minimum),
 // so a short page in a short chat is simply not cached and costs what it always did; a long page, or a chat that has built up, reads the repeated
 // part at a tenth of the price. The marker is harmless below the minimum, and the charge follows the real usage (cache reads and writes included).
 export function buildCachedChatParams(params: {
@@ -408,8 +417,9 @@ export function buildCachedChatParams(params: {
   const last = turns.length - 1;
   const messages = turns.map((m, i) => ({
     role: m.role,
-    // The breakpoint sits on the last message before the newest question, so the next turn can reuse everything up to there.
-    content: [{ type: 'text' as const, text: m.text, ...(i === last - 1 && last > 0 ? { cache_control: { type: 'ephemeral' as const } } : {}) }],
+    // The breakpoint sits on the last message before the newest question, so the next turn can reuse everything up to there. Once the
+    // history is full (four messages) the oldest drops off each turn, so nothing up to there would match and it is not marked.
+    content: [{ type: 'text' as const, text: m.text, ...(i === last - 1 && last > 0 && turns.length < 5 ? { cache_control: { type: 'ephemeral' as const } } : {}) }],
   }));
   return {
     model: params.model,
@@ -433,12 +443,20 @@ export async function callClaudeTutor(params: {
   maxTokens: number;
   userId: string;
   meteredReason: string;
+  // true while the conversation only grows: once its oldest messages are being dropped each turn, the start of it never matches again
+  cacheHistory?: boolean;
+  // sent in front of the newest message exactly as it is: the personal-information filters would change the numbers in a question or in working
+  context?: string;
 }): Promise<string> {
   await gateLocks(params.userId);
   const turns = params.messages.map((m) => ({ role: m.role, content: sanitizeForClaude(m.content) })).filter((m) => m.content.trim());
   while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
+  if (params.context && turns.length) turns[turns.length - 1].content = `${params.context}\n\n${turns[turns.length - 1].content}`;
+  // everything up to the message before the newest one is the same next turn
+  const mark = params.cacheHistory ? turns.length - 2 : -1;
+  const messages = turns.map((m, i) => (i === mark ? { role: m.role, content: [{ type: 'text' as const, text: m.content, cache_control: { type: 'ephemeral' as const } }] } : m));
   const response: any = await withTransientRetry(() => anthropic.beta.promptCaching.messages.create({
-    model: params.model, max_tokens: outputLimit(params.model, params.maxTokens), system: params.system, messages: turns,
+    model: params.model, max_tokens: outputLimit(params.model, params.maxTokens), system: params.system, messages,
     // without this, the model thinks first: billed as output, and able to use up max_tokens before the answer is finished
     ...NO_THINKING,
   }));

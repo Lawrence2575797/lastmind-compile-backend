@@ -2,8 +2,8 @@ import { Router, Request, Response } from 'express';
 import { requireAuth } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { InsufficientLocksError } from '../services/lockService';
-import { callClaudeTutor, MODELS } from '../services/claudeClient';
-import { tutorSystemBlocks, TUTOR_RULES } from '../constants/tutorPrompt';
+import { callClaudeTutor, MODELS, usedRecently } from '../services/claudeClient';
+import { TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
 import { COURSES, LESSONS } from '../constants/lessons/generated';
 import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
@@ -16,7 +16,10 @@ import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCale
 const router = Router();
 
 const MAX_TURNS = 16;
+const LESSON_TURNS = 14;
 const MAX_CHARS = 2000;
+// a system block that is the same next turn: read back from the cache at a tenth of the price
+const cached = (text: string) => ({ type: 'text' as const, text, cache_control: { type: 'ephemeral' as const } });
 
 function cleanTurns(given: unknown, max = MAX_TURNS) {
   const list: unknown[] = Array.isArray(given) ? given : [];
@@ -68,6 +71,9 @@ Reply with one JSON object and nothing else: {"reply": what you say, as plain te
 "calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a lesson id from a course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
+// the same for every student
+const HOME_BLOCK = `${TUTOR_RULES}\n\n${MATHS_SPEC_GCSE_HIGHER}\n\n${HOME_CHAT}`;
+
 function cleanProfile(p: any): { level: string; subjects: string[] } | null {
   if (!p || typeof p !== 'object') return null;
   const level = LEVELS.includes(p.level) ? p.level : '';
@@ -90,8 +96,8 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}.`;
     const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [...tutorSystemBlocks(), { type: 'text', text: `${HOME_CHAT}\n\n${profileText}\n\n${memoryText(memory)}\n\n${calendarText(memory, today)}` }],
-      messages, maxTokens: 1100, userId, meteredReason: 'tutor-chat',
+      system: [cached(HOME_BLOCK), cached(`${profileText}\n\n${memoryText(memory)}\n\n${calendarText(memory, today)}`)],
+      messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 1100, userId, meteredReason: 'tutor-chat',
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
@@ -129,6 +135,7 @@ An answer to a question: compare it with that question's mark scheme point by po
 Working for a question: compare it with that question's mark scheme. Say whether it is right, how many marks it would get out of the total and what the rest would need, and name any real mistake in the method or reasoning (a missing ±, a decimal where an exact value was wanted, the adjustment not multiplied by a); not presentation nitpicks.`}
 When everything is right, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
 Find the real cause of a mistake: if an error comes from an earlier idea (${phys ? 'converting units, rearranging an equation, energy stores, resultant force, what current and potential difference are' : chem ? 'electronic structure, ions and their charges, formulae, balancing equations, moles' : bio ? 'diffusion, enzymes, cell structure, what a gene is' : 'expanding, signs, fractions, square roots, factorising'}), say which, and explain that idea.
+The part in square brackets at the start of their newest message is added by the page, not typed by them: where they are, and what is on their page.
 You only see what the student types. If their page is empty, say so briefly.
 Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through this lesson and answered its questions well, record the lesson id as covered.
 ${NEXT_STEP}
@@ -152,7 +159,8 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
   if (view === 'practice' && !question) return res.status(400).json({ error: 'unknown question' });
   const check = view === 'practice' && req.body?.check === true;
   const work = typeof req.body?.work === 'string' ? req.body.work.slice(0, 8000) : '';
-  const messages = cleanTurns(req.body?.messages, 14);
+  const messages = cleanTurns(req.body?.messages, LESSON_TURNS);
+  const given = messages.length;
   if (check) messages.push({ role: 'user', content: 'Check my work, please.' });
   // two turns in a row from the same side are merged, as the API requires turns to alternate
   const turns: { role: 'user' | 'assistant'; content: string }[] = [];
@@ -165,10 +173,11 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const now = view === 'notes'
       ? 'The student is in Notes.'
       : `The student is in Practice. The question showing beside their page is ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir notes page, top to bottom (a question they dragged onto it is shown as [Question ...]; powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have asked you to check their page.' : ''}`;
+    // where they are and what is on their page changes every turn, so it goes in with the newest message and what comes before it stays cached
     const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [{ type: 'text', text: lessonBlock(lessonId), cache_control: { type: 'ephemeral' } }, { type: 'text', text: `${now}\n\n${memoryText(memory)}` }],
-      messages: turns, maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
+      system: [cached(lessonBlock(lessonId)), cached(memoryText(memory))],
+      messages: turns, context: `[${now}]`, cacheHistory: given < LESSON_TURNS, maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
     });
     const out = parseReply(raw);
     const blocks = new Set(lesson.blockIds);
@@ -194,7 +203,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
 });
 
 // ---------------- practice papers
-// The whole paper and its mark scheme go in one cached block; the student's answers follow.
+// The whole paper and its mark scheme go in one block; the student's answers follow.
 function paperBlock(paper: Paper): string {
   return `${TUTOR_RULES}
 
@@ -237,9 +246,11 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
   try {
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
+    const marking = paperBlock(paper);
     const raw = await callClaudeTutor({
       model: MODELS.compile,
-      system: [{ type: 'text', text: paperBlock(paper), cache_control: { type: 'ephemeral' } }, { type: 'text', text: memoryText(memory) }],
+      // marked once per paper, so it is only worth caching while several students are having the same one marked
+      system: [usedRecently(MODELS.compile, marking) ? cached(marking) : { type: 'text', text: marking }, { type: 'text', text: memoryText(memory) }],
       messages: [{ role: 'user', content: `My paper (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${script}` }],
       maxTokens: 9000, userId, meteredReason: 'paper-mark',
     });

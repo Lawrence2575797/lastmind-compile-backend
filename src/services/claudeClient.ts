@@ -1,3 +1,4 @@
+import { outputLimit } from '../constants/modelPricing';
 import { currentUserId } from './requestContext';
 import Anthropic from '@anthropic-ai/sdk';
 import { chargeForClaudeCall } from './generationCostService';
@@ -108,11 +109,10 @@ export const MODELS = {
   // Simple, high-volume, low-stakes calls — a single retrieval question,
   // the careless-slip micro-probe. Runs on every diagnostic event, so
   // savings here compound across the whole user base.
-  simpleQuestion: 'claude-haiku-4-5-20251001',
+  simpleQuestion: 'claude-haiku-5-5',
   // General chat with LastMind (Cortex): a conversation, not a structured
-  // generation, so it runs on the small fast model. Can be overridden with
-  // CLAUDE_CHAT_MODEL without a code change.
-  chat: process.env.CLAUDE_CHAT_MODEL || 'claude-haiku-4-5-20251001',
+  // generation, so it runs on the small fast model.
+  chat: 'claude-haiku-5-5',
 } as const;
 
 const TUTOR_SYSTEM_PROMPT =
@@ -261,7 +261,11 @@ async function withTransientRetry<T>(fn: () => Promise<T>, signal?: AbortSignal)
 // '-')` covers every dated snapshot of it without needing to enumerate
 // them, while still requiring the dash so a hypothetical unrelated future
 // model name that merely starts with the same characters can't false-match.
-const THINKS_BY_DEFAULT_MODEL_BASES = ['claude-sonnet-5', 'claude-opus-5'];
+const THINKS_BY_DEFAULT_MODEL_BASES = ['claude-sonnet-5', 'claude-opus-5', 'claude-haiku-5-5'];
+// Haiku 5.5 does not take sampling settings at all.
+function modelTakesNoTemperature(model: string): boolean {
+  return model.startsWith('claude-haiku-5-5');
+}
 function modelThinksByDefault(model: string): boolean {
   return THINKS_BY_DEFAULT_MODEL_BASES.some((base) => model === base || model.startsWith(`${base}-`));
 }
@@ -294,8 +298,8 @@ async function makeMessageRequest(
   systemPrompt = withUserFacingVoice(systemPrompt);
   const params = {
     model,
-    max_tokens: maxTokens ?? 2048,
-    ...(includeTemperature ? { temperature } : {}),
+    max_tokens: outputLimit(model, maxTokens ?? 2048),
+    ...(includeTemperature && !modelTakesNoTemperature(model) ? { temperature } : {}),
     ...(modelThinksByDefault(model) ? { thinking: { type: 'disabled' as const } } : {}),
     messages: [{ role: 'user' as const, content }],
   };
@@ -425,8 +429,8 @@ export function buildCachedChatParams(params: {
   }));
   return {
     model: params.model,
-    max_tokens: params.maxTokens ?? 1024,
-    ...(params.temperature != null ? { temperature: params.temperature } : {}),
+    max_tokens: outputLimit(params.model, params.maxTokens ?? 1024),
+    ...(params.temperature != null && !modelTakesNoTemperature(params.model) ? { temperature: params.temperature } : {}),
     ...(modelThinksByDefault(params.model) ? { thinking: { type: 'disabled' as const } } : {}),
     system: [
       { type: 'text' as const, text: withUserFacingVoice(params.systemPrompt) },
@@ -450,7 +454,7 @@ export async function callClaudeTutor(params: {
   const turns = params.messages.map((m) => ({ role: m.role, content: sanitizeForClaude(m.content) })).filter((m) => m.content.trim());
   while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
   const response: any = await withTransientRetry(() => anthropic.beta.promptCaching.messages.create({
-    model: params.model, max_tokens: params.maxTokens, system: params.system, messages: turns,
+    model: params.model, max_tokens: outputLimit(params.model, params.maxTokens), system: params.system, messages: turns,
     // without this, Sonnet thinks first: billed as output, and able to use up max_tokens before the answer is finished
     ...(modelThinksByDefault(params.model) ? { thinking: { type: 'disabled' as const } } : {}),
   }));

@@ -1,4 +1,4 @@
-import { resolveModelPricing } from '../constants/modelPricing';
+import { outputLimit, resolveModelPricing } from '../constants/modelPricing';
 import type { ClaudeCallUsage } from './claudeClient';
 
 // LastMind Create testing budget. Every AI call made by Create (building a case, validating it, compiling it for
@@ -22,7 +22,7 @@ export class CreateCapError extends Error {
 
 export function costOfUsage(model: string, usage: ClaudeCallUsage | undefined): number {
   if (!usage) return 0;
-  const p = resolveModelPricing(model);
+  const p = resolveModelPricing(model, (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0) + (usage.cache_read_input_tokens || 0));
   return (
     ((usage.input_tokens || 0) / 1e6) * p.input +
     ((usage.output_tokens || 0) / 1e6) * p.output +
@@ -31,10 +31,11 @@ export function costOfUsage(model: string, usage: ClaudeCallUsage | undefined): 
   );
 }
 
-// Conservative: ~3 characters per token, all uncached, and every output token the call is allowed to produce.
+// Conservative: ~2.3 characters per token, all uncached, and every output token the call is allowed to produce.
 export function worstCaseUsd(model: string, inputChars: number, maxTokens: number): number {
-  const p = resolveModelPricing(model);
-  return (Math.ceil(inputChars / 3) / 1e6) * p.input + (maxTokens / 1e6) * p.output;
+  const tokens = Math.ceil(inputChars / 2.3);
+  const p = resolveModelPricing(model, tokens);
+  return (tokens / 1e6) * p.input + (outputLimit(model, maxTokens) / 1e6) * p.output;
 }
 
 export function getUsedUsd(userId: string, clientHintUsd?: number): number {

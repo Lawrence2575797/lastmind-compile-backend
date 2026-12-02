@@ -12,7 +12,7 @@ import type { ClaudeCallUsage } from './claudeClient';
 // cheap enough call) defeats the entire point of this existing at all.
 export function computeLocksForUsage(model: string, usage: ClaudeCallUsage | undefined): number {
   if (!usage) return 1;
-  const pricing = resolveModelPricing(model);
+  const pricing = resolveModelPricing(model, (usage.input_tokens || 0) + (usage.cache_creation_input_tokens || 0) + (usage.cache_read_input_tokens || 0));
   const costUsd =
     ((usage.input_tokens || 0) / 1_000_000) * pricing.input +
     ((usage.output_tokens || 0) / 1_000_000) * pricing.output +

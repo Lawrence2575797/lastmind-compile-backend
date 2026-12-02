@@ -102,7 +102,7 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
 
 // ---------------- lessons
 // Everything fixed about a lesson goes in one cached block: rules, specification, the course, the notes, the questions and their mark schemes,
-// and the answer format. It is well over Haiku's 4096-token caching minimum, so repeat turns read it at a tenth of the price.
+// and the answer format. It is well over Haiku's caching minimum (512 tokens), so repeat turns read it at a tenth of the price.
 function lessonBlock(lessonId: string): string {
   const l = LESSONS[lessonId];
   const chem = l.subject === 'chemistry';

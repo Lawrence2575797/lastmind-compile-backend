@@ -23,6 +23,7 @@ function withCacheTiers(input: number, output: number): ModelPricing {
 // CLAUDE_MODEL override doesn't silently price as "unknown model".
 export const MODEL_PRICING_PER_MTOK: Record<string, ModelPricing> = {
   'claude-sonnet-5': withCacheTiers(2, 10),
+  'claude-haiku-5-5': withCacheTiers(0.1, 0.5),
   'claude-haiku-4-5-20251001': withCacheTiers(1, 5),
   'claude-haiku-4-5': withCacheTiers(1, 5),
   'claude-opus-4-8': withCacheTiers(5, 25),
@@ -34,7 +35,21 @@ export const MODEL_PRICING_PER_MTOK: Record<string, ModelPricing> = {
 // over-charging against the most expensive tier this app actually uses).
 const FALLBACK_PRICING = MODEL_PRICING_PER_MTOK['claude-opus-4-8'];
 
-export function resolveModelPricing(model: string): ModelPricing {
+// Haiku 5.5 charges five times as much for a whole request once its prompt passes 100,000 tokens (a very large upload).
+const LONG_PROMPT_TOKENS = 100_000;
+const LONG_PROMPT_PRICING: Record<string, ModelPricing> = { 'claude-haiku-5-5': withCacheTiers(0.5, 2.5) };
+
+// Haiku 5.5 counts about 30% more tokens for the same text than the limits across the app were set for, so it is given that much more room
+// to finish. Only what is actually written is charged.
+export function outputLimit(model: string, maxTokens: number): number {
+  return model.startsWith('claude-haiku-5-5') ? Math.ceil(maxTokens * 1.35) : maxTokens;
+}
+
+export function resolveModelPricing(model: string, promptTokens = 0): ModelPricing {
+  if (promptTokens > LONG_PROMPT_TOKENS) {
+    const long = Object.keys(LONG_PROMPT_PRICING).find((b) => model === b || model.startsWith(`${b}-`));
+    if (long) return LONG_PROMPT_PRICING[long];
+  }
   const exact = MODEL_PRICING_PER_MTOK[model];
   if (exact) return exact;
   const base = Object.keys(MODEL_PRICING_PER_MTOK).find((b) => model.startsWith(`${b}-`));

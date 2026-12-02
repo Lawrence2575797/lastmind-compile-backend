@@ -7,6 +7,7 @@ import { tutorSystemBlocks, TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
 import { COURSES, LESSONS } from '../constants/lessons/generated';
 import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
+import { PAPERS, Paper } from '../constants/papers/mathsPractice1';
 import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
 const router = Router();
@@ -190,6 +191,71 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
     res.json({ reply: String(out.reply || '').trim(), notes, board, memory: kept });
   } catch (err) { sendError(res, err, 'tutor lesson'); }
+});
+
+// ---------------- practice papers
+// The whole paper and its mark scheme go in one cached block; the student's answers follow.
+function paperBlock(paper: Paper): string {
+  return `${TUTOR_RULES}
+
+${MATHS_SPEC_GCSE_HIGHER}
+
+YOU ARE MARKING A PRACTICE PAPER: ${paper.title} (${paper.total} marks). The student sat it on their own and has pressed "Finish paper".
+Each part below gives its id, its marks, the lesson it belongs to, the question as the student saw it, and the mark scheme (for you only).
+${paper.parts.map((p) => `${p.part} [${p.marks} marks, lesson ${p.lesson}]: ${p.text}\n   Mark scheme: ${p.scheme}`).join('\n')}
+
+HOW TO MARK
+Mark exactly as an examiner would with this scheme: method marks for correct method seen in their working even when the answer is wrong, follow-through only where the scheme allows it, no marks for a correct answer that the scheme says needs working when there is none. Equivalent forms the scheme accepts (oe) score. Read the working boxes for each question as well as the answer box: a correct answer in the working but not in the answer box still scores.
+Then annotate their paper as a teacher would in red pen, so they can see where each mark was won or lost. Annotate every part that did not get full marks, and say what was wrong and what the correct method needed, specifically, without a lecture. You may give the correct answer now that the paper is finished. A part with full marks may get a short tick note, or none.
+Every mistake that shows a gap in understanding (not a slip) becomes an issue in your records, on that part's lesson. Do not record covered lessons from a paper.
+
+ANSWER FORMAT. Reply with one JSON object and nothing else:
+{"results": [{"part": part id, "awarded": marks given}], "notes": [{"target": "ans:<part id>" for the part's answer box, or "work:<working box id>" for one of their working boxes, "mark": "tick" | "cross" | "", "text": the annotation, under 30 words, plain text (write powers as x^2 and roots as √), or ""}], "summary": two or three sentences to the student on how the paper went and the one thing to work on first, "memory": ...}
+Give a result for every part. Put the annotation where the problem is: on the working box that has the mistake when there is one, otherwise on the answer box. At most two notes per part.
+${MEMORY_FORMAT}`;
+}
+
+// POST /tutor/paper/mark  { paperId, answers: {part: text}, work: [{id, q, text}], memory?, today? }  ->  { results, notes, summary, total, max, memory }
+router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
+  if (!req.userEmail) return res.status(401).json({ error: 'sign up to have papers marked' });
+  const paper = PAPERS[String(req.body?.paperId || '')];
+  if (!paper) return res.status(400).json({ error: 'unknown paper' });
+  const given = req.body?.answers && typeof req.body.answers === 'object' ? req.body.answers : {};
+  const answers: Record<string, string> = {};
+  paper.parts.forEach((p) => { const a = given[p.part]; answers[p.part] = typeof a === 'string' ? a.slice(0, 1500) : ''; });
+  const work = (Array.isArray(req.body?.work) ? req.body.work : []).slice(0, 200)
+    .filter((w: any) => w && typeof w.text === 'string' && w.text.trim())
+    .map((w: any) => ({ id: String(w.id || '').slice(0, 24), q: parseInt(w.q, 10) || 0, text: w.text.slice(0, 2000) }));
+  const workIds = new Set(work.map((w: any) => w.id));
+  const questions = [...new Set(paper.parts.map((p) => p.q))];
+  const script = questions.map((q) => {
+    const parts = paper.parts.filter((p) => p.q === q);
+    const boxes = work.filter((w: any) => w.q === q);
+    return `QUESTION ${q}\n${boxes.map((w: any) => `  working box ${w.id}: ${w.text}`).join('\n') || '  (no working)'}\n${parts.map((p) => p.answerBox ? `  answer box ${p.part}: ${answers[p.part] || '(blank)'}` : `  part ${p.part} has no answer box: it is marked from the working`).join('\n')}`;
+  }).join('\n');
+
+  try {
+    const userId = req.userId as string;
+    const memory = await loadMemory(userId, req.body?.memory);
+    const raw = await callClaudeTutor({
+      model: MODELS.compile,
+      system: [{ type: 'text', text: paperBlock(paper), cache_control: { type: 'ephemeral' } }, { type: 'text', text: memoryText(memory) }],
+      messages: [{ role: 'user', content: `My paper (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${script}` }],
+      maxTokens: 6000, userId, meteredReason: 'paper-mark',
+    });
+    const out = parseReply(raw);
+    const got = new Map<string, number>();
+    (Array.isArray(out.results) ? out.results : []).forEach((r: any) => { if (r && typeof r.part === 'string') got.set(r.part, Number(r.awarded) || 0); });
+    const results = paper.parts.map((p) => ({ part: p.part, q: p.q, awarded: Math.max(0, Math.min(p.marks, Math.round(got.get(p.part) || 0))), max: p.marks }));
+    const partIds = new Set(paper.parts.map((p) => p.part));
+    const notes = (Array.isArray(out.notes) ? out.notes : []).filter((n: any) => {
+      if (!n || typeof n.target !== 'string') return false;
+      const [kind, id] = [n.target.split(':')[0], n.target.slice(n.target.indexOf(':') + 1)];
+      return (kind === 'ans' && partIds.has(id)) || (kind === 'work' && workIds.has(id));
+    }).slice(0, 80).map((n: any) => ({ target: n.target, mark: ['tick', 'cross'].includes(n.mark) ? n.mark : '', text: typeof n.text === 'string' ? n.text.slice(0, 300) : '' }));
+    const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
+    res.json({ results, notes, summary: String(out.summary || '').slice(0, 800), total: results.reduce((s, r) => s + r.awarded, 0), max: paper.total, memory: kept });
+  } catch (err) { sendError(res, err, 'paper marking'); }
 });
 
 // PUT /tutor/calendar  { ops, today, memory? }  ->  { memory }: the student's own changes on the calendar page (done, move, remove, add).

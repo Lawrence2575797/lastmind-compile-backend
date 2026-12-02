@@ -1,0 +1,90 @@
+/* Lesson: Measuring rates of reaction, Required practical 5 (AQA GCSE Chemistry 8462, 4.6.1.1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var fast = function (t) { return 60 * (1 - Math.exp(-t / 15)); };
+  var slow = function (t) { return 60 * (1 - Math.exp(-t / 35)); };
+  var LESSON = {
+    id: 'measuring-rates',
+    subject: 'chemistry',
+    title: 'Measuring rates of reaction',
+    spec: ['4.6.1.1', 'RP5'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Speed = distance ÷ time: a rate is “how much per second”',
+        'Gradient of a straight line = change in y ÷ change in x',
+        'Reactions that make a gas: metal + acid → salt + hydrogen; carbonate + acid → … + carbon dioxide',
+        'Concentration: more particles of a substance in the same volume'] },
+
+      { id: 'b-h', type: 'h', text: 'What rate means' },
+      { id: 'b-1', type: 'p', lines: ['The <b>rate of reaction</b> is how quickly reactants are used up or products are formed',
+        'You can follow it by measuring',
+        '>the <b>volume of gas</b> given off (gas syringe, or an upturned measuring cylinder over water)',
+        '>the <b>loss in mass</b> as a gas escapes (flask on a balance, with cotton wool in the neck)',
+        '>the <b>time for a solution to go cloudy</b> or change colour'] },
+      { id: 'b-eq', type: 'eq', tex: '\\text{mean rate} = \\dfrac{\\text{quantity of product formed (or reactant used)}}{\\text{time taken}}' },
+      { id: 'b-2', type: 'p', lines: ['Units: g/s, or cm³/s; Higher: mol/s',
+        '>48 cm³ of gas in 60 s: mean rate = 48 ÷ 60 = <b>0.80 cm³/s</b>',
+        '>mass falls by 1.2 g in 40 s: mean rate = 1.2 ÷ 40 = <b>0.030 g/s</b>'] },
+
+      { id: 'c-h', type: 'h', text: 'Reading a rate graph' },
+      { id: 'c-1', type: 'p', lines: ['Plot the amount of product against time',
+        '>the <b>steeper</b> the curve, the <b>faster</b> the reaction',
+        '>the curve is steepest at the start, when there are most reactant particles',
+        '>it levels off when a reactant is used up: the reaction has stopped',
+        'Same amounts of limiting reactant give the same final volume, whatever the rate'] },
+      { id: 'c-fig', type: 'fig', plot: {
+        x: [0, 120], y: [0, 70], w: 500, h: 290, stepX: 20, stepY: 10, gridX: 10, gridY: 5, xLabel: 'time (s)', yLabel: 'volume of gas (cm³)',
+        curves: [{ fn: fast, color: G }, { fn: slow, color: B }],
+        lines: [{ from: [5, 28.4], to: [40, 65.3], color: 'red', dash: true }],
+        dots: [{ at: [20, 44.2], color: 'red' }],
+        labels: [{ at: [62, 63], text: 'more concentrated acid', color: G, pos: 'e' }, { at: [70, 50], text: 'less concentrated acid', color: B, pos: 'e' }, { at: [21.5, 41.5], text: 'tangent', color: 'red', pos: 'e' }] },
+        alt: 'Volume of gas against time for two acid concentrations. Both curves start steep and level off at 60 cm³. The more concentrated acid curve is steeper and levels off sooner. A tangent is drawn on it at 20 seconds.' },
+      { id: 'c-2', type: 'p', lines: ['Rate at one moment (Higher): draw a <b>tangent</b> to the curve at that time and find its gradient',
+        '>tangent at 20 s passes through (5, 28.4) and (40, 65.3)',
+        '>gradient = (65.3 − 28.4) ÷ (40 − 5) = 36.9 ÷ 35 ≈ <b>1.05 cm³/s</b>',
+        'In mol/s (Higher): one mole of gas is 24 000 cm³ at RTP',
+        '>0.80 cm³/s ÷ 24 000 = $3.3 \\times 10^{-5}$ mol/s'] },
+
+      { id: 'd-pr', type: 'box', kind: 'practical', ordered: true, title: 'Required practical 5a: effect of concentration on rate, by volume of gas', lines: ['Set up a gas syringe connected to a conical flask through a bung (or an upturned measuring cylinder full of water in a trough)',
+        'Measure 50 cm³ of hydrochloric acid of a known concentration into the flask',
+        'Add a measured length (e.g. 3 cm) of magnesium ribbon, quickly replace the bung and start the stop clock',
+        'Record the volume of gas every 10 seconds until it stops increasing',
+        'Repeat with different concentrations of acid, keeping everything else the same',
+        'Plot volume against time for each concentration and compare the gradients'] },
+      { id: 'd-pr2', type: 'box', kind: 'practical', ordered: true, title: 'Required practical 5b: effect of concentration on rate, by turbidity (the disappearing cross)', lines: ['Draw a black cross on paper and stand a conical flask on it',
+        'Add 50 cm³ of sodium thiosulfate solution of known concentration',
+        'Add 10 cm³ of dilute hydrochloric acid, swirl, and start the stop clock',
+        'Look down through the solution; stop the clock when the cross can no longer be seen',
+        'Repeat with different concentrations of sodium thiosulfate (diluted with water to the same total volume)',
+        'Calculate 1 ÷ time as a measure of rate, and plot it against concentration'] },
+      { id: 'd-1', type: 'p', lines: ['The cross disappears because a <b>precipitate of sulfur</b> forms and makes the solution cloudy',
+        '>Na₂S₂O₃ + 2HCl → 2NaCl + SO₂ + S + H₂O',
+        'A shorter time means a faster reaction: rate is proportional to 1 ÷ time',
+        '>25 s → 1/25 = 0.040 s⁻¹',
+        'Variables: <b>independent</b>: concentration; <b>dependent</b>: volume of gas in a time, or time for the cross to vanish; <b>control</b>: temperature, volumes, mass or length of magnesium, same person judging the cross',
+        'The disappearing cross relies on judgement: a light sensor and data logger is more reliable'] },
+      { id: 'd-safe', type: 'box', kind: 'practical', title: 'Hazards and safety', lines: ['Hydrochloric acid: irritant → eye protection',
+        'Sulfur dioxide is produced in the thiosulfate reaction: toxic, can trigger asthma → well-ventilated room; pour solutions away promptly into the sink with plenty of water or a sink trap as instructed',
+        'Hydrogen is flammable: no flames nearby',
+        'Gas syringe: the plunger can be pushed out, so do not use too much magnesium'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key ideas to learn', lines: ['Mean rate = quantity of reactant used or product formed ÷ time',
+        'Higher: rate at a given time = gradient of the tangent'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Draw tangents with a ruler, touching the curve at one point; use a big triangle to read the gradient',
+        'Describe a curve: steep at first, then gets less steep, then levels off; and say why (reactant used up)',
+        'Units of 1/time: s⁻¹ (or /s)'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 2, tex: '36 cm³ of gas is made in 45 s. Calculate the mean rate.', scheme: 'M1 36 ÷ 45. A1 0.80 cm³/s (unit needed).' },
+      { id: 'q2', marks: 2, tex: 'A flask of marble chips and acid loses 0.88 g in 2 minutes. Calculate the mean rate in g/s.', scheme: 'M1 0.88 ÷ 120. A1 0.0073 g/s (accept 0.00733).' },
+      { id: 'q3', marks: 3, tex: 'Describe and explain the shape of a graph of gas volume against time for magnesium reacting with acid.', scheme: 'B1 steep at the start / fastest at the start. B1 gradient decreases (reaction slows) as reactants are used up / fewer particles. B1 levels off when a reactant (magnesium) is used up / reaction stops.' },
+      { id: 'q4', marks: 1, tex: 'In the disappearing cross practical, why does the cross disappear?', scheme: 'B1 a (sulfur) precipitate forms, making the solution cloudy / opaque.' },
+      { id: 'q5', marks: 3, tex: 'Give the independent, dependent and one control variable for the disappearing cross practical investigating concentration.', scheme: 'B1 independent: concentration of sodium thiosulfate (or acid). B1 dependent: time for the cross to disappear. B1 control (any one): temperature; volume of each solution; same cross / same observer; concentration of the other reactant.' },
+      { id: 'q6', marks: 2, tex: 'Suggest one improvement to the disappearing cross method and explain why it helps.', scheme: 'B1 use a light sensor / data logger (or same person, same lighting). B1 removes judgement of when the cross disappears / more repeatable.' },
+      { id: 'q7', marks: 2, tex: 'Give two hazards in required practical 5 and how to reduce the risk.', scheme: 'B1 each (hazard + precaution), any two: acid irritant → eye protection; sulfur dioxide toxic / asthma → good ventilation, dispose of quickly; hydrogen flammable → no naked flames.' },
+      { id: 'q8', marks: 2, tex: '(Higher) A tangent drawn at 30 s passes through (10, 20) and (50, 60) (time in s, volume in cm³). Find the rate at 30 s.', scheme: 'M1 (60 − 20) ÷ (50 − 10). A1 1.0 cm³/s.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

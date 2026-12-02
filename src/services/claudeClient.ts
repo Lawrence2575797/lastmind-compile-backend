@@ -451,6 +451,8 @@ export async function callClaudeTutor(params: {
   while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
   const response: any = await withTransientRetry(() => anthropic.beta.promptCaching.messages.create({
     model: params.model, max_tokens: params.maxTokens, system: params.system, messages: turns,
+    // without this, Sonnet thinks first: billed as output, and able to use up max_tokens before the answer is finished
+    ...(modelThinksByDefault(params.model) ? { thinking: { type: 'disabled' as const } } : {}),
   }));
   await chargeForClaudeCall(params.userId, params.model, response.usage as ClaudeCallUsage, params.meteredReason);
   const textBlock = response.content.find((block: any) => block.type === 'text');

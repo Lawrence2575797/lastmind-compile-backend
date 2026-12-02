@@ -10,6 +10,7 @@ import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
 import { CHEMISTRY_SPEC_AQA } from '../constants/chemistrySpecAqa';
 import { PHYSICS_SPEC_AQA } from '../constants/physicsSpecAqa';
 import { PAPERS, Paper } from '../constants/papers/mathsPractice1';
+import { parseReply } from '../services/tutorReply';
 import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
 const router = Router();
@@ -25,17 +26,9 @@ function cleanTurns(given: unknown, max = MAX_TURNS) {
     .filter((m) => m.content.trim());
 }
 
-// The model answers with one JSON object; anything around it is ignored. If there is no usable object the text itself is the reply.
-function parseReply(raw: string): any {
-  const t = raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
-  const a = t.indexOf('{'), b = t.lastIndexOf('}');
-  if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch { /* fall through */ } }
-  return { reply: t.startsWith('{') ? '' : t };
-}
-
 const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
 
-const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For a subject with a course (maths, biology) say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
+const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For a subject with a course (maths, biology, chemistry, physics) say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
 
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
@@ -175,7 +168,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       system: [{ type: 'text', text: lessonBlock(lessonId), cache_control: { type: 'ephemeral' } }, { type: 'text', text: `${now}\n\n${memoryText(memory)}` }],
-      messages: turns, maxTokens: 1400, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
+      messages: turns, maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
     });
     const out = parseReply(raw);
     const blocks = new Set(lesson.blockIds);
@@ -192,8 +185,11 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
         .map((a: any) => ({ from: String(a.from), to: String(a.to), label: typeof a.label === 'string' ? a.label.slice(0, 60) : '' }));
       if (items.length) board = { items, arrows };
     }
+    // an answer with nothing in it would show as a blank message: the page offers to try again instead
+    const reply = String(out.reply || '').trim();
+    if (!reply && !board && !notes.length) throw new Error('the reply had nothing usable in it');
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
-    res.json({ reply: String(out.reply || '').trim(), notes, board, memory: kept });
+    res.json({ reply, notes, board, memory: kept });
   } catch (err) { sendError(res, err, 'tutor lesson'); }
 });
 
@@ -245,11 +241,14 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
       model: MODELS.compile,
       system: [{ type: 'text', text: paperBlock(paper), cache_control: { type: 'ephemeral' } }, { type: 'text', text: memoryText(memory) }],
       messages: [{ role: 'user', content: `My paper (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${script}` }],
-      maxTokens: 6000, userId, meteredReason: 'paper-mark',
+      maxTokens: 9000, userId, meteredReason: 'paper-mark',
     });
     const out = parseReply(raw);
     const got = new Map<string, number>();
     (Array.isArray(out.results) ? out.results : []).forEach((r: any) => { if (r && typeof r.part === 'string') got.set(r.part, Number(r.awarded) || 0); });
+    // a part the marker left out is never given 0, unless the student wrote nothing for it
+    const unmarked = paper.parts.filter((p) => !got.has(p.part) && (answers[p.part].trim() || work.some((w: any) => w.q === p.q)));
+    if (unmarked.length || !got.size) throw new Error(`the marking came back incomplete (${unmarked.map((p) => p.part).join(', ') || 'no results'})`);
     const results = paper.parts.map((p) => ({ part: p.part, q: p.q, awarded: Math.max(0, Math.min(p.marks, Math.round(got.get(p.part) || 0))), max: p.marks }));
     const partIds = new Set(paper.parts.map((p) => p.part));
     const notes = (Array.isArray(out.notes) ? out.notes : []).filter((n: any) => {

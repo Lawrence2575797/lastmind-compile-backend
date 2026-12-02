@@ -68,6 +68,7 @@
       { id: 'q7', marks: 2, tex: 'The measured speed of the ball was less than the value calculated. Explain why.', scheme: 'B1 air resistance does work on the ball. B1 so some energy is transferred to the thermal store of the surroundings, and less to the kinetic store.' },
       { id: 'q8', marks: 2, tex: 'Two balls of different mass are dropped from the same height. Ignoring air resistance, explain why they land at the same speed.', scheme: 'B1 mgh = ½mv². B1 the mass cancels / v depends only on g and h.' },
       { id: 'q9', marks: 4, tex: 'A 50 kg skateboarder starts from rest at the top of a ramp 2.5 m high and reaches the bottom at 6.0 m/s. Calculate the energy dissipated. (g = 9.8 N/kg)', scheme: 'M1 Ep = 50 × 9.8 × 2.5 = 1225 J. M1 Ek = 0.5 × 50 × 6.0² = 900 J. M1 subtract. A1 325 J.' },
+      { id: 'q10', marks: 3, tex: 'A 0.50 kg ball falls 5.0 m from rest. Calculate its speed at the bottom, ignoring air resistance (g = 9.8 N/kg).', scheme: 'M1 0.50 × 9.8 × 5.0 = 24.5 J. M1 v² = 2 × 24.5 ÷ 0.50 = 98. A1 9.9 m/s.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -54,6 +54,7 @@
       { id: 'q6', marks: 2, tex: '(Higher) A 20 N force acts at 60° to the horizontal. Explain what is meant by its components and find the size of its horizontal one using scale drawing or calculation.', scheme: 'B1 two forces at right angles with the same effect. A1 10 N (20 × cos 60°).' },
       { id: 'q7', marks: 4, tex: 'Two dogs pull a sledge: one with 120 N east, the other with 50 N west; friction is 40 N west. Calculate the resultant, and describe the effect on the sledge.', scheme: 'M1 120 − 50 − 40. A1 30 N. B1 east. B1 it accelerates to the east.' },
       { id: 'q8', marks: 3, tex: '(Higher) A 100 N weight hangs from two ropes, at 45° to the vertical on each side. By scale drawing, or by thinking about components, find the tension in each rope.', scheme: 'B1 the vertical components add to 100 N, so each is 50 N. M1 T cos 45° = 50. A1 71 N.' },
+      { id: 'q9', marks: 4, tex: '(Higher) Forces of 30 N east and 40 N north act on an object. Describe how to find the resultant with a scale diagram, and give its size.', scheme: 'B1 choose a scale and draw the two forces at right angles, tip to tail. B1 draw the resultant from start to finish. B1 measure its length and convert, and measure the angle. B1 50 N.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

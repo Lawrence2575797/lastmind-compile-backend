@@ -56,6 +56,7 @@
       { id: 'q6', marks: 2, tex: 'An LDR is in series with a fixed resistor. Where should a lamp’s switching circuit be connected so that it receives a larger p.d. in the dark? Explain.', scheme: 'B1 across the LDR. B1 in the dark its resistance is larger, so it has a larger share of the p.d.' },
       { id: 'q7', marks: 2, tex: 'Describe one difference between the way the resistance of a filament lamp and of a thermistor changes when heated.', scheme: 'B1 lamp: resistance increases. B1 thermistor: resistance decreases.' },
       { id: 'q8', marks: 4, tex: 'Describe how you would find how the resistance of a thermistor changes with temperature between 0 °C and 80 °C.', scheme: 'B1 thermistor and thermometer in water, starting with ice. B1 heat and record temperature at intervals, stirring. B1 measure p.d. and current each time, R = V ÷ I. B1 plot resistance against temperature (accept a precaution or repeats).' },
+      { id: 'q9', marks: 3, tex: 'A thermistor and a fixed resistor are in series with a battery. Explain how the p.d. across the fixed resistor changes as the thermistor gets hotter.', scheme: 'B1 the thermistor’s resistance decreases. B1 so it takes a smaller share of the p.d. (the current rises). B1 the p.d. across the fixed resistor increases.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

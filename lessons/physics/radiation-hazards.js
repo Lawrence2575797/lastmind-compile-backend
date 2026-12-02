@@ -66,6 +66,7 @@
       { id: 'q7', marks: 2, tex: 'Why should the results of research into the effects of radiation be published?', scheme: 'B1 so that other scientists can check / repeat them. B1 peer review makes the conclusions more reliable.' },
       { id: 'q8', marks: 3, tex: 'A student works with a gamma source for 30 minutes at a dose rate of 0.020 mSv per hour. The yearly background is 2.4 mSv. Calculate the dose received as a percentage of the yearly background.', scheme: 'M1 0.020 × 0.50 = 0.010 mSv. M1 ÷ 2.4 × 100. A1 0.42%.' },
       { id: 'q9', marks: 4, tex: 'Discuss whether a gamma source or an alpha source is more dangerous to a person (a) standing a metre away, and (b) who has swallowed it.', scheme: 'B1 (a) gamma: penetrates the body. B1 alpha cannot reach, stopped by air / skin. B1 (b) alpha: strongly ionising, all energy absorbed by nearby cells. B1 gamma mostly passes out of the body with less ionisation.' },
+      { id: 'q10', marks: 3, tex: 'Explain why an alpha source is more dangerous inside the body than outside it.', scheme: 'B1 alpha is strongly ionising. B1 outside it is stopped by a few cm of air or the skin. B1 inside it is absorbed by nearby cells and can damage their DNA.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -54,6 +54,7 @@
       { id: 'q6', marks: 2, tex: 'Describe how the weight of an object changes when its mass is doubled, and how you know.', scheme: 'B1 it doubles. B1 weight is directly proportional to mass (W = mg).' },
       { id: 'q7', marks: 3, tex: 'Describe how to find the centre of mass of a flat irregular card.', scheme: 'B1 hang it freely and mark a vertical plumb line from the pin. B1 repeat from another point. B1 the centre of mass is where the lines cross.' },
       { id: 'q8', marks: 4, tex: 'A space probe has a weight of 1960 N on Earth (g = 9.8 N/kg). It lands on a planet where its weight is 740 N. Calculate the gravitational field strength on the planet, and explain why the probe’s mass on the planet is the same as on Earth.', scheme: 'M1 m = 1960 ÷ 9.8 = 200 kg. M1 g = 740 ÷ 200. A1 3.7 N/kg. B1 mass is the amount of matter, which does not change with the gravitational field.' },
+      { id: 'q9', marks: 3, tex: 'An astronaut weighs 784 N on Earth (g = 9.8 N/kg). Calculate the weight on Mars (g = 3.7 N/kg).', scheme: 'M1 mass = 784 ÷ 9.8 = 80 kg. M1 80 × 3.7. A1 296 N.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

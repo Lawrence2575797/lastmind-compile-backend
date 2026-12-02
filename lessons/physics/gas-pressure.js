@@ -44,6 +44,7 @@
       { id: 'q6', marks: 2, tex: 'A car tyre’s pressure is measured when cold and after a long drive. Explain why it is higher after the drive.', scheme: 'B1 the tyre and the air inside are hotter. B1 so particles hit the walls more often and harder (volume almost the same).' },
       { id: 'q7', marks: 2, tex: 'Why does doubling the number of particles in a fixed volume increase the pressure, at the same temperature?', scheme: 'B1 more particles hit the walls each second. B1 so the total force on the walls is larger.' },
       { id: 'q8', marks: 4, tex: 'Plan how a student could show that the pressure of a fixed volume of air increases with its temperature.', scheme: 'B1 sealed flask of air connected to a pressure gauge. B1 in a water bath with a thermometer. B1 heat the water and read temperature and pressure at intervals, stirring and waiting. B1 plot pressure against temperature; keep volume constant (accept hot water safety).' },
+      { id: 'q9', marks: 3, tex: 'A sealed, rigid container of gas is cooled. Explain what happens to the pressure.', scheme: 'B1 particles have less kinetic energy and move more slowly. B1 they hit the walls less often and with less force. B1 so the pressure decreases.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

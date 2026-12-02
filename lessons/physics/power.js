@@ -56,6 +56,7 @@
       { id: 'q7', marks: 3, tex: 'A 900 W microwave oven transfers 108 kJ. Calculate how long it was on, in minutes.', scheme: 'M1 108 000 ÷ 900. A1 120 s. B1 2 minutes.' },
       { id: 'q8', marks: 4, tex: 'A 2.0 kW electric motor lifts a 120 kg load at a steady speed. All of its output power is used to lift the load. Calculate the height the load rises in 6.0 s. (g = 9.8 N/kg)', scheme: 'M1 E = 2000 × 6.0 = 12 000 J. M1 12 000 = 120 × 9.8 × h. M1 h = 12 000 ÷ 1176. A1 10.2 m.' },
       { id: 'q9', marks: 4, tex: 'Describe how you could measure the power of a student running up a flight of stairs.', scheme: 'B1 measure the mass (or weight) with scales. B1 measure the vertical height of the stairs with a tape measure. B1 time the run with a stopwatch, repeat and take a mean. B1 power = weight × height ÷ time.' },
+      { id: 'q10', marks: 3, tex: 'A motor lifts a 20 kg load through 3.0 m in 4.0 s. Calculate its useful power (g = 9.8 N/kg).', scheme: 'M1 20 × 9.8 × 3.0 = 588 J. M1 588 ÷ 4.0. A1 147 W.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

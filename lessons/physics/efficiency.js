@@ -53,6 +53,7 @@
       { id: 'q7', marks: 2, tex: '(Higher) Suggest two ways to increase the efficiency of a bicycle.', scheme: 'B1 oil the chain or bearings to reduce friction. B1 a more streamlined position or frame to reduce air resistance (accept smoother tyres / pumped-up tyres).' },
       { id: 'q8', marks: 4, tex: 'A motor of input power 400 W lifts a 20 kg load by 15 m in 12 s. Calculate the efficiency. (g = 9.8 N/kg)', scheme: 'M1 useful work = 20 × 9.8 × 15 = 2940 J. M1 total input = 400 × 12 = 4800 J. M1 2940 ÷ 4800. A1 0.61 or 61%.' },
       { id: 'q9', marks: 3, tex: 'A 2.0 kW kettle is 85% efficient. How long does it take to transfer 340 kJ to the water?', scheme: 'M1 useful power = 0.85 × 2000 = 1700 W. M1 340 000 ÷ 1700. A1 200 s.' },
+      { id: 'q10', marks: 3, tex: 'A lamp has an efficiency of 0.40 and is supplied with 60 J each second. Calculate the energy wasted in 10 s.', scheme: 'M1 useful 0.40 × 60 = 24 J each second. M1 wasted 36 J each second. A1 360 J.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

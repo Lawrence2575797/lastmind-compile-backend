@@ -59,6 +59,7 @@
       { id: 'q7', marks: 2, tex: 'Three 1.5 V cells in series are connected to a 9.0 Ω resistor. Calculate the current.', scheme: 'B1 4.5 V. A1 0.50 A.' },
       { id: 'q8', marks: 4, tex: 'A 12 V supply is connected to a 5.0 Ω resistor in series with a lamp. The current is 0.80 A. Calculate the p.d. across the lamp and its resistance.', scheme: 'M1 p.d. across resistor = 0.80 × 5.0 = 4.0 V. A1 p.d. across lamp = 8.0 V. M1 8.0 ÷ 0.80. A1 10 Ω.' },
       { id: 'q9', marks: 4, tex: 'Two identical lamps can be connected in series or in parallel to the same battery. Explain which arrangement makes them brighter.', scheme: 'B1 parallel. B1 each lamp has the full p.d. of the battery, not half. B1 so a larger current flows in each lamp. B1 and more energy is transferred each second (greater power).' },
+      { id: 'q10', marks: 3, tex: 'A 4.0 Ω and an 8.0 Ω resistor are in series with a 6.0 V battery. Calculate the p.d. across the 8.0 Ω resistor.', scheme: 'M1 current = 6.0 ÷ 12 = 0.50 A. M1 0.50 × 8.0. A1 4.0 V.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

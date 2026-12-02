@@ -57,6 +57,7 @@
       { id: 'q7', marks: 3, tex: 'A motor with p.d. 24 V transfers 3600 J in 50 s. Calculate the current.', scheme: 'M1 P = 3600 ÷ 50 = 72 W. M1 72 ÷ 24. A1 3.0 A.' },
       { id: 'q8', marks: 2, tex: 'The current in a cable is doubled. Explain what happens to the power wasted by heating the cable.', scheme: 'B1 it becomes four times bigger. B1 because P = I²R, and the current is squared.' },
       { id: 'q9', marks: 4, tex: 'An electric kettle takes 12 A from a 230 V supply. It heats 1.5 kg of water from 20 °C to 100 °C. Ignoring energy wasted, calculate the time taken. (c of water = 4200 J/kg °C)', scheme: 'M1 P = 230 × 12 = 2760 W. M1 E = 1.5 × 4200 × 80 = 504 000 J. M1 504 000 ÷ 2760. A1 183 s (accept 180 s).' },
+      { id: 'q10', marks: 3, tex: 'A 2.3 kW kettle is connected to the 230 V mains. Calculate its resistance.', scheme: 'M1 current = 2300 ÷ 230 = 10 A. M1 230 ÷ 10. A1 23 Ω.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

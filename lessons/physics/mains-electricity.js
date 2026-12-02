@@ -58,6 +58,7 @@
       { id: 'q7', marks: 4, tex: 'The live wire in a metal toaster touches its case. Explain how the earth wire and fuse protect the user.', scheme: 'B1 the case is earthed through a low-resistance wire. B1 a large current flows to earth. B1 the fuse melts. B1 the circuit is broken / case disconnected from the live supply, so there is no shock.' },
       { id: 'q8', marks: 2, tex: 'A hairdryer has a plastic case and no earth wire. Explain why it is safe.', scheme: 'B1 it is double insulated / the plastic does not conduct. B1 so the case cannot become live.' },
       { id: 'q9', marks: 2, tex: 'Explain why a fuse should be fitted in the live wire and not in the neutral wire.', scheme: 'B1 when it melts it disconnects the appliance from the 230 V supply. B1 in the neutral wire the appliance would still be at 230 V / could give a shock.' },
+      { id: 'q10', marks: 3, tex: 'Explain how the earth wire and fuse make a faulty metal appliance safe.', scheme: 'B1 the live wire touches the case and a current flows to earth through the earth wire. B1 the low resistance means the current is large. B1 the fuse melts and disconnects the live wire.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

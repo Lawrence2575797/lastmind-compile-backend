@@ -60,6 +60,7 @@
       { id: 'q7', marks: 2, tex: 'Explain what is meant by saying radioactive decay is random.', scheme: 'B1 it cannot be predicted which nucleus will decay next. B1 or when a particular nucleus will decay.' },
       { id: 'q8', marks: 4, tex: 'Describe an experiment to find which types of radiation a source emits.', scheme: 'B1 measure the background count-rate and the count-rate near the source with a Geiger–Müller tube. B1 put paper between: if the count-rate falls, alpha present. B1 put a few mm of aluminium: if it falls further, beta present. B1 if counts remain above background, gamma present (accept source kept at a fixed distance / safety: tongs, shielding).' },
       { id: 'q9', marks: 3, tex: 'A nucleus emits a beta particle and then a gamma ray. Explain how its number of protons and of neutrons changes at each stage.', scheme: 'B1 beta: a neutron becomes a proton, so one fewer neutron and one more proton. B1 the mass number stays the same. B1 gamma: no change in either; only energy is lost.' },
+      { id: 'q10', marks: 3, tex: 'Compare alpha, beta and gamma radiation in terms of what will stop them.', scheme: 'B1 alpha: a few cm of air or paper. B1 beta: a few mm of aluminium. B1 gamma: greatly reduced by thick lead or concrete.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

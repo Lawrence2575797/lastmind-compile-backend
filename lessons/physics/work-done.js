@@ -56,6 +56,7 @@
       { id: 'q7', marks: 2, tex: 'Explain why brakes get hot when a car stops.', scheme: 'B1 friction does work on the car. B1 energy is transferred from the kinetic store to the thermal store of the brakes.' },
       { id: 'q8', marks: 4, tex: 'A 900 kg car travelling at 20 m/s stops in 45 m. Calculate the kinetic energy lost and the average braking force.', scheme: 'M1 0.5 × 900 × 20² . A1 180 000 J. M1 180 000 ÷ 45. A1 4000 N.' },
       { id: 'q9', marks: 4, tex: 'A 60 kg student pulls a 20 kg sledge, with the rope horizontal, a distance of 50 m along level snow with a force of 70 N. Friction is 70 N. Describe the energy transfers, and calculate the work done by the student.', scheme: 'M1 70 × 50. A1 3500 J. B1 constant speed, so no change in the kinetic store. B1 energy goes to the thermal stores of the sledge and snow.' },
+      { id: 'q10', marks: 3, tex: 'A 15 N force moves a box 240 cm along the floor at a steady speed. Calculate the work done and state the energy store that increases.', scheme: 'M1 15 × 2.4. A1 36 J. B1 thermal store of the box, floor and surroundings (friction).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

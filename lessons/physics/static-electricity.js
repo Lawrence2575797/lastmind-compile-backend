@@ -60,6 +60,7 @@
       { id: 'q7', marks: 4, tex: 'Explain how a spark jumps from a charged metal dome to an earthed metal rod held close to it.', scheme: 'B1 there is a large p.d. between the dome and the rod. B1 so there is a strong electric field in the air. B1 electrons are pulled from air molecules / the air is ionised. B1 charge flows through the air as a spark.' },
       { id: 'q8', marks: 2, tex: 'A student rubs a metal rod held in a bare hand, but it does not become charged. Explain why.', scheme: 'B1 metal is a conductor. B1 so charge flows through the rod and the student to earth.' },
       { id: 'q9', marks: 3, tex: 'Two charged plates attract. A thin sheet of paper between them starts to move towards one plate. Explain, in terms of charge and force, why the force on it changes as it moves.', scheme: 'B1 the paper is charged (or has charges separated in it) and so is in an electric field. B1 it feels a non-contact force towards the opposite charge. B1 the force is larger closer to the plate.' },
+      { id: 'q10', marks: 3, tex: 'Explain how rubbing a plastic rod with a cloth gives the rod a negative charge, and what happens to the cloth.', scheme: 'B1 electrons are transferred by friction. B1 from the cloth to the rod, so the rod is negative. B1 the cloth is left with an equal positive charge.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

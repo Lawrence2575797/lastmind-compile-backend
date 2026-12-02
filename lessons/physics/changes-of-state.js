@@ -54,6 +54,7 @@
       { id: 'q7', marks: 3, tex: '63 000 J is supplied to 3.0 kg of water at 20 °C. Calculate its final temperature. (c = 4200 J/kg °C)', scheme: 'M1 Δθ = 63 000 ÷ (3.0 × 4200). A1 5.0 °C. B1 25 °C.' },
       { id: 'q8', marks: 3, tex: 'Explain why sweating cools the skin.', scheme: 'B1 the particles with the most energy evaporate / escape from the surface. B1 the average kinetic energy of those left falls. B1 so the temperature falls / energy is transferred from the skin.' },
       { id: 'q9', marks: 4, tex: 'A substance is heated from a solid at 20 °C to a gas. Describe the shape of a graph of temperature against time and explain it in terms of particles.', scheme: 'B1 rises, then flat (melting), rises, then flat (boiling), rises. B1 rising: particles gain kinetic energy. B1 flat: energy breaks / overcomes forces between particles, potential energy increases. B1 so temperature does not change while the state changes.' },
+      { id: 'q10', marks: 3, tex: 'Explain why the temperature of a substance stays constant while it melts, although it is being heated.', scheme: 'B1 the energy breaks bonds / overcomes forces between particles. B1 the potential energy of the particles increases. B1 their kinetic energy, and so temperature, does not change.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -53,6 +53,7 @@
       { id: 'q6', marks: 3, tex: 'Atoms of chlorine can be $^{35}_{17}\\text{Cl}$ or $^{37}_{17}\\text{Cl}$. Compare the numbers of protons, neutrons and electrons in each and state the word that describes them.', scheme: 'B1 both 17 protons and 17 electrons. B1 18 and 20 neutrons. B1 isotopes.' },
       { id: 'q7', marks: 2, tex: 'How does an atom become a positive ion?', scheme: 'B1 it loses one or more electrons. B1 so it has more protons than electrons.' },
       { id: 'q8', marks: 4, tex: 'A nucleus has a radius of $6.0 \\times 10^{-15}$ m and its atom has a radius of $1.5 \\times 10^{-10}$ m. Calculate how many times bigger the atom is, and explain what this shows about the atom.', scheme: 'M1 1.5 × 10⁻¹⁰ ÷ 6.0 × 10⁻¹⁵. A1 25 000. B1 the nucleus is tiny compared with the atom. B1 so most of the atom is empty space.' },
+      { id: 'q9', marks: 3, tex: 'An atom has 17 protons and a mass number of 37. State its numbers of neutrons and electrons, and compare it with an isotope of mass number 35.', scheme: 'B1 20 neutrons. B1 17 electrons. B1 the isotope has the same number of protons but 18 neutrons.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

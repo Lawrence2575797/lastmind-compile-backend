@@ -59,6 +59,7 @@
       { id: 'q7', marks: 3, tex: 'A ball is dropped from a bridge and lands after falling 20 m, with negligible air resistance. Calculate its speed just before landing. (a = 9.8 m/s²)', scheme: 'M1 v² = 2 × 9.8 × 20. M1 v² = 392. A1 20 m/s (19.8).' },
       { id: 'q8', marks: 4, tex: 'A train brakes uniformly from 40 m/s to rest over 800 m. Calculate the deceleration and the time taken.', scheme: 'M1 0² − 40² = 2 × a × 800. A1 a = −1.0 m/s². M1 t = (0 − 40) ÷ (−1.0). A1 40 s.' },
       { id: 'q9', marks: 4, tex: 'Describe how you could use a velocity–time graph to find the distance travelled during the first 30 s of a journey in which the velocity increases unevenly.', scheme: 'B1 area under the curve between 0 and 30 s. B1 count the squares, estimating part squares. B1 multiply by the value (m) of one square, from velocity × time. B1 so the answer is an estimate (accept divide into strips / shapes).' },
+      { id: 'q10', marks: 3, tex: 'A car accelerates uniformly from 8.0 m/s to 20 m/s over 84 m. Calculate its acceleration.', scheme: 'M1 20² − 8.0² = 2 × a × 84. M1 336 ÷ 168. A1 2.0 m/s².' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

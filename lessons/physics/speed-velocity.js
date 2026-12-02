@@ -57,6 +57,7 @@
       { id: 'q7', marks: 2, tex: '(Higher) Explain why a car moving round a bend at a constant 15 m/s is accelerating.', scheme: 'B1 its direction of motion changes. B1 so its velocity changes.' },
       { id: 'q8', marks: 4, tex: 'A boy walks 600 m to school at 1.5 m/s, waits 2 minutes for a friend, then runs the remaining 600 m at 3.0 m/s. Calculate the total time and his average speed for the journey.', scheme: 'M1 600 ÷ 1.5 = 400 s. M1 600 ÷ 3.0 = 200 s. A1 400 + 120 + 200 = 720 s. A1 1200 ÷ 720 = 1.7 m/s.' },
       { id: 'q9', marks: 3, tex: 'A distance–time graph is curved and gets steeper with time. Describe the motion and explain how the speed at a point can be found.', scheme: 'B1 the speed is increasing (accelerating). B1 draw a tangent to the curve at the point. B1 gradient of the tangent = speed.' },
+      { id: 'q10', marks: 3, tex: 'A cyclist travels 600 m in 50 s and then rests for 25 s. Calculate the average speed for the whole journey.', scheme: 'M1 total time 75 s. M1 600 ÷ 75. A1 8.0 m/s.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

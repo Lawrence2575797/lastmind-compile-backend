@@ -57,6 +57,7 @@
       { id: 'q7', marks: 4, tex: 'A catapult with spring constant 450 N/m is stretched by 0.20 m and fires a 0.050 kg stone. Calculate the maximum speed of the stone.', scheme: 'M1 Ee = 0.5 × 450 × 0.20² = 9.0 J. M1 0.5 × 0.050 × v² = 9.0. M1 v² = 360. A1 19 m/s.' },
       { id: 'q8', marks: 2, tex: 'Describe the energy changes when a trampolinist is at the lowest point and then moves upwards off the trampoline.', scheme: 'B1 elastic potential store of the trampoline decreases. B1 kinetic store, then gravitational potential store, of the person increases.' },
       { id: 'q9', marks: 4, tex: 'A 60 kg bungee jumper falls 40 m from rest to the lowest point. At that point all the energy is in the elastic store of the cord, which has stretched 20 m. Calculate the spring constant of the cord. (g = 9.8 N/kg)', scheme: 'M1 Ep lost = 60 × 9.8 × 40 = 23 520 J. M1 23 520 = 0.5 × k × 20². M1 k = 23 520 ÷ 200. A1 118 N/m (accept 120).' },
+      { id: 'q10', marks: 3, tex: 'A spring stores 0.36 J when its extension is 0.060 m. Calculate its spring constant.', scheme: 'M1 0.36 = ½ × k × 0.060². M1 k = 2 × 0.36 ÷ 0.0036. A1 200 N/m.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

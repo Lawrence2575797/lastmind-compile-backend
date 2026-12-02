@@ -56,6 +56,7 @@
       { id: 'q7', marks: 4, tex: 'How much energy is needed to change 0.50 kg of ice at 0 °C into water at 20 °C? (L = 334 000 J/kg, c = 4200 J/kg °C)', scheme: 'M1 0.50 × 334 000 = 167 000 J. M1 0.50 × 4200 × 20 = 42 000 J. M1 add. A1 209 000 J.' },
       { id: 'q8', marks: 3, tex: 'A 100 W heater melts 0.090 kg of ice in 5 minutes. Calculate the specific latent heat of fusion found.', scheme: 'M1 E = 100 × 300 = 30 000 J. M1 ÷ 0.090. A1 333 000 J/kg.' },
       { id: 'q9', marks: 3, tex: 'A heater melts ice in a funnel. A second funnel of ice is used without a heater. Explain the purpose of the second funnel and how it changes the calculation.', scheme: 'B1 some ice melts because of the warmer room. B1 the second funnel measures this mass. B1 it is subtracted from the mass melted in the first funnel.' },
+      { id: 'q10', marks: 3, tex: 'Calculate the energy needed to melt 250 g of ice. Specific latent heat of fusion of water = 334 000 J/kg.', scheme: 'B1 0.25 kg. M1 0.25 × 334 000. A1 83 500 J.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

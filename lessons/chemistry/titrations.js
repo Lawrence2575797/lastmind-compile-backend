@@ -1,0 +1,105 @@
+/* Lesson: Titrations, Required practical 2 (AQA GCSE Chemistry 8462, 4.4.2.5, 4.3.4). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var rig = [
+    // stand, rod and clamp
+    { t: 'rect', x0: 0.4, y0: 0.2, x1: 5.6, y1: 0.5, fill: 'mutedSoft', color: M, w: 1.4 },
+    { t: 'seg', a: [1, 0.5], b: [1, 9.6], color: M, w: 3 },
+    { t: 'seg', a: [1, 8], b: [3.6, 8], color: M, w: 3 },
+    // burette with acid in it
+    { t: 'rect', x0: 3.62, y0: 4.2, x1: 4.18, y1: 8.6, fill: 'navySoft', color: 'navySoft', w: 0.5 },
+    { t: 'rect', x0: 3.6, y0: 4.2, x1: 4.2, y1: 9.6, color: 'ink', w: 2 },
+    { t: 'seg', a: [3.6, 5], b: [3.82, 5], color: 'ink', w: 1 }, { t: 'seg', a: [3.6, 6], b: [3.82, 6], color: 'ink', w: 1 },
+    { t: 'seg', a: [3.6, 7], b: [3.82, 7], color: 'ink', w: 1 }, { t: 'seg', a: [3.6, 8], b: [3.82, 8], color: 'ink', w: 1 },
+    { t: 'seg', a: [3.6, 9], b: [3.82, 9], color: 'ink', w: 1 },
+    { t: 'rect', x0: 3.45, y0: 3.9, x1: 4.35, y1: 4.2, fill: 'mutedSoft', color: 'ink', w: 1.6 },
+    { t: 'seg', a: [3.9, 3.9], b: [3.9, 3.2], color: 'ink', w: 2 },
+    // conical flask on a white tile
+    { t: 'rect', x0: 2.1, y0: 0.5, x1: 5.7, y1: 0.78, fill: 'white', color: 'ink', w: 1.4 },
+    { t: 'poly', pts: [[3.6, 3.0], [3.6, 2.3], [2.4, 0.78], [5.4, 0.78], [4.2, 2.3], [4.2, 3.0]], open: true, color: 'ink', w: 2 },
+    { t: 'poly', pts: [[2.75, 1.22], [5.05, 1.22], [5.4, 0.8], [2.4, 0.8]], fill: 'greenSoft', color: 'greenSoft', w: 0.5 },
+    { t: 'text', at: [6.3, 8.6], text: 'burette', color: B, small: true }, { t: 'text', at: [6.3, 8.2], text: 'acid', color: B, small: true },
+    { t: 'text', at: [5.2, 4.05], text: 'tap', color: 'ink', small: true },
+    { t: 'text', at: [6.5, 2.2], text: 'conical flask', color: G, small: true }, { t: 'text', at: [6.5, 1.8], text: 'alkali + indicator', color: G, small: true },
+    { t: 'text', at: [6.7, 0.6], text: 'white tile', color: 'ink', small: true },
+  ];
+
+  var LESSON = {
+    id: 'titrations',
+    subject: 'chemistry',
+    title: 'Titrations',
+    spec: ['4.4.2.5', '4.3.4', 'RP2'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Neutralisation: acid + alkali → salt + water (H⁺ + OH⁻ → H₂O)',
+        'An <b>indicator</b> changes colour depending on pH',
+        'Concentration in mol/dm³ = moles ÷ volume in dm³; cm³ ÷ 1000 = dm³ (Higher)',
+        'The balancing numbers give the mole ratio'] },
+
+      { id: 'b-h', type: 'h', text: 'What a titration does' },
+      { id: 'b-1', type: 'p', lines: ['A titration finds the exact volume of one solution that reacts completely with a known volume of another',
+        '>e.g. how much acid exactly neutralises 25.0 cm³ of alkali',
+        'The <b>end point</b> is when the indicator suddenly changes colour: just enough has been added',
+        'If one concentration is known, the other can be calculated (Higher)'] },
+      { id: 'b-fig', type: 'fig', geo: { w: 300, h: 366, view: [0, 8, 0, 10], items: rig },
+        alt: 'Titration apparatus. A burette containing acid is clamped to a stand above a conical flask that holds alkali and indicator. The flask stands on a white tile. The tap at the bottom of the burette controls the flow.' },
+      { id: 'b-2', type: 'p', lines: ['Choosing an indicator: one with a <b>single, sharp colour change</b>',
+        '>phenolphthalein: pink in alkali, colourless in acid',
+        '>methyl orange: yellow in alkali, red in acid',
+        '>not universal indicator: it changes gradually through many colours, so the end point is unclear'] },
+
+      { id: 'c-pr', type: 'box', kind: 'practical', ordered: true, title: 'Required practical 2: volume of acid that neutralises an alkali', lines: ['Rinse a 25.0 cm³ pipette with the alkali, then use it with a pipette filler to put exactly 25.0 cm³ of alkali into a conical flask',
+        'Add a few drops of indicator (e.g. phenolphthalein) and stand the flask on a white tile',
+        'Rinse the burette with the acid, then fill it using a small funnel (below eye level); remove the funnel and run a little acid through the tap to fill the tip',
+        'Read the starting volume at the bottom of the meniscus, at eye level, to the nearest 0.05 cm³',
+        'Add the acid while swirling the flask; near the end point add it drop by drop',
+        'Stop at the first permanent colour change (pink → colourless) and read the final volume',
+        'Titre = final reading − initial reading. The first run is a rough guide',
+        'Repeat until you have <b>concordant</b> titres: within 0.10 cm³ of each other; take the mean of those'] },
+      { id: 'c-1', type: 'p', lines: ['Why each step',
+        '>pipette and burette: measure volumes accurately (far more accurate than a measuring cylinder)',
+        '>rinsing with the solution itself: water left in would dilute it',
+        '>white tile: makes the colour change easy to see',
+        '>swirling: mixes the reactants so the colour change is not premature',
+        '>dropwise near the end: so you do not overshoot',
+        'Variables: independent: the acid or alkali being tested; dependent: titre volume; control: volume of alkali, indicator, concentration of the known solution'] },
+      { id: 'c-safe', type: 'box', kind: 'practical', title: 'Hazards and safety', lines: ['Sodium hydroxide: irritant / corrosive, especially to eyes → eye protection; wash off splashes',
+        'Acids: irritant → eye protection',
+        'Never pipette by mouth: use a pipette filler',
+        'Fill the burette below eye level so acid cannot splash into your eyes; remove the funnel before titrating',
+        'Glassware breaks: clamp the burette securely'] },
+
+      { id: 'd-h', type: 'h', text: 'Titration calculations (Higher)' },
+      { id: 'd-1', type: 'p', lines: ['Three steps',
+        '>1. moles of the solution you know: concentration × volume (dm³)',
+        '>2. mole ratio from the equation',
+        '>3. concentration of the unknown: moles ÷ its volume (dm³)'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: '25.0 cm³ of NaOH is neutralised by 20.0 cm³ of 0.100 mol/dm³ HCl', lines: ['NaOH + HCl → NaCl + H₂O',
+        '>1. moles HCl = 0.100 × 0.0200 = 0.00200 mol',
+        '>2. ratio 1 : 1, so moles NaOH = 0.00200 mol',
+        '>3. concentration NaOH = 0.00200 ÷ 0.0250 = <b>0.0800 mol/dm³</b>',
+        'In g/dm³: 0.0800 × 40 = <b>3.20 g/dm³</b>'] },
+      { id: 'd-ex2', type: 'box', kind: 'example', title: 'With sulfuric acid: 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O', lines: ['25.0 cm³ of 0.100 mol/dm³ NaOH is neutralised by 12.5 cm³ of H₂SO₄',
+        '>1. moles NaOH = 0.100 × 0.0250 = 0.00250 mol',
+        '>2. ratio NaOH : H₂SO₄ = 2 : 1, so moles H₂SO₄ = 0.00125 mol',
+        '>3. concentration = 0.00125 ÷ 0.0125 = <b>0.100 mol/dm³</b>'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key ideas to learn', lines: ['<b>End point</b>: the point at which the indicator changes colour, when the reaction is just complete',
+        '<b>Concordant results</b>: titres within 0.10 cm³ of each other'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Mean titre: use only concordant results, never the rough one',
+        'Burette readings to 2 decimal places, ending in 0 or 5',
+        'Always convert cm³ to dm³; watch the 2 : 1 ratio with sulfuric acid'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 3, tex: 'Titres: 22.50 (rough), 22.10, 22.15, 22.05 cm³. Calculate the mean titre.', scheme: 'B1 leaves out the rough titre. B1 uses 22.10, 22.15, 22.05 (concordant). A1 22.10 cm³.' },
+      { id: 'q2', marks: 2, tex: 'Why is universal indicator not used in titrations?', scheme: 'B1 it changes colour gradually / has many colours. B1 so the end point is not sharp / hard to see.' },
+      { id: 'q3', marks: 2, tex: 'Why is the burette rinsed with acid rather than water before filling?', scheme: 'B1 water left inside would dilute the acid. B1 so its concentration would be lower and the titre larger / results inaccurate.' },
+      { id: 'q4', marks: 2, tex: 'Give two safety precautions when carrying out a titration with sodium hydroxide.', scheme: 'B1 each, any two: eye protection; use a pipette filler (not mouth); fill burette below eye level; clamp burette securely; wash off splashes.' },
+      { id: 'q5', marks: 3, tex: '(Higher) 25.0 cm³ of KOH is neutralised by 15.0 cm³ of 0.200 mol/dm³ HNO₃. Calculate the concentration of the KOH. KOH + HNO₃ → KNO₃ + H₂O', scheme: 'M1 moles HNO₃ = 0.200 × 0.0150 = 0.00300. M1 moles KOH = 0.00300. A1 0.00300 ÷ 0.0250 = 0.120 mol/dm³.' },
+      { id: 'q6', marks: 3, tex: '(Higher) 20.0 cm³ of 0.150 mol/dm³ sulfuric acid neutralises 30.0 cm³ of sodium hydroxide. Calculate the concentration of the sodium hydroxide. 2NaOH + H₂SO₄ → Na₂SO₄ + 2H₂O', scheme: 'M1 moles H₂SO₄ = 0.150 × 0.0200 = 0.00300. M1 moles NaOH = 2 × 0.00300 = 0.00600. A1 0.00600 ÷ 0.0300 = 0.200 mol/dm³.' },
+      { id: 'q7', marks: 6, tex: 'Describe how to carry out a titration to find the volume of hydrochloric acid needed to neutralise 25.0 cm³ of sodium hydroxide solution.', scheme: 'Levels marking. Indicative content: pipette 25.0 cm³ NaOH (with filler) into conical flask; add a few drops of phenolphthalein / methyl orange; white tile; fill burette with acid, record initial reading; add acid while swirling; dropwise near end point; stop at colour change; record final reading, find titre; repeat to get concordant results (within 0.10 cm³); mean of concordant titres. Level 3 (5–6): full logical method including indicator, end point and repeats to concordance. Level 2 (3–4): most steps, may lack repeats or end point detail. Level 1 (1–2): some relevant steps.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

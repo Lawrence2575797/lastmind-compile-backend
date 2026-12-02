@@ -63,6 +63,7 @@
       { id: 'q4', marks: 1, tex: 'A cube’s side is reduced from 20 nm to 2 nm. By what factor does its surface area to volume ratio change?', scheme: 'B1 increases by a factor of 10 (from 0.3 to 3).' },
       { id: 'q5', marks: 2, tex: 'Explain why less nanoparticle catalyst is needed than the same catalyst in large pieces.', scheme: 'B1 nanoparticles have a much higher surface area to volume ratio. B1 so more surface / more atoms at the surface are available for reactants to collide with.' },
       { id: 'q6', marks: 4, tex: 'Evaluate the use of nanoparticles in sun cream.', scheme: 'B1 benefit: better protection from UV / blocks UV. B1 benefit: transparent, no white marks, better coverage. B1 risk: may be absorbed through the skin into cells / effects on health not fully known / may harm the environment when washed off. B1 conclusion with justification (e.g. useful but more research needed).' },
+      { id: 'q7', marks: 4, tex: 'A cube of side 10 nm is compared with a cube of side 100 nm. Calculate the surface area to volume ratio of each, and explain why nanoparticles make good catalysts.', scheme: 'B1 6 × 10² ÷ 10³ = 0.6 per nm. B1 6 × 100² ÷ 100³ = 0.06 per nm. B1 the smaller particle has ten times the ratio, so more of its atoms are at the surface. B1 so there are more frequent collisions with reactants / less catalyst is needed.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

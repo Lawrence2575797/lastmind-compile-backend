@@ -53,6 +53,8 @@
       { id: 'q4', marks: 1, tex: 'Why is extracting metals by electrolysis expensive?', scheme: 'B1 it uses large amounts of (electrical) energy / energy to melt the compound and for the current.' },
       { id: 'q5', marks: 3, tex: '(Higher) Zinc reacts with copper sulfate solution. Write the ionic equation and the two half equations.', scheme: 'B1 Zn + Cu²⁺ → Zn²⁺ + Cu. B1 Zn → Zn²⁺ + 2e⁻. B1 Cu²⁺ + 2e⁻ → Cu.' },
       { id: 'q6', marks: 2, tex: '(Higher) In terms of electrons, explain which species is oxidised when iron reacts with copper ions: Fe + Cu²⁺ → Fe²⁺ + Cu.', scheme: 'B1 iron (atoms) is oxidised. B1 because iron loses (two) electrons.' },
+      { id: 'q7', marks: 4, tex: 'Explain why iron is extracted by heating its oxide with carbon but aluminium is extracted by electrolysis, and why electrolysis costs more.', scheme: 'B1 iron is less reactive than carbon. B1 so carbon can reduce iron oxide (remove its oxygen). B1 aluminium is more reactive than carbon, so carbon cannot reduce its oxide. B1 electrolysis needs large amounts of energy, to melt the compound and to produce the current.' },
+      { id: 'q8', marks: 4, tex: '(Higher) Magnesium reacts with iron(II) sulfate solution. Write the ionic equation, the two half equations, and say which species is reduced.', scheme: 'B1 Mg + Fe²⁺ → Mg²⁺ + Fe. B1 Mg → Mg²⁺ + 2e⁻. B1 Fe²⁺ + 2e⁻ → Fe. B1 Fe²⁺ is reduced because it gains electrons.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

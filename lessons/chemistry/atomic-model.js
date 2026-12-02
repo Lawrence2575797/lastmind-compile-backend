@@ -83,6 +83,7 @@
       { id: 'q5', marks: 2, tex: 'Why was Bohr’s model of electrons in shells accepted by other scientists?', scheme: 'B1 his (theoretical) calculations. B1 agreed with experimental observations / results.' },
       { id: 'q6', marks: 2, tex: 'Which scientist provided evidence for neutrons, and roughly how long after the nucleus was accepted?', scheme: 'B1 James Chadwick. B1 about 20 years later.' },
       { id: 'q7', marks: 2, tex: 'Explain why a few alpha particles bouncing back shows that the positive charge in an atom is concentrated in a very small volume.', scheme: 'B1 alpha particles are positive and are repelled by positive charge. B1 only a large positive charge concentrated in a small space (not spread out) could repel them strongly enough to turn them back.' },
+      { id: 'q8', marks: 4, tex: 'Compare the nuclear model of the atom today with the plum pudding model.', scheme: 'B1 both contain negative electrons and positive charge, and are neutral overall. B1 plum pudding: positive charge spread through the whole atom; nuclear: positive charge concentrated in a tiny nucleus. B1 plum pudding: electrons embedded in the positive ball; nuclear: electrons in shells around the nucleus, with mostly empty space. B1 plum pudding has no protons or neutrons / no nucleus; the nuclear model has protons and neutrons in the nucleus.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

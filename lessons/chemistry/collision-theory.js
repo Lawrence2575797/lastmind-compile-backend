@@ -74,6 +74,7 @@
       { id: 'q5', marks: 2, tex: 'Explain how a catalyst increases the rate of reaction.', scheme: 'B1 provides a different pathway / reaction route with lower activation energy. B1 so more collisions have enough energy to react (more successful collisions).' },
       { id: 'q6', marks: 1, tex: 'How could you show that a catalyst is not used up in a reaction?', scheme: 'B1 measure its mass before and after (filter, dry, reweigh): mass is unchanged.' },
       { id: 'q7', marks: 1, tex: 'Why is a catalyst not shown in the word equation?', scheme: 'B1 it is not used up / not a reactant (chemically unchanged at the end).' },
+      { id: 'q8', marks: 4, tex: 'Explain, using collision theory, why a reaction between zinc and sulfuric acid goes faster when the acid is warmed and when powdered zinc is used in place of lumps.', scheme: 'B1 warming: particles move faster so collide more often. B1 and more of the collisions have at least the activation energy. B1 powder has a larger surface area to volume ratio. B1 so collisions are more frequent.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

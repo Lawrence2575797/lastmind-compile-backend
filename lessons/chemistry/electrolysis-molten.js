@@ -84,6 +84,7 @@
       { id: 'q4', marks: 2, tex: 'Explain why the carbon anodes must be replaced regularly.', scheme: 'B1 oxygen is produced at the anode. B1 it reacts with the carbon to form carbon dioxide, so the anode wears away.' },
       { id: 'q5', marks: 2, tex: '(Higher) Write half equations for the electrolysis of molten aluminium oxide.', scheme: 'B1 Al³⁺ + 3e⁻ → Al. B1 2O²⁻ → O₂ + 4e⁻.' },
       { id: 'q6', marks: 2, tex: '(Higher) In the electrolysis of molten lead bromide, which ions are oxidised? Explain.', scheme: 'B1 bromide ions. B1 they lose electrons (2Br⁻ → Br₂ + 2e⁻).' },
+      { id: 'q7', marks: 4, tex: 'Explain how electrolysis of molten lead bromide produces lead and bromine.', scheme: 'B1 when molten the ions are free to move. B1 positive lead ions move to the cathode and gain electrons (are reduced) to form lead. B1 negative bromide ions move to the anode. B1 and lose electrons (are oxidised) to form bromine.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

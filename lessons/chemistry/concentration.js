@@ -50,6 +50,7 @@
       { id: 'q4', marks: 2, tex: '(Higher) Convert 2.0 mol/dm³ hydrochloric acid into g/dm³. ($M_r$ HCl = 36.5)', scheme: 'M1 2.0 × 36.5. A1 73 g/dm³.' },
       { id: 'q5', marks: 2, tex: '(Higher) How many moles of acid are in 20.0 cm³ of 0.50 mol/dm³ sulfuric acid?', scheme: 'M1 0.50 × 0.0200. A1 0.010 mol.' },
       { id: 'q6', marks: 3, tex: '(Higher) 4.0 g of sodium hydroxide ($M_r$ 40) is dissolved to make 250 cm³ of solution. Calculate the concentration in mol/dm³.', scheme: 'M1 moles = 4.0 ÷ 40 = 0.10. M1 volume = 0.250 dm³. A1 0.40 mol/dm³.' },
+      { id: 'q7', marks: 4, tex: '(Higher) A student needs 250 cm³ of 0.200 mol/dm³ sodium carbonate, Na₂CO₃. Calculate the mass needed, and the concentration in g/dm³. ($A_r$: Na 23, C 12, O 16)', scheme: 'M1 0.250 × 0.200 = 0.0500 mol. B1 $M_r$ = 106. A1 0.0500 × 106 = 5.30 g. A1 5.30 ÷ 0.250 (or 0.200 × 106) = 21.2 g/dm³.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

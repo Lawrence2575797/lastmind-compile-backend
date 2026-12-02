@@ -65,6 +65,7 @@
       { id: 'q4', marks: 1, tex: 'What is the only product of a hydrogen fuel cell?', scheme: 'B1 water.' },
       { id: 'q5', marks: 4, tex: 'Evaluate the use of hydrogen fuel cells instead of rechargeable batteries in cars.', scheme: 'B1 advantage: only water produced / no pollutants at point of use. B1 advantage: no recharging / last longer / fewer toxic materials to dispose of. B1 disadvantage: hydrogen hard to store (gas, high pressure) / flammable / made using fossil fuels. B1 justified conclusion.' },
       { id: 'q6', marks: 2, tex: '(Higher) Write the half equations at each electrode of a hydrogen fuel cell (acid electrolyte).', scheme: 'B1 H₂ → 2H⁺ + 2e⁻. B1 O₂ + 4H⁺ + 4e⁻ → 2H₂O.' },
+      { id: 'q7', marks: 4, tex: 'Compare a rechargeable battery with a non-rechargeable battery, explaining why one can be used again and the other cannot.', scheme: 'B1 both produce electricity from chemical reactions between electrodes and an electrolyte. B1 in a non-rechargeable cell the reaction stops when one reactant is used up. B1 in a rechargeable cell an external current is passed through it. B1 which reverses the reaction, re-forming the reactants.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

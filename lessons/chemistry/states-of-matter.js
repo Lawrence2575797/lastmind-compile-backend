@@ -80,6 +80,7 @@
       { id: 'q5', marks: 2, tex: 'Substance A melts at 801 °C; substance B melts at −101 °C. What does this tell you about the forces between the particles in A and B?', scheme: 'B1 forces between particles in A are much stronger than in B. B1 more energy is needed to overcome them in A.' },
       { id: 'q6', marks: 2, tex: 'Give two limitations of the particle model.', scheme: 'B1 each, any two: particles are shown as solid spheres; forces between particles are not shown; particles are not all the same size / real distances are not shown; does not show movement / energy of particles.' },
       { id: 'q7', marks: 2, tex: 'Add state symbols: Zn + H₂SO₄ → ZnSO₄ + H₂. Zinc sulfate is dissolved in water.', scheme: 'B1 Zn(s), H₂(g). B1 H₂SO₄(aq), ZnSO₄(aq).' },
+      { id: 'q8', marks: 4, tex: 'Explain, in terms of particles and forces, what happens when ice at −10 °C is heated until it becomes water at 20 °C.', scheme: 'B1 particles vibrate faster as the solid warms. B1 at the melting point (0 °C) the energy overcomes some of the forces between the particles. B1 so the temperature stays constant while it melts. B1 particles in the liquid can move past each other, and move faster as the water warms.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -86,6 +86,7 @@
       { id: 'q5', marks: 2, tex: 'Explain why thermosetting polymers do not melt when heated.', scheme: 'B1 the polymer chains are joined by cross-links. B1 which hold the chains in place / strong bonds must be broken.' },
       { id: 'q6', marks: 2, tex: 'What is a composite? Give one example.', scheme: 'B1 a material of two (or more) materials: reinforcement in a matrix / binder. B1 example: fibreglass / carbon fibre / concrete / wood.' },
       { id: 'q7', marks: 2, tex: 'Give the metals in brass and in bronze.', scheme: 'B1 brass: copper and zinc. B1 bronze: copper and tin.' },
+      { id: 'q8', marks: 4, tex: 'A steel bridge is painted; a steel bucket is galvanised. Explain how each method prevents rusting, and why the bucket is still protected when scratched.', scheme: 'B1 paint is a barrier that keeps out air and water. B1 the zinc coating is also a barrier. B1 zinc is more reactive than iron. B1 so when scratched the zinc oxidises instead of the iron (sacrificial protection).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

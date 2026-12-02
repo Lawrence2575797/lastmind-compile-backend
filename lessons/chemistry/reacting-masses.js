@@ -59,6 +59,7 @@
       { id: 'q3', marks: 4, tex: '5.6 g of iron reacts with 10.65 g of chlorine, Cl₂, to make 16.25 g of iron chloride, FeCl₃ ($M_r$ 162.5). Use moles to write the balanced equation.', scheme: 'M1 Fe 5.6 ÷ 56 = 0.1. M1 Cl₂ 10.65 ÷ 71 = 0.15; FeCl₃ 16.25 ÷ 162.5 = 0.1. M1 ratio 0.1 : 0.15 : 0.1 = 2 : 3 : 2. A1 2Fe + 3Cl₂ → 2FeCl₃.' },
       { id: 'q4', marks: 4, tex: '4.0 g of hydrogen is mixed with 16 g of oxygen and ignited. 2H₂ + O₂ → 2H₂O. Which reactant is limiting, and what mass of water forms?', scheme: 'M1 moles H₂ = 2.0, moles O₂ = 0.5. M1 2.0 mol H₂ would need 1.0 mol O₂, only 0.5 present, so O₂ is limiting. M1 moles water = 2 × 0.5 = 1.0. A1 18 g.' },
       { id: 'q5', marks: 2, tex: 'Explain why a reactant is often used in excess.', scheme: 'B1 to make sure all of the other reactant reacts / is used up. B1 so the maximum amount of product is made from it (it is the limiting reactant).' },
+      { id: 'q6', marks: 4, tex: 'Aluminium is made by electrolysis: 2Al₂O₃ → 4Al + 3O₂. Calculate the mass of aluminium made from 51 kg of aluminium oxide. ($A_r$: Al 27, O 16)', scheme: 'B1 $M_r$ of Al₂O₃ = 102. M1 51 000 ÷ 102 = 500 mol. M1 moles of Al = 500 × 2 = 1000 mol. A1 1000 × 27 = 27 000 g = 27 kg.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

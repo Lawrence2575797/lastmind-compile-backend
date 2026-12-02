@@ -55,6 +55,7 @@
       { id: 'q4', marks: 2, tex: 'Hydrogen can be made by CH₄ + H₂O → CO + 3H₂. Calculate the atom economy for hydrogen.', scheme: 'M1 desired 3 × 2 = 6; reactants 16 + 18 = 34. A1 17.6%.' },
       { id: 'q5', marks: 2, tex: 'Explain why chemical companies prefer reactions with a high atom economy.', scheme: 'B1 less waste / fewer by-products. B1 more sustainable / uses resources efficiently / cheaper.' },
       { id: 'q6', marks: 4, tex: '(Higher) 20 g of calcium carbonate is heated: CaCO₃ → CaO + CO₂. 10.1 g of calcium oxide is collected. Calculate the percentage yield.', scheme: 'M1 moles CaCO₃ = 20 ÷ 100 = 0.20. M1 theoretical CaO = 0.20 × 56 = 11.2 g. M1 10.1 ÷ 11.2 × 100. A1 90.2% (accept 90%).' },
+      { id: 'q7', marks: 4, tex: 'Ethanol can be made by C₂H₄ + H₂O → C₂H₅OH or by C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. Calculate the atom economy of each, and explain which is better for using resources. ($M_r$: C₂H₅OH 46, C₆H₁₂O₆ 180, C₂H₄ 28, H₂O 18)', scheme: 'B1 first: 100% (only one product). M1 second: (2 × 46) ÷ 180 × 100. A1 51%. B1 the first wastes no atoms, so less of the raw materials is wasted (accept: but the second uses a renewable material).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

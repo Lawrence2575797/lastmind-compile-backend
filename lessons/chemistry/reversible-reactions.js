@@ -58,6 +58,7 @@
       { id: 'q4', marks: 2, tex: 'What is meant by equilibrium?', scheme: 'B1 forward and reverse reactions occur at the same rate. B1 in a closed system / amounts of reactants and products stay constant.' },
       { id: 'q5', marks: 3, tex: 'Explain why a reversible reaction in a closed system reaches equilibrium.', scheme: 'B1 forward rate falls as reactants are used up. B1 reverse rate rises as products form. B1 eventually the rates become equal.' },
       { id: 'q6', marks: 1, tex: 'Why must the system be closed to reach equilibrium?', scheme: 'B1 so no reactants or products can escape / be added.' },
+      { id: 'q7', marks: 4, tex: 'Ammonium chloride is heated in a test tube. It disappears and a white solid forms near the cool top. NH₄Cl ⇌ NH₃ + HCl. Explain these observations, including the energy changes.', scheme: 'B1 heating decomposes ammonium chloride into ammonia and hydrogen chloride gases. B1 the forward reaction is endothermic / takes in energy. B1 at the cool top the gases react to re-form ammonium chloride, the white solid. B1 the reverse reaction is exothermic, transferring the same amount of energy.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

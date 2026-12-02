@@ -65,6 +65,7 @@
       { id: 'q4', marks: 4, tex: 'Explain how the amount of carbon dioxide in the atmosphere decreased.', scheme: 'B1 dissolved in the oceans. B1 formed carbonate precipitates / sediments. B1 used by algae and plants in photosynthesis. B1 locked up in sedimentary rocks (limestone) and fossil fuels (coal, oil, gas).' },
       { id: 'q5', marks: 2, tex: 'Explain how oxygen came to be in the atmosphere.', scheme: 'B1 algae (then plants) carried out photosynthesis. B1 which produces oxygen (from about 2.7 billion years ago), so levels rose gradually.' },
       { id: 'q6', marks: 1, tex: 'Why are scientists unsure about the early atmosphere?', scheme: 'B1 it was billions of years ago / limited evidence.' },
+      { id: 'q7', marks: 4, tex: 'Compare the Earth’s atmosphere today with its early atmosphere, and explain one of the differences.', scheme: 'B1 today about 78–80% nitrogen and 20–21% oxygen, small amounts of other gases. B1 early: mainly carbon dioxide with little or no oxygen (accept water vapour, ammonia, methane). B1 algae and plants photosynthesised. B1 taking in carbon dioxide and releasing oxygen.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

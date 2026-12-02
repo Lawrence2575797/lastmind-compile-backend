@@ -82,6 +82,7 @@
       { id: 'q4', marks: 3, tex: '(Higher) Give three differences between addition and condensation polymerisation.', scheme: 'B1 addition: monomers have C=C; condensation: monomers have two functional groups. B1 addition: one product; condensation: polymer plus a small molecule (water). B1 addition: usually one type of monomer; condensation: often two different monomers.' },
       { id: 'q5', marks: 2, tex: '(Higher) Name the two functional groups in an amino acid and the type of polymer they form.', scheme: 'B1 amine (–NH₂) and carboxylic acid (–COOH). B1 polypeptide / protein.' },
       { id: 'q6', marks: 2, tex: 'Name the monomers of DNA and of starch.', scheme: 'B1 DNA: nucleotides. B1 starch: glucose / sugars.' },
+      { id: 'q7', marks: 4, tex: '(Higher) Compare the formation of poly(ethene) from ethene with the formation of a polyester from a diol and a dicarboxylic acid.', scheme: 'B1 poly(ethene): addition; the monomer has a C=C bond. B1 polyester: condensation; two monomers with two functional groups each (–OH and –COOH). B1 addition gives only the polymer; condensation also makes a small molecule (water). B1 addition uses one type of monomer, condensation usually uses two.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

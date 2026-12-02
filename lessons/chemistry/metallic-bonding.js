@@ -78,6 +78,7 @@
       { id: 'q4', marks: 3, tex: 'Explain why an alloy is harder than the pure metal.', scheme: 'B1 the alloy contains atoms of different sizes. B1 the layers are distorted. B1 so it is harder for layers to slide over each other.' },
       { id: 'q5', marks: 3, tex: 'Explain why iron has a high melting point.', scheme: 'B1 giant metallic structure. B1 strong electrostatic attraction between positive ions and delocalised electrons. B1 a lot of energy needed to overcome it.' },
       { id: 'q6', marks: 1, tex: 'Why is pure gold rarely used for jewellery?', scheme: 'B1 it is too soft (layers slide easily), so it is alloyed to make it harder.' },
+      { id: 'q7', marks: 4, tex: 'Pure aluminium is soft; an aluminium alloy is used for aircraft. Explain, in terms of structure, why both conduct electricity and why the alloy is harder.', scheme: 'B1 both have delocalised electrons. B1 which move through the structure and carry charge. B1 in pure aluminium the atoms are in layers that slide over each other. B1 in the alloy, atoms of different sizes distort the layers, so they slide less easily.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

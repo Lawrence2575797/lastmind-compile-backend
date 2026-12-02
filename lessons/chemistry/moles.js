@@ -53,6 +53,7 @@
       { id: 'q4', marks: 1, tex: 'How many atoms are in 3.2 g of oxygen gas?', scheme: 'B1 1.204 × 10²³ (accept 1.20 × 10²³), 2 atoms per molecule.' },
       { id: 'q5', marks: 2, tex: 'Which contains more atoms: 1 mol of helium or 0.5 mol of methane, CH₄? Show your reasoning.', scheme: 'M1 methane: 0.5 × 5 = 2.5 mol of atoms (helium 1 mol). A1 methane.' },
       { id: 'q6', marks: 3, tex: 'A sample of a compound has mass 4.9 g and contains 0.05 mol. Find its $M_r$ and suggest which of these it is: HCl ($M_r$ 36.5), H₂SO₄ ($M_r$ 98), HNO₃ ($M_r$ 63).', scheme: 'M1 $M_r$ = mass ÷ moles. A1 4.9 ÷ 0.05 = 98. B1 H₂SO₄.' },
+      { id: 'q7', marks: 4, tex: 'A student has 11 g of carbon dioxide, CO₂. Calculate the number of moles, the number of molecules and the total number of atoms. ($A_r$: C 12, O 16; Avogadro constant $6.02 \\times 10^{23}$)', scheme: 'B1 $M_r$ = 44. B1 11 ÷ 44 = 0.25 mol. B1 0.25 × 6.02 × 10²³ = 1.5 × 10²³ molecules. B1 × 3 = 4.5 × 10²³ atoms (follow through).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

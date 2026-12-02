@@ -82,6 +82,7 @@
       { id: 'q4', marks: 2, tex: 'Explain why iodine is placed after tellurium even though tellurium has a higher relative atomic mass.', scheme: 'B1 the table is ordered by atomic / proton number, and iodine has more protons. B1 tellurium’s higher mass is due to isotopes with more neutrons / iodine fits the group with similar properties (halogens).' },
       { id: 'q5', marks: 1, tex: 'What do metals form when they react?', scheme: 'B1 positive ions.' },
       { id: 'q6', marks: 3, tex: 'Element X has a low melting point, does not conduct electricity, and has 6 electrons in its outer shell. Is X a metal or a non-metal? Give three reasons.', scheme: 'B1 non-metal (with at least one reason). B1 each reason, max 2 more: low melting point; does not conduct electricity; 6 outer electrons (would gain, not lose, electrons / does not form positive ions).' },
+      { id: 'q7', marks: 4, tex: 'Compare the properties of metals and non-metals, and say where each is found in the periodic table.', scheme: 'B1 metals on the left / centre and towards the bottom; non-metals on the right and top. B1 metals conduct electricity and heat well; most non-metals do not. B1 metals usually have high melting points; many non-metals have low melting points (or are gases). B1 metals form positive ions; non-metals form negative ions (or share electrons). Accept malleable / brittle and shiny / dull for one mark.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -109,6 +109,7 @@
       { id: 'q8', marks: 2, tex: 'Balance: C₃H₈ + O₂ → CO₂ + H₂O', scheme: 'B2 C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. B1 for 3CO₂ and 4H₂O correct.' },
       { id: 'q9', marks: 2, tex: 'Iron sulfide can be made by heating iron with sulfur. Explain why iron sulfide cannot be separated into iron and sulfur using a magnet, but a mixture of iron and sulfur can.', scheme: 'B1 in iron sulfide, iron and sulfur are chemically combined / bonded (a compound, so a chemical reaction is needed to separate them). B1 in the mixture, the iron is not chemically combined, so it keeps its own properties / is still magnetic and can be pulled out.' },
       { id: 'q10', marks: 2, tex: 'A student says “when magnesium burns, its mass increases, so mass is created in the reaction”. Explain why the student is wrong.', scheme: 'B1 atoms are not created or destroyed in a reaction / mass is conserved. B1 the magnesium combines with oxygen from the air, whose mass is added (so the product is heavier than the magnesium alone).' },
+      { id: 'q11', marks: 4, tex: 'Lithium reacts with oxygen to make lithium oxide, Li₂O. Write the word equation and the balanced symbol equation, and explain why lithium oxide is a compound and not a mixture.', scheme: 'B1 lithium + oxygen → lithium oxide. B2 4Li + O₂ → 2Li₂O (B1 formulae correct, B1 balanced). B1 the two elements are chemically combined in fixed proportions / can only be separated by a chemical reaction.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

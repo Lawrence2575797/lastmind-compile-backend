@@ -72,6 +72,7 @@
       { id: 'q5', marks: 2, tex: 'Hydrochloric acid and ethanoic acid of the same concentration are tested. Which has the lower pH? Explain.', scheme: 'B1 hydrochloric acid. B1 it is a strong acid / fully ionised, so higher concentration of H⁺ ions.' },
       { id: 'q6', marks: 1, tex: '(Higher) How many times greater is the H⁺ concentration at pH 2 than at pH 5?', scheme: 'B1 1000 times.' },
       { id: 'q7', marks: 2, tex: 'Give one advantage of a pH probe over universal indicator, and one advantage of universal indicator.', scheme: 'B1 probe: more precise / accurate / numerical reading / not affected by colour judgement / works with coloured solutions. B1 indicator: cheap / quick / no calibration needed.' },
+      { id: 'q8', marks: 4, tex: '(Higher) Two acids both have a concentration of 0.1 mol/dm³. Acid A has pH 1 and acid B has pH 3. Explain the difference, and compare their hydrogen ion concentrations.', scheme: 'B1 A is a strong acid: completely ionised in water. B1 B is a weak acid: only partially ionised. B1 so B has a lower concentration of H⁺ ions. B1 A has 100 times the H⁺ concentration (10 for each pH unit).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

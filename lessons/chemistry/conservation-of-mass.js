@@ -67,6 +67,7 @@
       { id: 'q5', marks: 2, tex: 'A student heats copper in air. The mass of the solid increases. Explain why, and say whether mass is conserved.', scheme: 'B1 oxygen from the air reacts with / is added to the copper (forming copper oxide). B1 mass is conserved: the mass of oxygen added accounts for the increase.' },
       { id: 'q6', marks: 3, tex: 'Four results for a mass: 3.42 g, 3.46 g, 3.44 g, 3.92 g. Give the mean with its uncertainty.', scheme: 'B1 identifies 3.92 as anomalous and leaves it out. B1 mean = 3.44 g. B1 uncertainty ± 0.02 g (range 0.04 ÷ 2).' },
       { id: 'q7', marks: 2, tex: 'Calculate the percentage by mass of nitrogen in ammonium nitrate, NH₄NO₃. ($A_r$: N 14, H 1, O 16)', scheme: 'M1 $M_r$ = 80 and nitrogen mass = 28. A1 35%.' },
+      { id: 'q8', marks: 4, tex: 'Calcium carbonate decomposes when heated: CaCO₃ → CaO + CO₂. Show, using relative formula masses, that mass is conserved, and explain why the mass in an open crucible falls. ($A_r$: Ca 40, C 12, O 16)', scheme: 'B1 CaCO₃ = 100. B1 CaO = 56 and CO₂ = 44, total 100 (equal). B1 carbon dioxide is a gas. B1 it escapes to the surroundings / is not weighed, so the measured mass falls.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -117,6 +117,8 @@
       { id: 'q6', marks: 3, tex: 'Explain why solid sodium chloride does not conduct electricity but sodium chloride solution does.', scheme: 'B1 in the solid the ions are fixed in place / cannot move. B1 in solution the ions are free to move. B1 so they can carry charge (current).' },
       { id: 'q7', marks: 2, tex: 'Give the electronic structures of the ions in potassium sulfide. (K is 2,8,8,1; S is 2,8,6.)', scheme: 'B1 K⁺: 2,8,8. B1 S²⁻: 2,8,8.' },
       { id: 'q8', marks: 2, tex: 'Give one advantage and one limitation of a dot and cross diagram for an ionic compound.', scheme: 'B1 advantage: shows which atom the electrons came from / how electrons are transferred. B1 limitation: does not show the 3D arrangement / the lattice / the relative sizes of the ions.' },
+      { id: 'q9', marks: 4, tex: 'Describe, in terms of electrons, how magnesium (2,8,2) and chlorine (2,8,7) form magnesium chloride, and give its formula.', scheme: 'B1 each magnesium atom loses two electrons. B1 each chlorine atom gains one electron, so two chlorine atoms are needed. B1 Mg²⁺ and Cl⁻ ions form, with full outer shells, attracted by strong electrostatic forces. B1 MgCl₂.' },
+      { id: 'q10', marks: 4, tex: 'Solid potassium iodide does not conduct electricity and has a high melting point; its solution conducts. Explain these facts.', scheme: 'B1 giant lattice of oppositely charged ions. B1 strong electrostatic forces in all directions need a lot of energy to overcome. B1 in the solid the ions are held in fixed positions. B1 in solution the ions are free to move and carry charge.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -85,6 +85,7 @@
       { id: 'q6', marks: 3, tex: 'Copper is 69% copper-63 and 31% copper-65. Calculate its relative atomic mass to one decimal place.', scheme: 'M1 (63 × 69) + (65 × 31). M1 ÷ 100 (4347 + 2015 = 6362; 6362 ÷ 100). A1 63.6.' },
       { id: 'q7', marks: 3, tex: 'Boron has two isotopes: boron-10 and boron-11. Its relative atomic mass is 10.8. Calculate the percentage of boron-11.', scheme: 'M1 let x = % boron-11: (11x + 10(100 − x)) ÷ 100 = 10.8. M1 x + 1000 = 1080. A1 80%.' },
       { id: 'q8', marks: 2, tex: 'The radius of an atom is $1 \\times 10^{-10}$ m. Estimate the largest radius its nucleus could have.', scheme: 'M1 divide by 10 000 (1 × 10⁴). A1 1 × 10⁻¹⁴ m.' },
+      { id: 'q9', marks: 4, tex: 'An ion of sulfur is written $^{34}_{16}\\text{S}^{2-}$. Give the number of protons, neutrons and electrons in the ion, and explain why another sulfur atom with mass number 32 is an isotope of it.', scheme: 'B1 16 protons. B1 18 neutrons. B1 18 electrons (16 + 2). B1 same number of protons but a different number of neutrons (16 not 18).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

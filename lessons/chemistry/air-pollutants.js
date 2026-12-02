@@ -61,6 +61,7 @@
       { id: 'q4', marks: 2, tex: 'Where does sulfur dioxide come from, and what is one effect?', scheme: 'B1 sulfur (impurities) in fossil fuels being oxidised when burned. B1 acid rain / respiratory problems.' },
       { id: 'q5', marks: 2, tex: 'Give two effects of particulates in the atmosphere.', scheme: 'B1 global dimming. B1 health problems / lung damage.' },
       { id: 'q6', marks: 2, tex: 'Write a balanced equation for the incomplete combustion of methane to carbon monoxide.', scheme: 'B1 CO and H₂O as products. B1 2CH₄ + 3O₂ → 2CO + 4H₂O.' },
+      { id: 'q7', marks: 4, tex: 'A car burns petrol containing traces of sulfur. Explain how sulfur dioxide and oxides of nitrogen form, and describe two effects they have.', scheme: 'B1 sulfur in the fuel reacts with oxygen when the fuel burns. B1 nitrogen and oxygen from the air react at the high temperature in the engine. B1 breathing / respiratory problems. B1 acid rain (damage to plants, lakes, buildings).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

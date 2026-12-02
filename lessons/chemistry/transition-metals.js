@@ -47,6 +47,7 @@
       { id: 'q3', marks: 2, tex: 'Name the transition metal used as a catalyst in the Haber process, and the product made.', scheme: 'B1 iron. B1 ammonia.' },
       { id: 'q4', marks: 2, tex: 'Iron forms two oxides, FeO and Fe₂O₃. What are the charges on the iron ions in each? (Oxide is O²⁻.)', scheme: 'B1 FeO: Fe²⁺. B1 Fe₂O₃: Fe³⁺ (2 × 3+ balances 3 × 2−).' },
       { id: 'q5', marks: 2, tex: 'A metal X has a melting point of 1495 °C, a density of 8.9 g/cm³ and forms a pink chloride. Is X a Group 1 metal or a transition metal? Give two reasons.', scheme: 'B1 transition metal (with a reason). B1 second reason; reasons: high melting point; high density; coloured compound.' },
+      { id: 'q6', marks: 4, tex: 'Compare the properties of iron and potassium.', scheme: 'B1 iron has a higher melting point. B1 iron is denser, harder and stronger. B1 iron is less reactive (with oxygen, water or halogens). B1 iron forms ions with different charges / coloured compounds / acts as a catalyst; potassium forms only 1+ ions and white compounds.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

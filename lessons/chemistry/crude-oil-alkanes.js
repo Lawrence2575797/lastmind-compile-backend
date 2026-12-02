@@ -79,6 +79,8 @@
       { id: 'q4', marks: 3, tex: 'How do boiling point, viscosity and flammability change as the hydrocarbon chain gets longer?', scheme: 'B1 boiling point increases. B1 viscosity increases. B1 flammability decreases.' },
       { id: 'q5', marks: 2, tex: 'Write a balanced equation for the complete combustion of butane, C₄H₁₀.', scheme: 'B1 CO₂ and H₂O as products. B1 2C₄H₁₀ + 13O₂ → 8CO₂ + 10H₂O (accept C₄H₁₀ + 6½O₂ → 4CO₂ + 5H₂O).' },
       { id: 'q6', marks: 1, tex: 'Why is crude oil described as a finite resource?', scheme: 'B1 it is being used up faster than it is formed / took millions of years to form, so will run out.' },
+      { id: 'q7', marks: 4, tex: 'Explain why a long-chain hydrocarbon such as C₂₀H₄₂ has a higher boiling point than hexane, and why hexane is the better fuel.', scheme: 'B1 longer molecules have stronger intermolecular forces. B1 so more energy is needed to separate them. B1 hexane is more flammable / ignites more easily. B1 hexane is less viscous / flows and vaporises more easily (accept burns with a cleaner flame).' },
+      { id: 'q8', marks: 4, tex: 'Pentane, C₅H₁₂, burns completely in air. Write the balanced equation, and describe how you would test for both products.', scheme: 'B2 C₅H₁₂ + 8O₂ → 5CO₂ + 6H₂O (B1 formulae, B1 balancing). B1 carbon dioxide turns limewater milky. B1 water turns anhydrous (white) copper sulfate blue / cobalt chloride paper pink.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

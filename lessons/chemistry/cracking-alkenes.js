@@ -62,6 +62,7 @@
       { id: 'q5', marks: 2, tex: 'What is meant by unsaturated? Give the general formula of alkenes.', scheme: 'B1 contains a carbon–carbon double bond / fewer hydrogens than the corresponding alkane. B1 CₙH₂ₙ.' },
       { id: 'q6', marks: 2, tex: 'Name the product when propene reacts with (a) hydrogen, (b) steam.', scheme: 'B1 propane. B1 propanol.' },
       { id: 'q7', marks: 2, tex: 'Give two conditions for catalytic cracking.', scheme: 'B1 high temperature / vaporised hydrocarbons. B1 (hot) catalyst.' },
+      { id: 'q8', marks: 4, tex: 'Describe how long-chain alkanes are cracked, and explain why the products are useful.', scheme: 'B1 heat the alkanes to vaporise them. B1 pass the vapour over a hot catalyst, or mix with steam at a very high temperature. B1 shorter alkanes are made, which are useful as fuels. B1 alkenes are made, which are used to make polymers / other chemicals.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

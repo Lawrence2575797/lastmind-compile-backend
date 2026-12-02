@@ -50,6 +50,7 @@
       { id: 'q4', marks: 2, tex: 'Describe the test for chlorine and the result.', scheme: 'B1 damp litmus paper. B1 bleached / turns white.' },
       { id: 'q5', marks: 2, tex: 'Explain why limewater turns milky with carbon dioxide.', scheme: 'B1 calcium carbonate forms. B1 it is insoluble / a precipitate.' },
       { id: 'q6', marks: 1, tex: 'Why must the litmus paper be damp in the chlorine test?', scheme: 'B1 chlorine must dissolve in water to bleach / gases react in solution.' },
+      { id: 'q7', marks: 4, tex: 'Four jars contain oxygen, hydrogen, carbon dioxide and chlorine. Describe how to identify each one.', scheme: 'B1 oxygen: relights a glowing splint. B1 hydrogen: burning splint gives a pop. B1 carbon dioxide: turns limewater milky. B1 chlorine: bleaches damp litmus paper.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

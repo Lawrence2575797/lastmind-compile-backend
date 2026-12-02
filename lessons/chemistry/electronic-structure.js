@@ -65,6 +65,7 @@
       { id: 'q5', marks: 2, tex: 'Explain why lithium (2,1) and sodium (2,8,1) have similar chemical reactions.', scheme: 'B1 both have one electron in the outer shell (same group). B1 chemical reactions involve the outer (shell) electrons.' },
       { id: 'q6', marks: 1, tex: 'Which element has the electronic structure 2,8,8?', scheme: 'B1 argon.' },
       { id: 'q7', marks: 2, tex: 'Explain why the first electron shell fills before the second.', scheme: 'B1 electrons occupy the lowest (available) energy level first. B1 the first shell is closest to the nucleus / lowest energy (most strongly attracted).' },
+      { id: 'q8', marks: 4, tex: 'Element Q has atomic number 12. Give its electronic structure, its group and period, and explain the charge on the ion it forms.', scheme: 'B1 2,8,2. B1 Group 2, Period 3. B1 it loses two outer electrons to get a full outer shell. B1 so the ion is 2+ because it has two more protons than electrons.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

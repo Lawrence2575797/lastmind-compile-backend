@@ -61,6 +61,7 @@
       { id: 'q5', marks: 2, tex: 'Ethanoic acid is added to sodium carbonate. Give one observation and name the gas.', scheme: 'B1 fizzing / bubbles. B1 carbon dioxide.' },
       { id: 'q6', marks: 2, tex: 'Name the ester made from ethanoic acid and ethanol, and give one use of esters.', scheme: 'B1 ethyl ethanoate. B1 perfumes / flavourings / solvents.' },
       { id: 'q7', marks: 2, tex: 'Explain why ethanoic acid has a higher pH than hydrochloric acid of the same concentration.', scheme: 'B1 ethanoic acid is a weak acid / only partially ionised. B1 so a lower concentration of H⁺ ions.' },
+      { id: 'q8', marks: 4, tex: 'Ethanol can be made by fermenting sugar or by reacting ethene with steam. Compare the two methods.', scheme: 'B1 fermentation uses a renewable raw material (sugar); ethene comes from crude oil, which is finite. B1 fermentation needs a low temperature (about 30 °C), so less energy; hydration needs a high temperature and pressure. B1 fermentation is slow, hydration is fast / continuous. B1 fermentation gives an impure dilute solution that must be distilled; hydration gives purer ethanol.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -2,6 +2,7 @@ import { Router, Request, Response } from 'express';
 import { requireAuth, requirePaidTier } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { callClaudeJSON, callClaudeJSONWithFiles, MODELS } from '../services/claudeClient';
+import { parseReply } from '../services/tutorReply';
 import { assertLocksAvailable, InsufficientLocksError } from '../services/lockService';
 import { applyStructuredPIIFilter } from '../safety/piiFilterStructured';
 import { applyContextualPIIFilter } from '../safety/piiFilterContextual';
@@ -21,10 +22,11 @@ const MAX_TEXT = 40000;
 const IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp'];
 
 const clip = (s: unknown, n: number) => (typeof s === 'string' ? s.trim().slice(0, n) : '');
+// Repairs unescaped backslashes and quote marks; a reply that was cut off or is not an object still counts as unreadable.
 function parseJsonLoose(text: string): any {
-  const t = text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
-  const start = t.indexOf('{'), end = t.lastIndexOf('}');
-  return JSON.parse(start >= 0 && end > start ? t.slice(start, end + 1) : t);
+  const o = parseReply(text);
+  if (o.cut || (typeof o.reply === 'string' && Object.keys(o).length === 1)) throw new Error('unreadable reply');
+  return o;
 }
 const cleanText = (s: unknown, n: number) => clip(s, n).replace(/\$\$?/g, '');
 // What was read out of an uploaded picture or PDF goes through the same personal-information filters that typed text does, so an email

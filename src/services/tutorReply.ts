@@ -19,7 +19,11 @@ function repair(src: string): { text: string; cut: boolean } {
       const keep = n === '\\' || n === '"' || n === '/' || (n === 'u' && /^[0-9a-fA-F]{4}/.test(src.slice(i + 2)))
         || ('bfnrt'.includes(n) && !LATEX.test(src.slice(i + 1, i + 30)));
       if (keep) { out += c + n; i++; } else out += '\\\\';
-    } else if (c === '"') { inStr = false; out += c; }
+    } else if (c === '"') {
+      // a quote mark that is not followed by what comes after a string is part of the sentence: the model forgot to escape it
+      const after = src.slice(i + 1).match(/^\s*(,\s*["{\[\]}]|[}\]:]|$)/);
+      if (after) { inStr = false; out += c; } else out += String.fromCharCode(92) + c;
+    }
     else if (c === '\n') out += '\\n';
     else if (c === '\r') continue;
     else if (c === '\t') out += '\\t';

@@ -1,0 +1,66 @@
+/* Lesson: Infrared radiation and surfaces (AQA GCSE Physics 8463, 4.6.2.2, 4.6.3.1, RP10). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'infrared-radiation',
+    subject: 'physics',
+    title: 'Infrared radiation and surfaces',
+    spec: ['4.6.2.2', '4.6.3.1', 'RP10'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Infrared is an electromagnetic wave, longer wavelength than red light',
+        'All objects emit infrared; hotter objects emit more',
+        'Absorb: take in. Reflect: send back. Emit: give out'] },
+
+      { id: 'b-h', type: 'h', text: 'Surfaces' },
+      { id: 'b-1', type: 'p', lines: ['Different surfaces absorb and emit infrared by different amounts',
+        '><b>matt black</b>: best absorber and best emitter',
+        '><b>shiny silver</b>: poorest absorber and emitter, best reflector',
+        'A good absorber is a good emitter'] },
+      { id: 'b-fig', type: 'fig', geo: { w: 440, h: 214, view: [0, 10, 0, 4.4], items: [{ t: 'rect', x0: 3.2, y0: 0.8, x1: 5, y1: 3.4, fill: 'muted', color: 'ink' }, { t: 'rect', x0: 5, y0: 0.8, x1: 6.8, y1: 3.4, fill: 'white', color: 'ink' }, { t: 'seg', a: [3.2, 1.2], b: [1.2, 1.2], color: 'red', arrow: true, w: 3 }, { t: 'seg', a: [3.2, 2], b: [1.2, 2], color: 'red', arrow: true, w: 3 }, { t: 'seg', a: [3.2, 2.8], b: [1.2, 2.8], color: 'red', arrow: true, w: 3 }, { t: 'seg', a: [6.8, 1.2], b: [7.8, 1.2], color: 'red', arrow: true, w: 1.6 }, { t: 'seg', a: [6.8, 2], b: [7.8, 2], color: 'red', arrow: true, w: 1.6 }, { t: 'seg', a: [6.8, 2.8], b: [7.8, 2.8], color: 'red', arrow: true, w: 1.6 }, { t: 'text', at: [1.8, 3.7], text: 'emits a lot', color: 'red' }, { t: 'text', at: [7.9, 3.7], text: 'emits little', color: 'red' }, { t: 'text', at: [4.1, 0.4], text: 'matt black', color: 'ink' }, { t: 'text', at: [5.9, 0.4], text: 'shiny', color: 'ink' }] }, alt: 'A hot can with matt black and shiny silver sides showing large and small emission arrows.' },
+      { id: 'b-2', type: 'p', lines: ['Why: houses painted white in hot countries reflect infrared; shiny flasks and emergency blankets emit little; black radiators emit well',
+        'Every object absorbs and emits at the same time',
+        '>hotter than surroundings: emits more than it absorbs, so it cools',
+        '>cooler: absorbs more, so it warms',
+        '>same temperature: equal rates'] },
+
+      { id: 'c-h', type: 'h', text: 'Required practical 10: infrared radiation' },
+      { id: 'c-1', type: 'p', lines: ['Part A: amount <b>emitted</b> by different surfaces (Leslie cube)'] },
+      { id: 'c-fig', type: 'fig', geo: { w: 440, h: 214, view: [0, 10, 0, 4.4], items: [{ t: 'rect', x0: 1.6, y0: 0.8, x1: 4.6, y1: 3.6, fill: 'muted', color: 'ink' }, { t: 'text', at: [3.1, 2.2], text: 'Leslie cube', color: 'white' }, { t: 'rect', x0: 7.2, y0: 1.7, x1: 9.2, y1: 2.7, fill: 'white', color: 'ink', round: 6 }, { t: 'text', at: [8.2, 2.2], text: 'detector', color: 'ink' }, { t: 'seg', a: [4.8, 2.6], b: [7.1, 2.2], color: 'red', arrow: true, w: 2 }, { t: 'seg', a: [4.8, 1.8], b: [7.1, 2], color: 'red', arrow: true, w: 2 }, { t: 'seg', a: [4.7, 0.6], b: [7.1, 0.6], color: 'muted', arrow: 'both', w: 1.6 }, { t: 'text', at: [5.9, 0.15], text: 'same distance', color: 'ink' }, { t: 'text', at: [3.1, 4], text: 'hot water inside', color: 'navy' }] }, alt: 'Leslie cube with four faces (matt black, shiny black, matt white, shiny silver), filled with hot water, and an infrared detector at a fixed distance.' },
+      { id: 'c-pr', type: 'box', kind: 'practical', ordered: true, title: 'Method A: emission', lines: ['Fill a Leslie cube with boiling water, and wait a minute for the surfaces to reach the same temperature',
+        'Hold an infrared detector at a fixed distance, e.g. 5 cm, from one face; record the reading',
+        'Turn the cube and repeat for each surface, matt black, shiny black, matt white and shiny silver',
+        'Repeat the readings and take means; check that the water is still hot'] },
+      { id: 'c-pr2', type: 'box', kind: 'practical', ordered: true, title: 'Method B: absorption', lines: ['Two metal plates, one matt black, one shiny, with a coin stuck on the back of each by wax',
+        'Place an infrared heater at an equal distance between the plates',
+        'Time until the coin falls off each plate; the faster one absorbs more',
+        'Repeat and take means'] },
+      { id: 'c-why', type: 'box', kind: 'practical', title: 'Why each step is done', lines: ['Same distance: infrared intensity falls with distance',
+        'All faces at the same temperature: the emission depends on temperature'] },
+      { id: 'c-vars', type: 'box', kind: 'practical', title: 'Variables and accuracy', lines: ['Independent: surface. Dependent: detector reading (or time for wax to melt). Control: temperature, distance, area, position of the heater'] },
+      { id: 'c-safe', type: 'box', kind: 'practical', title: 'Hazards and safety', lines: ['Hot water and cube burn → use a kettle not a hob, do not touch, stand on heatproof mat; carry hot water carefully',
+        'Heater and lamp get hot → do not touch; allow to cool',
+        'Hot wax may drip → wear goggles; clear up'] },
+      { id: 'c-ex', type: 'box', kind: 'example', title: 'Results', lines: ['Readings (arbitrary): matt black 8, shiny black 6, matt white 4, shiny silver 2',
+        'Matt black best emitter; shiny silver worst'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key ideas to learn', lines: ['Matt black: best absorber and emitter. Shiny: best reflector, worst absorber and emitter',
+        'All objects emit and absorb infrared'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Absorber / emitter / reflector: say which the question asks about',
+        'Keep distance and temperature the same: it is a control',
+        '“Good emitter” explains why a kettle’s shiny surface keeps it hotter'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'Which surface is the best emitter of infrared radiation?', scheme: 'B1 matt black.' },
+      { id: 'q2', marks: 2, tex: 'Explain why houses in hot countries are often painted white.', scheme: 'B1 white (light) surfaces reflect infrared radiation. B1 so absorb less, and the house stays cooler.' },
+      { id: 'q3', marks: 2, tex: 'Describe the difference between a matt black and a shiny silver surface as absorbers and emitters.', scheme: 'B1 matt black: good absorber and emitter. B1 shiny silver: poor absorber and emitter (good reflector).' },
+      { id: 'q4', marks: 2, tex: 'Explain why an object hotter than its surroundings cools down.', scheme: 'B1 it emits more infrared radiation. B1 than it absorbs from the surroundings.' },
+      { id: 'q5', marks: 3, tex: 'In the Leslie cube practical, name the independent variable, the dependent variable and two control variables.', scheme: 'B1 independent: surface. B1 dependent: detector reading. B1 two of: distance, temperature of water, area, position.' },
+      { id: 'q6', marks: 2, tex: 'Why must the detector be at the same distance from each face of the cube?', scheme: 'B1 the reading / intensity depends on distance. B1 so any change in the reading is due to the surface.' },
+      { id: 'q7', marks: 2, tex: 'Give two hazards in this practical and how to reduce the risk from each.', scheme: 'B1 hot water: pour carefully, kettle not hob, no spills. B1 hot cube / heater: do not touch, let cool.' },
+      { id: 'q8', marks: 4, tex: 'A teapot is available in matt black or shiny silver. Explain which keeps tea hot longer, and how a student could test this fairly.', scheme: 'B1 shiny silver. B1 it is a poor emitter, so energy is transferred more slowly. B1 same volume and starting temperature in each pot, same room and lid. B1 measure temperature at intervals (dependent) and compare (accept repeats).' },
+      { id: 'q9', marks: 6, tex: 'Plan an investigation to compare how well four different surfaces emit infrared radiation.', scheme: 'Levels marking. Indicative content: Leslie cube filled with boiling water; wait until all faces reach the same temperature; detector (or thermometer) at a fixed distance; record for each of four faces; rotate; repeat and take means; same water temperature (refill as needed), same distance; plot bar chart; safety: hot water, cube, do not touch; kettle; conclude which surface emits most. Level 3 (5–6): a workable method with controls, repeats, safety and use of results. Level 2 (3–4): a method that gives some comparison. Level 1 (1–2): simple relevant steps.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

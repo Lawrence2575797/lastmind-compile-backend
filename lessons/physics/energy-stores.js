@@ -1,0 +1,77 @@
+/* Lesson: Energy stores, systems and transfers (AQA GCSE Physics 8463, 4.1.1.1, 4.1.2.1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'energy-stores',
+    subject: 'physics',
+    title: 'Energy stores, systems and transfers',
+    spec: ['4.1.1.1', '4.1.2.1'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Energy is measured in <b>joules</b> (J)',
+        '>1 kJ = 1000 J, 1 MJ = 1 000 000 J',
+        'A <b>force</b> is a push or pull; moving something with a force transfers energy',
+        'Temperature tells you how hot something is; it is not the same as the energy it stores'] },
+
+      { id: 'b-h', type: 'h', text: 'Systems and stores' },
+      { id: 'b-1', type: 'p', lines: ['A <b>system</b> is an object or a group of objects',
+        'When a system changes, the way energy is <b>stored</b> changes',
+        'Energy is not a substance: think of it as a number you can keep track of, like money in different accounts'] },
+      { id: 'b-2', type: 'p', lines: ['The stores',
+        '><b>kinetic</b>: anything that is moving',
+        '><b>thermal</b> (internal): all objects; more when hotter',
+        '><b>chemical</b>: fuels, food, batteries',
+        '><b>gravitational potential</b>: anything raised above the ground',
+        '><b>elastic potential</b>: anything stretched, squashed or bent',
+        '><b>magnetic</b>: magnets pulled apart or pushed together',
+        '><b>electrostatic</b>: charges pulled apart or pushed together',
+        '><b>nuclear</b>: the nuclei of atoms'] },
+
+      { id: 'c-h', type: 'h', text: 'The four ways energy is transferred' },
+      { id: 'c-1', type: 'p', lines: ['Energy moves between stores along a pathway',
+        '><b>mechanically</b>: a force moves an object',
+        '><b>electrically</b>: a current flows because of a potential difference',
+        '><b>by heating</b>: from a hotter object to a cooler one',
+        '><b>by radiation</b>: waves such as light and sound'] },
+      { id: 'c-fig', type: 'fig', geo: { w: 560, h: 228, view: [0, 12, 0, 4.4], items: [{ t: 'rect', x0: 0.35, y0: 2, x1: 3.25, y1: 3.2, fill: 'greenSoft', color: 'green', round: 6 }, { t: 'text', at: [1.8, 2.6], text: 'chemical store', color: 'ink' }, { t: 'rect', x0: 4.9, y0: 2, x1: 7.5, y1: 3.2, fill: 'greenSoft', color: 'green', round: 6 }, { t: 'text', at: [6.2, 2.6], text: 'kettle element', color: 'ink' }, { t: 'rect', x0: 9, y0: 2.85, x1: 11.8, y1: 3.95, fill: 'greenSoft', color: 'green', round: 6 }, { t: 'text', at: [10.4, 3.4], text: 'water: thermal', color: 'ink' }, { t: 'rect', x0: 9, y0: 0.65, x1: 11.8, y1: 1.75, fill: 'redSoft', color: 'red', round: 6 }, { t: 'text', at: [10.4, 1.2], text: 'air: thermal', color: 'ink' }, { t: 'seg', a: [3.35, 2.6], b: [4.8, 2.6], color: 'navy', arrow: true, w: 2.4 }, { t: 'seg', a: [7.6, 2.8], b: [8.9, 3.3], color: 'green', arrow: true, w: 2.4 }, { t: 'seg', a: [7.6, 2.4], b: [8.9, 1.5], color: 'red', arrow: true, w: 2.4 }, { t: 'text', at: [4.1, 3.1], text: 'electrically', color: 'navy', small: true }, { t: 'text', at: [8, 3.5], text: 'heating', color: 'green', small: true }, { t: 'text', at: [7.8, 1.5], text: 'wasted', color: 'red', small: true }] }, alt: 'A kettle heating water shown as boxes: the chemical store of the fuel at a power station, electrical transfer to the kettle element, then heating to the thermal store of the water, with a smaller arrow to the thermal store of the surroundings.' },
+
+      { id: 'd-h', type: 'h', text: 'Describing a change' },
+      { id: 'd-1', type: 'p', lines: ['Name the store that falls, the pathway, and the store that rises'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'Common changes', lines: ['Ball thrown upwards: kinetic store falls, gravitational store rises (transferred mechanically)',
+        'Ball falling: gravitational store falls, kinetic store rises',
+        'Ball hitting a wall: kinetic store falls; elastic store of the ball rises for an instant; some goes to the thermal stores of ball, wall and air',
+        'Car speeding up: chemical store of the fuel falls, kinetic store rises',
+        'Car braking: kinetic store falls; friction does work, so the thermal store of the brakes rises',
+        'Kettle: energy is transferred electrically to the element, then by heating to the thermal store of the water',
+        'Falling object at steady speed: gravitational store falls; kinetic stays the same; thermal store of the air and object rises'] },
+
+      { id: 'e-h', type: 'h', text: 'Conservation of energy' },
+      { id: 'e-1', type: 'p', lines: ['Energy can be transferred usefully, stored or dissipated, but <b>never created or destroyed</b>',
+        'In a <b>closed system</b> no energy enters or leaves, so the <b>total energy does not change</b>',
+        '<b>Dissipated</b> energy is spread out to the surroundings',
+        '>it ends in thermal stores that are only slightly warmer',
+        '>it is still there, but it is too spread out to be useful (“wasted”)',
+        'Why machines need a steady supply: friction keeps moving energy to thermal stores, so it must be replaced'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key ideas to learn', lines: ['<b>System</b>: an object or group of objects',
+        '<b>Conservation of energy</b>: energy can be transferred, stored or dissipated, but not created or destroyed',
+        '<b>Dissipated</b>: spread out to the surroundings in less useful stores',
+        '<b>Closed system</b>: no energy transfers in or out, so no net change in total energy'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Say the store <b>and</b> whether it goes up or down: “the kinetic store decreases”',
+        '“Light” and “sound” are transfers by radiation, not stores',
+        'Never say energy is “lost” or “used up” without saying where it went'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'Which energy store increases when a spring is stretched?', scheme: 'B1 elastic potential.' },
+      { id: 'q2', marks: 2, tex: 'State the principle of conservation of energy.', scheme: 'B1 energy cannot be created or destroyed. B1 it can only be transferred, stored or dissipated.' },
+      { id: 'q3', marks: 2, tex: 'Give two ways in which energy can be transferred from one store to another.', scheme: 'B1 each, any two: mechanically (by a force doing work); electrically; by heating; by radiation (waves).' },
+      { id: 'q4', marks: 3, tex: 'A ball is dropped and lands on sand, where it stops. Describe the changes in the energy stores.', scheme: 'B1 gravitational potential store decreases as it falls. B1 kinetic store increases. B1 on landing the kinetic store decreases and the thermal store of the sand / ball / surroundings increases.' },
+      { id: 'q5', marks: 2, tex: 'A car travels at a constant speed along a level road. Explain why its engine must keep transferring energy.', scheme: 'B1 friction / air resistance does work on the car. B1 energy is dissipated to the thermal store of the surroundings, so it must be replaced to keep the kinetic store constant.' },
+      { id: 'q6', marks: 2, tex: 'What is meant by a closed system, and what is true of its energy?', scheme: 'B1 no energy enters or leaves. B1 the total energy stays the same.' },
+      { id: 'q7', marks: 2, tex: 'A battery-powered fan is switched on. Describe the energy transfers.', scheme: 'B1 chemical store of the battery decreases, energy transferred electrically to the motor. B1 kinetic store of the blades / air increases (accept thermal store of the surroundings increases).' },
+      { id: 'q8', marks: 4, tex: 'A pendulum is released and swings to and fro, each swing a little lower than the last, until it stops. Explain this in terms of energy stores.', scheme: 'B1 gravitational potential store decreases and kinetic store increases as it swings down. B1 the reverse as it rises. B1 air resistance / friction transfers energy to the thermal store of the surroundings. B1 the total energy is conserved, but less is left in the pendulum, so each swing is lower.' },
+      { id: 'q9', marks: 6, tex: 'A cyclist pedals up a hill, freewheels down the other side, and then brakes to a stop. Describe the changes in energy stores at each stage.', scheme: 'Levels marking. Indicative content: climbing: chemical store of the cyclist decreases, gravitational potential store increases, kinetic store present, some energy to thermal stores of the body and surroundings; freewheeling: gravitational store decreases, kinetic store increases, work done against air resistance and friction increases the thermal store of the surroundings; braking: kinetic store decreases, friction between brake and wheel does work, thermal store of brakes increases, then dissipated to surroundings; total energy conserved. Level 3 (5–6): all three stages with stores rising and falling and dissipation explained. Level 2 (3–4): most stages with some correct stores. Level 1 (1–2): simple relevant statements about stores.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

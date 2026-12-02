@@ -1,0 +1,81 @@
+/* Lesson: Resources, potable water and waste water, Required practical 8 (AQA GCSE Chemistry 8462, 4.10.1.1 to 4.10.1.3). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', M = 'muted';
+  var LESSON = {
+    id: 'potable-water',
+    subject: 'chemistry',
+    title: 'Resources, potable water and waste water',
+    spec: ['4.10.1.1', '4.10.1.2', '4.10.1.3', 'RP8'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Pure (chemistry): a single substance; pure water boils at exactly 100 °C',
+        'Filtration removes insoluble solids; distillation separates a liquid from dissolved solids',
+        'Microorganisms can cause disease; chlorine and UV light kill them',
+        'Anaerobic: without oxygen; aerobic: with oxygen'] },
+
+      { id: 'b-h', type: 'h', text: 'Using the Earth’s resources' },
+      { id: 'b-1', type: 'p', lines: ['Humans use the Earth’s resources for warmth, shelter, food and transport',
+        '>natural resources, supplemented by agriculture, give food, timber, clothing and fuels',
+        '>finite resources from the Earth, oceans and atmosphere are processed into fuels and materials',
+        'Chemistry replaces or improves natural products: synthetic rubber, fertilisers',
+        '<b>Sustainable development</b> meets the needs of present generations without compromising the ability of future generations to meet their own needs',
+        '>chemists can help by using less energy, fewer finite resources, and less waste'] },
+
+      { id: 'c-h', type: 'h', text: 'Potable water' },
+      { id: 'c-1', type: 'p', lines: ['<b>Potable water</b> is water that is safe to drink',
+        '>it is <b>not pure</b> in the chemical sense: it contains dissolved substances',
+        '>but levels of dissolved salts and microbes are low enough to be safe',
+        'Methods depend on the local supply'] },
+      { id: 'c-2', type: 'p', lines: ['In the UK',
+        '>rain provides fresh water, which collects in the ground (aquifers) and in lakes, rivers and reservoirs',
+        '>choose a suitable source of fresh water',
+        '>pass it through filter beds (wire mesh, then sand and gravel) to remove solids',
+        '><b>sterilise</b> it to kill microbes: chlorine, ozone or ultraviolet light'] },
+      { id: 'c-3', type: 'p', lines: ['Where fresh water is scarce, salty water or seawater can be <b>desalinated</b>',
+        '>by <b>distillation</b>, or by <b>reverse osmosis</b> using membranes',
+        '>both need <b>large amounts of energy</b>, so they are expensive'] },
+
+      { id: 'd-h', type: 'h', text: 'Waste water' },
+      { id: 'd-1', type: 'p', lines: ['Sewage and agricultural waste water need removal of organic matter and harmful microbes',
+        'Industrial waste water may also need removal of organic matter and harmful chemicals',
+        'Sewage treatment',
+        '>screening and grit removal',
+        '>sedimentation: produces <b>sludge</b> (settles) and <b>effluent</b> (liquid)',
+        '>the sludge is broken down by <b>anaerobic digestion</b> (which makes biogas)',
+        '>the effluent is treated by <b>aerobic</b> biological treatment (air bubbled through so bacteria break down organic matter)',
+        'Getting potable water from waste water or ground water uses fewer processes than desalinating seawater'] },
+
+      { id: 'e-pr', type: 'box', kind: 'practical', ordered: true, title: 'Required practical 8: analysis and purification of water samples', lines: ['Test the <b>pH</b> of each sample (e.g. tap water, salty water, river water) with universal indicator paper or a pH meter',
+        'Find the <b>mass of dissolved solids</b>: weigh an empty evaporating basin; add a measured volume (e.g. 50.0 cm³) of the sample; evaporate gently on a water bath to dryness; let it cool and reweigh',
+        '>mass of solids = final mass − mass of empty basin',
+        'Purify salty water by <b>distillation</b>: heat it in a flask with anti-bumping granules; the steam passes through a condenser and is collected as distilled water',
+        'Check the distillate: test its pH (should be 7); evaporate a sample to show there are no dissolved solids; it should boil at 100 °C'] },
+      { id: 'e-ex', type: 'box', kind: 'example', title: 'Worked example: dissolved solids', lines: ['Empty basin 32.45 g; basin + residue from 50.0 cm³ of sample 32.57 g',
+        '>mass of solids = 32.57 − 32.45 = 0.12 g',
+        '>in g/dm³: 0.12 ÷ 0.0500 = <b>2.4 g/dm³</b>'] },
+      { id: 'e-safe', type: 'box', kind: 'practical', title: 'Hazards and safety', lines: ['Hot apparatus and steam: steam causes burns → do not touch the flask or condenser, let things cool',
+        'Do not let the distillation flask boil dry; use anti-bumping granules for smooth boiling',
+        'Make sure water flows through the condenser before heating; clamp glassware firmly',
+        'Do not drink any sample, even the distilled water (lab glassware is not clean enough)',
+        'Eye protection throughout'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key ideas to learn', lines: ['<b>Potable water</b>: water safe to drink (not chemically pure)',
+        'UK: choose source → filter → sterilise (chlorine, ozone, UV)',
+        '<b>Sustainable development</b>: meeting present needs without compromising future generations'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Never say potable water is pure',
+        'Sterilise means kill microbes; filter means remove solids: keep the purposes apart',
+        'Desalination: name the method and say it needs a lot of energy'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 2, tex: 'What is potable water, and why is it not pure?', scheme: 'B1 water that is safe to drink. B1 it contains dissolved substances (salts / gases).' },
+      { id: 'q2', marks: 3, tex: 'Describe how potable water is produced from fresh water in the UK.', scheme: 'B1 choose a suitable source (ground water, lakes, rivers, reservoirs). B1 pass through filter beds to remove solids. B1 sterilise with chlorine / ozone / UV to kill microbes.' },
+      { id: 'q3', marks: 2, tex: 'Name two methods of desalination and give one disadvantage.', scheme: 'B1 distillation and reverse osmosis. B1 require large amounts of energy / expensive.' },
+      { id: 'q4', marks: 3, tex: 'Describe how sewage is treated.', scheme: 'B1 screening and grit removal. B1 sedimentation to give sludge and effluent. B1 anaerobic digestion of sludge and aerobic biological treatment of effluent.' },
+      { id: 'q5', marks: 2, tex: 'A 25.0 cm³ water sample leaves 0.050 g of solid when evaporated. Calculate the concentration of dissolved solids in g/dm³.', scheme: 'M1 0.050 ÷ 0.0250. A1 2.0 g/dm³.' },
+      { id: 'q6', marks: 2, tex: 'How could you show that a sample of distilled water is pure?', scheme: 'B1 boils at exactly 100 °C / freezes at 0 °C. B1 leaves no residue when evaporated / pH 7.' },
+      { id: 'q7', marks: 2, tex: 'Give two safety precautions when distilling salty water.', scheme: 'B1 each, any two: anti-bumping granules; do not heat to dryness; do not touch hot apparatus / steam; water flowing in the condenser before heating; clamp the apparatus; eye protection; do not drink the distillate.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

@@ -61,7 +61,7 @@
       { id: 'q7', marks: 4, tex: 'A uniform 2.0 m plank weighs 80 N and is pivoted at its centre. A 60 N box is 0.50 m to the left of the centre. Where must a 40 N box be placed to balance?', scheme: 'B1 the weight of the plank acts at the pivot so has no moment. M1 60 × 0.50 = 30 N m. M1 40 × d = 30. A1 0.75 m to the right.' },
       { id: 'q8', marks: 3, tex: 'A wheelbarrow has a load of 500 N acting 0.40 m from the wheel, which is the pivot. The handles are 1.6 m from the wheel. Calculate the upward force needed to lift the handles.', scheme: 'M1 500 × 0.40 = F × 1.6. M1 200 ÷ 1.6. A1 125 N.' },
       { id: 'q9', marks: 3, tex: 'Explain why gears are used to change the turning effect.', scheme: 'B1 forces at the teeth are equal in size. B1 moment depends on force × radius. B1 so a larger gear has a larger moment, and a smaller one a larger speed (accept in terms of teeth ratio).' },
-      { id: 'q10', marks: 3, tex: 'A 300 N child sits 1.6 m from the pivot of a seesaw. Calculate how far from the pivot a 400 N child must sit to balance it.', scheme: 'M1 300 × 1.6 = 480 N m. M1 480 ÷ 400. A1 1.2 m.' },
+      { id: 'q10', marks: 3, tex: 'A small gear with 12 teeth drives a larger gear with 36 teeth. Compare the moment and the speed of rotation of the two gears.', scheme: 'B1 the force where the teeth meet is the same on both. B1 the larger gear has three times the radius, so three times the moment. B1 it turns at one third of the speed (in the opposite direction).' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

@@ -54,7 +54,7 @@
       { id: 'q7', marks: 4, tex: '(Higher) A 1200 kg car travelling at 15 m/s to the right hits a 1800 kg van travelling at 5.0 m/s to the left. They stick together. Calculate their velocity after the collision.', scheme: 'M1 1200 × 15 + 1800 × (−5.0) = 18 000 − 9000. M1 9000 = 3000 v. A1 3.0 m/s. B1 to the right.' },
       { id: 'q8', marks: 2, tex: '(Higher) Explain why momentum is conserved in a collision, using Newton’s third law.', scheme: 'B1 the forces on the two objects are equal and opposite and act for the same time. B1 so their momentum changes are equal and opposite, so total change is zero.' },
       { id: 'q9', marks: 2, tex: '(Higher) A firework explodes into two pieces from rest. Explain why they move in opposite directions.', scheme: 'B1 total momentum before is zero, so total after is zero. B1 so the momenta are equal and opposite.' },
-      { id: 'q10', marks: 3, tex: '(Higher) A 2.0 kg trolley at 3.0 m/s hits a stationary 1.0 kg trolley and they stick together. Calculate their speed.', scheme: 'M1 momentum before = 6.0 kg m/s. M1 6.0 ÷ 3.0. A1 2.0 m/s.' },
+      { id: 'q10', marks: 3, tex: '(Higher) A 60 kg skater at rest pushes a 40 kg skater, who moves off at 1.5 m/s. Calculate the velocity of the 60 kg skater.', scheme: 'M1 total momentum before = 0. M1 60 × v = 40 × 1.5. A1 1.0 m/s in the opposite direction.' },
     ],
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;

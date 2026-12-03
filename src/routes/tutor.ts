@@ -10,7 +10,7 @@ import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
 import { CHEMISTRY_SPEC_AQA } from '../constants/chemistrySpecAqa';
 import { PHYSICS_SPEC_AQA } from '../constants/physicsSpecAqa';
 import { tokensUsed } from '../services/requestContext';
-import { PAPERS, Paper } from '../constants/papers/mathsPractice1';
+import { PAPERS, Paper } from '../constants/papers';
 import { parseReply } from '../services/tutorReply';
 import { loadMemory, mergeMemory, saveMemory, memoryText, progressText, courseSubjects, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
@@ -206,23 +206,36 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
 
 // ---------------- practice papers
 // The whole paper and its mark scheme go in one block; the student's answers follow.
+// A biology paper is marked point by point or by level of response; a maths paper for method and accuracy.
+const HOW_TO_MARK_MATHS = `Mark exactly as an examiner would with this scheme: method marks for correct method seen in their working even when the answer is wrong, follow-through only where the scheme allows it, no marks for a correct answer that the scheme says needs working when there is none. Equivalent forms the scheme accepts (oe) score. Read the working boxes for each question as well as the answer box: a correct answer in the working but not in the answer box still scores.`;
+
+const HOW_TO_MARK_BIOLOGY = `Mark exactly as an AQA GCSE Biology examiner would with this scheme.
+Points marking: give a mark for each separate marking point the answer makes, up to the maximum. The student does not need the scheme's wording: give the mark for the same scientific meaning clearly expressed. A slash separates acceptable alternatives, words in brackets are not needed, "allow", "ignore" and "do not accept" mean what they say. Do not give the same point twice. Do not give a mark for something vague that could be wrong, or that the student only implies.
+A correct point contradicted by the same answer does not score. Where a question asks for a set number of answers, each extra wrong answer cancels a right one.
+Spelling, grammar and capital letters never lose a mark unless the meaning is lost or the word could be taken for a different scientific term.
+Calculations: marks for the working in the working boxes and for the final answer, as the scheme says. Error carried forward: a wrong value from an earlier part, used correctly, scores.
+LEVEL OF RESPONSE questions: read the whole answer, decide the level that fits it best, then the mark in that level by how fully its descriptor is met. Do not count points. Use only the mark range given for the level.
+A part that lists several lines (A, B or 1, 2) gives each line its own mark; the two answers may be in either order only where the question does not tie them to a label.
+Working boxes are placed by the student anywhere on the page, each with the part it is beside: something that answers the part counts, even when it is not on its lines.`;
+
 function paperBlock(paper: Paper): string {
+  const bio = paper.subject === 'biology';
   return `${TUTOR_RULES}
 
-${MATHS_SPEC_GCSE_HIGHER}
+${bio ? BIOLOGY_SPEC_AQA : MATHS_SPEC_GCSE_HIGHER}
 
 YOU ARE MARKING A PRACTICE PAPER: ${paper.title} (${paper.total} marks). The student sat it on their own and has pressed "Finish paper".
 Each part below gives its id, its marks, the lesson it belongs to, the question as the student saw it, and the mark scheme (for you only).
 ${paper.parts.map((p) => `${p.part} [${p.marks} marks, lesson ${p.lesson}]: ${p.text}\n   Mark scheme: ${p.scheme}`).join('\n')}
 
 HOW TO MARK
-Mark exactly as an examiner would with this scheme: method marks for correct method seen in their working even when the answer is wrong, follow-through only where the scheme allows it, no marks for a correct answer that the scheme says needs working when there is none. Equivalent forms the scheme accepts (oe) score. Read the working boxes for each question as well as the answer box: a correct answer in the working but not in the answer box still scores.
-Then annotate their paper as a teacher would in red pen, so they can see where each mark was won or lost. Annotate every part that did not get full marks, and say what was wrong and what the correct method needed, specifically, without a lecture. You may give the correct answer now that the paper is finished. A part with full marks may get a short tick note, or none.
+${bio ? HOW_TO_MARK_BIOLOGY : HOW_TO_MARK_MATHS}
+Then annotate their paper as a teacher would in red pen, so they can see where each mark was won or lost. Annotate every part that did not get full marks, and say what was wrong and what the correct ${bio ? 'answer' : 'method'} needed, specifically, without a lecture. You may give the correct answer now that the paper is finished. A part with full marks may get a short tick note, or none.
 Every mistake that shows a gap in understanding (not a slip) becomes an issue in your records, on that part's lesson. Do not record covered lessons from a paper.
 
 ANSWER FORMAT. Reply with one JSON object and nothing else:
-{"results": [{"part": part id, "awarded": marks given}], "notes": [{"target": "ans:<part id>" for the part's answer box, or "work:<working box id>" for one of their working boxes, "mark": "tick" | "cross" | "", "text": the annotation, under 30 words, plain text (write powers as x^2 and roots as √), or ""}], "summary": two or three sentences to the student on how the paper went and the one thing to work on first, "memory": ...}
-Give a result for every part. Put the annotation where the problem is: on the working box that has the mistake when there is one, otherwise on the answer box. At most two notes per part.
+{"results": [{"part": part id, "awarded": marks given}], "notes": [{"target": "ans:<part id>" for the part's answer box, or "work:<working box id>" for one of their working boxes, "mark": "tick" | "cross" | "", "text": the annotation, under ${bio ? 22 : 30} words, plain text (write powers as x^2 and roots as √), or ""}], "summary": two or three sentences to the student on how the paper went and the one thing to work on first, "memory": ...}
+Give a result for every part. Put the annotation where the problem is: on the working box that has the mistake when there is one, otherwise on the answer box. ${bio ? 'One note per part at most, except that working for a calculation may have a second. For a six-mark answer the note may be up to 45 words: the level it reached and why, and what would lift it.' : 'At most two notes per part.'}
 ${MEMORY_FORMAT}`;
 }
 
@@ -233,16 +246,16 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
   if (!paper) return res.status(400).json({ error: 'unknown paper' });
   const given = req.body?.answers && typeof req.body.answers === 'object' ? req.body.answers : {};
   const answers: Record<string, string> = {};
-  paper.parts.forEach((p) => { const a = given[p.part]; answers[p.part] = typeof a === 'string' ? a.slice(0, 1500) : ''; });
+  paper.parts.forEach((p) => { const a = given[p.part]; answers[p.part] = typeof a === 'string' ? a.slice(0, 3000) : ''; });
   const work = (Array.isArray(req.body?.work) ? req.body.work : []).slice(0, 200)
     .filter((w: any) => w && typeof w.text === 'string' && w.text.trim())
-    .map((w: any) => ({ id: String(w.id || '').slice(0, 24), q: parseInt(w.q, 10) || 0, text: w.text.slice(0, 2000) }));
+    .map((w: any) => ({ id: String(w.id || '').slice(0, 24), q: parseInt(w.q, 10) || 0, beside: paper.parts.some((p) => p.part === w.part) ? String(w.part) : '', text: w.text.slice(0, 2000) }));
   const workIds = new Set(work.map((w: any) => w.id));
   const questions = [...new Set(paper.parts.map((p) => p.q))];
   const script = questions.map((q) => {
     const parts = paper.parts.filter((p) => p.q === q);
     const boxes = work.filter((w: any) => w.q === q);
-    return `QUESTION ${q}\n${boxes.map((w: any) => `  working box ${w.id}: ${w.text}`).join('\n') || '  (no working)'}\n${parts.map((p) => p.answerBox ? `  answer box ${p.part}: ${answers[p.part] || '(blank)'}` : `  part ${p.part} has no answer box: it is marked from the working`).join('\n')}`;
+    return `QUESTION ${q}\n${boxes.map((w: any) => `  working box ${w.id}${w.beside ? ` (beside ${w.beside})` : ''}: ${w.text}`).join('\n') || '  (no working)'}\n${parts.map((p) => p.answerBox ? `  answer box ${p.part}: ${answers[p.part] || '(blank)'}` : `  part ${p.part} has no answer box: it is marked from the working`).join('\n')}`;
   }).join('\n');
 
   try {
@@ -254,7 +267,7 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
       // marked once per paper, so it is only worth caching while several students are having the same one marked
       system: [usedRecently(MODELS.compile, marking) ? cached(marking) : { type: 'text', text: marking }, { type: 'text', text: memoryText(memory) }],
       messages: [{ role: 'user', content: `My paper (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${script}` }],
-      maxTokens: 9000, userId, meteredReason: 'paper-mark',
+      maxTokens: 10000, userId, meteredReason: 'paper-mark',
     });
     const out = parseReply(raw);
     const got = new Map<string, number>();

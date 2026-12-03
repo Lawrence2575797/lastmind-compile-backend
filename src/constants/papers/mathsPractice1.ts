@@ -3,7 +3,7 @@
 // Each part names the lesson it belongs to, so a mistake becomes an issue on the right lesson.
 
 export interface PaperPart { part: string; q: number; marks: number; lesson: string; text: string; scheme: string; answerBox: boolean }
-export interface Paper { id: string; title: string; total: number; parts: PaperPart[] }
+export interface Paper { id: string; title: string; total: number; subject?: string; parts: PaperPart[] }
 
 const P = (part: string, marks: number, lesson: string, text: string, scheme: string, answerBox = true): PaperPart =>
   ({ part, q: parseInt(part, 10), marks, lesson, text, scheme, answerBox });
@@ -73,4 +73,3 @@ export const MATHS_PRACTICE_1: Paper = {
   ],
 };
 
-export const PAPERS: Record<string, Paper> = { [MATHS_PRACTICE_1.id]: MATHS_PRACTICE_1 };

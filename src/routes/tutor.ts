@@ -9,6 +9,7 @@ import { COURSES, LESSONS } from '../constants/lessons/generated';
 import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
 import { CHEMISTRY_SPEC_AQA } from '../constants/chemistrySpecAqa';
 import { PHYSICS_SPEC_AQA } from '../constants/physicsSpecAqa';
+import { tokensUsed } from '../services/requestContext';
 import { PAPERS, Paper } from '../constants/papers/mathsPractice1';
 import { parseReply } from '../services/tutorReply';
 import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
@@ -102,7 +103,7 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
     const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects }) : null;
-    res.json({ reply: String(out.reply || '').trim() || '…', memory: kept, ...(profile ? { profile } : {}) });
+    res.json({ reply: String(out.reply || '').trim() || '…', tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}) });
   } catch (err) { sendError(res, err, 'tutor chat'); }
 });
 
@@ -198,7 +199,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const reply = String(out.reply || '').trim();
     if (!reply && !board && !notes.length) throw new Error('the reply had nothing usable in it');
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
-    res.json({ reply, notes, board, memory: kept });
+    res.json({ reply, notes, board, tokens: tokensUsed(), memory: kept });
   } catch (err) { sendError(res, err, 'tutor lesson'); }
 });
 

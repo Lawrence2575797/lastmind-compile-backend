@@ -1,3 +1,4 @@
+import { tokensUsed } from '../services/requestContext';
 import { Router, Request, Response } from 'express';
 import { requireAuth, requireOwnerAccount } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
@@ -37,7 +38,7 @@ ${notes || '(nothing written yet)'}
 """`;
     // The page and the conversation so far are cacheable (see callClaudeChatCached); only the new question changes between turns.
     const reply = await callClaudeChatCached({ model: MODELS.chat, systemPrompt: NOTES_ASSISTANT_CHAT_PROMPT, pageContext, messages: [...history, { role: 'user', content: message }], maxTokens: 1000, temperature: 0.2, userId: req.userId as string, meteredReason: 'notes-assistant-chat' });
-    res.json({ reply: reply.trim() });
+    res.json({ reply: reply.trim(), tokens: tokensUsed() });
   } catch (err) {
     if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes assistant chat failed:', err);

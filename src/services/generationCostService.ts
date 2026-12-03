@@ -1,5 +1,6 @@
 import { resolveModelPricing, USD_PER_LOCK } from '../constants/modelPricing';
 import { chargeLocksForUsage } from './lockService';
+import { addTokensUsed } from './requestContext';
 import type { ClaudeCallUsage } from './claudeClient';
 
 // Converts one real Claude API response's actual token usage into a Locks
@@ -33,6 +34,7 @@ export function computeLocksForUsage(model: string, usage: ClaudeCallUsage | und
 export async function chargeForClaudeCall(userId: string, model: string, usage: ClaudeCallUsage | undefined, reason: string): Promise<void> {
   try {
     const locks = computeLocksForUsage(model, usage);
+    addTokensUsed(locks);
     await chargeLocksForUsage(userId, locks, reason, model);
   } catch (err) {
     console.error('LastMind: failed to charge Locks for a Claude call (non-fatal, the call itself already succeeded).', { userId, model }, err);

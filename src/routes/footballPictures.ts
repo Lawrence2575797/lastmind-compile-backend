@@ -51,7 +51,7 @@ router.post('/football/picture', async (req: Request, res: Response) => {
     await chargeLocksForUsage(userId, locks, 'football-picture');
     res.json({ image: await downloadAsDataUrl(urls[0], false), locks });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football picture failed:', err);
     res.status(502).json({ error: 'picture unavailable' });
   }

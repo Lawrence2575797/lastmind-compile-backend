@@ -39,7 +39,7 @@ ${notes || '(nothing written yet)'}
     const reply = await callClaudeChatCached({ model: MODELS.chat, systemPrompt: NOTES_ASSISTANT_CHAT_PROMPT, pageContext, messages: [...history, { role: 'user', content: message }], maxTokens: 1000, temperature: 0.2, userId: req.userId as string, meteredReason: 'notes-assistant-chat' });
     res.json({ reply: reply.trim() });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes assistant chat failed:', err);
     res.status(500).json({ error: 'LastMind could not answer just now. Try again.' });
   }
@@ -68,7 +68,7 @@ router.post('/notes-assistant/review', async (req: Request, res: Response) => {
       nextSteps: arr(data.nextSteps).slice(0, 4).map((n: any) => ({ topic: clip(n && n.topic, 160), why: clip(n && n.why, 400), action: clip(n && n.action, 400) })).filter((n: any) => n.topic),
     });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes assistant review failed:', err);
     res.status(500).json({ error: 'LastMind could not review these notes just now. Try again.' });
   }
@@ -125,7 +125,7 @@ router.post('/notes-assistant/quiz', async (req: Request, res: Response) => {
     if (!quiz) throw lastErr || new Error('no usable quiz');
     res.json({ questions: quiz });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes quiz generation failed:', err);
     res.status(500).json({ error: 'LastMind could not make the quiz just now. Try again.' });
   }
@@ -142,7 +142,7 @@ router.post('/notes-assistant/check-free', async (req: Request, res: Response) =
     const d = parseJsonLoose(raw);
     res.json({ correct: !!d.correct, feedback: clip(d.feedback, 400) });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes quiz free-text check failed:', err);
     res.status(500).json({ error: 'LastMind could not mark that answer just now.' });
   }

@@ -34,7 +34,7 @@ const MEMORY_FORMAT = `"memory": your changes to your records, or null when noth
 const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For a subject with a course (maths, biology, chemistry, physics) say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
 
 function sendError(res: Response, err: unknown, label: string) {
-  if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
+  if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
   console.error(`${label} failed:`, err);
   return res.status(500).json({ error: `${label} failed` });
 }

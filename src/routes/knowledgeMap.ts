@@ -348,7 +348,7 @@ router.get('/knowledge-map-v2/node/:nodeId/lesson', requireAuth, syncEndpointLim
   } catch (err) {
     if (err instanceof FreePlanLimitError) return res.status(403).json({ error: err.message, code: err.code });
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     }
     if (err instanceof GenerationCapExceededError) {
       // code: 'GENERATION_RATE_LIMIT' - deliberately distinct from Locks'
@@ -497,7 +497,7 @@ router.get('/knowledge-map-v2/edge/:fromNodeId/:toNodeId/lesson', requireAuth, s
     res.json(generated);
   } catch (err) {
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     }
     if (err instanceof GenerationCapExceededError) {
       // code: 'GENERATION_RATE_LIMIT' - deliberately distinct from Locks'
@@ -2000,7 +2000,7 @@ router.post('/knowledge-map-v2/node-review/integration/start', requireAuth, cost
       return res.status(403).json({ error: 'This review isn\'t due yet.', dueDate: err.dueDate });
     }
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     }
     if (err instanceof GenerationCapExceededError) {
       // See the identical comment on the node-lesson route above -

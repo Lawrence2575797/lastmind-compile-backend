@@ -1,4 +1,4 @@
-// Locks — usage-based billing, deducted AFTER actual API cost is measured
+// LM tokens (called Locks in the code and database) — usage-based billing, deducted AFTER actual API cost is measured
 // Exchange rate: 1 Lock = $0.0001 (1/100th of a cent)
 // So: $0.25/month = 2,500 locks, $1.50/month = 15,000 locks, $3.00/month = 30,000 locks
 // Extra locks (Max tier only): $1 = 4,500 locks
@@ -6,7 +6,7 @@
 export type SubscriptionTier = 'free' | 'premium' | 'light' | 'max';
 
 export const MONTHLY_LOCK_ALLOTMENTS: Record<SubscriptionTier, number> = {
-  free: 1_000,   // every free account has 1,000 Locks a month; more can be bought
+  free: 13_000,   // £1 of AI use a month at $1.30 to the pound (3 December 2026); more can be bought
   premium: 50_000,
   // Legacy rows retain full access while Stripe migrations settle.
   light: 50_000,

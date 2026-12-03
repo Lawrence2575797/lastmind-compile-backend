@@ -59,7 +59,7 @@ router.post('/football/opponent-plan', async (req: Request, res: Response) => {
     const scouted = (Array.isArray(parsed.scouted) ? parsed.scouted : []).map((x: unknown) => clip(x, 200)).filter(Boolean).slice(0, 4);
     res.json({ rules, rationale, alternative: clip(parsed.alternative, 400), scouted });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football opponent plan failed:', err);
     res.status(500).json({ error: 'The opposition manager could not be reached just now.' });
   }

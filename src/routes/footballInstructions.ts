@@ -59,7 +59,7 @@ router.post('/football/compile-instruction', async (req: Request, res: Response)
       .concat(dropped.map((d) => 'Could not be turned into something the game can run: ' + d));
     res.json({ rules, notIncluded });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football instruction compile failed:', err);
     res.status(500).json({ error: 'LastMind could not read those instructions just now. Try again.' });
   }
@@ -100,7 +100,7 @@ router.post('/football/compile-condition', async (req: Request, res: Response) =
     }
     res.json({ summary: clip(r.summary, 160) || text, when });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football condition compile failed:', err);
     res.status(500).json({ error: 'LastMind could not read that just now. Try again.' });
   }

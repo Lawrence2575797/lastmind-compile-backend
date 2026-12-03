@@ -154,7 +154,7 @@ export function normaliseGraph(raw: any, creatorCase: any, concepts: { label: st
 
 function capResponse(res: Response, userId: string, err: unknown) {
   if (err instanceof CreateCapError) return res.status(402).json({ error: err.message, code: 'CREATE_SPEND_CAP', spend: spendSummary(userId) });
-  if (err instanceof InsufficientLocksError) return res.status(402).json({ error: "You're out of Locks for now.", code: 'LOCK_LIMIT_REACHED' });
+  if (err instanceof InsufficientLocksError) return res.status(402).json({ error: "You're out of LM tokens for now.", code: 'LOCK_LIMIT_REACHED' });
   return null;
 }
 

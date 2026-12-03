@@ -20,7 +20,7 @@ router.post('/notes-map/sync', async (req: Request, res: Response) => {
     await assertLocksAvailable(req.userId as string);
     res.json(await syncNotesToMap(req.userId as string, pages));
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes map sync failed:', err);
     res.status(500).json({ error: 'Your notes could not be added to your map just now.' });
   }

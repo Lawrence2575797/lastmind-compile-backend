@@ -103,7 +103,7 @@ router.post('/football/agent', async (req: Request, res: Response) => {
     if (!data) throw lastErr || new Error('unreadable');
     res.json({ reply: clip(String(data.reply).replace(/[*_`#]/g, ''), 1400), show: cleanShow(data.show) });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football agent failed:', err);
     res.status(500).json({ error: 'The agent is unavailable just now.' });
   }
@@ -127,7 +127,7 @@ How you work
   {"type":"note","text":"..."}   (a short written note to leave in the document, such as a definition or the conclusion)
   {"type":"control","action":ID,"params":{...}}   (a change to the club: see "Changes" below)
   {"type":"tactic","spec":{"phase":"build|midfield|final|organised|press|transdef|transatt","title":"short title","note":"one plain sentence, at most 25 words","plan":[ ...1 to 5 changes from the PLAN CATALOG below... ],"steps":["what the change does on the pitch, one short line each"]}}   (a change to how the team plays: roles, choices for the team or one player in a phase, a tagged area of the pitch, or a trigger; the student reviews it, tests it with 100 runs, and applies it)
-  {"type":"test","spec":{"phase":"build|midfield|final|organised|press|transdef|transatt"}}   (plays that phase of the game 100 times with the student's current tactics against the next opponent and puts the result in the chat: use it to give a lesson real numbers to work on; it costs no Locks)
+  {"type":"test","spec":{"phase":"build|midfield|final|organised|press|transdef|transatt"}}   (plays that phase of the game 100 times with the student's current tactics against the next opponent and puts the result in the chat: use it to give a lesson real numbers to work on; it costs no LM tokens)
   Use at most 3 actions. When you send actions, "reply" is ONE short sentence saying what you are doing: the Workbook runs them and a second step writes the explanation from the results. When you send no actions, "reply" is the whole answer. For a quick question it is direct, at most three short sentences, with no preamble and no offers of further help. When the student wants to LEARN something, or is simply chatting, it is a lesson (see Teaching).
 - The Workbook is a book: when you send actions, the results go on a NEW PAGE. Give it "title": a short title for the page, worded as the question or topic it answers, for example "Where are we likely to finish?" or "Does our high press increase turnovers?" or "Paying for treatment: is it worth it?". Under 80 characters, sentence case, no quotation marks. When you send no actions, leave "title" empty.
 - Use only tables and columns in the data reference, spelled exactly. Starred columns are categories (names); the rest are numbers.
@@ -380,7 +380,7 @@ Reply with the JSON object.`;
     const lesson = cleanLesson(data.lesson);
     res.json(explain ? { reply, actions: [], locks, lesson } : { locks, reply, title: clip(String(data.title || '').replace(/[*`#"]/g, ''), 90), actions: cleanActions(data.actions), lesson });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football workbench failed:', err);
     res.status(500).json({ error: 'The agent is unavailable just now.' });
   }
@@ -421,7 +421,7 @@ Return the JSON object.`;
     if (!verdict || !feedback) return res.status(502).json({ error: 'I could not mark that just now. Try again.' });
     return res.json({ verdict, feedback });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('football lesson-mark failed', err);
     return res.status(502).json({ error: 'I could not mark that just now. Try again.' });
   }
@@ -544,7 +544,7 @@ router.post('/football/league-skin', async (req: Request, res: Response) => {
     if (!skin) return res.status(502).json({ error: 'That did not come out as a usable league. Try describing the topic a little differently.' });
     res.json({ skin, notes });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football league skin failed:', err);
     res.status(500).json({ error: 'Could not build the league just now. Try again in a moment.' });
   }
@@ -559,7 +559,7 @@ router.post('/football/review-charge', async (req: Request, res: Response) => {
     await chargeLocksForUsage(req.userId as string, REVIEW_LOCKS, 'football-review');
     res.json({ ok: true, locks: REVIEW_LOCKS });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football review charge failed:', err);
     res.status(500).json({ error: 'could not open the analysis just now' });
   }
@@ -596,7 +596,7 @@ router.post('/football/review-write', async (req: Request, res: Response) => {
     facts.forEach((f: { id: string }) => { const t = data.notes && typeof data.notes[f.id] === 'string' ? clip(String(data.notes[f.id]).replace(/[*_`#]/g, ''), 220) : ''; if (t) notes[f.id] = t; });
     res.json({ intro: data.intro.slice(0, 6).map((l: any) => clip(String(l).replace(/[*_`#]/g, ''), 240)).filter(Boolean), notes });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football review wording failed:', err);
     res.status(500).json({ error: 'could not write the review just now' });
   }

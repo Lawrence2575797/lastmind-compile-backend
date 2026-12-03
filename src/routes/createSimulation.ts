@@ -33,7 +33,7 @@ export function startJob(userId: string, work: () => Promise<unknown>): string {
       job.status = 'error';
       job.spend = spendSummary(userId);
       if (err instanceof CreateCapError) { job.error = err.message; job.code = 'CREATE_SPEND_CAP'; }
-      else if (err instanceof InsufficientLocksError) { job.error = "You're out of Locks for now."; job.code = 'LOCK_LIMIT_REACHED'; }
+      else if (err instanceof InsufficientLocksError) { job.error = "You're out of LM tokens for now."; job.code = 'LOCK_LIMIT_REACHED'; }
       else { console.error('Create simulation job failed:', err); job.error = 'Cortex could not finish this - please try again.'; }
     }
   );
@@ -112,7 +112,7 @@ router.post('/create/criminal-trial/build', costlyEndpointLimiter, async (req: R
     await assertLocksAvailable(userId);
     if (getUsedUsd(userId, Number(body.clientUsedUsd) || undefined) >= spendSummary(userId).capUsd - 0.005) throw new CreateCapError(getUsedUsd(userId), spendSummary(userId).capUsd);
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
     if (err instanceof CreateCapError) return res.status(402).json({ error: err.message, code: 'CREATE_SPEND_CAP', spend: spendSummary(userId) });
     throw err;
   }
@@ -154,7 +154,7 @@ router.post('/create/criminal-trial/validate', costlyEndpointLimiter, async (req
     await assertLocksAvailable(userId);
     if (getUsedUsd(userId, Number(body.clientUsedUsd) || undefined) >= spendSummary(userId).capUsd - 0.005) throw new CreateCapError(getUsedUsd(userId), spendSummary(userId).capUsd);
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
     if (err instanceof CreateCapError) return res.status(402).json({ error: err.message, code: 'CREATE_SPEND_CAP', spend: spendSummary(userId) });
     throw err;
   }
@@ -197,7 +197,7 @@ router.post('/create/criminal-trial/apply-fixes', costlyEndpointLimiter, async (
     await assertLocksAvailable(userId);
     if (getUsedUsd(userId, Number(body.clientUsedUsd) || undefined) >= spendSummary(userId).capUsd - 0.005) throw new CreateCapError(getUsedUsd(userId), spendSummary(userId).capUsd);
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED' });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
     if (err instanceof CreateCapError) return res.status(402).json({ error: err.message, code: 'CREATE_SPEND_CAP', spend: spendSummary(userId) });
     throw err;
   }

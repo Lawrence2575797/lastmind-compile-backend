@@ -78,7 +78,7 @@ router.post('/problem-set/parse', async (req: Request, res: Response) => {
     if (!qs.length) return res.status(422).json({ error: 'LastMind could not find any questions in that. Try a clearer picture, or paste the text.' });
     res.json({ title: cleanRead(data.title, 120), header: cleanRead(data.header, 300), questions: qs });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Problem set parse failed:', err);
     res.status(500).json({ error: 'LastMind could not read that just now. Try again.' });
   }
@@ -123,7 +123,7 @@ router.post('/problem-set/mark', async (req: Request, res: Response) => {
     const score = /^\d{1,3}\s*\/\s*\d{1,3}$/.test(String(data.score || '').trim()) ? String(data.score).replace(/\s+/g, '') : '';
     res.json({ verdict, score, paragraphs });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Problem set mark failed:', err);
     res.status(500).json({ error: 'LastMind could not mark that just now. Try again.' });
   }

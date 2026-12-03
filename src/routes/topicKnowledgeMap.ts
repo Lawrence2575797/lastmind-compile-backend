@@ -63,7 +63,7 @@ router.post('/knowledge-map-v2/topic', requireAuth, costlyEndpointLimiter, async
   } catch (err) {
     if (err instanceof FreePlanLimitError) return res.status(403).json({ error: err.message, code: err.code });
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     }
     if (err instanceof GenerationCapExceededError) {
       return res.status(429).json({ error: 'Generation limit reached', code: 'GENERATION_RATE_LIMIT', window: err.window, limit: err.limit });
@@ -95,7 +95,7 @@ router.post('/knowledge-map-v2/topic/extend-backward', requireAuth, costlyEndpoi
     res.json({ ...result, nodes });
   } catch (err) {
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     }
     if (err instanceof GenerationCapExceededError) {
       return res.status(429).json({ error: 'Generation limit reached', code: 'GENERATION_RATE_LIMIT', window: err.window, limit: err.limit });
@@ -127,7 +127,7 @@ router.post('/knowledge-map-v2/topic/extend-forward', requireAuth, costlyEndpoin
     res.json({ ...result, nodes });
   } catch (err) {
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     }
     if (err instanceof GenerationCapExceededError) {
       return res.status(429).json({ error: 'Generation limit reached', code: 'GENERATION_RATE_LIMIT', window: err.window, limit: err.limit });

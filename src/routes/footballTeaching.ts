@@ -65,7 +65,7 @@ router.post('/football/teach-assess', async (req: Request, res: Response) => {
       reply: clip(data.reply, 500), tip: clip(data.tip, 300),
     });
   } catch (err) {
-    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of Locks for now." });
+    if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Football teach-assess failed:', err);
     res.status(500).json({ error: 'The assessment is unavailable just now.' });
   }

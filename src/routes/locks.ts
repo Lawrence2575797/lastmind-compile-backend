@@ -35,7 +35,7 @@ router.get('/locks/balance', syncEndpointLimiter, async (req: Request, res: Resp
       percentageUsed: Math.round(Math.max(0, allotment - balance.balance) / allotment * 100) });
   } catch (err) {
     console.error('Lock balance fetch failed:', err);
-    res.status(500).json({ error: 'could not load your Locks balance' });
+    res.status(500).json({ error: 'could not load your LM token balance' });
   }
 });
 
@@ -61,7 +61,7 @@ router.post('/locks/deposit', actionEndpointLimiter, async (req: Request, res: R
     res.json(result);
   } catch (err) {
     if (err instanceof InsufficientLocksError) {
-      return res.status(402).json({ error: 'Lock limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You don't have enough Locks left this month to book this." });
+      return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You don't have enough LM tokens left this month to book this." });
     }
     console.error('Lock deposit failed:', err);
     res.status(500).json({ error: 'could not book this lesson slot' });
@@ -87,7 +87,7 @@ router.get('/locks/transactions', syncEndpointLimiter, async (req: Request, res:
     res.json({ transactions: data || [] });
   } catch (err) {
     console.error('Lock transactions fetch failed:', err);
-    res.status(500).json({ error: 'could not load your Locks transaction history' });
+    res.status(500).json({ error: 'could not load your LM token transaction history' });
   }
 });
 

@@ -83,7 +83,7 @@
     ],
     questions: [
       { id: 'q1', marks: 3, tex: 'Define osmosis.', scheme: 'B1 for diffusion / movement of water. B1 for from a dilute solution to a concentrated solution. B1 for through a partially permeable membrane.' },
-      { id: 'q2', marks: 2, tex: 'A potato cylinder’s mass changed from 2.50 g to 2.80 g. Calculate the percentage change in mass.', scheme: 'M1 for (2.80 − 2.50) ÷ 2.50 × 100. A1 for (+)12%.' },
+      { id: 'q2', marks: 2, tex: 'A potato cylinder’s mass changed from 2.50 g to 2.80 g. Calculate the percentage change in mass.', scheme: 'M1 for (2.80 − 2.50) ÷ 2.50 × 100. A1 for 12% (no + sign needed).' },
       { id: 'q3', marks: 2, tex: 'Another cylinder went from 2.40 g to 2.10 g. Calculate its percentage change in mass.', scheme: 'M1 for (2.10 − 2.40) ÷ 2.40 × 100. A1 for −12.5%. Sign needed for A1.' },
       { id: 'q4', marks: 3, tex: 'Explain why potato cylinders placed in pure water gain mass.', scheme: 'B1 for water moves into the potato cells by osmosis. B1 for (pure) water is more dilute than the cell sap / cytoplasm. B1 for through the partially permeable cell membrane.' },
       { id: 'q5', marks: 2, tex: 'Explain why students calculate percentage change in mass rather than change in mass.', scheme: 'B1 for the cylinders had different starting masses. B1 for so results can be compared fairly.' },

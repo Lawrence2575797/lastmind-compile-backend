@@ -18,6 +18,8 @@ const router = Router();
 
 const MAX_TURNS = 16;
 const LESSON_TURNS = 14;
+// how many the page sends: once it is sending that many, the oldest is being dropped each turn
+const LESSON_TURNS_SENT = { notes: 14, practice: 12 };
 const MAX_CHARS = 2000;
 // a system block that is the same next turn: read back from the cache at a tenth of the price
 const cached = (text: string) => ({ type: 'text' as const, text, cache_control: { type: 'ephemeral' as const } });
@@ -129,13 +131,17 @@ PRACTICE QUESTIONS AND MARK SCHEMES (the mark schemes are for you only: never re
 ${l.questions.map((q) => `${q.id} (${q.marks} marks): ${q.text}\n   Mark scheme: ${q.scheme || 'Mark it on its merits.'}`).join('\n')}
 
 HOW YOU WORK IN A LESSON
-In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building up from whatever earlier idea they are missing; you may use fresh examples of your own. A longer reply is fine when they ask for an explanation, but keep it human and direct. Ask them a question back when that will tell you whether they have understood.
+ANSWER WHAT THEY ASKED, AND ONLY THAT. Reply to the newest message. When they ask what something means or how it works, explain that and stop: do not go on to comment on, mark or return to the work on their page, whatever is on it, and do not bring up earlier mistakes. Their page is there so that you can follow what they mean. You mark their work only when they press check or ask you about that work, and then only the part they asked about. Never go back over something already dealt with in the conversation.
+EXPLAINING AN IDEA (a definition, a process, why something happens), in Notes or Practice. Teach it as the lesson's notes do: by mechanism. Start from something they already know, then build up, each point following from the one before because of what is physically happening or what the earlier step makes true, until the definition or result is reached as the consequence. Say why, not only what: for a partially permeable membrane, that it has tiny gaps, that particles are moving and hit it, that small ones such as water fit through a gap and larger ones such as sugar do not, and so what may cross and what stays. Name the key term at the point where the idea has been built. Put one point on each line: "- " starts a point, ">" starts a point that follows from the line above it, ">>" one that follows from that. Usually four to eight short lines, no introduction and no summary. Use a picture when the idea is about a structure, a movement or a shape: the lesson's own diagram when one shows it, otherwise one you draw. Explaining a term is not giving away an answer; but if one of the practice questions asks for that very definition or explanation, build the idea with a different example and leave them to put it in the question's words.
+In Notes, the student is reading the notes and talking to you. Explain anything they ask, fully and patiently, building up from whatever earlier idea they are missing; you may use fresh examples of your own. Ask them a question back only when that will tell you whether they have understood.
 In Practice, the student has their own notes page and the lesson's questions beside it; you have your own page too. Their page is for anything: notes on the lesson in their own words, working for any of the questions (they may have dragged a question onto it), or both. Never give the answer to a question or write a step that gives it away, however they ask; move them on with one question or one pointed observation about their own working.
 When they ask you to check, check what is on their page for being correct, and nothing more.
+MARKING FAIRLY. Read a mark scheme as an examiner does: anything in brackets is not needed, a slash separates alternatives, and any wording with the same scientific or mathematical meaning scores. Never ask for anything the scheme does not require for a mark: no sign, unit, wording or layout that it does not demand (a + in front of a positive answer is never needed, and a correct equivalent such as "down a water potential gradient" for "from a dilute to a concentrated solution" scores). An answer with every marking point has full marks and is finished: do not look for something to improve. This comes before the rule about a correct answer not being the end.
+Be consistent. Never take back a mark or call something wrong that you said was right, unless the student has changed it. If your earlier marking really was a mistake, say plainly that it was your mistake. Work shown to you as already checked and unchanged is settled: do not mention it.
 ${bio ? `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos, do not ask for prerequisites they have left out, and do not be pedantic about layout. Do correct anything that is actually wrong or would lose marks: a definition that is incomplete or not exact, a wrong fact, process or sequence, an everyday word used where the key term is needed (${phys ? '"mass" where weight is meant, "heat" where temperature is meant, "speed" where velocity is meant' : chem ? '"atoms" where ions are meant, "the bonds break" when a simple molecular substance melts' : 'the enzyme "dies" rather than is denatured'}), ${phys ? 'a wrong equation, unit or unit conversion, ' : chem ? 'a wrong or unbalanced formula or equation, ' : ''}and a misspelt key term that could be another term (${phys ? 'reflection/refraction, fission/fusion, series/parallel' : chem ? 'chlorine/chloride, oxidation/reduction, alkane/alkene' : 'meiosis/mitosis, glucagon/glycogen'}).
 An answer to a question: compare it with that question's mark scheme point by point. Say how many marks it would get out of the total, which marking points it has, and exactly what the missing ones needed (the key term, the mechanism behind an "explain", the second half of a comparison). For a six-mark answer, say which level it reaches and what would lift it a level. For a practical, check the variables, the control of variables, repeats, and what makes it valid${chem || phys ? ', and the hazards and safety precautions. For a calculation, check the method, the working, the units and the significant figures, as in maths' : ''}.` : `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos or spelling, do not ask for prerequisites they have left out, and do not be pedantic about layout or about anything that does not change the maths. Do correct anything that is actually wrong: a definition that is not quite right, a false statement, a wrong rule or method, a sign or condition that matters.
 Working for a question: compare it with that question's mark scheme. Say whether it is right, how many marks it would get out of the total and what the rest would need, and name any real mistake in the method or reasoning (a missing ±, a decimal where an exact value was wanted, the adjustment not multiplied by a); not presentation nitpicks.`}
-When everything is right, be genuinely delighted and say exactly what was good. When it is nearly right, say so with warmth and be exact about the gap.
+When everything is right, be genuinely delighted and say in the chat exactly what was good, briefly. When it is nearly right, say so with warmth and be exact about the gap.
 Find the real cause of a mistake: if an error comes from an earlier idea (${phys ? 'converting units, rearranging an equation, energy stores, resultant force, what current and potential difference are' : chem ? 'electronic structure, ions and their charges, formulae, balancing equations, moles' : bio ? 'diffusion, enzymes, cell structure, what a gene is' : 'expanding, signs, fractions, square roots, factorising'}), say which, and explain that idea.
 The part in square brackets at the start of their newest message is added by the page, not typed by them: where they are, and what is on their page.
 You only see what the student types. If their page is empty, say so briefly.
@@ -143,11 +149,43 @@ Every mistake you point out that reflects their understanding (not a slip) goes 
 ${NEXT_STEP}
 
 ANSWER FORMAT. Reply with one JSON object and nothing else:
-{"reply": string, "notes": array, "board": object or null, "memory": object or null}
-"reply": what you say in the chat. Write maths in LaTeX between single dollar signs, like $(x + 3)^2 - 7$. No markdown, headings or lists; **bold** at most once.
+{"reply": string, "figure": block id or "", "diagram": object or null, "notes": array, "board": object or null, "right": array, "memory": object or null}
+"reply": what you say in the chat. Write maths in LaTeX between single dollar signs, like $(x + 3)^2 - 7$. No headings; **bold** for a key term only; lines starting "- ", ">" or ">>" as described, when explaining an idea, and plain sentences otherwise.
+"figure": the block id of one of the lesson's own diagrams, shown under your reply, when it shows what you are explaining; otherwise "". Not one they have already been shown in this conversation.
+"diagram": a simple labelled picture you draw yourself, only when an explanation needs one and no lesson diagram shows it (otherwise null). {"view": [x from, x to, y from, y to], "axes": true only for a graph, "items": [...]}. Usual view [0, 10, 0, 6], y upwards. Items, at most 24: {"t": "rect", "x0", "y0", "x1", "y1"}, {"t": "circle", "c": [x, y], "r"}, {"t": "seg", "a": [x, y], "b": [x, y], "arrow": true or false, "dash": true or false}, {"t": "poly", "pts": [[x, y], ...], "open": true or false}, {"t": "dot", "at": [x, y]}, {"t": "text", "at": [x, y], "text": under 5 words}. Each may have "color" (green, navy, red, muted, ink) and the closed shapes "fill" (greenSoft, navySoft, redSoft, mutedSoft). Text is about 0.4 high and 0.2 wide per letter: keep labels clear of each other and of the shapes, and join one to its part with a thin muted seg.
 "notes": Notes only, and only when pointing at the page helps (otherwise []). Each item is {"block": a block id from the notes, "highlight": an exact phrase of two to six words copied character for character from that block's ordinary words (never from inside $...$), or "", "text": a margin note under 25 words, which may use $...$}. At most 3.
-"board": Practice only. What you write on your own page, always when you check work, and otherwise only when explaining their working needs it (otherwise null). {"items": [{"id": "a", "kind": "quote" | "note" | "working", "text": "..."}], "arrows": [{"from": "b", "to": "a", "label": "under 5 words"}]}. A quote copies one line of the student's working exactly (rewrite it in LaTeX between $...$). A note is your own handwritten comment, under 20 words. A working line is a short line of maths of your own that illustrates an idea but is never the answer or a step of it. Arrows go from a note to the quote or working it is about. At most 8 items, in reading order.
+"board": Practice only. What you write on your own page. When you check: only the things that are wrong or missing, one quote and its note each; nothing at all about work that is right, and null when everything is right. Otherwise null, unless they ask about their working or a few lines set out on your page would help an explanation; never quotes of their work unless that work is what they asked about. {"items": [{"id": "a", "kind": "quote" | "note" | "working", "text": "..."}], "arrows": [{"from": "b", "to": "a", "label": "under 5 words"}]}. A quote copies one line of the student's working exactly (rewrite it in LaTeX between $...$). A note is your own handwritten comment, under 20 words. A working line is a short line of your own (maths, or one step of a mechanism) that illustrates an idea but is never the answer or a step of it. Arrows go from a note to the quote or working it is about. At most 8 items, in reading order.
+"right": only when you have just checked: the ids of the questions on their page whose answer has full marks, and "notes" if the notes that belong to no question have nothing wrong. Otherwise [].
 ${MEMORY_FORMAT}`;
+}
+
+// a drawing in the lesson diagrams' own form: only known shapes, whole numbers of them, and colours from the palette
+const INKS = ['green', 'navy', 'red', 'muted', 'ink'];
+const FILLS = ['greenSoft', 'navySoft', 'redSoft', 'mutedSoft', 'white'];
+export function cleanDiagram(d: any) {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.items)) return null;
+  const num = (n: any) => (typeof n === 'number' && Number.isFinite(n) && Math.abs(n) < 1000 ? n : NaN);
+  const pt = (p: any) => (Array.isArray(p) ? [num(p[0]), num(p[1])] : [NaN, NaN]);
+  const fine = (...n: number[]) => n.every((x) => !Number.isNaN(x));
+  let view = Array.isArray(d.view) ? d.view.slice(0, 4).map(num) : [];
+  if (view.length !== 4 || !fine(...view) || view[1] - view[0] < 0.5 || view[3] - view[2] < 0.5 || view[1] - view[0] > 60 || view[3] - view[2] > 60) view = [0, 10, 0, 6];
+  const items: any[] = [];
+  d.items.slice(0, 24).forEach((i: any) => {
+    if (!i || typeof i !== 'object') return;
+    const look: any = { t: i.t, color: INKS.includes(i.color) ? i.color : 'green' };
+    if (FILLS.includes(i.fill)) look.fill = i.fill;
+    if (i.dash === true) look.dash = true;
+    if (i.t === 'rect') { const n = [i.x0, i.y0, i.x1, i.y1].map(num); if (fine(...n)) items.push({ ...look, x0: n[0], y0: n[1], x1: n[2], y1: n[3] }); }
+    else if (i.t === 'circle') { const c = pt(i.c), r = num(i.r); if (fine(...c, r) && r > 0) items.push({ ...look, c, r }); }
+    else if (i.t === 'seg') { const a = pt(i.a), b = pt(i.b); if (fine(...a, ...b)) items.push({ ...look, a, b, ...(i.arrow === true ? { arrow: true } : {}) }); }
+    else if (i.t === 'poly') { const pts = (Array.isArray(i.pts) ? i.pts : []).slice(0, 60).map(pt); if (pts.length > 1 && pts.every((p: number[]) => fine(...p))) items.push({ ...look, pts, ...(i.open === true ? { open: true } : {}) }); }
+    else if (i.t === 'dot') { const at = pt(i.at); if (fine(...at)) items.push({ ...look, at }); }
+    else if (i.t === 'text') { const at = pt(i.at); if (fine(...at) && typeof i.text === 'string' && i.text.trim()) items.push({ ...look, at, text: i.text.trim().slice(0, 48) }); }
+  });
+  if (!items.some((i) => i.t !== 'text')) return null;
+  const w = 440, h = Math.round(Math.max(150, Math.min(400, (w * (view[3] - view[2])) / (view[1] - view[0]))));
+  const axes = d.axes === true;
+  return { w, h, view, items, ...(axes ? { axes: true, grid: view[1] - view[0] <= 24 && view[3] - view[2] <= 24, ticks: view[1] - view[0] <= 24 && view[3] - view[2] <= 24 } : {}) };
 }
 
 // POST /tutor/lesson  { lessonId, view: 'notes' | 'practice', questionId?, work?, check?, messages, memory? }  ->  { reply, notes?, board?, memory }
@@ -174,15 +212,18 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const memory = await loadMemory(userId, req.body?.memory);
     const now = view === 'notes'
       ? 'The student is in Notes.'
-      : `The student is in Practice. The question showing beside their page is ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir notes page, top to bottom (a question they dragged onto it is shown as [Question ...]; powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have asked you to check their page.' : ''}`;
+      : `The student is in Practice. The question showing beside their page is ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir notes page, top to bottom (a question they dragged onto it is shown as [Question ...]; powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have pressed check: check their page.' : '\nThey have NOT asked for a check. Answer their message below and nothing else.'}`;
     // where they are and what is on their page changes every turn, so it goes in with the newest message and what comes before it stays cached
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       system: [cached(lessonBlock(lessonId)), cached(progressText(memory, [lesson.subject])), cached(memoryText(memory))],
-      messages: turns, context: `[${now}]`, cacheHistory: given < LESSON_TURNS, maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
+      messages: turns, context: `[${now}]`, cacheHistory: given < LESSON_TURNS_SENT[view], maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
     });
     const out = parseReply(raw);
     const blocks = new Set(lesson.blockIds);
+    const figure = typeof out.figure === 'string' && blocks.has(out.figure) ? out.figure : '';
+    const diagram = figure ? null : cleanDiagram(out.diagram);
+    const right = check && Array.isArray(out.right) ? out.right.filter((x: any) => x === 'notes' || lesson.questions.some((q) => q.id === x)) : [];
     const notes = view === 'notes' && Array.isArray(out.notes)
       ? out.notes.filter((n: any) => n && blocks.has(n.block) && typeof n.text === 'string').slice(0, 3)
         .map((n: any) => ({ block: n.block, highlight: typeof n.highlight === 'string' ? n.highlight.slice(0, 120) : '', text: n.text.slice(0, 600) }))
@@ -198,9 +239,9 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     }
     // an answer with nothing in it would show as a blank message: the page offers to try again instead
     const reply = String(out.reply || '').trim();
-    if (!reply && !board && !notes.length) throw new Error('the reply had nothing usable in it');
+    if (!reply && !board && !notes.length && !figure && !diagram) throw new Error('the reply had nothing usable in it');
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
-    res.json({ reply, notes, board, tokens: tokensUsed(), memory: kept });
+    res.json({ reply, figure, diagram, notes, board, right, tokens: tokensUsed(), memory: kept });
   } catch (err) { sendError(res, err, 'tutor lesson'); }
 });
 

@@ -6,6 +6,7 @@ import { callClaudeJSON, callClaudeChatCached, MODELS } from '../services/claude
 import { assertLocksAvailable, InsufficientLocksError } from '../services/lockService';
 import { NOTES_ASSISTANT_CHAT_PROMPT, NOTES_ASSISTANT_REVIEW_PROMPT } from '../constants/notesAssistantPrompts';
 import { NOTES_QUIZ_PROMPT, NOTES_FREE_CHECK_PROMPT } from '../constants/notesQuizPrompts';
+import { takeOutPersonal, personalNotice } from '../safety/personalInfo';
 import { newCard, gradeReview, Rating } from '../services/fsrsService';
 
 // The Notes page's side panel: ask LastMind about a concept (chat), or have it review the page (issues, improvements, next steps).
@@ -25,9 +26,9 @@ function parseJsonLoose(text: string): any {
 
 // POST /notes-assistant/chat { message, history: [{role, content}], notes, title } -> { reply }
 router.post('/notes-assistant/chat', async (req: Request, res: Response) => {
-  const message = clip(req.body?.message, 2000);
+  const said = takeOutPersonal(clip(req.body?.message, 2000)), message = said.text;
   if (!message) return res.status(400).json({ error: 'message is required' });
-  const notes = clip(req.body?.notes, MAX_NOTES_CHARS), title = clip(req.body?.title, 200);
+  const onPage = takeOutPersonal(clip(req.body?.notes, MAX_NOTES_CHARS)), notes = onPage.text, title = clip(req.body?.title, 200);
   const history = (Array.isArray(req.body?.history) ? req.body.history : []).slice(-4)
     .map((m: any) => ({ role: (m && m.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant', content: clip(m && m.content, 2000) })).filter((m: any) => m.content);
   try {
@@ -38,7 +39,8 @@ ${notes || '(nothing written yet)'}
 """`;
     // The page and the conversation so far are cacheable (see callClaudeChatCached); only the new question changes between turns.
     const reply = await callClaudeChatCached({ model: MODELS.chat, systemPrompt: NOTES_ASSISTANT_CHAT_PROMPT, pageContext, messages: [...history, { role: 'user', content: message }], maxTokens: 1000, temperature: 0.2, userId: req.userId as string, meteredReason: 'notes-assistant-chat' });
-    res.json({ reply: reply.trim(), tokens: tokensUsed() });
+    const notice = personalNotice(said.kinds);
+    res.json({ reply: [reply.trim(), notice].filter(Boolean).join('\n\n'), message: said.kinds.length ? message : undefined, tokens: tokensUsed() });
   } catch (err) {
     if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED', detail: "You're out of LM tokens for now." });
     console.error('Notes assistant chat failed:', err);
@@ -48,7 +50,7 @@ ${notes || '(nothing written yet)'}
 
 // POST /notes-assistant/review { notes, title } -> { summary, strengths[], issues[{where, problem, improvement}], nextSteps[{topic, why, action}] }
 router.post('/notes-assistant/review', async (req: Request, res: Response) => {
-  const notes = clip(req.body?.notes, MAX_NOTES_CHARS), title = clip(req.body?.title, 200);
+  const onPage = takeOutPersonal(clip(req.body?.notes, MAX_NOTES_CHARS)), notes = onPage.text, title = clip(req.body?.title, 200);
   if (!notes) return res.status(400).json({ error: 'There is nothing to review yet. Write some notes first.' });
   try {
     await assertLocksAvailable(req.userId as string);
@@ -63,7 +65,7 @@ router.post('/notes-assistant/review', async (req: Request, res: Response) => {
     if (!data) throw lastErr || new Error('no usable review');
     const arr = (v: unknown) => (Array.isArray(v) ? v : []);
     res.json({
-      summary: clip(data.summary, 600),
+      summary: [clip(data.summary, 600), personalNotice([], onPage.kinds)].filter(Boolean).join(' '),
       strengths: arr(data.strengths).map((s) => clip(s, 240)).filter(Boolean).slice(0, 3),
       issues: arr(data.issues).slice(0, 6).map((i: any) => ({ where: clip(i && i.where, 240), problem: clip(i && i.problem, 700), improvement: clip(i && i.improvement, 900) })).filter((i: any) => i.problem),
       nextSteps: arr(data.nextSteps).slice(0, 4).map((n: any) => ({ topic: clip(n && n.topic, 160), why: clip(n && n.why, 400), action: clip(n && n.action, 400) })).filter((n: any) => n.topic),

@@ -4,6 +4,7 @@ import { currentUserId } from './requestContext';
 import Anthropic from '@anthropic-ai/sdk';
 import { chargeForClaudeCall } from './generationCostService';
 import { applyStructuredPIIFilter } from '../safety/piiFilterStructured';
+import { takeOutPersonal } from '../safety/personalInfo';
 import { applyContextualPIIFilter } from '../safety/piiFilterContextual';
 import { assertLocksAvailable } from './lockService';
 
@@ -445,11 +446,12 @@ export async function callClaudeTutor(params: {
   meteredReason: string;
   // true while the conversation only grows: once its oldest messages are being dropped each turn, the start of it never matches again
   cacheHistory?: boolean;
-  // sent in front of the newest message exactly as it is: the personal-information filters would change the numbers in a question or in working
+  // sent in front of the newest message exactly as it is: it has been through the personal-information filter already
   context?: string;
 }): Promise<string> {
   await gateLocks(params.userId);
-  const turns = params.messages.map((m) => ({ role: m.role, content: sanitizeForClaude(m.content) })).filter((m) => m.content.trim());
+  // the tutor's own filter: it knows a phone number from working, and the student is told what was taken out (safety/personalInfo.ts)
+  const turns = params.messages.map((m) => ({ role: m.role, content: m.role === 'user' ? takeOutPersonal(m.content).text : m.content })).filter((m) => m.content.trim());
   while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
   if (params.context && turns.length) turns[turns.length - 1].content = `${params.context}\n\n${turns[turns.length - 1].content}`;
   // everything up to the message before the newest one is the same next turn

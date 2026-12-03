@@ -11,6 +11,7 @@ import { CHEMISTRY_SPEC_AQA } from '../constants/chemistrySpecAqa';
 import { PHYSICS_SPEC_AQA } from '../constants/physicsSpecAqa';
 import { tokensUsed } from '../services/requestContext';
 import { PAPERS, Paper } from '../constants/papers';
+import { takeOutPersonal, takeOutPhrases, personalNotice } from '../safety/personalInfo';
 import { parseReply } from '../services/tutorReply';
 import { loadMemory, mergeMemory, saveMemory, memoryText, progressText, courseSubjects, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
@@ -42,12 +43,26 @@ function sendError(res: Response, err: unknown, label: string) {
   return res.status(500).json({ error: `${label} failed` });
 }
 
+// The reply as the student gets it, with what they are told about any personal details, and their newest message as the page should keep it.
+function withoutPersonal(original: string, listed: unknown, page: string[] = [], where?: string) {
+  const first = takeOutPersonal(original), second = takeOutPhrases(first.text, listed);
+  return { notice: personalNotice(first.kinds, page, where), message: second.text !== original ? second.text : undefined };
+}
+
+// nothing personal goes into the records, whoever put it there
+function scrubbed(v: any): any {
+  if (typeof v === 'string') return takeOutPersonal(v).text;
+  if (Array.isArray(v)) return v.map(scrubbed);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, scrubbed(x)]));
+  return v;
+}
+
 // Saves what changed: the model's changes to its records, the first review of any lesson now covered, and any changes to the calendar.
 async function remember(userId: string, old: TutorMemory, update: unknown, calendarOps: unknown, today: string): Promise<TutorMemory> {
-  let next = mergeMemory(old, update) || old;
+  let next = mergeMemory(old, scrubbed(update)) || old;
   const reviews = scheduleReviews(old, next, today);
   if (reviews) next = { ...next, calendar: reviews };
-  const changed = applyCalendar(next, calendarOps, today);
+  const changed = applyCalendar(next, scrubbed(calendarOps), today);
   if (changed) next = { ...next, calendar: changed };
   if (next === old) return old;
   await saveMemory(userId, next);
@@ -70,7 +85,7 @@ PROFILE. You keep their profile, which is what the Learn page shows. When they t
 CALENDAR. You keep their calendar (shown below), which they see on the Calendar page. When they ask you to add, move or remove something, or tell you about a test, mock, exam or deadline, do it and say briefly what you did. Give school things a clear title, the subject, and the right kind: "exam" for final exams (one event per paper), "test" for tests and mocks, "study" for a lesson or revision session, "review" for reviewing a lesson, "other" for any other school task. Anything not to do with study (a party, a match, a trip, a family visit) goes in only as kind "busy", with no details and no comment on it. Reviews of covered maths lessons are booked automatically at growing gaps; move one when asked, and mark it done when they tell you they have done it. Do not make up dates they have not given you: if you plan ahead for them, say which dates are estimates, and only add a plan once they agree to it. Use YYYY-MM-DD dates, worked out from today's date.
 ${NEXT_STEP}
 
-Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "calendar": null, or a list of changes, "memory": ...}.
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
 "calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a lesson id from a course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
@@ -106,7 +121,8 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
     const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects }) : null;
-    res.json({ reply: String(out.reply || '').trim() || '…', tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}) });
+    const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
+    res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}) });
   } catch (err) { sendError(res, err, 'tutor chat'); }
 });
 
@@ -149,13 +165,14 @@ Every mistake you point out that reflects their understanding (not a slip) goes 
 ${NEXT_STEP}
 
 ANSWER FORMAT. Reply with one JSON object and nothing else:
-{"reply": string, "figure": block id or "", "diagram": object or null, "notes": array, "board": object or null, "right": array, "memory": object or null}
+{"reply": string, "figure": block id or "", "diagram": object or null, "notes": array, "board": object or null, "right": array, "personal": array, "memory": object or null}
 "reply": what you say in the chat. Write maths in LaTeX between single dollar signs, like $(x + 3)^2 - 7$. No headings; **bold** for a key term only; lines starting "- ", ">" or ">>" as described, when explaining an idea, and plain sentences otherwise.
 "figure": the block id of one of the lesson's own diagrams, shown under your reply, when it shows what you are explaining; otherwise "". Not one they have already been shown in this conversation.
 "diagram": a simple labelled picture you draw yourself, only when an explanation needs one and no lesson diagram shows it (otherwise null). {"view": [x from, x to, y from, y to], "axes": true only for a graph, "items": [...]}. Usual view [0, 10, 0, 6], y upwards. Items, at most 24: {"t": "rect", "x0", "y0", "x1", "y1"}, {"t": "circle", "c": [x, y], "r"}, {"t": "seg", "a": [x, y], "b": [x, y], "arrow": true or false, "dash": true or false}, {"t": "poly", "pts": [[x, y], ...], "open": true or false}, {"t": "dot", "at": [x, y]}, {"t": "text", "at": [x, y], "text": under 5 words}. Each may have "color" (green, navy, red, muted, ink) and the closed shapes "fill" (greenSoft, navySoft, redSoft, mutedSoft). Text is about 0.4 high and 0.2 wide per letter: keep labels clear of each other and of the shapes, and join one to its part with a thin muted seg.
 "notes": Notes only, and only when pointing at the page helps (otherwise []). Each item is {"block": a block id from the notes, "highlight": an exact phrase of two to six words copied character for character from that block's ordinary words (never from inside $...$), or "", "text": a margin note under 25 words, which may use $...$}. At most 3.
 "board": Practice only. What you write on your own page. When you check: only the things that are wrong or missing, one quote and its note each; nothing at all about work that is right, and null when everything is right. Otherwise null, unless they ask about their working or a few lines set out on your page would help an explanation; never quotes of their work unless that work is what they asked about. {"items": [{"id": "a", "kind": "quote" | "note" | "working", "text": "..."}], "arrows": [{"from": "b", "to": "a", "label": "under 5 words"}]}. A quote copies one line of the student's working exactly (rewrite it in LaTeX between $...$). A note is your own handwritten comment, under 20 words. A working line is a short line of your own (maths, or one step of a mechanism) that illustrates an idea but is never the answer or a step of it. Arrows go from a note to the quote or working it is about. At most 8 items, in reading order.
 "right": only when you have just checked: the ids of the questions on their page whose answer has full marks, and "notes" if the notes that belong to no question have nothing wrong. Otherwise [].
+"personal": exact phrases of personal information in their newest message, copied character for character, or [].
 ${MEMORY_FORMAT}`;
 }
 
@@ -198,9 +215,12 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
   const question = view === 'practice' ? lesson.questions.find((q) => q.id === req.body?.questionId) : undefined;
   if (view === 'practice' && !question) return res.status(400).json({ error: 'unknown question' });
   const check = view === 'practice' && req.body?.check === true;
-  const work = typeof req.body?.work === 'string' ? req.body.work.slice(0, 8000) : '';
+  const page = takeOutPersonal(typeof req.body?.work === 'string' ? req.body.work.slice(0, 8000) : ''), work = page.text;
   const messages = cleanTurns(req.body?.messages, LESSON_TURNS);
   const given = messages.length;
+  // what they have already been told is on their page: said again only when they ask for a check
+  const told: unknown[] = Array.isArray(req.body?.told) ? req.body.told : [];
+  const newest = !check && given && messages[given - 1].role === 'user' ? messages[given - 1].content : '';
   if (check) messages.push({ role: 'user', content: 'Check my work, please.' });
   // two turns in a row from the same side are merged, as the API requires turns to alternate
   const turns: { role: 'user' | 'assistant'; content: string }[] = [];
@@ -241,7 +261,8 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const reply = String(out.reply || '').trim();
     if (!reply && !board && !notes.length && !figure && !diagram) throw new Error('the reply had nothing usable in it');
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
-    res.json({ reply, figure, diagram, notes, board, right, tokens: tokensUsed(), memory: kept });
+    const own = withoutPersonal(newest, out.personal, check || page.kinds.some((k) => !told.includes(k)) ? page.kinds : []);
+    res.json({ reply: [reply, own.notice].filter(Boolean).join('\n\n'), message: own.message, pageKinds: page.kinds, figure, diagram, notes, board, right, tokens: tokensUsed(), memory: kept });
   } catch (err) { sendError(res, err, 'tutor lesson'); }
 });
 
@@ -292,6 +313,11 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
     .filter((w: any) => w && typeof w.text === 'string' && w.text.trim())
     .map((w: any) => ({ id: String(w.id || '').slice(0, 24), q: parseInt(w.q, 10) || 0, beside: paper.parts.some((p) => p.part === w.part) ? String(w.part) : '', text: w.text.slice(0, 2000) }));
   const workIds = new Set(work.map((w: any) => w.id));
+  // answers and working are filtered one at a time, so that nothing runs over from one into the next
+  const personal: string[] = [];
+  const clean = (t: string) => { const c = takeOutPersonal(t); c.kinds.forEach((k) => { if (!personal.includes(k)) personal.push(k); }); return c.text; };
+  for (const k of Object.keys(answers)) answers[k] = clean(answers[k]);
+  work.forEach((w: any) => { w.text = clean(w.text); });
   const questions = [...new Set(paper.parts.map((p) => p.q))];
   const script = questions.map((q) => {
     const parts = paper.parts.filter((p) => p.q === q);
@@ -324,7 +350,7 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
       return (kind === 'ans' && partIds.has(id)) || (kind === 'work' && workIds.has(id));
     }).slice(0, 80).map((n: any) => ({ target: n.target, mark: ['tick', 'cross'].includes(n.mark) ? n.mark : '', text: typeof n.text === 'string' ? n.text.slice(0, 300) : '' }));
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
-    res.json({ results, notes, summary: String(out.summary || '').slice(0, 800), total: results.reduce((s, r) => s + r.awarded, 0), max: paper.total, memory: kept });
+    res.json({ results, notes, summary: [String(out.summary || '').slice(0, 800), personalNotice([], personal, 'your paper')].filter(Boolean).join(' '), total: results.reduce((s, r) => s + r.awarded, 0), max: paper.total, memory: kept });
   } catch (err) { sendError(res, err, 'paper marking'); }
 });
 

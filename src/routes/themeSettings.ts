@@ -5,7 +5,7 @@ import { getThemeSettings, setThemeSettings } from '../services/themeSettingsSer
 
 const router = Router();
 
-// Free for every tier, deliberately - no requirePaidTier here, unlike
+// Free for every tier, deliberately - no requireOwnerAccount here, unlike
 // study-settings above. Purely cosmetic, costs nothing ongoing (a stored
 // preference, no Claude calls involved), so there's no reason to gate it.
 router.use('/theme-settings', requireAuth);

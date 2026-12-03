@@ -126,10 +126,6 @@ app.use('/', mathHelpRouter);
 app.use('/', tutorRouter);
 app.use('/', personalNotesRouter);
 app.use('/', notesSyncRouter);
-// The paid projects are gated before their routes run: the football manager's AI routes and its multiplayer, and the criminal-trial builder.
-// All of the football game's AI (the agent, the Workbook, the reviews, written instructions, scouting, pictures) is open to anyone signed in, the free demo included: it is metered
-// against their Locks, and refuses with the usual allowance message once those are used (13,000 a month free, 30,000 with the £8.99 football plan). Only multiplayer
-// needs the subscription, and so does saving a full season to the account (routes/createProjects.ts).
 // The football game is private to the owner's accounts (services/projectAccess.ts), its AI and multiplayer routes included.
 app.use(['/football', '/football-mp'], requireSignedIn, requireProject('football'));
 // The football game spends Locks on its two agent chats (the Workbook's and the guide's) and on nothing else. These routes used to call the model or charge Locks (the opposition

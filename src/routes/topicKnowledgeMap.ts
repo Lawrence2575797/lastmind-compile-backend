@@ -3,7 +3,7 @@
 // (see topicKnowledgeMapService.ts's own top comment for why this is no
 // longer cached/shared across requests).
 import { Router, Request, Response } from 'express';
-import { requireAuth, isUserPaid } from '../services/authMiddleware';
+import { requireAuth, isOwnerAccount } from '../services/authMiddleware';
 import { costlyEndpointLimiter, syncEndpointLimiter } from '../services/rateLimiters';
 import { getOrCreateTopicKnowledgeMap, extendTopicMapBackward, extendTopicMapForward, listMyCustomTopics } from '../services/topicKnowledgeMapService';
 import { getSuggestedNextTopics } from '../services/suggestNextTopicsService';
@@ -47,7 +47,7 @@ router.post('/knowledge-map-v2/topic', requireAuth, costlyEndpointLimiter, async
   }
   const userId = req.userId as string;
   try {
-    const result = await getOrCreateTopicKnowledgeMap(topic, userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+    const result = await getOrCreateTopicKnowledgeMap(topic, userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
     // Real, reported problem this fixes: whether a node has already been
     // taught used to live only in a client-side reconstruction (scanning
     // this session's own chat history for past completions) - fragile, and
@@ -59,7 +59,7 @@ router.post('/knowledge-map-v2/topic', requireAuth, costlyEndpointLimiter, async
     // least once, regardless of which device or session did it.
     const masteryByConcept = await getMasteryDetailsForConcepts(userId, result.nodes.map((n) => n.conceptId));
     const nodes = result.nodes.map((n) => ({ ...n, completed: masteryByConcept.has(n.conceptId) }));
-    res.json({ ...result, nodes, freeLimited: !(await isUserPaid(userId)) });
+    res.json({ ...result, nodes, freeLimited: !(await isOwnerAccount(userId)) });
   } catch (err) {
     if (err instanceof FreePlanLimitError) return res.status(403).json({ error: err.message, code: err.code });
     if (err instanceof InsufficientLocksError) {
@@ -89,7 +89,7 @@ router.post('/knowledge-map-v2/topic/extend-backward', requireAuth, costlyEndpoi
   }
   const userId = req.userId as string;
   try {
-    const result = await extendTopicMapBackward(topic, examBoard, userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+    const result = await extendTopicMapBackward(topic, examBoard, userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
     const masteryByConcept = await getMasteryDetailsForConcepts(userId, result.nodes.map((n) => n.conceptId));
     const nodes = result.nodes.map((n) => ({ ...n, completed: masteryByConcept.has(n.conceptId) }));
     res.json({ ...result, nodes });
@@ -121,7 +121,7 @@ router.post('/knowledge-map-v2/topic/extend-forward', requireAuth, costlyEndpoin
   }
   const userId = req.userId as string;
   try {
-    const result = await extendTopicMapForward(topic, examBoard, userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+    const result = await extendTopicMapForward(topic, examBoard, userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
     const masteryByConcept = await getMasteryDetailsForConcepts(userId, result.nodes.map((n) => n.conceptId));
     const nodes = result.nodes.map((n) => ({ ...n, completed: masteryByConcept.has(n.conceptId) }));
     res.json({ ...result, nodes });

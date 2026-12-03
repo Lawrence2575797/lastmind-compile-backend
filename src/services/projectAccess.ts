@@ -6,8 +6,6 @@ import { supabaseAdmin } from './supabaseAdmin';
 // The check is made here with the service role: the browser's claim is never trusted.
 export type Project = 'football' | 'law';
 
-// FOOTBALL_FREE only affects the monthly Locks and wording elsewhere; it no longer opens the football game to anyone.
-export const FOOTBALL_FREE = process.env.FOOTBALL_FREE ? !/^(false|0|no|off)$/i.test(process.env.FOOTBALL_FREE) : false;
 export const PROJECTS: Project[] = ['football', 'law'];
 
 const ALL_PROJECT_IDS = new Set(['1554f85d-95a0-49de-b48a-aa9c8363f7cd']);

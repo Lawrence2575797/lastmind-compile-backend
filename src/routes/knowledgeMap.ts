@@ -1,6 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { openFollowUp, followUpFromGrading } from '../services/followUp';
-import { requireAuth, requirePaidTier, isUserPaid } from '../services/authMiddleware';
+import { requireAuth, requireOwnerAccount, isOwnerAccount } from '../services/authMiddleware';
 import { costlyEndpointLimiter, syncEndpointLimiter } from '../services/rateLimiters';
 import { getKnowledgeMapForFolder, getKnowledgeMapForSubject, FolderConcept } from '../services/knowledgeMapService';
 import { supabaseAdmin } from '../services/supabaseAdmin';
@@ -256,7 +256,7 @@ router.get('/knowledge-map-v2/node/:nodeId/lesson', requireAuth, syncEndpointLim
       let stage = generic.cached;
       if (!stage) {
         try {
-          await assertFreshGenerationWithinCap(userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+          await assertFreshGenerationWithinCap(userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
           // If the student cancels, closes the tab or navigates away, the connection drops and generation stops (and costs nothing more).
           const ac = new AbortController();
           res.on('close', () => { if (!res.writableEnded) ac.abort(); });
@@ -340,7 +340,7 @@ router.get('/knowledge-map-v2/node/:nodeId/lesson', requireAuth, syncEndpointLim
     // BEFORE generating, not after, for BOTH tiers (free used to bypass
     // this entirely - see generationCapService.ts's own comment on why
     // that changed) - a cache hit above never reaches this check at all.
-    await assertFreshGenerationWithinCap(userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+    await assertFreshGenerationWithinCap(userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
     const generated = await generateAndCacheNodeLesson(nodeId, userId);
     if (!generated) return res.status(404).json({ error: 'concept not found' });
     await recordFreshGenerationEvent(userId);
@@ -490,7 +490,7 @@ router.get('/knowledge-map-v2/edge/:fromNodeId/:toNodeId/lesson', requireAuth, s
     }
 
     const userId = req.userId as string;
-    await assertFreshGenerationWithinCap(userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+    await assertFreshGenerationWithinCap(userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
     const generated = await generateAndCacheEdgeLesson(fromNodeId, toNodeId, userId);
     if (!generated) return res.status(404).json({ error: 'connection not found or not ready yet' });
     await recordFreshGenerationEvent(userId);
@@ -1461,7 +1461,7 @@ router.get('/day1-checks/due', requireAuth, syncEndpointLimiter, async (req: Req
         try {
           const [next] = await orderDay1ChecksByLessonOrder(missing.map((x) => ({ conceptId: x.r.concept_id as string, item: x })));
           await generateNodeLessonPreferringDerivation(next.item.info!.nodeId, userId, {
-            before: async () => { await assertFreshGenerationWithinCap(userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail); },
+            before: async () => { await assertFreshGenerationWithinCap(userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail); },
             after: () => recordFreshGenerationEvent(userId),
           });
           next.item.question = await getQuestionForConceptId(next.item.r.concept_id as string, userId);
@@ -1967,7 +1967,7 @@ router.post('/knowledge-map-v2/node-review/integration/start', requireAuth, cost
       const lessonRows = edgeRow?.knowledge_map_edge_lessons;
       const hasLessonRow = Array.isArray(lessonRows) ? lessonRows.length > 0 : !!lessonRows;
       if (edgeRow && !hasLessonRow) {
-        await assertFreshGenerationWithinCap(userId, await isUserPaid(userId), req.userCreatedAt ?? null, req.userEmail);
+        await assertFreshGenerationWithinCap(userId, await isOwnerAccount(userId), req.userCreatedAt ?? null, req.userEmail);
         const generated = await generateAndCacheEdgeLesson(fromNodeId, toNodeId, userId);
         if (generated) {
           await recordFreshGenerationEvent(userId);
@@ -2118,7 +2118,7 @@ router.get('/knowledge-map-v2/node/:nodeId/notes', requireAuth, syncEndpointLimi
 
 // A student's own edit to their compiled note - overwrites the live-
 // filtered baseline entirely from then on (see saveNodeNoteEdit's own
-// comment). Not gated behind requirePaidTier's sibling routes' generation
+// comment). Not gated behind requireOwnerAccount's sibling routes' generation
 // cost (there is none), but the note being edited is still only ever
 // shown on the Premium Notes page in the first place.
 router.put('/knowledge-map-v2/node/:nodeId/notes', requireAuth, syncEndpointLimiter, async (req: Request, res: Response) => {

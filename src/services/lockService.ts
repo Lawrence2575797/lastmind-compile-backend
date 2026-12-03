@@ -1,7 +1,7 @@
 import { supabaseAdmin } from './supabaseAdmin';
-import { getMonthlyAllotment, FOOTBALL_PLAN_LOCKS } from '../constants/locks';
+import { MONTHLY_LOCKS, FOOTBALL_PLAN_LOCKS } from '../constants/locks';
 import { hasFootballSubscription } from './projectAccess';
-import { getOrCreateSubscription, monthlyPeriod } from './subscriptionService';
+import { ensureAccountRow, monthlyPeriod } from './subscriptionService';
 
 export interface LockBalance { balance: number; }
 export class InsufficientLocksError extends Error {
@@ -46,11 +46,13 @@ async function ledgerRows(userId: string, table: string, column: string): Promis
     if (rows.length < 1000) return out;
   }
 }
+export async function monthlyAllotment(userId: string): Promise<number> {
+  return (await hasFootballSubscription(userId)) ? FOOTBALL_PLAN_LOCKS : MONTHLY_LOCKS;
+}
 export async function getOrCreateLockBalance(userId: string): Promise<LockBalance> {
   if (await hasUnlimitedLocks(userId)) return { balance: 999_999 };
-  const subscription = await getOrCreateSubscription(userId);
-  // the football plan brings 30,000 Locks a month, for use anywhere on the site
-  const allotment = Math.max(getMonthlyAllotment(subscription.tier), (await hasFootballSubscription(userId)) ? FOOTBALL_PLAN_LOCKS : 0);
+  await ensureAccountRow(userId);
+  const allotment = await monthlyAllotment(userId);
   const thisMonth = monthlyPeriod().period_start;   // YYYY-MM-DD of the first of this month
   const [changes, purchases] = await Promise.all([
     ledgerRows(userId, 'lock_transactions', 'amount'),
@@ -81,7 +83,7 @@ function validateAmount(amount: number) {
 }
 export async function spendLocks(userId: string, amount: number, reason: string): Promise<LockBalance> {
   validateAmount(amount);
-  await getOrCreateSubscription(userId);
+  await ensureAccountRow(userId);
   if ((await getOrCreateLockBalance(userId)).balance < amount) throw new InsufficientLocksError();
   return recordChange(userId, -amount, reason);
 }
@@ -89,12 +91,12 @@ export async function spendLocks(userId: string, amount: number, reason: string)
 // returns real token counts. This is the pre-flight gate for those calls:
 // require a positive balance without inventing or deducting a flat fee.
 export async function assertLocksAvailable(userId: string): Promise<void> {
-  await getOrCreateSubscription(userId);
+  await ensureAccountRow(userId);
   if ((await getOrCreateLockBalance(userId)).balance <= 0) throw new InsufficientLocksError();
 }
 export async function chargeLocksForUsage(userId: string, amount: number, reason: string, model?: string): Promise<LockBalance> {
   validateAmount(amount);
-  await getOrCreateSubscription(userId);
+  await ensureAccountRow(userId);
   return recordChange(userId, -amount, reason, model);
 }
 export async function creditLocks(userId: string, amount: number, reason: string): Promise<LockBalance> {

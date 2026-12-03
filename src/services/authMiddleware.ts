@@ -1,7 +1,7 @@
 import { runWithUser } from './requestContext';
 import { Request, Response, NextFunction } from 'express';
 import { verifyUser, supabaseAdmin } from './supabaseAdmin';
-import { ensurePremiumAccount } from './subscriptionService';
+import { isProjectOwner } from './projectAccess';
 import { noteActivity } from './inactiveAccountService';
 
 // Extends Express's Request type so authenticated routes can read
@@ -76,48 +76,18 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
   next();
 }
 
-// The same SAME `subscriptions` table lastmind-stripe-backend's
-// /api/token-for-user reads (same Supabase project) — never trusts
-// anything the frontend claims about the caller's tier. Exposed as a plain
-// boolean check (not just the requirePaidTier gate below) for routes that
-// stay reachable on both tiers but need to know WHICH tier applies — e.g.
-// the knowledge-map Verify route's free/premium credit coefficient.
-export async function isUserPaid(userId: string): Promise<boolean> {
-  await ensurePremiumAccount(userId);
-  const { data: modern, error: modernError } = await supabaseAdmin
-    .from('user_subscriptions')
-    .select('tier')
-    .eq('user_id', userId)
-    .maybeSingle();
-  if (modernError) throw modernError;
-  if (modern) return modern.tier === 'premium' || modern.tier === 'light' || modern.tier === 'max';
-  const { data, error } = await supabaseAdmin
-    .from('subscriptions')
-    .select('status')
-    .eq('user_id', userId)
-    .maybeSingle();
-  if (error) throw error;
-  return !!data && data.status === 'active';
+// There are no paid tiers. Older features that are not open to everyone are kept to the owner's own accounts (projectAccess.ts).
+export async function isOwnerAccount(userId: string): Promise<boolean> {
+  return isProjectOwner(userId);
 }
 
-// TEMPORARY: every premium-gated route left open to every account while
-// testers are active, per explicit instruction — no manual per-tester
-// premium grant, without touching the Locks economy at all. Deliberately
-// NOT done by changing isUserPaid() itself (that would also inflate the
-// monthly Locks allotment every route above ultimately meters against —
-// see lockService.ts's monthlyLockAllotmentForTier) - only this gate is
-// bypassed, so a free account still gets the free tier's own Locks
-// amount, exactly as asked. Revert by restoring the body below (kept
-// commented, not deleted, specifically so this is a one-line flip back
-// rather than reconstructing it from memory).
-export async function requirePaidTier(req: Request, res: Response, next: NextFunction) {
+// Must run after requireAuth (it needs req.userId).
+export async function requireOwnerAccount(req: Request, res: Response, next: NextFunction) {
   try {
-    if (!(await isUserPaid(req.userId as string))) {
-      return res.status(403).json({ error: 'this feature requires LastMind+' });
-    }
+    if (!(await isOwnerAccount(req.userId as string))) return res.status(403).json({ error: 'this feature is not available' });
     next();
   } catch (err) {
-    console.error('Paid-tier check failed:', err);
-    res.status(500).json({ error: 'could not verify your subscription' });
+    console.error('Owner check failed:', err);
+    res.status(500).json({ error: 'could not check your access' });
   }
 }

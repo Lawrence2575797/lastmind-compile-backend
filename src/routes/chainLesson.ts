@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { requireAuth, requirePaidTier } from '../services/authMiddleware';
+import { requireAuth, requireOwnerAccount } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { normalizeConceptKey } from '../services/chainService';
 import { startRetrievalLesson, continueRetrievalLesson, submitRetrievalAnswer, answerRetrievalQuestion, RetrievalLessonState } from '../services/spacedLessonEngine';
@@ -9,7 +9,7 @@ import { ReviewNotDueError, assertConceptReviewDue } from '../services/reviewSer
 
 const router = Router();
 
-router.use('/chain-lesson', requireAuth, requirePaidTier, costlyEndpointLimiter);
+router.use('/chain-lesson', requireAuth, requireOwnerAccount, costlyEndpointLimiter);
 
 // POST /chain-lesson/start  { subject, topic, concept, qualification?, examBoard? }
 // Spaced-repetition RETRIEVAL practice for an already-taught concept — no

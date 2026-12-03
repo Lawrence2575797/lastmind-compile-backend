@@ -5,7 +5,7 @@ import { pickEncouragementMessage } from '../services/encouragementService';
 
 const router = Router();
 
-// Free for every tier - no requirePaidTier, same reasoning as
+// Free for every tier - no requireOwnerAccount, same reasoning as
 // theme-settings: purely cosmetic, no Claude call, no ongoing cost, and
 // the free-tier Knowledge Map/LastMind Untracked feed shows correct-answer
 // feedback too.

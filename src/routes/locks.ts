@@ -1,12 +1,12 @@
 import { Router, Request, Response } from 'express';
 import { requireAuth } from '../services/authMiddleware';
 import { syncEndpointLimiter, actionEndpointLimiter } from '../services/rateLimiters';
-import { getOrCreateLockBalance, sweepExpiredLockHolds, depositForLessonBooking, InsufficientLocksError } from '../services/lockService';
-import { LESSON_DEPOSIT_LOCK_AMOUNT, getMonthlyAllotment, FOOTBALL_PLAN_LOCKS } from '../constants/locks';
-import { hasFootballSubscription } from '../services/projectAccess';
+import { getOrCreateLockBalance, monthlyAllotment, sweepExpiredLockHolds, depositForLessonBooking, InsufficientLocksError } from '../services/lockService';
+import { LESSON_DEPOSIT_LOCK_AMOUNT } from '../constants/locks';
+import { isProjectOwner } from '../services/projectAccess';
 import { supabaseAdmin } from '../services/supabaseAdmin';
 
-import { getOrCreateSubscription } from '../services/subscriptionService';
+import { monthlyPeriod } from '../services/subscriptionService';
 
 const router = Router();
 
@@ -25,13 +25,11 @@ router.use('/locks', requireAuth);
 router.get('/locks/balance', syncEndpointLimiter, async (req: Request, res: Response) => {
   try {
     await sweepExpiredLockHolds(req.userId as string);
-    const [balance, subscription] = await Promise.all([
-      getOrCreateLockBalance(req.userId as string),
-      getOrCreateSubscription(req.userId as string),
-    ]);
-    const allotment = Math.max(getMonthlyAllotment(subscription.tier), (await hasFootballSubscription(req.userId as string)) ? FOOTBALL_PLAN_LOCKS : 0);
-    res.json({ ...balance, allotment, monthlyAllotment: allotment, tier: subscription.tier,
-      periodStart: subscription.period_start, periodEnd: subscription.period_end,
+    const userId = req.userId as string;
+    const balance = await getOrCreateLockBalance(userId);
+    const [allotment, owner] = await Promise.all([monthlyAllotment(userId), isProjectOwner(userId, req.userEmail)]);
+    const period = monthlyPeriod();
+    res.json({ ...balance, allotment, monthlyAllotment: allotment, owner, periodStart: period.period_start, periodEnd: period.period_end,
       percentageUsed: Math.round(Math.max(0, allotment - balance.balance) / allotment * 100) });
   } catch (err) {
     console.error('Lock balance fetch failed:', err);

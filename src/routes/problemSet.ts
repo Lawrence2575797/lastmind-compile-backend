@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { requireAuth, requirePaidTier } from '../services/authMiddleware';
+import { requireAuth, requireOwnerAccount } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { callClaudeJSON, callClaudeJSONWithFiles, MODELS } from '../services/claudeClient';
 import { parseReply } from '../services/tutorReply';
@@ -13,7 +13,7 @@ import { PROBLEM_SET_MARK_PROMPT, PROBLEM_SET_SOLVE_PROMPT } from '../constants/
 // The Notes page's problem sets: whatever the student added (screenshots, a PDF, pasted text) is read once and returned as separate
 // questions, so the page can lay out each one with an answer box beside it. Nothing is stored here.
 const router = Router();
-router.use('/problem-set', requireAuth, requirePaidTier, costlyEndpointLimiter);
+router.use('/problem-set', requireAuth, requireOwnerAccount, costlyEndpointLimiter);
 
 const MAX_FILES = 8;
 const MAX_FILE_BASE64 = 7 * 1024 * 1024;      // about 5 MB of picture or PDF each

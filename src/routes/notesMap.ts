@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { requireAuth, requirePaidTier } from '../services/authMiddleware';
+import { requireAuth, requireOwnerAccount } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { assertLocksAvailable, InsufficientLocksError } from '../services/lockService';
 import { syncNotesToMap, NotesPageIn } from '../services/notesMapService';
@@ -7,7 +7,7 @@ import { syncNotesToMap, NotesPageIn } from '../services/notesMapService';
 // POST /notes-map/sync { pages: [{ id, title, folder, text }] } -> { pages, created, updated, skipped }
 // The Notes page sends the pages that changed; each becomes concepts on the student's knowledge map (see notesMapService.ts).
 const router = Router();
-router.use('/notes-map', requireAuth, requirePaidTier, costlyEndpointLimiter);
+router.use('/notes-map', requireAuth, requireOwnerAccount, costlyEndpointLimiter);
 
 const clip = (s: unknown, n: number) => (typeof s === 'string' ? s.trim().slice(0, n) : '');
 

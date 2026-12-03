@@ -647,7 +647,7 @@ export async function getOrCreateTopicKnowledgeMap(
   if (!subject) throw new Error('topic is required');
 
   if (!isPaid && (await listMyCustomTopics(userId)).length >= 1) {
-    throw new FreePlanLimitError('FREE_MAP_LIMIT', 'The Free plan includes one knowledge map. Upgrade to LastMind+ to create more.');
+    throw new FreePlanLimitError('FREE_MAP_LIMIT', 'You can have one knowledge map at a time.');
   }
 
   await assertFreshGenerationWithinCap(userId, isPaid, accountCreatedAt, email);

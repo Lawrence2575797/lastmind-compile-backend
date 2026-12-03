@@ -12,7 +12,7 @@ import { PHYSICS_SPEC_AQA } from '../constants/physicsSpecAqa';
 import { tokensUsed } from '../services/requestContext';
 import { PAPERS, Paper } from '../constants/papers/mathsPractice1';
 import { parseReply } from '../services/tutorReply';
-import { loadMemory, mergeMemory, saveMemory, memoryText, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
+import { loadMemory, mergeMemory, saveMemory, memoryText, progressText, courseSubjects, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
 const router = Router();
 
@@ -32,7 +32,7 @@ function cleanTurns(given: unknown, max = MAX_TURNS) {
 
 const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
 
-const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from the coverage summary). For a subject with a course (maths, biology, chemistry, physics) say whether its lesson page is written yet. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, lay out what remains in order, briefly, and how far through they are.`;
+const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from their lesson progress). For a subject with a course (maths, biology, chemistry, physics) name the lesson. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, say how far through they are and lay out what remains topic by topic in order, with the next few lessons by name.`;
 
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
@@ -97,7 +97,8 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}.`;
     const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [cached(HOME_BLOCK), cached(`${profileText}\n\n${memoryText(memory)}\n\n${calendarText(memory, today)}`)],
+      // least likely to change first: a change to one block leaves the blocks before it cached
+      system: [cached(HOME_BLOCK), cached(`${profileText}\n\n${progressText(memory, courseSubjects(now.subjects))}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`)],
       messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 1100, userId, meteredReason: 'tutor-chat',
     });
     const out = parseReply(raw);
@@ -177,7 +178,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     // where they are and what is on their page changes every turn, so it goes in with the newest message and what comes before it stays cached
     const raw = await callClaudeTutor({
       model: MODELS.chat,
-      system: [cached(lessonBlock(lessonId)), cached(memoryText(memory))],
+      system: [cached(lessonBlock(lessonId)), cached(progressText(memory, [lesson.subject])), cached(memoryText(memory))],
       messages: turns, context: `[${now}]`, cacheHistory: given < LESSON_TURNS, maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
     });
     const out = parseReply(raw);

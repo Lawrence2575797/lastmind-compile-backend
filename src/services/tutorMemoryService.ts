@@ -174,22 +174,38 @@ export async function saveMemory(userId: string, memory: TutorMemory): Promise<v
   }
 }
 
-// What is covered and what comes next in each subject that has lessons, from its course: lessons by topic, in teaching order.
-function coursePlans(m: TutorMemory): string {
+const NEXT_LESSONS = 4;
+// the subjects with lessons that a student's own subject names stand for
+export function courseSubjects(names: string[]): string[] {
+  const out = new Set<string>();
+  names.forEach((n) => {
+    if (n === 'Combined Science') ['biology', 'chemistry', 'physics'].forEach((k) => out.add(k));
+    Object.keys(SUBJECT_TITLES).forEach((k) => { if (SUBJECT_TITLES[k] === n) out.add(k); });
+  });
+  return Object.keys(SUBJECT_TITLES).filter((k) => out.has(k));
+}
+
+// How far through these subjects' lessons the student is: how many are left in each topic, and the next few by name, in teaching order.
+// It only changes when a lesson is covered or an issue on one opens or closes, so it is sent in a cached block of its own.
+export function progressText(m: TutorMemory, subjects: string[]): string {
   const cov = new Set(m.covered);
-  return Object.keys(SUBJECT_TITLES).map((subject) => {
+  const started = new Set(LESSON_LIST.filter((l) => cov.has(l.id)).map((l) => l.subject));
+  const keys = subjects.length ? subjects : Object.keys(SUBJECT_TITLES).filter((k) => started.has(k));
+  const plans = keys.map((subject) => {
     const list = LESSON_LIST.filter((l) => l.subject === subject);
     const left = list.filter((l) => !cov.has(l.id));
     const ids = new Set(list.map((l) => l.id));
-    const open = m.issues.filter((i) => i.status === 'open' && ids.has(i.node));
-    const byTopic: Record<string, string[]> = {};
-    left.forEach((l) => { (byTopic[l.topic] = byTopic[l.topic] || []).push(l.title + (l.ready ? '' : ' (page not written yet)')); });
-    const next = left.find((l) => l.ready);
-    return `${SUBJECT_TITLES[subject].toUpperCase()} COVERAGE: ${list.length - left.length} of ${list.length} lessons covered.
-Not yet covered, by topic: ${Object.entries(byTopic).map(([t, ls]) => `${t}: ${ls.join('; ')}`).join(' | ') || 'none'}.
-Next written lesson in course order: ${next ? next.title + ' (' + next.id + ')' : 'none'}.
-Lessons with open issues: ${[...new Set(open.map((i) => i.node))].join(', ') || 'none'}.`;
-  }).join('\n');
+    const open = [...new Set(m.issues.filter((i) => i.status === 'open' && ids.has(i.node)).map((i) => i.node))];
+    const topics = [...new Set(list.map((l) => l.topic))].map((t) => `${t} ${left.filter((l) => l.topic === t).length} of ${list.filter((l) => l.topic === t).length}`);
+    const next = left.filter((l) => l.ready).slice(0, NEXT_LESSONS);
+    return `${(SUBJECT_TITLES[subject] || subject).toUpperCase()}: ${list.length - left.length} of ${list.length} lessons covered.
+Lessons left in each topic, in course order: ${topics.join('; ')}.
+Next lessons in course order: ${next.map((l) => `${l.title} (${l.id})`).join('; ') || 'none left'}.
+Last covered: ${m.covered.filter((id) => ids.has(id)).slice(-NEXT_LESSONS).map(lessonTitle).join('; ') || 'none yet'}.
+Lessons with open issues: ${open.join(', ') || 'none'}.`;
+  });
+  const other = m.covered.filter((id) => !NODES.has(id));
+  return `THE STUDENT'S LESSON PROGRESS:\n${plans.join('\n') || 'No lessons covered yet.'}${other.length ? `\nAlso covered: ${other.join('; ')}.` : ''}`;
 }
 
 export function memoryText(m: TutorMemory): string {
@@ -199,7 +215,5 @@ export function memoryText(m: TutorMemory): string {
 Notes: ${m.notes || '(nothing yet)'}
 Open issues (specific things still wrong, with ids):
 ${open.map((i) => `- ${i.id} [${i.subject}${i.node ? ', ' + i.node : ''}] ${i.text}`).join('\n') || '- none recorded'}
-Recently fixed: ${fixed.map((i) => `${i.id} ${i.text}`).join('; ') || 'none'}
-Covered: ${m.covered.join(', ') || 'nothing recorded yet'}
-${coursePlans(m)}`;
+Recently fixed: ${fixed.map((i) => `${i.id} ${i.text}`).join('; ') || 'none'}`;
 }

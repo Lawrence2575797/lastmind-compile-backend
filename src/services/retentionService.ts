@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './supabaseAdmin';
+import { removeIdleAccounts } from './inactiveAccountService';
 
 // The one real, persisted "security/rate-limiting log" table this codebase
 // has (see rateLimiters.ts's own per-minute counters, which are in-memory
@@ -39,6 +40,12 @@ export function startRetentionScheduler(): void {
       if (deleted > 0) console.log(`LastMind: retention sweep purged ${deleted} fresh_generation_events row(s) older than ${FRESH_GENERATION_EVENTS_RETENTION_DAYS} days.`);
     } catch (err) {
       console.error('LastMind: retention sweep failed (non-fatal, will retry on the next scheduled run).', err);
+    }
+    try {
+      const { guests, accounts } = await removeIdleAccounts();
+      if (guests || accounts) console.log(`LastMind: removed ${guests} idle guest account(s) and ${accounts} idle account(s).`);
+    } catch (err) {
+      console.error('LastMind: idle-account sweep failed (non-fatal, will retry on the next scheduled run).', err);
     }
   };
   runSweep();

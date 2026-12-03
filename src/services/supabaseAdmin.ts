@@ -19,6 +19,7 @@ export interface VerifiedUser {
   id: string;
   email: string | null;
   createdAt: string | null;
+  lastActive?: unknown;      // when the account was last used (inactiveAccountService.ts)
   emailConfirmed: boolean;   // Supabase has confirmed the address: the owner allowlists only count a confirmed one
 }
 
@@ -36,5 +37,5 @@ export interface VerifiedUser {
 export async function verifyUser(accessToken: string): Promise<VerifiedUser | null> {
   const { data, error } = await supabaseAdmin.auth.getUser(accessToken);
   if (error || !data?.user) return null;
-  return { id: data.user.id, email: data.user.email || null, createdAt: data.user.created_at || null, emailConfirmed: !!(data.user as any).email_confirmed_at };
+  return { id: data.user.id, email: data.user.email || null, createdAt: data.user.created_at || null, lastActive: data.user.app_metadata?.last_active, emailConfirmed: !!(data.user as any).email_confirmed_at };
 }

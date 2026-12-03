@@ -2,6 +2,7 @@ import { runWithUser } from './requestContext';
 import { Request, Response, NextFunction } from 'express';
 import { verifyUser, supabaseAdmin } from './supabaseAdmin';
 import { ensurePremiumAccount } from './subscriptionService';
+import { noteActivity } from './inactiveAccountService';
 
 // Extends Express's Request type so authenticated routes can read
 // req.userId/req.userEmail without casting.
@@ -40,6 +41,7 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
   req.userEmail = user.email;
   req.userCreatedAt = user.createdAt;
   req.userEmailConfirmed = user.emailConfirmed;
+  noteActivity(user.id, user.lastActive);
   // Everything this request goes on to do (AI calls included) runs inside the
   // student's own context - see requestContext.ts.
   runWithUser(user.id, () => next());

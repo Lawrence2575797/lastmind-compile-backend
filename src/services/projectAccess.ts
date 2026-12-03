@@ -1,12 +1,12 @@
 import { Request, Response, NextFunction } from 'express';
 import { supabaseAdmin } from './supabaseAdmin';
 
-// Private projects: the football manager and the law projects open only for the owner's own accounts, listed below, and for people who already
+// Private projects: the football manager, the law projects and Be the Chancellor open only for the owner's own accounts, listed below, and for people who already
 // subscribe to them. They are no longer sold to anyone new.
 // The check is made here with the service role: the browser's claim is never trusted.
-export type Project = 'football' | 'law';
+export type Project = 'football' | 'law' | 'chancellor';
 
-export const PROJECTS: Project[] = ['football', 'law'];
+export const PROJECTS: Project[] = ['football', 'law', 'chancellor'];
 
 const ALL_PROJECT_IDS = new Set(['1554f85d-95a0-49de-b48a-aa9c8363f7cd']);
 const ALL_PROJECT_EMAILS = new Set(['jamesmwood@btinternet.com', 'austinjwood095@gmail.com']);

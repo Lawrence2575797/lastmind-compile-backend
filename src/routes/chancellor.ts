@@ -1,4 +1,5 @@
 import { Router, Request, Response } from 'express';
+import { requireProject } from '../services/projectAccess';
 import { requireAuth } from '../services/authMiddleware';
 import { actionEndpointLimiter } from '../services/rateLimiters';
 import { createAiCall } from '../services/createAi';
@@ -12,7 +13,7 @@ import { cleanUserText, BLOCK_MESSAGE } from '../services/contentFilter';
 import { CHANCELLOR_INTERVIEW_QUESTION_PROMPT, CHANCELLOR_INTERVIEW_ASSESS_PROMPT, CHANCELLOR_NEWS_PROMPT } from '../constants/chancellorPrompts';
 
 const router = Router();
-router.use('/chancellor', requireAuth);
+router.use('/chancellor', requireAuth, requireProject('chancellor'));
 
 const str = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const num = (v: unknown, lo: number, hi: number, fallback = 0): number => { const n = Number(v); return isFinite(n) ? Math.max(lo, Math.min(hi, n)) : fallback; };

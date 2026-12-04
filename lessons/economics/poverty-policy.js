@@ -1,0 +1,121 @@
+/* Lesson: Poverty and policies to reduce it (AQA A-level Economics 7136, 3.1.7.2–3.1.7.3). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', R = 'red', M = 'muted', K = 'ink';
+  function axes(y, x) { return [{ t: 'seg', a: [1, 1], b: [1, 7.8], arrow: true, color: K, w: 1.6 }, { t: 'seg', a: [1, 1], b: [9.8, 1], arrow: true, color: K, w: 1.6 }, { t: 'text', at: [1, 7.8], text: y, pos: 'e', small: true }, { t: 'text', at: [9.8, 1], text: x, pos: 'sw', small: true }]; }
+  function tx(at, s, c, pos, small) { return { t: 'text', at: at, text: s, color: c || K, pos: pos || 'e', small: !!small }; }
+  // gross weekly earnings g (£0–600) → x = 1 + 0.013g; net weekly income n (£0–450) → y = 1 + 0.013n
+  function P(g, n) { return [1 + 0.013 * g, 1 + 0.013 * n]; }
+  var trapFig = { w: 460, h: 360, view: [0, 10, 0, 8], items: [].concat(axes('Net weekly income (£)', 'Gross pay (£)'),
+    [{ t: 'seg', a: P(0, 0), b: P(600, 432), color: M, w: 2, dash: true }, tx(P(600, 432), 'no benefit', M, 'n', true),
+     { t: 'seg', a: P(0, 200), b: P(505, 363.6), color: R, w: 2.6 }, { t: 'seg', a: P(505, 363.6), b: P(600, 432), color: R, w: 2.6 }, tx(P(15, 390), 'with Universal Credit: keeps 32p of each extra £1', R, 'e', true),
+     tx(P(0, 200), '200', K, 'w', true), tx(P(505, 0), '505', K, 's', true), { t: 'seg', a: P(505, 363.6), b: P(505, 0), color: M, w: 1.2, dash: true }, { t: 'dot', at: P(505, 363.6), color: K }]) };
+
+  var LESSON = {
+    id: 'poverty-policy',
+    subject: 'economics',
+    title: 'Poverty and policies to reduce it',
+    spec: ['3.1.7.2', '3.1.7.3'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Income is a flow; wealth is a stock',
+        'Inequality is measured with the Lorenz curve and Gini coefficient',
+        'Median: the middle value when data are ranked'] },
+
+      { id: 'b-h', type: 'h', text: 'Absolute and relative poverty' },
+      { id: 'b-1', type: 'p', lines: ['<b>Absolute poverty</b>: income too low to buy the basic necessities for survival (food, shelter, clothing, clean water)',
+        '>World Bank extreme poverty line: <b>$3.00 a day</b> (2021 prices, updated in 2025 from $2.15)',
+        '>about 800 million people worldwide, mostly in sub-Saharan Africa',
+        '<b>Relative poverty</b>: income too low to enjoy the standard of living normal in that society',
+        '>UK measure: household income below <b>60% of the median</b> household income (adjusted for household size)',
+        '>about 1 in 5 people in the UK, and nearly 1 in 3 children, after housing costs',
+        'Relative poverty can rise even when everyone gets richer, if the incomes of the poor grow more slowly than the median',
+        '>and it can fall in a recession if the median falls faster than low incomes',
+        'Other measures: <b>material deprivation</b> (cannot afford essentials like heating), <b>destitution</b>, persistent poverty (3 of the last 4 years)'] },
+      { id: 'b-ex', type: 'box', kind: 'example', title: 'Worked example: the relative poverty line', lines: ['Median equivalised household income: £36 000 a year',
+        'Poverty line = 60% × 36 000 = <b>£21 600</b>',
+        'If the median rises 4% and a poor household’s income rises 2%',
+        '>new line = 0.6 × 37 440 = £22 464',
+        '>a household on £21 500 now has £21 930: still below the line, and further below it (£534 short instead of £100)'] },
+
+      { id: 'c-h', type: 'h', text: 'Causes of poverty' },
+      { id: 'c-1', type: 'p', lines: ['<b>Unemployment</b> and economic inactivity (no earner in the household)',
+        '<b>Low pay</b>: low skills, part-time or insecure work, monopsony; in-work poverty is now the majority of UK poverty',
+        '<b>Household circumstances</b>: illness and disability, single parenthood, large families, caring responsibilities',
+        '<b>Age</b>: children and some pensioners',
+        '<b>High living costs</b>: especially housing (rents) and energy',
+        '<b>Low benefit levels</b> relative to living costs; delays and sanctions',
+        '<b>Low educational attainment</b> and poor health, which can pass between generations',
+        '<b>Regional decline</b>: areas where traditional industries closed',
+        'In developing countries: low productivity agriculture, poor infrastructure, conflict, weak institutions, disease'] },
+
+      { id: 'd-h', type: 'h', text: 'Consequences' },
+      { id: 'd-1', type: 'p', lines: ['For individuals: worse health and life expectancy, poorer education results, stress, debt, poor housing, social exclusion',
+        'For the economy',
+        '>wasted human capital: lower productivity and growth',
+        '>higher government spending on benefits and health; lower tax revenue',
+        '>crime and social tension',
+        '>a <b>cycle of poverty</b>: poor children have fewer chances, so poverty persists across generations'] },
+
+      { id: 'e-h', type: 'h', text: 'Government policies' },
+      { id: 'e-1', type: 'p', lines: ['<b>Progressive taxation</b>: the share of income paid in tax rises as income rises',
+        '>UK income tax: 0% on the personal allowance (£12 570), 20% basic rate, 40% higher rate (from £50 271), 45% additional rate (over £125 140)',
+        '>reduces inequality in post-tax income; but may reduce incentives to work and invest at the top, and encourage avoidance',
+        '<b>Benefits (transfer payments)</b>',
+        '><b>means-tested</b>: depend on income (Universal Credit): well targeted, but create disincentives and stigma, and some who qualify do not claim',
+        '><b>universal</b>: paid regardless of income (Child Benefit was, until 2013): high take-up and no disincentive, but costly and much goes to the non-poor',
+        '<b>State provision</b>: free healthcare, education, social housing: benefits in kind that matter most to poorer households',
+        '<b>National Minimum Wage</b>: raises low pay; risk of job losses',
+        '<b>Supply-side policies</b>: education, training and childcare raise skills and employment, a long-term route out of poverty',
+        '<b>Wealth taxes</b>: inheritance tax, capital gains tax, council tax; proposals for annual wealth taxes'] },
+
+      { id: 'f-h', type: 'h', text: 'The poverty trap' },
+      { id: 'f-1', type: 'p', lines: ['When a low-income worker earns more, they pay more tax and lose means-tested benefits',
+        'The <b>effective marginal tax rate (EMTR)</b>: the share of an extra £1 earned that is lost to tax and benefit withdrawal'] },
+      { id: 'f-ex', type: 'box', kind: 'example', title: 'Worked example: effective marginal tax rate under Universal Credit', lines: ['An extra £1 of gross pay for a basic-rate taxpayer',
+        '>income tax 20p and employee National Insurance 8p: <b>72p</b> left',
+        '>Universal Credit is withdrawn at 55% of net earnings: 0.55 × 72p = <b>39.6p</b> lost',
+        '>the worker keeps 72 − 39.6 = <b>32.4p</b>',
+        'EMTR = 1 − 0.324 = <b>67.6%</b>, higher than the 45% top rate of income tax',
+        'Over a week: earning an extra £100 raises net income by only about £32'] },
+      { id: 'f-fig', type: 'fig', geo: trapFig, alt: 'Net income against gross weekly earnings. Without benefits, net income rises by 72p per £1. With Universal Credit, net income starts at £200 with no earnings and rises by only 32p per £1 until Universal Credit runs out at about £505 of gross earnings, after which it rises by 72p per £1.' },
+      { id: 'f-2', type: 'p', lines: ['The <b>unemployment trap</b>: if benefits out of work are close to the net pay from a job, there is little incentive to take the job',
+        'Universal Credit (from 2013) was designed to reduce these traps',
+        '>one taper rate (55%) instead of several overlapping withdrawals',
+        '>a work allowance (earnings before any withdrawal) for parents and disabled people',
+        '>but the EMTR is still high for many'] },
+
+      { id: 'g-h', type: 'h', text: 'The equity–efficiency trade-off' },
+      { id: 'g-1', type: 'p', lines: ['Redistribution can conflict with efficiency',
+        '>higher taxes and benefit withdrawal reduce incentives to work, train, save and invest',
+        '>administration costs; avoidance and evasion',
+        '>Okun’s “leaky bucket”: some of the money is lost in transfer',
+        'But it can also raise efficiency',
+        '>better health and education for poor children raises future productivity',
+        '>less crime and social conflict',
+        '>higher spending by poorer households supports demand',
+        'The best mix targets help where it raises opportunities (childcare, education) and keeps EMTRs as low as possible'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key terms', lines: ['<b>Absolute poverty</b>: income insufficient to meet basic needs for survival',
+        '<b>Relative poverty</b>: income insufficient for the normal standard of living in a society; in the UK, below 60% of median household income',
+        '<b>Progressive tax</b>: a tax where the proportion of income paid rises as income rises',
+        '<b>Means-tested benefit</b>: a benefit that depends on the recipient’s income or wealth',
+        '<b>Poverty trap</b>: when a rise in earnings leaves a low-income household little better off because of higher taxes and lost benefits',
+        '<b>Effective marginal tax rate</b>: the share of an extra £1 of earnings lost through taxes and benefit withdrawal'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Always state which poverty measure you mean; relative poverty is about distribution, absolute poverty is about living standards',
+        'For each policy: how it helps, who it misses, what it does to incentives, what it costs',
+        'Evaluate with the poverty trap and the equity–efficiency trade-off'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'In the UK, a household is usually defined as being in relative poverty if its income is below<br>A: $3.00 a day per person<br>B: 50% of mean household income<br>C: 60% of median household income<br>D: the National Living Wage', scheme: 'C.' },
+      { id: 'q2', marks: 2, tex: 'Explain why relative poverty can increase even when the incomes of the poorest households are rising.', scheme: 'B1 relative poverty is measured against median income (60% of median). B1 if median income rises faster than the incomes of the poor, more households fall below the line.' },
+      { id: 'q3', marks: 2, tex: 'Median household income is £34 500. A household has an income of £19 800. Calculate the relative poverty line and how far the household is above or below it.', scheme: 'B1 0.6 × 34 500 = £20 700. B1 £900 below the line.' },
+      { id: 'q4', marks: 4, tex: 'A worker pays 20% income tax and 8% National Insurance on extra earnings and loses 55% of extra net earnings in Universal Credit. Calculate the effective marginal tax rate and explain one consequence.', scheme: 'M1 net after tax and NI: 72p per £1. M1 UC lost: 0.55 × 72 = 39.6p; kept 32.4p. A1 EMTR = 67.6%. B1 consequence: weak incentive to work more hours or seek promotion / poverty trap.' },
+      { id: 'q5', marks: 4, tex: 'Explain one advantage and one disadvantage of means-tested benefits compared with universal benefits.', scheme: 'B1 advantage: targeted at those in need. B1 so lower cost per £ of poverty reduced / less paid to the non-poor. B1 disadvantage: withdrawal as income rises creates high EMTRs / poverty trap, or low take-up/stigma, or administration costs. B1 developed consequence (reduced work incentive, some poor households missed).' },
+      { id: 'q6', marks: 9, tex: 'Explain the main causes of relative poverty in the UK.', scheme: '9-mark levels. Indicative content: unemployment and inactivity; low pay, part-time and insecure work (in-work poverty); household composition: single parents, large families, disability and caring; housing and energy costs; benefit levels relative to median income growth; low skills and education; regional decline; how each leads to income below 60% of median. Level 3: developed explanation of several causes.' },
+      { id: 'q7', marks: 15, tex: 'Explain how progressive taxation and state benefits can reduce inequality, and why they may create a trade-off with economic efficiency.', scheme: '15-mark levels. Indicative content: progressive tax takes a higher share from high incomes (UK bands); benefits raise incomes at the bottom; state provision in kind; effect on Lorenz curve and Gini (post-tax vs original income); efficiency costs: reduced work incentives at the top, poverty trap EMTR at the bottom (calculation), unemployment trap, avoidance, administration; counter: redistribution can raise human capital and demand; trade-off depends on design. Level 5: developed analysis of both redistribution and incentive effects.' },
+      { id: 'q8', marks: 25, tex: 'Evaluate the view that the most effective way to reduce poverty is to increase welfare benefits.', scheme: '25-mark levels. Analysis for: immediate effect on incomes, can be targeted (UC, child payments), reduces child poverty quickly (evidence from 1999–2010 child poverty falls), supports demand. Analysis against: cost and opportunity cost, poverty and unemployment traps, dependency arguments, does not address causes (skills, low pay, housing costs), relative poverty depends on median; alternatives: minimum wage, education and training, childcare, house building, reduced EMTR, regional policy, growth. Evaluation: short run vs long run; depends on type of poverty (in-work vs workless, child vs pensioner), benefit design, fiscal position; combined approach; supported conclusion needed for Level 5.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

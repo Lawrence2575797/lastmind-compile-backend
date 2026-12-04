@@ -1,0 +1,132 @@
+/* Lesson: Income, wealth and inequality: Lorenz curve and Gini coefficient (AQA A-level Economics 7136, 3.1.7.1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', R = 'red', M = 'muted', K = 'ink';
+  function tx(at, s, c, pos, small) { return { t: 'text', at: at, text: s, color: c || K, pos: pos || 'e', small: !!small }; }
+  // Lorenz square: x = 1.4 + 0.07 × (% of households), y = 1 + 0.06 × (% of income)
+  function X(p) { return 1.4 + 0.07 * p; } function Y(p) { return 1 + 0.06 * p; }
+  var cum = [[0, 0], [20, 7], [40, 19], [60, 36], [80, 59], [100, 100]];
+  var curve = cum.map(function (c) { return [X(c[0]), Y(c[1])]; });
+  var lorenz = { w: 460, h: 380, view: [0, 10, 0, 8], items: [].concat(
+    [{ t: 'poly', pts: curve.concat([[X(100), Y(0)]]), fill: 'greenSoft', color: 'none', w: 0 },
+     { t: 'poly', pts: [[X(0), Y(0)], [X(100), Y(100)]].concat(curve.slice().reverse()), fill: 'redSoft', color: 'none', w: 0 },
+     { t: 'seg', a: [X(0), Y(0)], b: [X(0), Y(100) + 0.3], color: K, w: 1.6, arrow: true }, { t: 'seg', a: [X(0), Y(0)], b: [X(100) + 0.4, Y(0)], color: K, w: 1.6, arrow: true },
+     { t: 'seg', a: [X(100), Y(0)], b: [X(100), Y(100)], color: M, w: 1, dash: true }, { t: 'seg', a: [X(0), Y(100)], b: [X(100), Y(100)], color: M, w: 1, dash: true },
+     { t: 'seg', a: [X(0), Y(0)], b: [X(100), Y(100)], color: B, w: 2 }, tx([X(46), Y(56)], 'line of equality', B, 'nw', true),
+     { t: 'poly', pts: curve, open: true, color: R, w: 2.4 }, tx([X(72), Y(40)], 'Lorenz curve', R, 'se', true),
+     tx([X(52), Y(44)], 'A', R, 'c'), tx([X(80), Y(22)], 'B', G, 'c'),
+     tx([X(0), Y(100) + 0.3], 'Cumulative % of income', K, 'e', true), tx([X(50), Y(0) - 0.45], 'Cumulative % of households', K, 's', true),
+     tx([X(0), Y(0)], '0', K, 'sw', true), tx([X(100), Y(0)], '100', K, 's', true), tx([X(0), Y(100)], '100', K, 'w', true)],
+    cum.slice(1, 5).map(function (c) { return { t: 'dot', at: [X(c[0]), Y(c[1])], color: R }; })) };
+
+  var LESSON = {
+    id: 'income-wealth-inequality',
+    subject: 'economics',
+    title: 'Income, wealth and inequality: Lorenz curve and Gini coefficient',
+    spec: ['3.1.7.1'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Wages are set by demand (MRP) and supply of labour, and by institutions',
+        'Factors of production earn rewards: wages, rent, interest, profit',
+        'Percentages and areas of triangles and trapezia'] },
+
+      { id: 'b-h', type: 'h', text: 'Income and wealth' },
+      { id: 'b-1', type: 'p', lines: ['<b>Income</b> is a <b>flow</b>: money received over a period of time',
+        '>wages and salaries; rent from property; interest and dividends from savings and shares; profit; state benefits and pensions',
+        '<b>Wealth</b> is a <b>stock</b>: the value of assets owned at a point in time',
+        '>property (houses), financial assets (shares, bank deposits, bonds), pension funds, physical assets (cars, art)',
+        'They are linked',
+        '>wealth produces income (rent, dividends, interest)',
+        '>income that is saved builds wealth',
+        '>so inequality in one tends to reinforce inequality in the other',
+        'Wealth is much more unequally distributed than income',
+        '>UK: the richest 10% of households hold roughly 40–50% of all wealth; the poorest half hold under 10%',
+        '>it can be inherited, so it passes inequality between generations'] },
+
+      { id: 'c-h', type: 'h', text: 'Equality and equity' },
+      { id: 'c-1', type: 'p', lines: ['<b>Equality</b>: everyone has the same (a positive, measurable idea)',
+        '<b>Equity</b>: a <b>fair</b> distribution (a normative idea: people disagree about what is fair)',
+        '><b>horizontal equity</b>: people in the same situation treated the same',
+        '><b>vertical equity</b>: people in different situations treated differently in a fair way (e.g. higher earners pay a higher share of income in tax)',
+        'Some inequality may be fair and useful: it rewards effort, skill and risk-taking, providing incentives',
+        'Too much inequality may be unfair and harmful: wasted talent, poor health, social tension, political capture'] },
+
+      { id: 'd-h', type: 'h', text: 'Causes of inequality' },
+      { id: 'd-1', type: 'p', lines: ['<b>Labour market</b>',
+        '>differences in skills, education and productivity (MRP)',
+        '>technology raising the demand for highly skilled workers more than others',
+        '>monopsony, weak unions, discrimination',
+        '>executive pay and “superstar” markets (football, finance, tech)',
+        '<b>Wealth and inheritance</b>: returns on capital and property; inherited assets; rising house prices benefit owners',
+        '<b>Household circumstances</b>: unemployment, illness and disability, number of earners, single-parent households, age (pensioners)',
+        '<b>Government policy</b>: the tax and benefit system; cuts to benefits or less progressive taxes increase inequality',
+        '<b>Globalisation</b>: competition from low-wage economies cuts demand for low-skilled workers in rich countries, while global markets raise returns to top talent and capital',
+        '<b>Economic development</b>: Kuznets (1955) suggested inequality first rises as a country industrialises, then falls (the Kuznets curve), though evidence is mixed'] },
+
+      { id: 'e-h', type: 'h', text: 'The Lorenz curve' },
+      { id: 'e-1', type: 'p', lines: ['A <b>Lorenz curve</b> plots the cumulative % of income (or wealth) against the cumulative % of households, ranked from poorest to richest',
+        '>if income were shared equally, the poorest 20% would get 20% of income, the poorest 40% would get 40%, and so on: the 45° <b>line of equality</b>',
+        '>the further the Lorenz curve bows below the line of equality, the more unequal the distribution',
+        'How to draw it from quintile shares: add up the shares cumulatively and plot each point'] },
+      { id: 'e-fig', type: 'fig', geo: lorenz, alt: 'Lorenz curve: cumulative percentage of households on the horizontal axis and cumulative percentage of income on the vertical axis. The diagonal line of equality runs from the origin to the top corner. The Lorenz curve bows below it, passing through 7%, 19%, 36% and 59% at the 20%, 40%, 60% and 80% points. The area between the line of equality and the curve is A; the area below the curve is B.' },
+
+      { id: 'f-h', type: 'h', text: 'The Gini coefficient' },
+      { id: 'f-1', type: 'p', lines: ['The <b>Gini coefficient</b> measures inequality as a single number'] },
+      { id: 'f-eq', type: 'eq', tex: '\\text{Gini} = \\dfrac{A}{A + B}' },
+      { id: 'f-2', type: 'p', lines: ['A: the area between the line of equality and the Lorenz curve; B: the area under the Lorenz curve',
+        '>0 = perfect equality (curve on the line); 1 = perfect inequality (one household has everything)',
+        '>sometimes given as a percentage or index, 0 to 100',
+        'If the square has sides of 1, A + B = ½, so <b>Gini = 1 − 2B</b>',
+        'UK Gini for disposable income: about 0.33–0.35; for wealth, about 0.6',
+        '>more unequal than most of Western Europe (Sweden about 0.28) but less than the USA (about 0.39) or South Africa (over 0.6)'] },
+      { id: 'f-ex', type: 'box', kind: 'example', title: 'Worked example: Lorenz points and Gini from quintile shares', lines: ['Income shares, poorest to richest quintile: 7%, 12%, 17%, 23%, 41%',
+        'Cumulative: 7%, 19%, 36%, 59%, 100% (the points on the diagram)',
+        '>the top 20% receive 41% of income; the poorest 40% receive only 19%',
+        'Area B under the curve is five trapezia, each 0.2 wide (trapezium = width × average of the two heights)',
+        '>0.2 × (0 + 0.07) ÷ 2 = 0.007',
+        '>0.2 × (0.07 + 0.19) ÷ 2 = 0.026',
+        '>0.2 × (0.19 + 0.36) ÷ 2 = 0.055',
+        '>0.2 × (0.36 + 0.59) ÷ 2 = 0.095',
+        '>0.2 × (0.59 + 1.00) ÷ 2 = 0.159',
+        '>B = 0.342',
+        'Gini = 1 − 2 × 0.342 = <b>0.316</b>',
+        'Ratio measure: top 20% share ÷ bottom 20% share = 41 ÷ 7 ≈ <b>5.9</b>'] },
+      { id: 'f-3', type: 'p', lines: ['Limitations',
+        '>two very different Lorenz curves can cross and give the same Gini',
+        '>it does not show <b>where</b> the inequality is (top vs bottom)',
+        '>data depend on the measure: original, gross, disposable or post-tax income; individuals or households; equivalised for household size',
+        '>it ignores benefits in kind (NHS, education) unless included',
+        '>it is a snapshot: people move between quintiles over their lives (students, pensioners)'] },
+
+      { id: 'g-h', type: 'h', text: 'Inequality and a market economy' },
+      { id: 'g-1', type: 'p', lines: ['Markets reward factors according to demand and supply, not need',
+        '>so a market economy produces inequality: those with scarce skills or capital earn more',
+        'Some argue this is efficient: differences in reward signal where labour and capital are most valuable and give incentives to work, train, save and invest',
+        'Others argue high inequality is inefficient',
+        '>talent wasted when poorer children cannot afford education',
+        '>lower demand (the rich spend a smaller share of income)',
+        '>worse health and crime outcomes, lower social mobility',
+        'So governments redistribute through taxes, benefits and public services (next lesson)'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key terms', lines: ['<b>Income</b>: a flow of money received over a period of time',
+        '<b>Wealth</b>: a stock of assets owned at a point in time',
+        '<b>Equity</b>: fairness in the distribution of income or wealth',
+        '<b>Lorenz curve</b>: a curve showing the cumulative share of income (or wealth) received by cumulative shares of households, ranked from poorest',
+        '<b>Gini coefficient</b>: a measure of inequality: area between the line of equality and the Lorenz curve divided by the total area under the line of equality'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Keep income (flow) and wealth (stock) separate; explain how each feeds the other',
+        'Lorenz curve: label both axes as cumulative %, draw the line of equality, read points carefully',
+        'Gini: A ÷ (A + B), between 0 and 1; higher means more unequal'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'A country’s Gini coefficient rises from 0.30 to 0.36. This means<br>A: average income has risen<br>B: the Lorenz curve has moved closer to the line of equality<br>C: income has become more unequally distributed<br>D: wealth has become more equally distributed', scheme: 'C.' },
+      { id: 'q2', marks: 2, tex: 'Distinguish between income and wealth.', scheme: 'B1 income is a flow of money over a period (wages, interest, rent, profit, benefits). B1 wealth is a stock of assets at a point in time (property, shares, savings).' },
+      { id: 'q3', marks: 2, tex: 'The quintile shares of income in a country are 5%, 10%, 15%, 25% and 45%. Calculate the cumulative share of the poorest 60% and the ratio of the top quintile’s share to the bottom quintile’s share.', scheme: 'B1 5 + 10 + 15 = 30%. B1 45 ÷ 5 = 9.' },
+      { id: 'q4', marks: 4, tex: 'On a Lorenz diagram, the area between the line of equality and the Lorenz curve is 0.18 and the total area under the line of equality is 0.5. Calculate the Gini coefficient and explain what it shows.', scheme: 'M1 Gini = 0.18 ÷ 0.5. A1 0.36. B1 on a scale of 0 (perfect equality) to 1 (perfect inequality). B1 moderate inequality; similar to UK disposable income / comparison or what a rise would mean.' },
+      { id: 'q5', marks: 4, tex: 'Explain why the distribution of wealth is usually more unequal than the distribution of income.', scheme: 'B1 wealth accumulates over time from saved income; higher earners can save more. B1 wealth generates further income (rent, dividends), which can be reinvested. B1 inheritance passes wealth between generations. B1 asset price rises (house prices, shares) benefit those who already own assets; poorer households have little or negative wealth.' },
+      { id: 'q6', marks: 9, tex: 'Explain the main causes of income inequality in the UK.', scheme: '9-mark levels. Indicative content: wage differences from skills, education and MRP; technological change raising demand for skilled workers; globalisation; weak unions and monopsony; discrimination; executive and superstar pay; unearned income from wealth; household factors: unemployment, disability, single earners, pensioners; tax and benefit changes. Level 3: several causes with developed chains of reasoning.' },
+      { id: 'q7', marks: 15, tex: 'Explain how a Lorenz curve and Gini coefficient are used to measure inequality, and assess their limitations.', scheme: '15-mark levels. Indicative content: construction (cumulative % households vs cumulative % income, line of equality); diagram; Gini = A/(A+B); interpretation 0 to 1; calculation from quintile data; comparisons over time and between countries; limitations: crossing curves with same Gini, no information on where inequality lies, depends on income definition and household equivalisation, benefits in kind excluded, snapshot ignores mobility, data quality. Level 5: accurate diagram and developed analysis of limitations.' },
+      { id: 'q8', marks: 25, tex: 'Evaluate the view that a significant degree of income inequality is necessary for a market economy to work efficiently.', scheme: '25-mark levels. Analysis for: wage differentials signal and allocate labour (MRP), reward skill, effort, training and risk; incentives to work, save, invest and innovate; profit attracts resources; high taxes to reduce inequality may reduce incentives (Laffer, labour supply). Analysis against: high inequality wastes talent (unequal access to education), reduces social mobility, lowers aggregate demand, worse health and crime, political instability and rent-seeking; inequality often reflects market power, inheritance and discrimination rather than productivity; countries with lower inequality (Nordics) are efficient and productive. Evaluation: some inequality is useful but the degree matters; depends on causes and on equality of opportunity vs outcome; supported conclusion needed for Level 5.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

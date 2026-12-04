@@ -1,0 +1,110 @@
+/* A-level Economics (AQA 7136): the topics, and the lessons in each, in teaching order. Spec numbers follow AQA's published subject content (3.1 microeconomics, 3.2 macroeconomics).
+   Each lesson is a file beside this one (lessons/economics/<id>.js). It teaches its own prerequisites inside it.
+   Questions follow the A-level papers: 1-mark multiple choice (Paper 3), 2- and 4-mark data and calculation questions, 9-mark analysis, 15- and 25-mark essays (levels of response).
+   Built by scripts/build-lessons.js into lastmind-frontend/assets/lessons/economics/ (for the site) and src/constants/lessons/generated.ts (for the tutor). */
+module.exports = {
+  subject: 'economics',
+  title: 'Economics',
+  level: 'A-level (AQA 7136)',
+  topics: [
+    { id: 'economic-problem', title: 'Economic methodology and the economic problem', lessons: [
+      { id: 'economic-methodology', title: 'Economics as a social science: positive and normative', spec: ['3.1.1.1'] },
+      { id: 'scarcity-choice', title: 'Economic activity, resources, scarcity and opportunity cost', spec: ['3.1.1.2', '3.1.1.3', '3.1.1.4'] },
+      { id: 'production-possibilities', title: 'Production possibility diagrams', spec: ['3.1.1.5'] },
+    ] },
+    { id: 'decision-making', title: 'Individual economic decision making', lessons: [
+      { id: 'utility-rational-choice', title: 'Consumer behaviour: utility and the margin', spec: ['3.1.2.1'] },
+      { id: 'imperfect-information', title: 'Imperfect and asymmetric information', spec: ['3.1.2.2'] },
+      { id: 'behavioural-economics', title: 'Behavioural economics: bounded rationality, biases and fairness', spec: ['3.1.2.3'] },
+      { id: 'behavioural-policy', title: 'Behavioural economics and policy: nudges and choice architecture', spec: ['3.1.2.4'] },
+    ] },
+    { id: 'competitive-markets', title: 'Price determination in a competitive market', lessons: [
+      { id: 'demand', title: 'Demand and its determinants', spec: ['3.1.3.1'] },
+      { id: 'price-elasticity-demand', title: 'Price elasticity of demand', spec: ['3.1.3.2'] },
+      { id: 'income-cross-elasticity', title: 'Income and cross elasticity of demand', spec: ['3.1.3.2'] },
+      { id: 'supply', title: 'Supply and its determinants', spec: ['3.1.3.3'] },
+      { id: 'price-elasticity-supply', title: 'Price elasticity of supply', spec: ['3.1.3.4'] },
+      { id: 'market-equilibrium', title: 'Equilibrium market prices', spec: ['3.1.3.5'] },
+      { id: 'related-markets', title: 'Interrelationships between markets', spec: ['3.1.3.6'] },
+    ] },
+    { id: 'costs-revenue', title: 'Production, costs and revenue', lessons: [
+      { id: 'productivity-specialisation', title: 'Productivity, specialisation and money', spec: ['3.1.4.1', '3.1.4.2'] },
+      { id: 'diminishing-returns', title: 'Diminishing returns and returns to scale', spec: ['3.1.4.3'] },
+      { id: 'short-run-costs', title: 'Costs of production in the short run', spec: ['3.1.4.4'] },
+      { id: 'economies-of-scale', title: 'Long-run costs: economies and diseconomies of scale', spec: ['3.1.4.4', '3.1.4.5'] },
+      { id: 'revenue', title: 'Total, average and marginal revenue', spec: ['3.1.4.6'] },
+      { id: 'profit', title: 'Profit: normal and supernormal', spec: ['3.1.4.7'] },
+      { id: 'technological-change', title: 'Technological change and creative destruction', spec: ['3.1.4.8'] },
+    ] },
+    { id: 'market-structures', title: 'Perfect competition, imperfect competition and monopoly', lessons: [
+      { id: 'objectives-of-firms', title: 'Market structures and the objectives of firms', spec: ['3.1.5.1', '3.1.5.2'] },
+      { id: 'perfect-competition', title: 'Perfect competition', spec: ['3.1.5.3'] },
+      { id: 'monopolistic-competition', title: 'Monopolistic competition', spec: ['3.1.5.4'] },
+      { id: 'oligopoly', title: 'Oligopoly', spec: ['3.1.5.5'] },
+      { id: 'monopoly', title: 'Monopoly and monopoly power', spec: ['3.1.5.6'] },
+      { id: 'price-discrimination', title: 'Price discrimination', spec: ['3.1.5.7'] },
+      { id: 'contestable-markets', title: 'The dynamics of competition and contestable markets', spec: ['3.1.5.8', '3.1.5.9'] },
+      { id: 'efficiency-welfare', title: 'Static and dynamic efficiency, consumer and producer surplus', spec: ['3.1.5.10', '3.1.5.11'] },
+    ] },
+    { id: 'labour-market', title: 'The labour market', lessons: [
+      { id: 'labour-demand', title: 'The demand for labour: marginal productivity theory', spec: ['3.1.6.1'] },
+      { id: 'labour-supply-wages', title: 'Labour supply and wages in competitive labour markets', spec: ['3.1.6.2', '3.1.6.3'] },
+      { id: 'monopsony-unions', title: 'Monopsony and trade unions', spec: ['3.1.6.4', '3.1.6.5'] },
+      { id: 'minimum-wage', title: 'The National Minimum Wage', spec: ['3.1.6.6'] },
+      { id: 'labour-discrimination', title: 'Discrimination in the labour market', spec: ['3.1.6.7'] },
+    ] },
+    { id: 'distribution', title: 'The distribution of income and wealth: poverty and inequality', lessons: [
+      { id: 'income-wealth-inequality', title: 'Income, wealth and inequality: Lorenz curve and Gini coefficient', spec: ['3.1.7.1'] },
+      { id: 'poverty-policy', title: 'Poverty and policies to reduce it', spec: ['3.1.7.2', '3.1.7.3'] },
+    ] },
+    { id: 'market-failure', title: 'The market mechanism, market failure and government intervention', lessons: [
+      { id: 'price-mechanism', title: 'How markets allocate resources, and what market failure is', spec: ['3.1.8.1', '3.1.8.2'] },
+      { id: 'public-goods', title: 'Public, private and quasi-public goods', spec: ['3.1.8.3'] },
+      { id: 'externalities', title: 'Positive and negative externalities', spec: ['3.1.8.4'] },
+      { id: 'merit-demerit-goods', title: 'Merit and demerit goods', spec: ['3.1.8.5'] },
+      { id: 'market-imperfections', title: 'Market imperfections: information, monopoly power, immobility', spec: ['3.1.8.6'] },
+      { id: 'competition-policy', title: 'Competition policy', spec: ['3.1.8.7'] },
+      { id: 'ownership-regulation', title: 'Public ownership, privatisation, regulation and deregulation', spec: ['3.1.8.8'] },
+      { id: 'government-intervention', title: 'Government intervention: taxes, subsidies, price controls and permits', spec: ['3.1.8.9'] },
+      { id: 'government-failure', title: 'Government failure', spec: ['3.1.8.10'] },
+    ] },
+    { id: 'macro-measurement', title: 'The measurement of macroeconomic performance', lessons: [
+      { id: 'macro-objectives', title: 'The objectives of government economic policy', spec: ['3.2.1.1'] },
+      { id: 'macro-indicators', title: 'Macroeconomic indicators and index numbers', spec: ['3.2.1.2', '3.2.1.3'] },
+      { id: 'national-income-data', title: 'Using national income data: living standards and PPP', spec: ['3.2.1.4'] },
+    ] },
+    { id: 'ad-as', title: 'How the macroeconomy works', lessons: [
+      { id: 'circular-flow', title: 'The circular flow of income', spec: ['3.2.2.1'] },
+      { id: 'ad-as-model', title: 'Aggregate demand and aggregate supply analysis', spec: ['3.2.2.2'] },
+      { id: 'aggregate-demand', title: 'The determinants of aggregate demand', spec: ['3.2.2.3'] },
+      { id: 'multiplier', title: 'Aggregate demand and the multiplier', spec: ['3.2.2.4'] },
+      { id: 'aggregate-supply', title: 'Short-run and long-run aggregate supply', spec: ['3.2.2.5', '3.2.2.6'] },
+    ] },
+    { id: 'macro-performance', title: 'Economic performance', lessons: [
+      { id: 'economic-growth', title: 'Economic growth: causes, costs and benefits', spec: ['3.2.3.1'] },
+      { id: 'economic-cycle', title: 'The economic cycle and output gaps', spec: ['3.2.3.1'] },
+      { id: 'unemployment', title: 'Employment and unemployment', spec: ['3.2.3.2'] },
+      { id: 'inflation', title: 'Inflation and deflation', spec: ['3.2.3.3'] },
+      { id: 'phillips-curve', title: 'Conflicts between objectives and the Phillips curve', spec: ['3.2.3.4'] },
+    ] },
+    { id: 'financial-markets', title: 'Financial markets and monetary policy', lessons: [
+      { id: 'money-financial-markets', title: 'Money, financial markets and bond yields', spec: ['3.2.4.1'] },
+      { id: 'banks', title: 'Commercial and investment banks: how banks create credit', spec: ['3.2.4.2'] },
+      { id: 'monetary-policy', title: 'Central banks and monetary policy', spec: ['3.2.4.3'] },
+      { id: 'financial-regulation', title: 'Regulation of the financial system', spec: ['3.2.4.4'] },
+    ] },
+    { id: 'fiscal-supply-side', title: 'Fiscal policy and supply-side policies', lessons: [
+      { id: 'fiscal-policy', title: 'Fiscal policy: spending and taxation', spec: ['3.2.5.1'] },
+      { id: 'deficits-debt', title: 'Budget deficits and the national debt', spec: ['3.2.5.1'] },
+      { id: 'supply-side-policies', title: 'Supply-side policies', spec: ['3.2.5.2'] },
+    ] },
+    { id: 'international', title: 'The international economy', lessons: [
+      { id: 'globalisation', title: 'Globalisation and multinationals', spec: ['3.2.6.1'] },
+      { id: 'comparative-advantage', title: 'Trade and comparative advantage', spec: ['3.2.6.2'] },
+      { id: 'protectionism', title: 'Protectionism, trading blocs and the WTO', spec: ['3.2.6.2'] },
+      { id: 'balance-of-payments', title: 'The balance of payments', spec: ['3.2.6.3'] },
+      { id: 'exchange-rates', title: 'Exchange rate systems', spec: ['3.2.6.4'] },
+      { id: 'growth-development', title: 'Economic growth and development', spec: ['3.2.6.5'] },
+    ] },
+  ],
+};

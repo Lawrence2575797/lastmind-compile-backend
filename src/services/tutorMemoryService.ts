@@ -1,5 +1,5 @@
 import { supabaseAdmin } from './supabaseAdmin';
-import { LESSON_IDS, LESSON_LIST, SUBJECT_TITLES } from '../constants/lessons/generated';
+import { LESSON_IDS, LESSON_LIST, SUBJECT_TITLES, SUBJECT_LEVELS } from '../constants/lessons/generated';
 
 // What LastMind remembers about a student. Not a score: its own short notes, the specific issues it has seen in their work
 // (each tied to the maths lesson it belongs to where there is one, and marked fixed once they have shown it is), and what has been covered.
@@ -186,12 +186,14 @@ export async function saveMemory(userId: string, memory: TutorMemory): Promise<v
 }
 
 const NEXT_LESSONS = 4;
-// the subjects with lessons that a student's own subject names stand for
-export function courseSubjects(names: string[]): string[] {
+// the courses with lessons that a student's own subject names stand for, at the level each is taken at ('' = any level)
+export function courseSubjects(names: string[], levelOf: (name: string) => string = () => ''): string[] {
   const out = new Set<string>();
+  const at = (k: string, want: string) => !want || !SUBJECT_LEVELS[k] || SUBJECT_LEVELS[k] === want;
   names.forEach((n) => {
-    if (n === 'Combined Science') ['biology', 'chemistry', 'physics'].forEach((k) => out.add(k));
-    Object.keys(SUBJECT_TITLES).forEach((k) => { if (SUBJECT_TITLES[k] === n) out.add(k); });
+    const want = levelOf(n);
+    if (n === 'Combined Science') ['biology', 'chemistry', 'physics'].forEach((k) => { if (at(k, want)) out.add(k); });
+    Object.keys(SUBJECT_TITLES).forEach((k) => { if (SUBJECT_TITLES[k] === n && at(k, want)) out.add(k); });
   });
   return Object.keys(SUBJECT_TITLES).filter((k) => out.has(k));
 }
@@ -210,7 +212,7 @@ export function progressText(m: TutorMemory, subjects: string[]): string {
     const topics = [...new Set(list.map((l) => l.topic))].map((t) => `${t} ${left.filter((l) => l.topic === t).length} of ${list.filter((l) => l.topic === t).length}`);
     const next = left.filter((l) => l.ready && !said.has(l.id)).slice(0, NEXT_LESSONS);
     const knownHere = list.filter((l) => said.has(l.id));
-    return `${(SUBJECT_TITLES[subject] || subject).toUpperCase()}: ${list.length - left.length} of ${list.length} lessons covered.
+    return `${(SUBJECT_LEVELS[subject] ? SUBJECT_LEVELS[subject] + ' ' : '').toUpperCase()}${(SUBJECT_TITLES[subject] || subject).toUpperCase()}: ${list.length - left.length} of ${list.length} lessons covered.
 Lessons left in each topic, in course order: ${topics.join('; ')}.
 Next lessons in course order: ${next.map((l) => `${l.title} (${l.id})`).join('; ') || 'none left'}.
 ${knownHere.length ? `They say they already know (not yet checked, so skipped in suggestions): ${knownHere.map((l) => `${l.title} (${l.id})`).join('; ')}.

@@ -4,6 +4,7 @@ import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { InsufficientLocksError } from '../services/lockService';
 import { callClaudeTutor, MODELS, usedRecently } from '../services/claudeClient';
 import { TUTOR_RULES } from '../constants/tutorPrompt';
+import { MATHS_SPEC_ALEVEL } from '../constants/mathsSpecALevel';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
 import { COURSES, LESSONS } from '../constants/lessons/generated';
 import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
@@ -76,9 +77,9 @@ export const LEVELS = ['KS3', 'GCSE', 'A-level', 'IB', 'BTEC', 'University'];
 export const SUBJECTS = ['Maths', 'Further Maths', 'Statistics', 'Biology', 'Chemistry', 'Physics', 'Combined Science', 'Computer Science', 'Economics', 'Business', 'Psychology', 'Sociology',
   'English Language', 'English Literature', 'History', 'Geography', 'Religious Studies', 'Politics', 'Law', 'French', 'Spanish', 'German', 'Latin', 'Art', 'Design and Technology', 'Drama', 'Music', 'Media Studies', 'Physical Education'];
 
-// the courses with lessons, and the one level each is written for
-export const COURSE_LEVELS: Record<string, string> = { Maths: 'GCSE', Biology: 'GCSE', Chemistry: 'GCSE', Physics: 'GCSE', Economics: 'A-level' };
-const COURSE_CATALOGUE = 'Full sets of lessons exist for: Maths (GCSE Higher, Edexcel), Biology (AQA GCSE 8461), Chemistry (AQA GCSE 8462), Physics (AQA GCSE 8463) and Economics (AQA A-level 7136). Each course is at that level only: there is no A-level Maths, Biology, Chemistry or Physics course yet, and no GCSE Economics course.';
+// the courses with lessons, and the levels each subject has a course at (the same list as learn/index.html's TUTOR_COURSES)
+export const COURSE_LEVELS: Record<string, string[]> = { Maths: ['GCSE', 'A-level'], Biology: ['GCSE'], Chemistry: ['GCSE'], Physics: ['GCSE'], Economics: ['A-level'] };
+const COURSE_CATALOGUE = 'Full sets of lessons exist for: Maths at GCSE (Edexcel 1MA1 Higher) and at A-level (Edexcel 9MA0: Pure, Statistics and Mechanics), Biology (AQA GCSE 8461), Chemistry (AQA GCSE 8462), Physics (AQA GCSE 8463) and Economics (AQA A-level 7136). Each course is at that level only: there is no A-level Biology, Chemistry or Physics course yet, no GCSE Economics course, and no Further Maths course.';
 
 const HOME_CHAT = `This is the home page chat: the student's general conversation with you, outside a lesson. You opened it by introducing yourself and asking what year group they are in, which subjects they take, and what grades they are hoping for, so never introduce yourself again.
 You can talk about anything to do with their learning: explain an idea, plan revision, talk through how a subject is going, keep them motivated. ${COURSE_CATALOGUE} These are under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
@@ -112,10 +113,7 @@ function cleanProfile(p: any): Profile | null {
 }
 // the level a subject is shown at, and so whether its course of lessons belongs to the student
 const levelOf = (p: Profile, subject: string) => p.levels[subject] || p.level;
-const coursesFor = (p: Profile) => courseSubjects(p.subjects.filter((s) => {
-  const want = levelOf(p, s), course = COURSE_LEVELS[s];
-  return !course || !want || want === course;
-}));
+const coursesFor = (p: Profile) => courseSubjects(p.subjects, (s) => levelOf(p, s));
 
 // POST /tutor/chat  { messages, memory?, profile? }  ->  { reply, memory, profile? }
 // The server keeps no conversation: the page holds it and sends the recent part each time.
@@ -191,7 +189,7 @@ export function lessonBlock(lessonId: string): string {
   const econ = l.subject === 'economics';
   return `${TUTOR_RULES}
 
-${econ ? ECONOMICS_SPEC_AQA : phys ? PHYSICS_SPEC_AQA : chem ? CHEMISTRY_SPEC_AQA : bio ? BIOLOGY_SPEC_AQA : MATHS_SPEC_GCSE_HIGHER}
+${econ ? ECONOMICS_SPEC_AQA : phys ? PHYSICS_SPEC_AQA : chem ? CHEMISTRY_SPEC_AQA : bio ? BIOLOGY_SPEC_AQA : l.subject === 'maths-a' ? MATHS_SPEC_ALEVEL : MATHS_SPEC_GCSE_HIGHER}
 
 ${COURSES[l.subject] || ''}
 

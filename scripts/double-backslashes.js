@@ -1,0 +1,3 @@
+// Repairs a lesson source whose backslashes were all halved by the shell: doubles every backslash. Usage: node scripts/double-backslashes.js <file>...
+const fs = require('fs');
+process.argv.slice(2).forEach((p) => { const s = fs.readFileSync(p, 'utf8'); fs.writeFileSync(p, s.split('\\').join('\\\\')); console.log('doubled', p); });

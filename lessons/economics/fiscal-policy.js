@@ -1,0 +1,118 @@
+/* Lesson: Fiscal policy: spending and taxation (AQA A-level Economics 7136, 3.2.5.1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', R = 'red', M = 'muted', K = 'ink';
+  function axes(y, x) { return [{ t: 'seg', a: [1, 1], b: [1, 7.8], arrow: true, color: K, w: 1.6 }, { t: 'seg', a: [1, 1], b: [9.8, 1], arrow: true, color: K, w: 1.6 }, { t: 'text', at: [1, 7.8], text: y, pos: 'e', small: true }, { t: 'text', at: [9.8, 1], text: x, pos: 'sw', small: true }]; }
+  function tx(at, s, c, pos, small) { return { t: 'text', at: at, text: s, color: c || K, pos: pos || 'e', small: !!small }; }
+  function fig(items, w, h) { return { w: w || 460, h: h || 360, view: [0, 10, 0, 8], items: [].concat.apply([], items) }; }
+  var taxFig = fig([axes('Average tax rate', 'Income'),
+    { t: 'seg', a: [1.4, 2.0], b: [8.4, 6.8], color: R, w: 2.4 }, tx([8.4, 6.8], 'progressive', R, 'e', true),
+    { t: 'seg', a: [1.4, 4.2], b: [8.4, 4.2], color: B, w: 2.4 }, tx([8.4, 4.2], 'proportional', B, 'e', true),
+    { t: 'seg', a: [1.4, 6.4], b: [8.4, 2.4], color: G, w: 2.4 }, tx([8.4, 2.4], 'regressive', G, 'e', true)]);
+  taxFig.view = [0, 11.2, 0, 8];
+
+  var LESSON = {
+    id: 'fiscal-policy',
+    subject: 'economics',
+    title: 'Fiscal policy: spending and taxation',
+    spec: ['3.2.5.1'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['G is a component of AD; taxes are a withdrawal from the circular flow',
+        'The multiplier: k = 1 ÷ (1 − MPC) or 1 ÷ MPW',
+        'Marginal vs average rates'] },
+
+      { id: 'b-h', type: 'h', text: 'What fiscal policy is' },
+      { id: 'b-1', type: 'p', lines: ['<b>Fiscal policy</b>: the use of government spending, taxation and borrowing to influence the economy',
+        '>set by the Treasury (the Chancellor), mainly in the annual Budget; forecasts checked by the independent Office for Budget Responsibility (OBR)',
+        '<b>Expansionary (reflationary)</b> fiscal policy: higher G and/or lower taxes: AD shifts right',
+        '<b>Contractionary (deflationary)</b> fiscal policy: lower G and/or higher taxes: AD shifts left',
+        '<b>Fiscal stance</b>: whether the overall budget is adding to or subtracting from AD',
+        'Fiscal policy is also used on the <b>supply side</b> (tax incentives to work and invest, spending on education and infrastructure) and to <b>redistribute</b> income'] },
+
+      { id: 'c-h', type: 'h', text: 'Government spending' },
+      { id: 'c-1', type: 'p', lines: ['<b>Current spending</b>: day-to-day costs of public services: salaries of nurses and teachers, medicines',
+        '<b>Capital spending</b>: investment in long-lasting assets: roads, rail, schools, hospitals',
+        '>adds to AD now <b>and</b> to productive capacity later (LRAS)',
+        '<b>Transfer payments</b>: payments for which no good or service is produced in return: pensions, Universal Credit, child benefit',
+        '>they redistribute income but are <b>not</b> part of G in AD (they are counted when recipients spend them, as C)',
+        '>debt interest is another transfer',
+        'UK spending is around 45% of GDP; the largest items are social protection (pensions, benefits), health, education and debt interest',
+        'Reasons for spending: provide public and merit goods, correct externalities, redistribute income, manage AD, invest in capacity'] },
+
+      { id: 'd-h', type: 'h', text: 'Taxation' },
+      { id: 'd-1', type: 'p', lines: ['<b>Direct taxes</b>: on income and wealth, paid directly to the government by the person taxed',
+        '>income tax, National Insurance contributions, corporation tax (25% main rate on company profits), capital gains tax, inheritance tax',
+        '<b>Indirect taxes</b>: on spending, collected through firms',
+        '>VAT (standard rate 20%), excise duties on fuel, alcohol and tobacco, stamp duty',
+        'Tax systems are judged by how the tax burden changes with income'] },
+      { id: 'd-fig', type: 'fig', geo: taxFig, alt: 'Diagram of average tax rate against income. A progressive tax has an average rate that rises with income; a proportional tax has a constant average rate; a regressive tax has an average rate that falls as income rises.' },
+      { id: 'd-2', type: 'p', lines: ['<b>Progressive tax</b>: the <b>average</b> rate of tax rises as income rises (the marginal rate is above the average rate)',
+        '>UK income tax: 0% on the personal allowance, then 20%, 40% and 45% bands',
+        '<b>Proportional tax</b>: the average rate is the same at all incomes',
+        '<b>Regressive tax</b>: the average rate <b>falls</b> as income rises: poorer people pay a larger share of their income',
+        '>VAT and excise duties are regressive relative to income, because poorer households spend (and so pay tax on) a larger share of their income, even though the rate is the same',
+        '<b>Marginal tax rate</b>: tax on the last pound earned; <b>average tax rate</b>: total tax ÷ total income'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'Worked example: income tax (England, 2025/26 rates)', lines: ['Personal allowance £12,570; basic rate 20% on the next £37,700 (up to £50,270); higher rate 40% above that',
+        'Income £30,000',
+        '>taxable = 30,000 − 12,570 = 17,430; tax = 0.2 × 17,430 = <b>£3,486</b>',
+        '>average rate = 3,486 ÷ 30,000 = <b>11.6%</b>; marginal rate = 20%',
+        'Income £60,000',
+        '>basic band: 0.2 × 37,700 = 7,540; higher band: 0.4 × (60,000 − 50,270) = 0.4 × 9,730 = 3,892',
+        '>tax = <b>£11,432</b>; average rate = <b>19.1%</b>; marginal rate = 40%',
+        'Average rate rises with income: <b>progressive</b> (National Insurance is not included here)',
+        'VAT comparison: household A, income £15,000, pays £1,500 VAT: 10% of income; household B, income £80,000, pays £4,000 VAT: 5% of income: <b>regressive</b>'] },
+      { id: 'd-3', type: 'p', lines: ['Principles of a good tax (Adam Smith’s canons, plus modern additions)',
+        '><b>equity</b>: fair, related to ability to pay (horizontal equity: same treatment for people in the same position; vertical equity: those with more pay more)',
+        '><b>certainty</b>: clear what, when and how much to pay',
+        '><b>convenience</b>: easy to pay (PAYE deducts income tax from wages)',
+        '><b>economy</b>: cheap to collect relative to revenue',
+        '><b>efficiency</b>: minimal distortion of incentives to work, save and invest',
+        '><b>flexibility</b>: easy to change when needed'] },
+
+      { id: 'e-h', type: 'h', text: 'Automatic stabilisers and discretionary policy' },
+      { id: 'e-1', type: 'p', lines: ['<b>Automatic stabilisers</b>: changes in spending and tax that happen without any decision, as the economy moves through the cycle',
+        '>in a recession: incomes and spending fall, so tax receipts fall; unemployment rises, so benefit payments rise',
+        '>this injects demand when it is weak: the fall in AD is smaller',
+        '>in a boom: tax receipts rise faster than incomes (progressive tax) and benefit spending falls, dampening AD',
+        '>the more progressive the tax system and the more generous benefits, the stronger the stabilisers',
+        '<b>Discretionary fiscal policy</b>: deliberate changes in tax rates or spending',
+        '>e.g. the 2008 temporary VAT cut to 15%; the 2020 furlough scheme (Coronavirus Job Retention Scheme) paying 80% of wages'] },
+
+      { id: 'f-h', type: 'h', text: 'How effective is fiscal policy?' },
+      { id: 'f-1', type: 'p', lines: ['Strengths',
+        '>direct effect on AD, magnified by the <b>multiplier</b>',
+        '>can be targeted at particular groups, regions or industries',
+        '>works when interest rates are near zero (monetary policy is weak)',
+        '>capital spending raises long-run capacity as well as AD',
+        'Weaknesses',
+        '><b>time lags</b>: recognising the problem, deciding (Budgets), implementing (infrastructure takes years)',
+        '><b>crowding out</b>: government borrowing may raise interest rates and reduce private investment (stronger near full employment)',
+        '>size of the multiplier is uncertain; leakages into imports and saving (Ricardian equivalence: households may save tax cuts expecting future tax rises)',
+        '>political pressures: spending rises before elections; tax rises are unpopular',
+        '>limited by the level of <b>debt</b> and bond-market confidence (2022 mini-budget)',
+        '>disincentive effects of high taxes on work, enterprise and investment (supply-side critics)'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key terms', lines: ['<b>Fiscal policy</b>: the use of government spending, taxation and borrowing to influence the economy',
+        '<b>Direct / indirect tax</b>: tax on income or wealth / tax on spending',
+        '<b>Progressive / proportional / regressive tax</b>: average rate rises / stays constant / falls as income rises',
+        '<b>Automatic stabilisers</b>: tax and spending that change automatically with the cycle and reduce its size',
+        '<b>Discretionary fiscal policy</b>: deliberate changes in spending or tax rates',
+        '<b>Crowding out</b>: higher government borrowing reducing private-sector spending'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Define progressive using the <b>average</b> rate, not the marginal rate',
+        'Show fiscal changes on AD/AS; consider supply-side effects too (LRAS)',
+        'Evaluate with the multiplier size, time lags, crowding out, spare capacity, debt and confidence'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'A tax is regressive if:<br>A: the marginal rate rises as income rises<br>B: the average rate falls as income rises<br>C: it is levied on spending<br>D: everyone pays the same amount of tax in pounds and incomes are equal', scheme: 'B.' },
+      { id: 'q2', marks: 2, tex: 'Explain how automatic stabilisers reduce the size of a recession.', scheme: 'B1 as incomes fall, tax receipts fall and benefit payments (e.g. unemployment-related) rise, without a government decision. B1 so disposable income and AD fall by less than they otherwise would.' },
+      { id: 'q3', marks: 2, tex: 'Using a personal allowance of £12,570 and a basic rate of 20%, calculate the income tax paid and the average tax rate on an income of £25,000.', scheme: 'B1 0.2 × (25,000 − 12,570) = £2,486. B1 average rate = 2,486 ÷ 25,000 = 9.9% (accept 9.94%).' },
+      { id: 'q4', marks: 4, tex: 'Distinguish between current spending, capital spending and transfer payments, giving an example of each.', scheme: 'B1 current spending: day-to-day spending on public services, e.g. NHS salaries. B1 capital spending: investment in long-term assets, e.g. new hospitals, roads. B1 transfer payments: payments with no output in return, e.g. state pension, Universal Credit. B1 transfer payments are not part of G in AD / capital spending adds to productive capacity.' },
+      { id: 'q5', marks: 4, tex: 'The government increases spending by £20bn. The marginal propensity to withdraw is 0.4. Calculate the final change in national income and explain one reason why it may be smaller in practice.', scheme: 'B1 multiplier = 1 ÷ 0.4 = 2.5. B1 ΔY = 20 × 2.5 = £50bn. B1 reason, e.g. crowding out / higher imports / time lags / economy near capacity so prices rise instead of output. B1 explanation of the reason.' },
+      { id: 'q6', marks: 9, tex: 'Explain how fiscal policy can be used to affect both aggregate demand and aggregate supply.', scheme: '9-mark levels. Indicative content: demand side: G and T change AD, multiplier, AD/AS diagram, expansionary vs contractionary; supply side: capital spending on infrastructure, education and health raises productivity, tax incentives (income tax cuts and work incentives, investment allowances, R&D credits), LRAS shifts right; time lags. Level 3: well-developed explanation of both sides with diagrams.' },
+      { id: 'q7', marks: 15, tex: 'Discuss whether the UK tax system should be made more progressive.', scheme: '15-mark levels. Indicative content: for: reduce inequality and relative poverty (Gini), vertical equity, higher MPC of lower-income groups supports AD, stronger automatic stabilisers, funds public services; against: disincentive effects on work, enterprise and investment, avoidance and emigration of high earners and firms, Laffer curve effects, complexity, revenue already concentrated on top earners; alternatives such as reducing regressive indirect taxes or wealth taxes. Evaluation: depends on size of change, elasticity of taxable income, design. Level 5: balanced analysis with a supported judgement.' },
+      { id: 'q8', marks: 25, tex: 'Evaluate the effectiveness of fiscal policy in managing the economy during a deep recession.', scheme: '25-mark levels. Analysis: expansionary fiscal policy raises AD directly, multiplier larger when there is spare capacity and interest rates are at zero; automatic stabilisers; targeted support (furlough 2020) prevents hysteresis; capital spending boosts capacity; little crowding out in recession. Limitations: time lags; uncertain multiplier, leakages; Ricardian equivalence and low confidence; rising deficit and debt, bond-market limits, higher debt interest; political constraints; possible inflation once recovery comes; need for coordination with monetary policy. Evaluation: probably more effective in deep recessions than in normal times; depends on fiscal space, design (timely, targeted, temporary), cause of recession; examples 2008–2010, 2020; supported conclusion needed for Level 5.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

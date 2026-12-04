@@ -64,7 +64,8 @@ router.post('/sync/folders/delete', async (req: Request, res: Response) => {
 // The full per-account chat-session set, for Cortex's boot-time reconcile pass.
 router.get('/sync/chats', async (req: Request, res: Response) => {
   try {
-    const chats = await listUserChatSessions(req.userId as string);
+    // the home chat with LastMind is kept in the same table under the account's own id (routes/tutor.ts): it is not one of Cortex's chats
+    const chats = (await listUserChatSessions(req.userId as string)).filter((c) => c.chatId !== req.userId);
     res.json({ chats });
   } catch (err) {
     console.error('Chat sync list failed:', err);

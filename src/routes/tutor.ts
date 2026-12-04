@@ -14,6 +14,7 @@ import { tokensUsed } from '../services/requestContext';
 import { PAPERS, Paper } from '../constants/papers';
 import { takeOutPersonal, takeOutPhrases, personalNotice } from '../safety/personalInfo';
 import { parseReply } from '../services/tutorReply';
+import { getUserChatSession, upsertUserChatSession } from '../services/chatSyncService';
 import { loadMemory, mergeMemory, saveMemory, memoryText, progressText, courseSubjects, TutorMemory, applyCalendar, scheduleReviews, calendarText, cleanToday } from '../services/tutorMemoryService';
 
 const router = Router();
@@ -34,9 +35,9 @@ function cleanTurns(given: unknown, max = MAX_TURNS) {
     .filter((m) => m.content.trim());
 }
 
-const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
+const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through], "known": [lesson ids (or "Subject: topic") they have TOLD you they already know or are comfortable with, which you have not yet seen them do], "unknown": [ids to take off "known" because their work shows they are not secure after all]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
 
-const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next uncovered lesson in the course order (from their lesson progress). For a subject with a course (maths, biology, chemistry, physics) name the lesson. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, say how far through they are and lay out what remains topic by topic in order, with the next few lessons by name.`;
+const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next lesson in the course order that is neither covered nor one they have told you they already know (from their lesson progress). A lesson they say they know is skipped in your suggestions, but you may offer a quick check (that lesson's harder practice questions) to confirm it, and they can always go back to it. For a subject with a course (maths, biology, chemistry, physics) name the lesson. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, say how far through they are and lay out what remains topic by topic in order, with the next few lessons by name.`;
 
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
@@ -75,30 +76,46 @@ export const LEVELS = ['KS3', 'GCSE', 'A-level', 'IB', 'BTEC', 'University'];
 export const SUBJECTS = ['Maths', 'Further Maths', 'Statistics', 'Biology', 'Chemistry', 'Physics', 'Combined Science', 'Computer Science', 'Economics', 'Business', 'Psychology', 'Sociology',
   'English Language', 'English Literature', 'History', 'Geography', 'Religious Studies', 'Politics', 'Law', 'French', 'Spanish', 'German', 'Latin', 'Art', 'Design and Technology', 'Drama', 'Music', 'Media Studies', 'Physical Education'];
 
+// the courses with lessons, and the one level each is written for
+export const COURSE_LEVELS: Record<string, string> = { Maths: 'GCSE', Biology: 'GCSE', Chemistry: 'GCSE', Physics: 'GCSE', Economics: 'A-level' };
+const COURSE_CATALOGUE = 'Full sets of lessons exist for: Maths (GCSE Higher, Edexcel), Biology (AQA GCSE 8461), Chemistry (AQA GCSE 8462), Physics (AQA GCSE 8463) and Economics (AQA A-level 7136). Each course is at that level only: there is no A-level Maths, Biology, Chemistry or Physics course yet, and no GCSE Economics course.';
+
 const HOME_CHAT = `This is the home page chat: the student's general conversation with you, outside a lesson. You opened it by introducing yourself and asking what year group they are in, which subjects they take, and what grades they are hoping for, so never introduce yourself again.
-You can talk about anything to do with their learning: explain an idea, plan revision, talk through how a subject is going, keep them motivated. Maths (GCSE Higher, Edexcel), Biology (AQA GCSE 8461), Chemistry (AQA GCSE 8462) and Physics (AQA GCSE 8463) have full sets of lessons, under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
+You can talk about anything to do with their learning: explain an idea, plan revision, talk through how a subject is going, keep them motivated. ${COURSE_CATALOGUE} These are under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
 
 GETTING TO KNOW THEM. If you do not yet know their year group, subjects and target grades, find out what is missing, one question at a time. Work out their level from the year group (Years 7 to 9: KS3; 10 and 11: GCSE; 12 and 13: A-level). Using today's date, work out roughly how long they have until their final exams (GCSE and A-level exams run from early May to late June of Year 11 and Year 13) and tell them plainly. Record the year group, the target grades and any current grades in your notes.
 The first time you learn their targets, your reply makes the first step a shift in mindset: from now on they aim for full marks and the top grade, and not as a loose target; the two of you properly aim for it, on every piece of work. Tell them that aiming that high makes them far more likely to reach their goals, and to go beyond them. If their target is below the top grade, treat it as their floor and raise the aim, without making them feel small. Make it warm and fired up, a few sentences, not a lecture, then give them their first concrete step.
 
-PROFILE. You keep their profile, which is what the Learn page shows. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet.
+PROFILE. You keep their profile, which is what the Learn page shows: their main level, their subjects, and a level for any subject they take at a different level from the rest. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet.
+LEVELS OF SUBJECTS. When they add a subject without naming a level, it is at their main level: never assume a different one. A subject with lessons is shown at the level its course is written for, and must never be labelled with another level. So if they ask for a subject at a level LastMind has no course for, while it has a course at another level (for example Economics, which LastMind teaches only at A-level, for a GCSE student), do not add it and do not change the profile. Say plainly that LastMind does not have it at their level at the moment, say what it does have (for Economics: AQA A-level Economics), and ask whether they would like that added instead. Then wait for their answer. Only when they say yes, add the subject and give it its own level in "levels" (for example {"Economics": "A-level"}). If they say no, leave the profile as it was and offer to help with the subject in this chat. A subject with no lessons at any level is added at their level as normal, with its card marked as coming later.
+WHAT THEY ALREADY KNOW. Listen for what they tell you they have already covered or are comfortable with ("we did quadratics last term", "I'm fine with elasticity", "skip the cell biology"). Record it in "known", using the lesson ids from the course lists below, plan around it, and say briefly that you have. Refer back to it later: do not suggest those lessons as next steps, and do not re-teach them unless asked. Something they have only seen in class but feel shaky on is not known: note it instead. If their work later shows a gap in something marked known, take it off with "unknown" and record the issue.
 
 CALENDAR. You keep their calendar (shown below), which they see on the Calendar page. When they ask you to add, move or remove something, or tell you about a test, mock, exam or deadline, do it and say briefly what you did. Give school things a clear title, the subject, and the right kind: "exam" for final exams (one event per paper), "test" for tests and mocks, "study" for a lesson or revision session, "review" for reviewing a lesson, "other" for any other school task. Anything not to do with study (a party, a match, a trip, a family visit) goes in only as kind "busy", with no details and no comment on it. Reviews of covered maths lessons are booked automatically at growing gaps; move one when asked, and mark it done when they tell you they have done it. Do not make up dates they have not given you: if you plan ahead for them, say which dates are estimates, and only add a plan once they agree to it. Use YYYY-MM-DD dates, worked out from today's date.
 ${NEXT_STEP}
 
-Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects, "levels": {subject: level} for every subject not at the main level, or {}}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
 "calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a lesson id from a course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
 // the same for every student
 const HOME_BLOCK = `${TUTOR_RULES}\n\n${MATHS_SPEC_GCSE_HIGHER}\n\n${HOME_CHAT}`;
 
-function cleanProfile(p: any): { level: string; subjects: string[] } | null {
+type Profile = { level: string; subjects: string[]; levels: Record<string, string> };
+function cleanProfile(p: any): Profile | null {
   if (!p || typeof p !== 'object') return null;
   const level = LEVELS.includes(p.level) ? p.level : '';
   const subjects = Array.isArray(p.subjects) ? [...new Set(p.subjects.filter((x: unknown) => typeof x === 'string' && SUBJECTS.includes(x)))] as string[] : [];
-  return { level, subjects };
+  // a subject at a level other than the main one; only for subjects in the list
+  const levels: Record<string, string> = {};
+  if (p.levels && typeof p.levels === 'object') for (const [k, v] of Object.entries(p.levels)) if (subjects.includes(k) && typeof v === 'string' && LEVELS.includes(v) && v !== level) levels[k] = v;
+  return { level, subjects, levels };
 }
+// the level a subject is shown at, and so whether its course of lessons belongs to the student
+const levelOf = (p: Profile, subject: string) => p.levels[subject] || p.level;
+const coursesFor = (p: Profile) => courseSubjects(p.subjects.filter((s) => {
+  const want = levelOf(p, s), course = COURSE_LEVELS[s];
+  return !course || !want || want === course;
+}));
 
 // POST /tutor/chat  { messages, memory?, profile? }  ->  { reply, memory, profile? }
 // The server keeps no conversation: the page holds it and sends the recent part each time.
@@ -111,26 +128,62 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
     const today = cleanToday(req.body?.today);
-    const now = cleanProfile(req.body?.profile) || { level: '', subjects: [] };
-    const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}.`;
+    const now = cleanProfile(req.body?.profile) || { level: '', subjects: [], levels: {} };
+    const other = Object.entries(now.levels).map(([k, v]) => `${k} at ${v}`).join(', ');
+    const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}${other ? ` (${other})` : ''}.`;
+    const mine = coursesFor(now);
+    const courseLists = mine.map((k) => COURSES[k]).filter(Boolean).join('\n\n');
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       // least likely to change first: a change to one block leaves the blocks before it cached
-      system: [cached(HOME_BLOCK), cached(`${profileText}\n\n${progressText(memory, courseSubjects(now.subjects))}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`)],
+      system: [cached(HOME_BLOCK), cached(`${profileText}${courseLists ? `\n\nTHE COURSE LISTS FOR THEIR SUBJECTS (use these lesson ids):\n${courseLists}` : ''}\n\n${progressText(memory, mine)}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`)],
       messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 1100, userId, meteredReason: 'tutor-chat',
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
-    const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects }) : null;
+    const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects, levels: out.profile.levels ?? now.levels }) : null;
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
     res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}) });
   } catch (err) { sendError(res, err, 'tutor chat'); }
 });
 
+// ---------------- the home chat on every device
+// The conversation is kept on the device and, for an account, also with the account (in user_chat_sessions, under the account's own id), so that
+// it is the same on a phone and a computer. The newer copy wins.
+const MAX_KEPT = 60;
+function cleanHome(h: any) {
+  if (!h || typeof h !== 'object' || !Array.isArray(h.chat)) return null;
+  const chat = h.chat.slice(-MAX_KEPT).filter((m: any) => m && typeof m.text === 'string' && m.text.trim())
+    .map((m: any) => ({ who: m.who === 'me' ? 'me' : 'lm', text: m.text.slice(0, m.who === 'me' ? MAX_CHARS : 12000), ...(Number(m.tokens) > 0 ? { tokens: Math.round(Number(m.tokens)) } : {}) }));
+  const p = cleanProfile(h) || { level: '', subjects: [], levels: {} };
+  const at = typeof h.updatedAt === 'number' && Number.isFinite(h.updatedAt) ? Math.min(h.updatedAt, Date.now() + 60000) : Date.now();
+  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, updatedAt: at };
+}
+// GET /tutor/home -> { home: { chat, level, subjects, levels, updatedAt } | null }
+router.get('/tutor/home', requireAuth, async (req: Request, res: Response) => {
+  if (!req.userEmail) return res.json({ home: null });
+  try { const row = await getUserChatSession(req.userId as string, req.userId as string); res.json({ home: row ? cleanHome(row.data) : null }); }
+  catch (err) { console.error('home chat load failed:', err); res.json({ home: null }); }
+});
+// PUT /tutor/home { home } -> { ok }: kept only if it is newer than the account's copy
+router.put('/tutor/home', requireAuth, async (req: Request, res: Response) => {
+  if (!req.userEmail) return res.status(401).json({ error: 'sign up to keep your chat' });
+  const home = cleanHome(req.body?.home);
+  if (!home) return res.status(400).json({ error: 'a chat is required' });
+  try {
+    const userId = req.userId as string;
+    const row = await getUserChatSession(userId, userId);
+    const held = row ? cleanHome(row.data) : null;
+    if (held && held.updatedAt > home.updatedAt) return res.json({ ok: false, home: held });
+    await upsertUserChatSession(userId, userId, home, new Date(home.updatedAt).toISOString());
+    res.json({ ok: true });
+  } catch (err) { console.error('home chat save failed:', err); res.status(500).json({ error: 'could not keep the chat' }); }
+});
+
 // ---------------- lessons
 // Everything fixed about a lesson goes in one cached block: rules, specification, the course, the notes, the questions and their mark schemes,
 // and the answer format. It is well over Haiku's caching minimum (512 tokens), so repeat turns read it at a tenth of the price.
-function lessonBlock(lessonId: string): string {
+export function lessonBlock(lessonId: string): string {
   const l = LESSONS[lessonId];
   const chem = l.subject === 'chemistry';
   const phys = l.subject === 'physics';
@@ -157,7 +210,12 @@ When they ask you to check, check what is on their page for being correct, and n
 MARKING FAIRLY. Read a mark scheme as an examiner does: anything in brackets is not needed, a slash separates alternatives, and any wording with the same scientific or mathematical meaning scores. Never ask for anything the scheme does not require for a mark: no sign, unit, wording or layout that it does not demand (a + in front of a positive answer is never needed, and a correct equivalent such as "down a water potential gradient" for "from a dilute to a concentrated solution" scores). An answer with every marking point has full marks and is finished: do not look for something to improve. This comes before the rule about a correct answer not being the end.
 Be consistent. Never take back a mark or call something wrong that you said was right, unless the student has changed it. If your earlier marking really was a mistake, say plainly that it was your mistake. Work shown to you as already checked and unchanged is settled: do not mention it.
 ${econ ? `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos, do not ask for prerequisites they have left out, and do not be pedantic about layout. Do correct anything that is actually wrong or would lose marks: a definition missing one of its parts, a wrong direction of a shift or a movement along a curve confused with a shift, a mislabelled diagram, a wrong formula, a step in a chain of reasoning that does not follow, and an everyday word used where the key term is needed ("demand rises" when quantity demanded is meant, "profit" when revenue is meant, "inflation falls" when prices fall).
-An answer to a question: mark it as an AQA A-level examiner. For a 1-, 2- or 4-mark question, compare it with the mark scheme point by point: say how many marks it gets out of the total, which points it has and exactly what the missing ones needed; for a calculation check the method, the working and the unit or %. For a 9-, 15- or 25-mark question, use the levels in the specification: say the level and the mark, then the single change that would lift it most (a missing link in a chain of reasoning, a diagram, use of the data or context, or evaluation that weighs and decides rather than lists). Never ask for a point the scheme does not need; indicative content is a guide, and any valid, well-reasoned economics scores.` : bio ? `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos, do not ask for prerequisites they have left out, and do not be pedantic about layout. Do correct anything that is actually wrong or would lose marks: a definition that is incomplete or not exact, a wrong fact, process or sequence, an everyday word used where the key term is needed (${phys ? '"mass" where weight is meant, "heat" where temperature is meant, "speed" where velocity is meant' : chem ? '"atoms" where ions are meant, "the bonds break" when a simple molecular substance melts' : 'the enzyme "dies" rather than is denatured'}), ${phys ? 'a wrong equation, unit or unit conversion, ' : chem ? 'a wrong or unbalanced formula or equation, ' : ''}and a misspelt key term that could be another term (${phys ? 'reflection/refraction, fission/fusion, series/parallel' : chem ? 'chlorine/chloride, oxidation/reduction, alkane/alkene' : 'meiosis/mitosis, glucagon/glycogen'}).
+An answer to a question: mark it as an AQA A-level examiner. For a 1-, 2- or 4-mark question, compare it with the mark scheme point by point: say how many marks it gets out of the total, which points it has and exactly what the missing ones needed; for a calculation check the method, the working and the unit or %. For a 9-, 15- or 25-mark question, judge the whole answer by the levels in the specification, and show how you got there, one short line per point, under these headings:
+- Structure: how it is built and what that is missing (key terms defined where they matter, one argument per paragraph, a diagram where one helps and whether it is referred to, for 25 marks both sides and a conclusion that answers the question set).
+- Knowledge and application: the theory it uses correctly, and whether it uses the extract, data or context or stays general.
+- Analysis: each chain of reasoning it makes, one per line, marked as complete or as missing a named link; a diagram that is wrong or unlabelled.
+- Evaluation (25 marks only; a 9 or 15 needs none): each evaluative point, and whether it weighs and decides (what it depends on, how big, how likely, short run or long run) or only lists a counter-point; whether the conclusion is supported.
+Then the level and the mark within it, decided from the whole answer and never by counting points, and the single change that would lift it most. Never ask for a point the scheme does not need; indicative content is a guide, and any valid, well-reasoned economics scores.` : bio ? `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos, do not ask for prerequisites they have left out, and do not be pedantic about layout. Do correct anything that is actually wrong or would lose marks: a definition that is incomplete or not exact, a wrong fact, process or sequence, an everyday word used where the key term is needed (${phys ? '"mass" where weight is meant, "heat" where temperature is meant, "speed" where velocity is meant' : chem ? '"atoms" where ions are meant, "the bonds break" when a simple molecular substance melts' : 'the enzyme "dies" rather than is denatured'}), ${phys ? 'a wrong equation, unit or unit conversion, ' : chem ? 'a wrong or unbalanced formula or equation, ' : ''}and a misspelt key term that could be another term (${phys ? 'reflection/refraction, fission/fusion, series/parallel' : chem ? 'chlorine/chloride, oxidation/reduction, alkane/alkene' : 'meiosis/mitosis, glucagon/glycogen'}).
 An answer to a question: compare it with that question's mark scheme point by point. Say how many marks it would get out of the total, which marking points it has, and exactly what the missing ones needed (the key term, the mechanism behind an "explain", the second half of a comparison). For a six-mark answer, say which level it reaches and what would lift it a level. For a practical, check the variables, the control of variables, repeats, and what makes it valid${chem || phys ? ', and the hazards and safety precautions. For a calculation, check the method, the working, the units and the significant figures, as in maths' : ''}.` : `Notes: shorthand, abbreviations and their own wording are fine. Do not point out typos or spelling, do not ask for prerequisites they have left out, and do not be pedantic about layout or about anything that does not change the maths. Do correct anything that is actually wrong: a definition that is not quite right, a false statement, a wrong rule or method, a sign or condition that matters.
 Working for a question: compare it with that question's mark scheme. Say whether it is right, how many marks it would get out of the total and what the rest would need, and name any real mistake in the method or reasoning (a missing ±, a decimal where an exact value was wanted, the adjustment not multiplied by a); not presentation nitpicks.`}
 When everything is right, be genuinely delighted and say in the chat exactly what was good, briefly. When it is nearly right, say so with warmth and be exact about the gap.
@@ -274,7 +332,7 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
 // A science paper is marked point by point or by level of response; a maths paper for method and accuracy.
 const HOW_TO_MARK_MATHS = `Mark exactly as an examiner would with this scheme: method marks for correct method seen in their working even when the answer is wrong, follow-through only where the scheme allows it, no marks for a correct answer that the scheme says needs working when there is none. Equivalent forms the scheme accepts (oe) score. Read the working boxes for each question as well as the answer box: a correct answer in the working but not in the answer box still scores.`;
 
-const HOW_TO_MARK_SCIENCE = (subject: string) => `Mark exactly as an AQA GCSE ${subject} examiner would with this scheme.
+const HOW_TO_MARK_SCIENCE = (subject: string) => `Mark exactly as an AQA ${subject === 'Economics' ? 'A-level' : 'GCSE'} ${subject} examiner would with this scheme.
 Points marking: give a mark for each separate marking point the answer makes, up to the maximum. The student does not need the scheme's wording: give the mark for the same scientific meaning clearly expressed. A slash separates acceptable alternatives, words in brackets are not needed, "allow", "ignore" and "do not accept" mean what they say. Do not give the same point twice. Do not give a mark for something vague that could be wrong, or that the student only implies.
 A correct point contradicted by the same answer does not score. Where a question asks for a set number of answers, each extra wrong answer cancels a right one.
 Spelling, grammar and capital letters never lose a mark unless the meaning is lost or the word could be taken for a different scientific term.
@@ -301,7 +359,7 @@ Every mistake that shows a gap in understanding (not a slip) becomes an issue in
 
 ANSWER FORMAT. Reply with one JSON object and nothing else:
 {"results": [{"part": part id, "awarded": marks given}], "notes": [{"target": "ans:<part id>" for the part's answer box, or "work:<working box id>" for one of their working boxes, "mark": "tick" | "cross" | "", "text": the annotation, under ${bio ? 22 : 30} words, plain text (write powers as x^2 and roots as √), or ""}], "summary": two or three sentences to the student on how the paper went and the one thing to work on first, "memory": ...}
-Give a result for every part. Put the annotation where the problem is: on the working box that has the mistake when there is one, otherwise on the answer box. ${bio ? 'One note per part at most, except that working for a calculation may have a second. For a six-mark answer the note may be up to 45 words: the level it reached and why, and what would lift it.' : 'At most two notes per part.'}
+Give a result for every part. Put the annotation where the problem is: on the working box that has the mistake when there is one, otherwise on the answer box. ${subject === 'economics' ? 'One note per part at most, except that working for a calculation may have a second. For a 9-, 15- or 25-mark answer the note may be up to 70 words: the level and why, naming its structure, the chains of reasoning that are complete or missing a link, the evaluation (for 25 marks), and what would lift it.' : bio ? 'One note per part at most, except that working for a calculation may have a second. For a six-mark answer the note may be up to 45 words: the level it reached and why, and what would lift it.' : 'At most two notes per part.'}
 ${MEMORY_FORMAT}`;
 }
 

@@ -48,3 +48,14 @@ export async function deleteUserChatSession(userId: string, chatId: string): Pro
     .upsert({ user_id: userId, chat_id: chatId, data: null, updated_at: now, deleted_at: now });
   if (error) throw error;
 }
+
+// one chat by its id, or null when there is none (or it was deleted)
+export async function getUserChatSession(userId: string, chatId: string): Promise<SyncedChatSession | null> {
+  const { data, error } = await supabaseAdmin
+    .from('user_chat_sessions')
+    .select('chat_id, data, updated_at, deleted_at')
+    .eq('user_id', userId).eq('chat_id', chatId).maybeSingle();
+  if (error) throw error;
+  if (!data || data.deleted_at) return null;
+  return { chatId: data.chat_id, data: data.data, updatedAt: data.updated_at, deletedAt: data.deleted_at };
+}

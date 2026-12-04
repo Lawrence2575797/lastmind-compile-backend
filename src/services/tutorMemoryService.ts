@@ -11,7 +11,8 @@ export interface TutorIssue { id: string; subject: string; node: string; text: s
 export const EVENT_KINDS = ['exam', 'test', 'review', 'study', 'busy', 'other'] as const;
 export type EventKind = typeof EVENT_KINDS[number];
 export interface CalEvent { id: string; date: string; time: string; title: string; kind: EventKind; subject: string; lesson: string; step: number; done: boolean; note: string }
-export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; calendar: CalEvent[] }
+// covered: lessons LastMind has seen them work through; known: lessons they have said they already know, not yet seen
+export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; known: string[]; calendar: CalEvent[] }
 
 const NODES = new Set(LESSON_IDS);
 const MAX_NOTES = 1500, MAX_ISSUES = 80, MAX_COVERED = 400, MAX_EVENTS = 300;
@@ -49,7 +50,8 @@ export function cleanMemory(raw: any): TutorMemory {
   const calendar = (Array.isArray(raw?.calendar) ? raw.calendar : []).map(cleanEvent)
     .filter((e: CalEvent | null): e is CalEvent => !!e && !seen.has(e.id) && !!seen.add(e.id))
     .sort((a: CalEvent, b: CalEvent) => (a.date + a.time).localeCompare(b.date + b.time));
-  return { notes, issues: issues.slice(-MAX_ISSUES), covered: [...covered].slice(-MAX_COVERED), calendar: trimCalendar(calendar) };
+  const known = [...new Set<string>((Array.isArray(raw?.known) ? raw.known : []).map((c: unknown) => str(c, 80)).filter((c: string) => c && !covered.has(c)))];
+  return { notes, issues: issues.slice(-MAX_ISSUES), covered: [...covered].slice(-MAX_COVERED), known: known.slice(-MAX_COVERED), calendar: trimCalendar(calendar) };
 }
 
 // the oldest past events go first when the calendar is long
@@ -140,7 +142,7 @@ export async function loadMemory(userId: string, fromBrowser: unknown): Promise<
 // The model sends changes: revised notes, new issues, issue ids now fixed, and what has newly been covered.
 export function mergeMemory(old: TutorMemory, update: any): TutorMemory | null {
   if (!update || typeof update !== 'object') return null;
-  const next: TutorMemory = { notes: old.notes, issues: old.issues.map((i) => ({ ...i })), covered: [...old.covered], calendar: old.calendar };
+  const next: TutorMemory = { notes: old.notes, issues: old.issues.map((i) => ({ ...i })), covered: [...old.covered], known: [...(old.known || [])], calendar: old.calendar };
   let changed = false;
   const notes = str(update.notes, MAX_NOTES);
   if (notes && notes !== old.notes) { next.notes = notes; changed = true; }
@@ -158,10 +160,19 @@ export function mergeMemory(old: TutorMemory, update: any): TutorMemory | null {
   for (const c of Array.isArray(update.covered) ? update.covered.slice(0, 20) : []) {
     const v = str(c, 80); if (v && !next.covered.includes(v)) { next.covered.push(v); changed = true; }
   }
+  for (const c of Array.isArray(update.known) ? update.known.slice(0, 40) : []) {
+    const v = str(c, 80); if (v && !next.known.includes(v) && !next.covered.includes(v)) { next.known.push(v); changed = true; }
+  }
+  for (const c of Array.isArray(update.unknown) ? update.unknown.slice(0, 40) : []) {
+    const k = next.known.indexOf(str(c, 80)); if (k >= 0) { next.known.splice(k, 1); changed = true; }
+  }
+  // seen worked through: no longer only something they said
+  next.known = next.known.filter((c) => !next.covered.includes(c));
   if (!changed) return null;
   // the oldest fixed issues go first when the list is long
   while (next.issues.length > MAX_ISSUES) { const k = next.issues.findIndex((i) => i.status === 'fixed'); next.issues.splice(k >= 0 ? k : 0, 1); }
   next.covered = next.covered.slice(-MAX_COVERED);
+  next.known = next.known.slice(-MAX_COVERED);
   return next;
 }
 
@@ -188,7 +199,7 @@ export function courseSubjects(names: string[]): string[] {
 // How far through these subjects' lessons the student is: how many are left in each topic, and the next few by name, in teaching order.
 // It only changes when a lesson is covered or an issue on one opens or closes, so it is sent in a cached block of its own.
 export function progressText(m: TutorMemory, subjects: string[]): string {
-  const cov = new Set(m.covered);
+  const cov = new Set(m.covered), said = new Set(m.known || []);
   const started = new Set(LESSON_LIST.filter((l) => cov.has(l.id)).map((l) => l.subject));
   const keys = subjects.length ? subjects : Object.keys(SUBJECT_TITLES).filter((k) => started.has(k));
   const plans = keys.map((subject) => {
@@ -197,15 +208,17 @@ export function progressText(m: TutorMemory, subjects: string[]): string {
     const ids = new Set(list.map((l) => l.id));
     const open = [...new Set(m.issues.filter((i) => i.status === 'open' && ids.has(i.node)).map((i) => i.node))];
     const topics = [...new Set(list.map((l) => l.topic))].map((t) => `${t} ${left.filter((l) => l.topic === t).length} of ${list.filter((l) => l.topic === t).length}`);
-    const next = left.filter((l) => l.ready).slice(0, NEXT_LESSONS);
+    const next = left.filter((l) => l.ready && !said.has(l.id)).slice(0, NEXT_LESSONS);
+    const knownHere = list.filter((l) => said.has(l.id));
     return `${(SUBJECT_TITLES[subject] || subject).toUpperCase()}: ${list.length - left.length} of ${list.length} lessons covered.
 Lessons left in each topic, in course order: ${topics.join('; ')}.
 Next lessons in course order: ${next.map((l) => `${l.title} (${l.id})`).join('; ') || 'none left'}.
-Last covered: ${m.covered.filter((id) => ids.has(id)).slice(-NEXT_LESSONS).map(lessonTitle).join('; ') || 'none yet'}.
+${knownHere.length ? `They say they already know (not yet checked, so skipped in suggestions): ${knownHere.map((l) => `${l.title} (${l.id})`).join('; ')}.
+` : ''}Last covered: ${m.covered.filter((id) => ids.has(id)).slice(-NEXT_LESSONS).map(lessonTitle).join('; ') || 'none yet'}.
 Lessons with open issues: ${open.join(', ') || 'none'}.`;
   });
-  const other = m.covered.filter((id) => !NODES.has(id));
-  return `THE STUDENT'S LESSON PROGRESS:\n${plans.join('\n') || 'No lessons covered yet.'}${other.length ? `\nAlso covered: ${other.join('; ')}.` : ''}`;
+  const other = m.covered.filter((id) => !NODES.has(id)), otherKnown = (m.known || []).filter((id) => !NODES.has(id));
+  return `THE STUDENT'S LESSON PROGRESS:\n${plans.join('\n') || 'No lessons covered yet.'}${other.length ? `\nAlso covered: ${other.join('; ')}.` : ''}${otherKnown.length ? `\nThey also say they already know: ${otherKnown.join('; ')}.` : ''}`;
 }
 
 export function memoryText(m: TutorMemory): string {

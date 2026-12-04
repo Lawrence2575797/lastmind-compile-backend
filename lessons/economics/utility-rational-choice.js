@@ -1,0 +1,111 @@
+/* Lesson: Consumer behaviour: utility and the margin (AQA A-level Economics 7136, 3.1.2.1). Built by scripts/build-lessons.js. */
+(function (root) {
+  // diagram helpers: axes with the origin at (1, 1) in a 10 × 8 view
+  var G = 'green', B = 'navy', R = 'red', M = 'muted', K = 'ink';
+  function axes(y, x) { return [{ t: 'seg', a: [1, 1], b: [1, 7.8], arrow: true, color: K, w: 1.6 }, { t: 'seg', a: [1, 1], b: [9.8, 1], arrow: true, color: K, w: 1.6 }, { t: 'text', at: [1, 7.8], text: y, pos: 'e', small: true }, { t: 'text', at: [9.8, 1], text: x, pos: 'sw', small: true }]; }
+  function fig(items, w, h) { return { w: w || 460, h: h || 360, view: [0, 10, 0, 8], items: [].concat.apply([], items) }; }
+  function bars(vals, scale, c) { return vals.map(function (v, i) { return { t: 'rect', x0: 1.4 + i * 1.3, y0: 1, x1: 2.3 + i * 1.3, y1: 1 + v * scale, color: c, fill: c === 'navy' ? 'navySoft' : 'greenSoft' }; }); }
+  function xlabels(n) { var o = []; for (var i = 0; i < n; i++) o.push({ t: 'text', at: [1.85 + i * 1.3, 1], text: String(i + 1), pos: 's', small: true }); return o; }
+
+  var LESSON = {
+    id: 'utility-rational-choice',
+    subject: 'economics',
+    title: 'Consumer behaviour: utility and the margin',
+    spec: ['3.1.2.1'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Scarcity: a consumer has a limited income and limited time, but many wants',
+        'Opportunity cost: spending on one thing means not spending on the next best',
+        '“Marginal” means <b>one more</b> (or the last one): the marginal unit is the extra unit being considered'] },
+
+      { id: 'b-h', type: 'h', text: 'The rational consumer' },
+      { id: 'b-1', type: 'p', lines: ['Traditional (neoclassical) economics assumes people are <b>rational</b>',
+        '>they have clear, consistent preferences',
+        '>they have full information about the choices',
+        '>they weigh up costs and benefits and choose what makes them best off',
+        'For a consumer, “best off” means <b>maximising utility</b>',
+        '><b>utility</b> = the satisfaction or benefit a person gets from consuming a good or service',
+        '>utility cannot be measured directly; economists imagine units (“utils”) to reason about it'] },
+      { id: 'b-2', type: 'p', lines: ['Rational agents respond to <b>incentives</b>',
+        '>an incentive is something that changes the costs or benefits of a choice',
+        '>if the price of a good rises, its cost relative to its benefit rises, so a rational consumer buys less',
+        '>if a bonus is paid for overtime, the benefit of working rises, so workers supply more hours',
+        'Each type of agent is assumed to maximise something',
+        '>consumers: utility; firms: profit; workers: their own welfare (wages and leisure); governments: the welfare of society'] },
+
+      { id: 'c-h', type: 'h', text: 'Total and marginal utility' },
+      { id: 'c-1', type: 'p', lines: ['<b>Total utility (TU)</b>: the total satisfaction from consuming all the units',
+        '<b>Marginal utility (MU)</b>: the extra satisfaction from consuming <b>one more</b> unit',
+        '>$$MU = \\frac{\\Delta TU}{\\Delta Q}$$',
+        '>>for one extra unit, MU = TU now − TU before'] },
+      { id: 'c-tab', type: 'box', kind: 'example', title: 'Worked example: slices of pizza', lines: ['TU after each slice: 1st 20, 2nd 35, 3rd 45, 4th 50, 5th 50, 6th 45',
+        '>MU of the 1st slice $= 20 - 0 = 20$',
+        '>MU of the 2nd $= 35 - 20 = 15$',
+        '>MU of the 3rd $= 45 - 35 = 10$',
+        '>MU of the 4th $= 50 - 45 = 5$',
+        '>MU of the 5th $= 50 - 50 = 0$: TU is at its maximum',
+        '>MU of the 6th $= 45 - 50 = -5$: the sixth slice makes the person feel worse',
+        'TU rises while MU is positive, is at its maximum when MU = 0, and falls when MU is negative'] },
+      { id: 'c-fig', type: 'fig', geo: fig([axes('Marginal utility', 'Slice'), bars([20, 15, 10, 5], 0.28, 'green'), xlabels(5),
+        { t: 'text', at: [7.05, 1.1], text: 'MU = 0', pos: 'n', small: true, color: M },
+        { t: 'text', at: [1.85, 6.6], text: '20', pos: 'n', small: true }, { t: 'text', at: [3.15, 5.2], text: '15', pos: 'n', small: true }, { t: 'text', at: [4.45, 3.8], text: '10', pos: 'n', small: true }, { t: 'text', at: [5.75, 2.4], text: '5', pos: 'n', small: true },
+      ]), alt: 'Bar chart of marginal utility for slices 1 to 5: 20, 15, 10, 5 and 0, falling with each slice.' },
+
+      { id: 'd-h', type: 'h', text: 'Diminishing marginal utility' },
+      { id: 'd-1', type: 'p', lines: ['The <b>law of diminishing marginal utility</b>: as more units of a good are consumed in a period, the extra utility from each additional unit falls',
+        'Why it happens',
+        '>the first unit satisfies the most urgent want (the first slice when you are starving)',
+        '>each later unit satisfies a less urgent want, because the strongest want is already met',
+        '>so each extra unit adds less to satisfaction',
+        '“In a period” matters: the 3rd pizza slice today gives little; a slice next week gives a lot again'] },
+      { id: 'd-2', type: 'p', lines: ['Why this matters: it explains the <b>downward-sloping demand curve</b>',
+        '>a rational consumer buys one more unit only if its MU is worth at least the price',
+        '>since MU falls as more is bought, the consumer will pay less for each extra unit',
+        '>so to sell more, the price has to fall: quantity demanded rises as price falls',
+        'It also explains the <b>diamond–water paradox</b>',
+        '>water is essential (huge total utility) yet cheap; diamonds are useless for survival yet expensive',
+        '>price reflects <b>marginal</b> utility, not total: water is plentiful, so the MU of the last litre is tiny',
+        '>diamonds are scarce, so the MU of one more is high'] },
+
+      { id: 'e-h', type: 'h', text: 'Thinking at the margin' },
+      { id: 'e-1', type: 'p', lines: ['Rational decisions are made <b>at the margin</b>: the question is not “is this good worth having at all?” but “is <b>one more</b> unit worth its cost?”',
+        'Rule: keep consuming an extra unit while its <b>marginal benefit ≥ its marginal cost</b>',
+        '>when the marginal benefit falls below the marginal cost, stop',
+        'The same logic runs through the whole course',
+        '>firms: produce one more unit while the extra revenue (MR) ≥ the extra cost (MC): profit maximises at MR = MC',
+        '>society: the efficient quantity is where marginal social benefit = marginal social cost',
+        '>workers: work an extra hour while the wage is worth more than the hour of leisure'] },
+      { id: 'e-ex', type: 'box', kind: 'example', title: 'Worked example: deciding at the margin', lines: ['A café charges £2 per coffee. For Sam, the value (in £) of each coffee in a day: 1st £4, 2nd £2.50, 3rd £1.50',
+        '>1st: £4 ≥ £2, buy (gain £2)',
+        '>2nd: £2.50 ≥ £2, buy (gain £0.50)',
+        '>3rd: £1.50 < £2, do not buy',
+        'Sam buys 2 coffees. The price falls to £1.20: now the 3rd is bought as well',
+        '>a lower price → more bought: the demand curve, built from marginal utility'] },
+      { id: 'e-2', type: 'p', lines: ['Going further: limits of the rational model',
+        '>people often lack information, have limited time to think, and are swayed by habits and emotions',
+        '>these are the subject of <b>behavioural economics</b> (the next lessons)',
+        '>the rational model is still useful because, on average and in markets, people do respond to prices and incentives'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key terms', lines: ['<b>Utility</b>: the satisfaction or benefit derived from consuming a good or service',
+        '<b>Total utility</b>: the total satisfaction from consuming a given quantity',
+        '<b>Marginal utility</b>: the change in total utility from consuming one more unit',
+        '<b>Diminishing marginal utility</b>: as consumption of a good increases, the marginal utility of each extra unit falls',
+        '<b>Rational behaviour</b>: making decisions that maximise one’s own welfare, with full information and consistent preferences'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['TU is maximised where MU = 0, not where MU is largest',
+        'Link diminishing MU to demand: consumers will pay less for each extra unit, so demand slopes down',
+        'Evaluate rational models with behavioural points: limited information, habits, impulse, social influence'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'The total utility a consumer gets from 1, 2, 3 and 4 cups of tea is 12, 20, 25 and 27 utils. What is the marginal utility of the third cup?<br>A: 25<br>B: 8.3<br>C: 5<br>D: 2', scheme: 'C. 25 − 20 = 5.' },
+      { id: 'q2', marks: 2, tex: 'Explain what is meant by diminishing marginal utility.', scheme: 'B1 marginal utility is the extra satisfaction from consuming one more unit. B1 it falls as more units are consumed (in a given period).' },
+      { id: 'q3', marks: 2, tex: 'Total utility from 1 to 5 cinema visits a month is 40, 70, 90, 100 and 100 utils. Calculate the marginal utility of the 4th visit and state how many visits maximise total utility.', scheme: 'B1 MU of the 4th = 100 − 90 = 10. B1 total utility is maximised at 4 (and 5) visits, where MU reaches 0 (accept 4 or 5, with reason that TU stops rising).' },
+      { id: 'q4', marks: 4, tex: 'Using the idea of marginal utility, explain why a consumer’s demand curve for a good slopes downwards.', scheme: 'B1 a rational consumer buys an extra unit if the benefit / MU is at least worth the price. B1 MU diminishes as more is consumed. B1 so the consumer is willing to pay less for each extra unit. B1 so more is bought only at a lower price: quantity demanded rises as price falls, a downward-sloping demand curve.' },
+      { id: 'q5', marks: 4, tex: 'Explain the diamond–water paradox using the distinction between total and marginal utility.', scheme: 'B1 water has high total utility (essential for life) but low price; diamonds the opposite. B1 price reflects marginal utility, not total utility. B1 water is plentiful, so the MU of an extra unit is very low. B1 diamonds are scarce, so the MU of an extra one is high, hence a high price.' },
+      { id: 'q6', marks: 9, tex: 'Explain why economists assume that consumers aim to maximise utility, and how thinking “at the margin” helps a consumer do this.', scheme: '9-mark levels. Indicative content: rational choice model: consistent preferences, full information, self-interest; scarcity of income means choices must be made, so consumers seek the most satisfaction from limited income; assumption makes behaviour predictable and modelable (demand curves); thinking at the margin: compare MU (marginal benefit) of one more unit with its price (marginal cost); buy while MB ≥ MC, stop where they are equal; diminishing MU guarantees a stopping point; worked numerical or real example; incentives: price changes alter the margin, so behaviour changes. Level 3 requires a clear chain from scarcity to the marginal rule, applied.' },
+      { id: 'q7', marks: 15, tex: 'Explain how the concepts of utility and the margin can be used to analyse the choices of consumers, firms and workers.', scheme: '15-mark levels. Indicative content: consumers maximise utility, MU vs price, diminishing MU, demand curve; firms maximise profit by producing while MR ≥ MC, stop at MR = MC (diminishing returns make MC rise); workers choose hours by comparing wage (marginal benefit of work) with the marginal utility of leisure; incentives at the margin: tax changes, overtime pay, price changes; society’s efficient output where MSB = MSC. Level 5: developed, coherent chains for each agent with the common marginal principle shown.' },
+      { id: 'q8', marks: 25, tex: 'Evaluate the view that the assumption that consumers are rational and maximise utility is a useful basis for economic analysis.', scheme: '25-mark levels. Analysis for: simplifies behaviour so it can be modelled and predicted; explains downward-sloping demand through diminishing MU; explains responses to price and incentives that are observed (tax on cigarettes reduces consumption, sales boost demand); markets aggregate many choices so individual errors may cancel out; learning and competition push behaviour towards rationality; basis of welfare analysis (consumer surplus, efficiency). Analysis against: bounded rationality (limited information and cognitive ability), bounded self-control (smoking, saving too little), biases (anchoring, availability, rules of thumb), social norms and herding, altruism and fairness (ultimatum game rejections), asymmetric information; utility cannot be measured; consumers may not have consistent preferences; evidence from behavioural economics (pension auto-enrolment raised participation from about 55% to over 85%, showing defaults matter in a way the rational model cannot explain). Evaluation: useful as a starting point and for predicting the direction of responses; less useful for complex, infrequent, emotional or long-term decisions (pensions, health); behavioural economics modifies rather than replaces it; depends on the market and on the decision; a supported conclusion required for Level 5.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

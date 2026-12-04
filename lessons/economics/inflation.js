@@ -1,0 +1,137 @@
+/* Lesson: Inflation and deflation (AQA A-level Economics 7136, 3.2.3.3). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', R = 'red', M = 'muted', K = 'ink';
+  function tx(at, s, c, pos, small) { return { t: 'text', at: at, text: s, color: c || K, pos: pos || 'e', small: !!small }; }
+  function pax(x0, y, x) { return [{ t: 'seg', a: [x0, 1], b: [x0, 7.8], arrow: true, color: K, w: 1.6 }, { t: 'seg', a: [x0, 1], b: [x0 + 8.4, 1], arrow: true, color: K, w: 1.6 }, tx([x0, 7.8], y, K, 'e', true), tx([x0 + 8.4, 1], x, K, 'sw', true)]; }
+  function ln(l, c, lab, pos) { var o = [{ t: 'seg', a: l[0], b: l[1], color: c, w: 2.4 }]; if (lab) o.push(tx(l[1], lab, c, pos || 'e', true)); return o; }
+  function meet(l, m) { var x1 = l[0][0], y1 = l[0][1], x2 = l[1][0], y2 = l[1][1], x3 = m[0][0], y3 = m[0][1], x4 = m[1][0], y4 = m[1][1]; var d = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4); var t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / d; return [x1 + t * (x2 - x1), y1 + t * (y2 - y1)]; }
+  function guide(p, x0, lx, ly) { return [{ t: 'seg', a: [x0, p[1]], b: p, color: M, w: 1.2, dash: true }, { t: 'seg', a: [p[0], 1], b: p, color: M, w: 1.2, dash: true }, { t: 'dot', at: p, color: K }, tx([x0, p[1]], ly, K, 'w', true), tx([p[0], 1], lx, K, 's', true)]; }
+  var a = 1.2, S = [[a + 0.6, 1.8], [a + 7.4, 6.8]], D1 = [[a + 0.6, 6.6], [a + 6.6, 1.8]], D2 = [[a + 2.4, 6.6], [a + 8.4, 1.8]];
+  var b = 11.2, D = [[b + 0.6, 7.0], [b + 7.4, 1.8]], S1 = [[b + 0.6, 1.8], [b + 7.4, 6.4]], S2 = [[b + 0.6, 3.4], [b + 6.6, 7.46]];
+  var p1 = meet(S, D1), p2 = meet(S, D2), q1 = meet(D, S1), q2 = meet(D, S2);
+  var infFig = { w: 720, h: 330, view: [0, 21, 0, 8.6], items: [].concat(
+    pax(a, 'Price level', 'Real output'), tx([a + 4.6, 8.35], 'Demand-pull', K, 'c', true),
+    ln(S, R, 'SRAS', 'n'), ln(D1, B, 'AD1', 'e'), ln(D2, B, 'AD2', 'e'),
+    { t: 'seg', a: [a + 3.2, 5.2], b: [a + 4.6, 5.2], arrow: true, color: K, w: 1.6 },
+    guide(p1, a, 'Y1', 'P1'), guide(p2, a, 'Y2', 'P2'),
+    pax(b, 'Price level', 'Real output'), tx([b + 4.6, 8.35], 'Cost-push', K, 'c', true),
+    ln(D, B, 'AD', 'e'), ln(S1, R, 'SRAS1', 'e'), ln(S2, R, 'SRAS2', 'e'),
+    { t: 'seg', a: [b + 5.2, 4.9], b: [b + 4.4, 5.7], arrow: true, color: K, w: 1.6 },
+    guide(q1, b, 'Y1', 'P1'), guide(q2, b, 'Y2', 'P2')) };
+
+  var LESSON = {
+    id: 'inflation',
+    subject: 'economics',
+    title: 'Inflation and deflation',
+    spec: ['3.2.3.3'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Price indices: CPI is a weighted average of prices, base year = 100',
+        'AD/AS analysis: shifts in AD and SRAS',
+        'Real vs nominal values'] },
+
+      { id: 'b-h', type: 'h', text: 'Definitions and measurement' },
+      { id: 'b-1', type: 'p', lines: ['<b>Inflation</b>: a sustained rise in the general price level, so the value (purchasing power) of money falls',
+        '<b>Deflation</b>: a sustained fall in the general price level (negative inflation)',
+        '<b>Disinflation</b>: a fall in the <b>rate</b> of inflation, while prices still rise (e.g. from 6% to 3%)',
+        'UK measures',
+        '><b>CPI</b>: the target measure; the Bank of England’s target is <b>2%</b>, set by the government',
+        '><b>CPIH</b>: CPI including owner-occupiers’ housing costs; the ONS’s headline measure',
+        '><b>RPI</b>: older; includes mortgage interest payments and council tax; uses a formula that tends to give a higher rate; no longer a national statistic, but still used for some index-linked items (rail fares, student loan interest, some gilts)',
+        'The inflation rate is the percentage change in the index over 12 months'] },
+      { id: 'b-eq', type: 'eq', tex: '\\text{inflation rate} = \\dfrac{\\text{CPI}_{t} - \\text{CPI}_{t-12}}{\\text{CPI}_{t-12}} \\times 100' },
+      { id: 'b-2', type: 'p', lines: ['Problems with measuring inflation',
+        '>the basket is an average: a pensioner’s or a student’s inflation rate can differ widely',
+        '>quality changes: a new phone at the same price is better, so true inflation may be overstated',
+        '>new products enter the basket only when it is updated (annually)',
+        '>substitution: households switch away from goods whose prices rise most'] },
+
+      { id: 'c-h', type: 'h', text: 'Causes of inflation' },
+      { id: 'c-fig', type: 'fig', geo: infFig, alt: 'Two AD/AS diagrams. Left, demand-pull: AD shifts right from AD1 to AD2 along an upward-sloping SRAS, so the price level rises from P1 to P2 and real output rises from Y1 to Y2. Right, cost-push: SRAS shifts left from SRAS1 to SRAS2 with AD fixed, so the price level rises from P1 to P2 while output falls from Y1 to Y2.' },
+      { id: 'c-1', type: 'p', lines: ['<b>Demand-pull inflation</b>: AD rises faster than the economy’s capacity to supply',
+        '>‘too much money chasing too few goods’',
+        '>causes: rising consumer confidence or credit, house-price wealth effects, tax cuts, higher government spending, a fall in interest rates, a weaker exchange rate boosting exports',
+        '>shown by AD shifting right: prices rise <b>and</b> output rises (until LRAS is reached)',
+        '<b>Cost-push inflation</b>: firms pass on higher costs of production',
+        '>rising wages not matched by productivity; rising energy, food or raw-material prices; a weaker currency raising import prices; higher indirect taxes',
+        '>shown by SRAS shifting left: prices rise <b>and</b> output falls (<b>stagflation</b>)',
+        '>2021–2023: gas prices rose sharply after the reopening of economies and the invasion of Ukraine; UK CPI inflation peaked at 11.1% in October 2022'] },
+      { id: 'c-2', type: 'p', lines: ['<b>Monetary causes</b>: the quantity theory of money (monetarists, Milton Friedman)',
+        '>the Fisher equation of exchange: <b>MV = PY</b> (or MV = PT)',
+        '>M = money supply, V = velocity of circulation (how many times each pound is spent a year), P = price level, Y = real output',
+        '>this is an identity: spending (MV) equals the money value of output (PY)',
+        '>monetarists assume V is stable and Y is fixed in the long run (at full capacity), so a rise in M causes a proportional rise in P',
+        '>Keynesians reply: V can change a lot (it fell when money was hoarded after 2008), and Y can rise if there is spare capacity'] },
+      { id: 'c-ex', type: 'box', kind: 'example', title: 'Worked example: the quantity theory', lines: ['M = £400bn, V = 5, real Y = £2,000bn',
+        '>P = MV ÷ Y = 400 × 5 ÷ 2,000 = <b>1.00</b>',
+        'M rises by 10% to £440bn; V and Y unchanged',
+        '>P = 440 × 5 ÷ 2,000 = <b>1.10</b>: inflation of 10%',
+        'M rises by 10% but real output also grows 2% to £2,040bn',
+        '>P = 2,200 ÷ 2,040 = <b>1.078</b>: inflation of 7.8%',
+        '>approximate rule: %ΔM + %ΔV ≈ %ΔP + %ΔY, so 10 + 0 ≈ %ΔP + 2, giving %ΔP ≈ 8%'] },
+      { id: 'c-3', type: 'p', lines: ['<b>Expectations</b>: if workers expect 5% inflation they demand 5% pay rises; firms expecting rising costs raise prices',
+        '>expected inflation becomes actual inflation: a <b>wage–price spiral</b>',
+        '>this is why central banks care about keeping expectations ‘anchored’ at the target',
+        '<b>Profit margins</b>: firms with market power may raise prices by more than their costs rose (debated for 2022–2023)',
+        '<b>Imported inflation</b>: rising world prices or a depreciation pass through to UK prices'] },
+
+      { id: 'd-h', type: 'h', text: 'Consequences of inflation' },
+      { id: 'd-1', type: 'p', lines: ['Costs depend on whether inflation is <b>anticipated</b> (expected, and built into contracts) or <b>unanticipated</b>',
+        '<b>Redistribution</b> (mainly when unanticipated)',
+        '>from <b>savers</b> to <b>borrowers</b>: the real value of debt falls; savers lose if interest rates are below inflation',
+        '>from those on fixed incomes and slow-rising wages (some pensioners, benefit recipients if not uprated) to those whose incomes rise faster',
+        '>from taxpayers to the government via <b>fiscal drag</b>: frozen tax thresholds pull more income into tax as nominal incomes rise',
+        '<b>Real incomes</b>: if prices rise faster than wages, real wages fall (UK real wages fell in 2022)',
+        '<b>Uncertainty</b>: high and volatile inflation makes it hard for firms to plan, so investment may fall',
+        '<b>International competitiveness</b>: if UK inflation exceeds competitors’ (with a fixed exchange rate), exports become dearer: the current account worsens',
+        '<b>Menu costs</b>: the costs of changing prices (reprinting, updating systems)',
+        '<b>Shoe-leather costs</b>: time and effort spent minimising cash holdings and shopping around',
+        '<b>Price signals become confused</b>: firms cannot tell whether a price rise means higher demand for their product or general inflation, so resources are misallocated',
+        'Very high inflation (hyperinflation, e.g. Zimbabwe 2008) destroys trust in money altogether'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'Worked example: real values', lines: ['Real interest rate ≈ nominal interest rate − inflation',
+        '>a saver earns 4% when inflation is 6%: real return = 1.04 ÷ 1.06 − 1 = <b>−1.9%</b>: the saver’s purchasing power falls',
+        '>a borrower paying 5% when inflation is 3% pays a real rate of 1.05 ÷ 1.03 − 1 = <b>1.94%</b>',
+        'Real wage growth: wages up 4%, prices up 6%',
+        '>real wage index = 1.04 ÷ 1.06 = 0.981: real wages <b>fall 1.9%</b>',
+        'Fiscal drag: tax-free personal allowance frozen at £12,570; 20% tax above it',
+        '>salary £30,000: tax = 0.2 × (30,000 − 12,570) = <b>£3,486</b>',
+        '>salary rises 5% with inflation to £31,500: tax = 0.2 × 18,930 = <b>£3,786</b>',
+        '>tax rises 8.6% while income rises 5%: the average tax rate rises from 11.6% to 12.0%, and real post-tax income falls'] },
+
+      { id: 'e-h', type: 'h', text: 'Deflation: good or bad?' },
+      { id: 'e-1', type: 'p', lines: ['<b>Benign (good) deflation</b>: caused by rising productivity or falling costs (SRAS/LRAS shift right)',
+        '>output rises and prices fall: real incomes rise (e.g. falling prices of electronics)',
+        '<b>Malign (bad) deflation</b>: caused by falling AD',
+        '>consumers delay purchases expecting lower prices, so demand falls further',
+        '>the real value of debt <b>rises</b>, so borrowers cut spending (debt deflation)',
+        '>money wages rarely fall, so real wages rise and firms cut jobs',
+        '>interest rates cannot go far below zero, so real interest rates rise and monetary policy loses power',
+        '>Japan had periods of mild deflation and weak growth from the 1990s to the 2010s',
+        'This is why the target is 2%, not 0%: a small buffer against deflation and room to cut interest rates'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key terms', lines: ['<b>Inflation</b>: a sustained rise in the general price level',
+        '<b>Deflation</b>: a sustained fall in the general price level',
+        '<b>Disinflation</b>: a fall in the rate of inflation',
+        '<b>Demand-pull inflation</b>: inflation caused by AD rising faster than capacity',
+        '<b>Cost-push inflation</b>: inflation caused by rising costs of production shifting SRAS left',
+        '<b>Quantity theory of money</b>: MV = PY; with V and Y stable, a rise in money supply raises the price level proportionately',
+        '<b>Fiscal drag</b>: more income taxed, or taxed at higher rates, as nominal incomes rise while thresholds stay fixed'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['A fall in inflation does not mean prices are falling: watch for disinflation vs deflation in data questions',
+        'Draw the right diagram: AD shift for demand-pull, SRAS shift for cost-push; state what happens to output in each',
+        'Distinguish anticipated and unanticipated inflation when evaluating costs',
+        'Use real values: compare nominal changes with the inflation rate'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'The rate of inflation falls from 4% to 2%. Which one of the following is true?<br>A: the price level has fallen<br>B: the price level is rising more slowly<br>C: there is deflation<br>D: the value of money is rising', scheme: 'B.' },
+      { id: 'q2', marks: 2, tex: 'The CPI was 128.0 in March last year and 133.12 in March this year. Calculate the rate of inflation.', scheme: 'B1 (133.12 − 128.0) ÷ 128.0 × 100. B1 = 4.0%.' },
+      { id: 'q3', marks: 2, tex: 'A worker’s pay rises by 3% and inflation is 5%. Calculate the change in the worker’s real wage and explain what it means.', scheme: 'B1 1.03 ÷ 1.05 − 1 = −1.9% (accept approximately −2%). B1 the worker can buy about 1.9% fewer goods and services than a year ago; purchasing power fell.' },
+      { id: 'q4', marks: 4, tex: 'Using the quantity theory of money, explain how a 6% increase in the money supply could lead to inflation. In your answer calculate the inflation rate if velocity is constant and real output grows by 2%.', scheme: 'B1 MV = PY explained. B1 monetarists: V stable, Y determined by supply side, so extra money raises spending and prices. B1 %ΔP ≈ %ΔM + %ΔV − %ΔY = 6 + 0 − 2. B1 ≈ 4% (exact 1.06 ÷ 1.02 − 1 = 3.9%).' },
+      { id: 'q5', marks: 4, tex: 'With the help of an AD/AS diagram, explain how a large rise in world energy prices can cause both inflation and a fall in real output.', scheme: 'B1 diagram: SRAS shifts left with AD unchanged. B1 energy is an input to most production, so firms’ costs rise at every output. B1 firms raise prices to protect margins: price level rises (cost-push inflation). B1 higher prices reduce real AD (movement along AD), so real output falls: stagflation.' },
+      { id: 'q6', marks: 9, tex: 'Explain why deflation caused by falling aggregate demand may be harmful to an economy.', scheme: '9-mark levels. Indicative content: distinguish malign from benign deflation; postponed consumption as consumers expect lower prices; further falls in AD and output; real value of debt rises, debt deflation, defaults; sticky money wages mean real wages rise, unemployment; zero lower bound on interest rates means real rates rise and monetary policy less effective; falling profits cut investment; Japan example; AD/AS diagram. Level 3: well-developed chains of reasoning.' },
+      { id: 'q7', marks: 15, tex: 'Discuss whether cost-push factors were more important than demand-pull factors in explaining high UK inflation in 2022–2023.', scheme: '15-mark levels. Indicative content: cost-push: gas and electricity prices after Russia’s invasion of Ukraine, food prices, supply-chain disruption after Covid, labour shortages and wage growth, weaker pound; demand-pull: savings built up during lockdowns, reopening, very low interest rates and QE, fiscal support; expectations and second-round effects; profit margins. Evaluation: initial shock mainly cost-push and global (other countries also had high inflation), but persistence (services inflation, wages) suggests domestic demand and expectations; data and timing. Level 5: balanced analysis with a supported judgement.' },
+      { id: 'q8', marks: 25, tex: 'Evaluate the view that the costs of inflation are always greater than its benefits.', scheme: '25-mark levels. Costs: redistribution from savers and fixed-income groups, uncertainty reducing investment, loss of international competitiveness, menu and shoe-leather costs, confused price signals, fiscal drag, wage-price spirals, hyperinflation risk. Benefits or neutrality: mild stable inflation lets real wages adjust without nominal cuts; real value of debt falls (helps indebted households and governments); room for negative real interest rates; avoids deflation; anticipated inflation has smaller costs when indexed. Evaluation: depends on the rate, volatility, whether anticipated, cause (demand-pull with growth vs cost-push with falling output), and who is affected; low stable inflation (around 2%) may be better than zero; supported conclusion needed for Level 5.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

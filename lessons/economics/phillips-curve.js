@@ -1,0 +1,123 @@
+/* Lesson: Conflicts between objectives and the Phillips curve (AQA A-level Economics 7136, 3.2.3.4). Built by scripts/build-lessons.js. */
+(function (root) {
+  var G = 'green', B = 'navy', R = 'red', M = 'muted', K = 'ink';
+  function axes(y, x) { return [{ t: 'seg', a: [1, 1], b: [1, 7.8], arrow: true, color: K, w: 1.6 }, { t: 'seg', a: [1, 1], b: [9.8, 1], arrow: true, color: K, w: 1.6 }, { t: 'text', at: [1, 7.8], text: y, pos: 'e', small: true }, { t: 'text', at: [9.8, 1], text: x, pos: 'sw', small: true }]; }
+  function tx(at, s, c, pos, small) { return { t: 'text', at: at, text: s, color: c || K, pos: pos || 'e', small: !!small }; }
+  function fig(items, w, h) { return { w: w || 460, h: h || 360, view: [0, 10, 0, 8], items: [].concat.apply([], items) }; }
+  function pc(s) { var p = []; for (var x = 1.8; x <= 8.601; x += 0.2) p.push([x, s + 9 / x]); return p; }
+  var s1 = 0.2, yA = s1 + 9 / 5, yB = s1 + 9 / 3.5, s2 = yB - 9 / 5;
+  var shortFig = fig([axes('Inflation (%)', 'Unemployment (%)'),
+    { t: 'poly', pts: pc(s1), open: true, color: B, w: 2.6 }, tx([8.6, s1 + 9 / 8.6], 'SRPC', B, 'e', true),
+    { t: 'dot', at: [3.0, s1 + 3], color: K }, tx([3.0, s1 + 3], 'X', K, 'ne', true),
+    { t: 'dot', at: [6.5, s1 + 9 / 6.5], color: K }, tx([6.5, s1 + 9 / 6.5], 'Y', K, 'ne', true)]);
+  var longFig = fig([axes('Inflation (%)', 'Unemployment (%)'),
+    { t: 'seg', a: [5, 1], b: [5, 7.4], color: G, w: 2.6 }, tx([5, 7.4], 'LRPC', G, 'n', true), tx([5, 1], 'NRU', K, 's', true),
+    { t: 'poly', pts: pc(s1), open: true, color: B, w: 2.4 }, tx([8.6, s1 + 9 / 8.6], 'SRPC1', B, 'e', true),
+    { t: 'poly', pts: pc(s2), open: true, color: R, w: 2.4 }, tx([8.6, s2 + 9 / 8.6], 'SRPC2', R, 'e', true),
+    { t: 'dot', at: [5, yA], color: K }, tx([5, yA], 'A', K, 'se'),
+    { t: 'dot', at: [3.5, yB], color: K }, tx([3.5, yB], 'B', K, 'sw'),
+    { t: 'dot', at: [5, yB], color: K }, tx([5, yB], 'C', K, 'ne'),
+    { t: 'seg', a: [3.65, yB], b: [4.85, yB], arrow: true, color: K, w: 1.6 },
+    { t: 'seg', a: [1, yA], b: [5, yA], color: M, w: 1, dash: true }, tx([1, yA], 'π1', K, 'w', true),
+    { t: 'seg', a: [1, yB], b: [3.5, yB], color: M, w: 1, dash: true }, tx([1, yB], 'π2', K, 'w', true),
+    { t: 'seg', a: [3.5, 1], b: [3.5, yB], color: M, w: 1, dash: true }, tx([3.5, 1], 'U2', K, 's', true)]);
+
+  var LESSON = {
+    id: 'phillips-curve',
+    subject: 'economics',
+    title: 'Conflicts between objectives and the Phillips curve',
+    spec: ['3.2.3.4'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['The main macro objectives: growth, low unemployment, low and stable inflation, a sustainable current account',
+        'Demand-pull and cost-push inflation; output gaps',
+        'Natural rate of unemployment: frictional + structural'] },
+
+      { id: 'b-h', type: 'h', text: 'Conflicts and complementarities' },
+      { id: 'b-1', type: 'p', lines: ['A policy that moves the economy towards one objective may move it away from another: a <b>trade-off</b>',
+        '<b>Growth / unemployment vs inflation</b>',
+        '>raising AD to cut unemployment or boost growth pushes the economy towards capacity, so inflation rises',
+        '>raising interest rates to cut inflation lowers AD, so output falls and unemployment rises',
+        '<b>Growth vs the current account</b>',
+        '>faster growth raises incomes and imports (and diverts goods from export), so the current account worsens',
+        '<b>Growth vs the environment</b>',
+        '>more output means more energy use, emissions and resource depletion (unless growth is decoupled)',
+        '<b>Growth vs income equality</b>',
+        '>some growth policies (cutting top tax rates, labour market deregulation) may widen inequality',
+        '<b>Low inflation vs a balanced budget</b> and other combinations',
+        'But objectives can also be <b>complementary</b>',
+        '>growth creates jobs: growth and lower unemployment usually go together (Okun’s law)',
+        '>supply-side growth (LRAS shifts right) raises output <b>and</b> lowers inflation pressure',
+        '>low, stable inflation supports investment, so it helps long-run growth',
+        'Conflicts are sharpest in the short run and when the economy is near full capacity'] },
+
+      { id: 'c-h', type: 'h', text: 'The short-run Phillips curve' },
+      { id: 'c-1', type: 'p', lines: ['In 1958 A. W. Phillips found an inverse relationship between UK unemployment and the rate of change of money wages (1861–1957)',
+        '>later economists restated it as an inverse relationship between unemployment and price inflation',
+        'Explanation',
+        '>when unemployment is low, labour is scarce: firms compete for workers and unions bargain for bigger pay rises',
+        '>higher wage growth raises costs, and higher demand lets firms raise prices: inflation rises',
+        '>when unemployment is high, workers have little bargaining power: wage and price growth slow',
+        'The curve is convex: as unemployment falls very low, each further fall costs ever more inflation',
+        'In the 1960s it seemed to offer policymakers a <b>menu</b>: choose a point such as X (low unemployment, higher inflation) or Y (high unemployment, low inflation)'] },
+      { id: 'c-fig', type: 'fig', geo: shortFig, alt: 'Short-run Phillips curve: a convex downward-sloping curve with inflation on the vertical axis and unemployment on the horizontal axis. Point X has low unemployment and high inflation; point Y has high unemployment and low inflation.' },
+
+      { id: 'd-h', type: 'h', text: 'Expectations and the long-run Phillips curve' },
+      { id: 'd-1', type: 'p', lines: ['In the 1970s, the UK and US had high inflation <b>and</b> high unemployment (stagflation): the simple trade-off broke down',
+        'Friedman and Phelps’ explanation: the short-run curve depends on <b>expected inflation</b>',
+        '>workers bargain over <b>real</b> wages, so they add expected inflation to their wage claims',
+        '>each short-run Phillips curve is drawn for one rate of expected inflation',
+        'The adjustment, step by step (A → B → C)',
+        '>A: unemployment at the natural rate (NRU); inflation π1 is expected, so it is stable',
+        '>the government raises AD to push unemployment below the NRU',
+        '>B: firms raise prices and hire more workers; money wages rise; workers think real wages have risen and supply more labour; unemployment falls to U2, inflation rises to π2 (move along SRPC1)',
+        '>workers realise prices have risen too: real wages have not risen; they now <b>expect</b> π2 and bargain for higher money wages',
+        '>firms’ real labour costs rise, so they cut jobs: unemployment returns to the NRU',
+        '>C: unemployment is back at the NRU, but inflation is now π2: the short-run curve has shifted up to SRPC2',
+        'Repeating the attempt only ratchets inflation higher',
+        'So in the long run there is <b>no trade-off</b>: the <b>long-run Phillips curve (LRPC)</b> is vertical at the natural rate of unemployment',
+        '>this matches the vertical LRAS: in the long run, AD only affects the price level'] },
+      { id: 'd-fig', type: 'fig', geo: longFig, alt: 'Expectations-augmented Phillips curve. A vertical long-run Phillips curve at the natural rate of unemployment (NRU). The economy starts at A on SRPC1 at the NRU with inflation π1. Expansion moves it along SRPC1 to B, with unemployment U2 below the NRU and inflation π2. As expectations adjust, SRPC shifts up to SRPC2 and the economy moves to C: back at the NRU with inflation π2.' },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'Worked example: accelerating inflation', lines: ['Expectations-augmented Phillips curve: π = πᵉ − 0.5 (U − U*), where U* = 4.5% (the NRU)',
+        'Expected inflation starts at 2%; the government holds unemployment at 3.5%',
+        '>year 1: π = 2 − 0.5 × (3.5 − 4.5) = 2 + 0.5 = <b>2.5%</b>',
+        '>workers now expect 2.5%: year 2: π = 2.5 + 0.5 = <b>3.0%</b>',
+        '>year 3: π = 3.0 + 0.5 = <b>3.5%</b>, and so on',
+        'Holding unemployment below the natural rate makes inflation <b>accelerate</b> each year',
+        'At U = 4.5%: π = πᵉ: inflation is stable at whatever rate is expected',
+        '>hence the name <b>NAIRU</b>: the non-accelerating inflation rate of unemployment'] },
+      { id: 'd-2', type: 'p', lines: ['Reducing inflation therefore needs a <b>temporary</b> rise in unemployment above the NRU until expectations fall (the 1980s disinflation)',
+        '>the cost is smaller if the central bank is credible: expectations fall quickly',
+        'Lowering unemployment permanently requires lowering the NRU itself: supply-side policies (training, labour mobility, benefit reform, better job matching)',
+        'Rational expectations (beyond the spec): if people foresee policy, even the short-run trade-off may vanish'] },
+
+      { id: 'e-h', type: 'h', text: 'Has the Phillips curve survived?' },
+      { id: 'e-1', type: 'p', lines: ['In the 2010s the UK Phillips curve looked very <b>flat</b>: unemployment fell to about 4% by 2019 while inflation stayed near 2%',
+        '>possible reasons: credible inflation targeting anchored expectations; globalisation and cheap imports; weaker unions; more self-employment and flexible contracts; the NRU itself may have fallen',
+        'In 2021–2023 inflation rose sharply with low unemployment: the curve seemed steeper again, but much of that inflation came from energy and supply shocks (cost-push), which shift the curve rather than move along it',
+        'Lesson: the relationship exists in the short run but is unstable; policymakers cannot treat it as a fixed menu'] },
+
+      { id: 'k-def', type: 'box', kind: 'definition', title: 'Key terms', lines: ['<b>Trade-off</b>: achieving more of one objective at the cost of another',
+        '<b>Short-run Phillips curve</b>: an inverse relationship between unemployment and inflation for a given level of expected inflation',
+        '<b>Long-run Phillips curve</b>: vertical at the natural rate of unemployment; no long-run trade-off',
+        '<b>Natural rate of unemployment / NAIRU</b>: the unemployment rate at which inflation is stable (neither accelerating nor slowing)',
+        '<b>Stagflation</b>: high inflation together with high unemployment and low growth'] },
+      { id: 'k-exam', type: 'box', kind: 'exam', title: 'Exam technique', lines: ['Label the axes inflation (vertical) and unemployment (horizontal); mark the NRU on the LRPC',
+        'Explain the A → B → C sequence with real wages and expectations, step by step',
+        'Distinguish movements along an SRPC (demand changes) from shifts (expectations, supply shocks)',
+        'Evaluate using real data: the flat curve of the 2010s and the shocks of 2021–2023'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 1, tex: 'According to the expectations-augmented Phillips curve, in the long run:<br>A: lower unemployment can be bought with permanently higher inflation<br>B: the Phillips curve is vertical at the natural rate of unemployment<br>C: inflation and unemployment are positively related<br>D: inflation is always zero', scheme: 'B.' },
+      { id: 'q2', marks: 2, tex: 'Explain why the short-run Phillips curve slopes downwards.', scheme: 'B1 low unemployment means a tight labour market, so workers have bargaining power and firms compete for labour. B1 money wages rise faster, raising costs and prices / strong demand, so inflation is higher.' },
+      { id: 'q3', marks: 2, tex: 'Using π = πᵉ − 0.5(U − 5), calculate inflation when expected inflation is 3% and unemployment is 4%. State what will happen to inflation next year if unemployment stays at 4% and expectations adjust.', scheme: 'B1 π = 3 − 0.5(4 − 5) = 3.5%. B1 next year πᵉ = 3.5%, so π = 4%: inflation keeps rising (accelerates).' },
+      { id: 'q4', marks: 4, tex: 'Explain why there may be a conflict between achieving faster economic growth and a sustainable current account position.', scheme: 'B1 faster growth raises real incomes. B1 so demand for imports rises (marginal propensity to import). B1 domestic firms may divert output to the home market; rising inflation reduces export competitiveness. B1 so the current account deficit widens; may become unsustainable, needing financing or depreciation.' },
+      { id: 'q5', marks: 4, tex: 'Explain how supply-side policies can reduce the conflict between low unemployment and low inflation.', scheme: 'B1 supply-side policies shift LRAS right / raise productive capacity. B1 output can rise without creating a positive output gap, so less inflationary pressure. B1 policies such as training, job matching or improved labour mobility lower the natural rate of unemployment. B1 so the LRPC shifts left: lower unemployment with stable inflation.' },
+      { id: 'q6', marks: 9, tex: 'With the help of a diagram, explain why many economists believe there is no long-run trade-off between unemployment and inflation.', scheme: '9-mark levels. Indicative content: short-run Phillips curve for given expected inflation; expansionary policy moves economy along SRPC from NRU, lower unemployment, higher inflation; money illusion; workers revise expectations, demand higher money wages; real wage returns, firms cut employment; unemployment returns to NRU at higher inflation; SRPC shifts up; LRPC vertical at NRU; NAIRU; diagram with LRPC and two SRPCs. Level 3: complete and accurate sequence with diagram.' },
+      { id: 'q7', marks: 15, tex: 'Discuss the extent to which a government can achieve all its macroeconomic objectives at the same time.', scheme: '15-mark levels. Indicative content: conflicts: unemployment vs inflation (Phillips curve), growth vs current account, growth vs environment, growth vs inequality, fiscal consolidation vs growth; complementarities: growth and jobs, supply-side growth with low inflation, low inflation supports investment. Evaluation: conflicts are short-run and greatest near capacity; depends on the source of growth (demand vs supply) and shocks; supply-side policies can ease trade-offs but take time; credible institutions (Bank of England independence) reduce costs; global factors outside control; e.g. UK late 1990s–2007 achieved several together. Level 5: balanced analysis with a supported judgement.' },
+      { id: 'q8', marks: 25, tex: 'Evaluate the usefulness of the Phillips curve for policymakers today.', scheme: '25-mark levels. Analysis: original Phillips curve and its explanation; short-run trade-off; expectations-augmented version and vertical LRPC; NAIRU; implications that demand policy cannot permanently lower unemployment; output gaps and inflation forecasting at the Bank of England; diagram. Limitations: 1970s stagflation; flat curve in the 2010s; supply shocks 2021–2023; NRU unobservable and changing; global and import price influences; expectations anchoring; labour market changes. Evaluation: still a useful framework for thinking about inflation pressure and the role of expectations, but not a stable menu; policymakers combine it with other indicators; supported conclusion needed for Level 5.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

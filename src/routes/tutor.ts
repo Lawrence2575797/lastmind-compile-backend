@@ -268,30 +268,31 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
 
 // ---------------- practice papers
 // The whole paper and its mark scheme go in one block; the student's answers follow.
-// A biology paper is marked point by point or by level of response; a maths paper for method and accuracy.
+// A science paper is marked point by point or by level of response; a maths paper for method and accuracy.
 const HOW_TO_MARK_MATHS = `Mark exactly as an examiner would with this scheme: method marks for correct method seen in their working even when the answer is wrong, follow-through only where the scheme allows it, no marks for a correct answer that the scheme says needs working when there is none. Equivalent forms the scheme accepts (oe) score. Read the working boxes for each question as well as the answer box: a correct answer in the working but not in the answer box still scores.`;
 
-const HOW_TO_MARK_BIOLOGY = `Mark exactly as an AQA GCSE Biology examiner would with this scheme.
+const HOW_TO_MARK_SCIENCE = (subject: string) => `Mark exactly as an AQA GCSE ${subject} examiner would with this scheme.
 Points marking: give a mark for each separate marking point the answer makes, up to the maximum. The student does not need the scheme's wording: give the mark for the same scientific meaning clearly expressed. A slash separates acceptable alternatives, words in brackets are not needed, "allow", "ignore" and "do not accept" mean what they say. Do not give the same point twice. Do not give a mark for something vague that could be wrong, or that the student only implies.
 A correct point contradicted by the same answer does not score. Where a question asks for a set number of answers, each extra wrong answer cancels a right one.
 Spelling, grammar and capital letters never lose a mark unless the meaning is lost or the word could be taken for a different scientific term.
-Calculations: marks for the working in the working boxes and for the final answer, as the scheme says. Error carried forward: a wrong value from an earlier part, used correctly, scores.
+Calculations: marks for the working in the working boxes and for the final answer, as the scheme says. A correct final answer with no working gets full marks unless the scheme says otherwise. Error carried forward: a wrong value from an earlier part, used correctly, scores. A unit is needed only where the question or the scheme asks for it; a + sign is never needed. An equation the question asks them to write down scores in words or symbols, in any correct arrangement.
 LEVEL OF RESPONSE questions: read the whole answer, decide the level that fits it best, then the mark in that level by how fully its descriptor is met. Do not count points. Use only the mark range given for the level.
 A part that lists several lines (A, B or 1, 2) gives each line its own mark; the two answers may be in either order only where the question does not tie them to a label.
 Working boxes are placed by the student anywhere on the page, each with the part it is beside: something that answers the part counts, even when it is not on its lines.`;
 
 function paperBlock(paper: Paper): string {
-  const bio = paper.subject === 'biology';
+  const subject = paper.subject || 'maths', bio = subject !== 'maths';   // the sciences are all marked the same way
+  const SPEC: Record<string, string> = { biology: BIOLOGY_SPEC_AQA, chemistry: CHEMISTRY_SPEC_AQA, physics: PHYSICS_SPEC_AQA };
   return `${TUTOR_RULES}
 
-${bio ? BIOLOGY_SPEC_AQA : MATHS_SPEC_GCSE_HIGHER}
+${SPEC[subject] || MATHS_SPEC_GCSE_HIGHER}
 
 YOU ARE MARKING A PRACTICE PAPER: ${paper.title} (${paper.total} marks). The student sat it on their own and has pressed "Finish paper".
 Each part below gives its id, its marks, the lesson it belongs to, the question as the student saw it, and the mark scheme (for you only).
 ${paper.parts.map((p) => `${p.part} [${p.marks} marks, lesson ${p.lesson}]: ${p.text}\n   Mark scheme: ${p.scheme}`).join('\n')}
 
 HOW TO MARK
-${bio ? HOW_TO_MARK_BIOLOGY : HOW_TO_MARK_MATHS}
+${bio ? HOW_TO_MARK_SCIENCE(subject[0].toUpperCase() + subject.slice(1)) : HOW_TO_MARK_MATHS}
 Then annotate their paper as a teacher would in red pen, so they can see where each mark was won or lost. Annotate every part that did not get full marks, and say what was wrong and what the correct ${bio ? 'answer' : 'method'} needed, specifically, without a lecture. You may give the correct answer now that the paper is finished. A part with full marks may get a short tick note, or none.
 Every mistake that shows a gap in understanding (not a slip) becomes an issue in your records, on that part's lesson. Do not record covered lessons from a paper.
 

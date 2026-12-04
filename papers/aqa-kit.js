@@ -40,7 +40,7 @@ module.exports = function kit(ID) {
 <div class="cvline"><span>${o.tier}</span><span>Practice Set A</span></div>
 <div class="cvtime">Time allowed: ${o.time}</div>
 <div class="cvgrid"><div class="cvtext">
-<h4>Materials</h4><p>For this paper you need:</p><ul><li>a ruler</li><li>a scientific calculator.</li></ul>
+<h4>Materials</h4><p>For this paper you need:</p><ul>${o.materials || '<li>a ruler</li><li>a scientific calculator.</li>'}</ul>
 <h4>Instructions</h4><ul><li>Answer <b>all</b> questions.</li><li>Type written answers on the lines. Put the answer to a calculation in its answer box.</li><li>Show your working for calculations in the space above the answer box.</li><li>You can write, draw and make notes anywhere on the paper.</li></ul>
 <h4>Information</h4><ul><li>The maximum mark for this paper is ${o.total}.</li><li>The marks for each question are shown in brackets.</li><li>You are expected to use a calculator where appropriate.</li><li>In questions ${o.longAnswers} the organisation of your answer counts as well as the science in it.</li><li>The paper covers ${o.covers}.</li></ul></div>
 <table class="cvmarks"><tr><th>Question</th><th>Mark</th></tr>${Object.keys(qTot).map((q) => `<tr><td>${q}</td><td class="pp-qm" data-q="${q}"></td></tr>`).join('')}<tr class="tt"><td>TOTAL</td><td class="pp-total"></td></tr></table></div>

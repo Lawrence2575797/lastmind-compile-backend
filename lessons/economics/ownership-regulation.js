@@ -6,13 +6,15 @@
   function cu(f, u0, u1, c) { var p = []; for (var i = 0; i <= 50; i++) { var u = u0 + (u1 - u0) * i / 50; p.push([1 + u, 1 + f(u)]); } return { t: 'poly', pts: p, open: true, color: c, w: 2.4 }; }
   function mk(u, p, lx, ly) { return [{ t: 'seg', a: [1, 1 + p], b: [1 + u, 1 + p], color: M, w: 1.2, dash: true }, { t: 'seg', a: [1 + u, 1 + p], b: [1 + u, 1], color: M, w: 1.2, dash: true }, tx([1, 1 + p], ly, K, 'w', true), tx([1 + u, 1], lx, K, 's', true), { t: 'dot', at: [1 + u, 1 + p], color: K }]; }
   function fig(items, w, h) { return { w: w || 460, h: h || 360, view: [0, 10, 0, 8], items: [].concat.apply([], items) }; }
-  // natural monopoly: AR = 6.2 − 0.6u, MR = 6.2 − 1.2u, MC = 1.2, AC = 1.2 + 3/u
-  var AR = function (u) { return 6.2 - 0.6 * u; }, MR = function (u) { return 6.2 - 1.2 * u; }, AC = function (u) { return 1.2 + 3 / u; };
-  var natFig = fig([axes('Price, cost', ''), tx([9.8, 1.25], 'Output', K, 'nw', true),
-    cu(AR, 0, 8.6, B), tx([1 + 6.4, 1 + AR(6.4)], 'AR', B, 'ne'), cu(MR, 0, 5.17, B), tx([1 + 1.6, 1 + MR(1.6)], 'MR', B, 'sw'),
-    cu(AC, 0.6, 8.7, G), tx([1 + 8.7, 1 + AC(8.7)], 'AC', G, 'ne'), { t: 'seg', a: [1, 2.2], b: [9.7, 2.2], color: R, w: 2.4 }, tx([9.7, 2.2], 'MC', R, 's'),
-    mk(4.17, AR(4.17), 'Qm', 'Pm'), mk(7.68, AR(7.68), '', ''), mk(8.33, 1.2, '', ''), tx([1 + 7.68, 1], 'Qa', K, 'sw', true), tx([1 + 8.33, 1], 'Qc', K, 'se', true),
-    { t: 'seg', a: [1 + 8.33, 1 + 1.2], b: [1 + 8.33, 1 + AC(8.33)], color: R, w: 1.4 }]);
+  // natural monopoly: AR = 6.2 − 0.75u, MR = 6.2 − 1.5u, MC = 1, AC = 1 + 4/u
+  // Qm = 3.47 (MR = MC), Qa = 6.05 (AR = AC, normal profit), Qc = 6.93 (AR = MC, loss)
+  var AR = function (u) { return 6.2 - 0.75 * u; }, MR = function (u) { return 6.2 - 1.5 * u; }, AC = function (u) { return 1 + 4 / u; };
+  var qa = (5.2 + Math.sqrt(27.04 - 12)) / 1.5, qc = 5.2 / 0.75;
+  var natFig = fig([axes('Price, cost', 'Output'),
+    cu(AR, 0, 7.8, B), tx([1 + 7.8, 1 + AR(7.8)], 'AR', B, 'e'), cu(MR, 0, 4.13, B), tx([1 + 1.6, 1 + MR(1.6)], 'MR', B, 'sw'),
+    cu(AC, 0.75, 8.4, G), tx([1 + 8.4, 1 + AC(8.4)], 'AC', G, 'ne'), { t: 'seg', a: [1, 2], b: [9.4, 2], color: R, w: 2.4 }, tx([9.4, 2], 'MC', R, 'e'),
+    mk(3.47, AR(3.47), 'Qm', 'Pm'), mk(qa, AR(qa), 'Qa', 'Pa'), mk(qc, 1, '', ''), tx([1 + qc, 1], 'Qc', K, 's', true),
+    { t: 'seg', a: [1 + qc, 2], b: [1 + qc, 1 + AC(qc)], color: R, w: 1.4 }]);
 
   var LESSON = {
     id: 'ownership-regulation',

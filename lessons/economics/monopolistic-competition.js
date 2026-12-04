@@ -53,7 +53,7 @@
         'If firms were making losses, some would leave; demand for the remaining firms shifts right until normal profit is restored'] },
       { id: 'd-fig', type: 'fig', geo: fig([axes('Price / cost', 'Output'),
         cu(ARl, 0, 8.6, B, 'AR', 'e'), cu(MRl, 0, 4.36, B, '', 'e'), { t: 'text', at: [5, 1 + MRl(4)], text: 'MR', color: B, pos: 'e' }, costs,
-        mark(uL, ARl(uL), 'Q2', 'P2'), { t: 'dot', at: [1 + 5.38, 1 + AC(5.38)], color: G }, { t: 'text', at: [1 + 5.38, 1 + AC(5.38)], text: 'min AC', pos: 'n', small: true, color: G }]), alt: 'Long run in monopolistic competition: the demand curve has shifted left until it is tangent to the AC curve at Q2, where MC = MR. Price P2 equals average cost, so only normal profit is made. Q2 is to the left of the minimum point of AC.' },
+        mark(uL, ARl(uL), 'Q2', 'P2'), { t: 'dot', at: [1 + 5.38, 1 + AC(5.38)], color: G }, { t: 'text', at: [1 + 5.38, 1 + AC(5.38)], text: 'min AC', pos: 'se', small: true, color: G }]), alt: 'Long run in monopolistic competition: the demand curve has shifted left until it is tangent to the AC curve at Q2, where MC = MR. Price P2 equals average cost, so only normal profit is made. Q2 is to the left of the minimum point of AC.' },
 
       { id: 'e-h', type: 'h', text: 'Efficiency: the excess capacity theorem' },
       { id: 'e-1', type: 'p', lines: ['In the long run, the tangency is on the <b>falling</b> part of AC (the AR curve slopes down, so it can only touch AC where AC is also falling)',

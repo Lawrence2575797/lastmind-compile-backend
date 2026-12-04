@@ -8,7 +8,7 @@
   // horizontal shifts of AD with a flat (spare capacity) SRAS section, so the shifts show the output change
   var multFig = fig([axes('Price level', 'Real output'),
     { t: 'seg', a: [1, 3], b: [9.4, 3], color: R, w: 2.2 }, { t: 'text', at: [9.4, 3], text: 'AS (spare capacity)', color: R, pos: 'n', small: true },
-    ln([[1.4, 6.6], [5.4, 1.4]], B, 'AD1', 'e'), ln([[2.4, 6.6], [6.4, 1.4]], B, 'AD1 + ΔG', 'e', true), ln([[4.0, 6.6], [8.0, 1.4]], B, 'AD2', 'e'),
+    ln([[1.4, 6.6], [5.4, 1.4]], B), ln([[2.4, 6.6], [6.4, 1.4]], B, '', 'e', true), ln([[4.0, 6.6], [8.0, 1.4]], B), { t: 'text', at: [1.5, 6.6], text: 'AD1', color: B, pos: 'nw' }, { t: 'text', at: [2.7, 6.6], text: 'AD1 + ΔG', color: B, pos: 'n' }, { t: 'text', at: [4.3, 6.6], text: 'AD2', color: B, pos: 'n' },
     { t: 'seg', a: [4.17, 3], b: [4.17, 1], color: M, w: 1.2, dash: true }, { t: 'text', at: [4.17, 1], text: 'Y1', pos: 's', small: true },
     { t: 'seg', a: [6.77, 3], b: [6.77, 1], color: M, w: 1.2, dash: true }, { t: 'text', at: [6.77, 1], text: 'Y2', pos: 's', small: true },
     arrow([2.63, 5.0], [3.63, 5.0], K), { t: 'text', at: [3.13, 5.0], text: 'ΔG', pos: 'n', small: true },

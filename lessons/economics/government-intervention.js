@@ -34,6 +34,16 @@
     [{ t: 'seg', a: r.pt(0, 70), b: r.pt(82, 70), color: G, w: 2.4 }, tx(r.pt(82, 70), 'Pmin', G, 's', true), { t: 'seg', a: r.pt(30, 70), b: r.pt(50, 70), color: R, w: 4 }, tx(r.pt(40, 70), 'surplus', R, 'n', true)],
     r.vt(30, 70, '30'), r.vt(50, 70, '50'), r.hz(40, 60, 'Pe')) };
 
+  // permits: fixed supply (cap) at 50, cut to 35; demand P = 90 − 1.2Q: price £30 → £48
+  var permitFig = fig([{ t: 'seg', a: [1, 1], b: [1, 8.9], arrow: true, color: K, w: 1.6 }, { t: 'seg', a: [1, 1], b: [9.6, 1], arrow: true, color: K, w: 1.6 },
+    tx([1, 8.9], 'Price of a permit (£)', K, 'e', true), tx([9.6, 1], 'Permits (tonnes)', K, 'sw', true),
+    a.line(0, 90, 70, 6, B, 'D for permits', 'e'),
+    { t: 'seg', a: a.pt(50, 0), b: a.pt(50, 95), color: R, w: 2.4 }, tx(a.pt(50, 95), 'S1 (cap)', R, 'n', true),
+    { t: 'seg', a: a.pt(35, 0), b: a.pt(35, 95), color: R, w: 2.4, dash: true }, tx(a.pt(35, 95), 'S2', R, 'n', true),
+    { t: 'seg', a: a.pt(47, 85), b: a.pt(38, 85), color: K, w: 1.2, arrow: true },
+    a.hz(50, 30, '30'), a.hz(35, 48, '48'), { t: 'dot', at: a.pt(50, 30), color: K }, { t: 'dot', at: a.pt(35, 48), color: K },
+    tx(a.pt(50, 0), '50', K, 's', true), tx(a.pt(35, 0), '35', K, 's', true)]);
+
   var LESSON = {
     id: 'government-intervention',
     subject: 'economics',
@@ -108,6 +118,12 @@
         'Firms that can cut pollution cheaply do so and sell spare permits; firms where cutting is expensive buy permits',
         '>so the cap is met at the <b>lowest total cost</b>',
         'The cap is cut each year, so permits become scarcer and dearer: a rising incentive to invest in clean technology'] },
+      { id: 'f-fig', type: 'fig', geo: permitFig, alt: 'Market for pollution permits. Supply is vertical at the cap of 50 tonnes (S1), because the government fixes the number of permits. Demand for permits slopes down. The permit price is £30. When the cap is cut to 35 tonnes (S2), the permit price rises to £48.' },
+      { id: 'f-fig-1', type: 'p', lines: ['Reading the permit diagram',
+        '>supply of permits is <b>vertical</b>: the government fixes the quantity (the cap), whatever the price',
+        '>the price is set by firms’ demand for permits',
+        '>cutting the cap (S1 → S2) raises the permit price: polluting becomes dearer, so more firms find it cheaper to cut emissions',
+        '>if demand for permits rises (e.g. the economy grows), the price rises, but total pollution stays at the cap'] },
       { id: 'f-ex', type: 'box', kind: 'example', title: 'Worked example: why trading cuts the cost', lines: ['Firms A and B each emit 100 tonnes; the cap requires a total cut of 40 tonnes. Each has 80 permits',
         'Cost of cutting one tonne: A £20, B £60. Permit price settles at £40',
         '<b>Without trading</b> each cuts 20 tonnes: cost = 20 × 20 + 20 × 60 = 400 + 1200 = <b>£1600</b>',

@@ -18,6 +18,18 @@
     line(0, 80, 70, 10, B, 'MPB', 'e'), line(0, 100, 80, 20, G, 'MSB', 'e'), line(0, 20, 76, 96, R, 'MPC = MSC', 'e'),
     guide(30, 50, 'Qm', 'Pm'), guide(40, 60, 'Q*', 'P*'), tx(pt(24, 62), 'welfare loss', R, 'w', true)]);
 
+  // negative consumption: MPB = 100 − Q, MSB = 80 − Q, MPC = MSC = 20 + Q; market 40 at £60, optimum 30 at £50
+  var negConsFig = fig([axes('Costs, benefits (£)', 'Quantity'),
+    { t: 'poly', pts: [pt(30, 50), pt(40, 60), pt(40, 40)], fill: 'redSoft', color: 'none', w: 0 },
+    line(0, 100, 80, 20, B, 'MPB', 'e'), line(0, 80, 70, 10, G, 'MSB', 'e'), line(0, 20, 76, 96, R, 'MPC = MSC', 'e'),
+    guide(40, 60, 'Qm', 'Pm'), guide(30, 50, 'Q*', 'P*'), tx(pt(37, 30), 'welfare loss', R, 'c', true)]);
+  // positive production: MPB = MSB = 100 − Q, MPC = 20 + Q, MSC = Q; market 40 at £60, optimum 50 at £50
+  var posProdFig = fig([axes('Costs, benefits (£)', 'Output'),
+    { t: 'poly', pts: [pt(40, 60), pt(40, 40), pt(50, 50)], fill: 'redSoft', color: 'none', w: 0 },
+    line(0, 100, 80, 20, B, 'MPB = MSB', 'e'), line(0, 20, 76, 96, R, 'MPC = S', 'e'), line(0, 0, 80, 80, G, 'MSC', 'e'),
+    guide(40, 60, 'Qm', 'Pm'), guide(50, 50, 'Q*', 'P*'), tx(pt(47, 28), 'welfare loss', R, 'c', true),
+    { t: 'seg', a: pt(68, 88), b: pt(68, 68), color: K, w: 1.2, arrow: true }, tx(pt(69, 64), 'external benefit', K, 'e', true)]);
+
   var LESSON = {
     id: 'externalities',
     subject: 'economics',
@@ -61,6 +73,10 @@
       { id: 'd-1', type: 'p', lines: ['Consumption harms third parties: passive smoking, noise from loud music, drink-driving, congestion from car use, antibiotic overuse (resistance)',
         'MSB lies <b>below</b> MPB by the external cost of consumption',
         'The market (MPB = MPC) consumes more than the optimum (MSB = MSC): <b>over-consumption</b>, with a welfare loss triangle between MPB and MSB'] },
+      { id: 'd-fig', type: 'fig', geo: negConsFig, alt: 'Negative consumption externality: MSB lies below MPB by the external cost of consumption. The market consumes Qm where MPB meets MPC; the optimum is Q* where MSB meets MSC, at a lower quantity. The red triangle between MSC and MSB from Q* to Qm is the welfare loss from over-consumption.' },
+      { id: 'd-2', type: 'p', lines: ['Calculation from the diagram: MPB: P = 100 − Q, MSB: P = 80 − Q, MPC = MSC: P = 20 + Q',
+        '>market: 100 − Q = 20 + Q, Q = 40; optimum: 80 − Q = 20 + Q, Q = 30',
+        '>welfare loss = ½ × (40 − 30) × (MSC − MSB at 40) = ½ × 10 × (60 − 40) = <b>£100</b>'] },
 
       { id: 'e-h', type: 'h', text: 'Positive consumption externalities' },
       { id: 'e-1', type: 'p', lines: ['Consumption benefits third parties',
@@ -81,6 +97,12 @@
         '>research and development whose ideas spread to other firms',
         '>bee-keepers pollinating nearby orchards',
         'MSC lies <b>below</b> MPC (external benefit reduces the true cost to society): <b>under-production</b>'] },
+      { id: 'f-fig', type: 'fig', geo: posProdFig, alt: 'Positive production externality: MSC lies below MPC by the external benefit. The market produces Qm where MPC meets demand (MPB = MSB); the optimum is Q* where MSC meets MSB, at a higher output. The red triangle between MSB and MSC from Qm to Q* is the welfare loss from under-production.' },
+      { id: 'f-2', type: 'p', lines: ['Units between Qm and Q* would cost society (MSC) less than they are worth (MSB), but the firm only counts its own cost (MPC)',
+        'Calculation: MPB = MSB: P = 100 − Q, MPC: P = 20 + Q, MSC: P = Q',
+        '>market: 100 − Q = 20 + Q, Q = 40; optimum: 100 − Q = Q, Q = 50',
+        '>welfare loss = ½ × (50 − 40) × (MSB − MSC at 40) = ½ × 10 × (60 − 40) = <b>£100</b>',
+        'Policy: a <b>subsidy</b> per unit equal to the external benefit shifts MPC down onto MSC'] },
 
       { id: 'g-h', type: 'h', text: 'Why externalities arise and what can be done' },
       { id: 'g-1', type: 'p', lines: ['Root cause: <b>missing or unclear property rights</b>',

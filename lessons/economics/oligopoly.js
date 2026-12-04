@@ -7,13 +7,28 @@
   function sg(a, b, c, dash) { return { t: 'seg', a: a, b: b, color: c, w: 2.4, dash: !!dash }; }
   function tx(at, s, c, pos, small) { return { t: 'text', at: at, text: s, color: c, pos: pos || 'e', small: !!small }; }
   function fig(items, w, h) { return { w: w || 460, h: h || 360, view: [0, 10, 0, 8], items: [].concat.apply([], items) }; }
+  // U-shaped MC: falls, then rises; minimum at u = 2; both cut the MR gap at u = 4 (0.8 to 2.8)
+  function mc(base, u0, u1) { var p = []; for (var i = 0; i <= 40; i++) { var u = u0 + (u1 - u0) * i / 40; p.push(P(u, base + 0.12 * (u - 2) * (u - 2))); } return { t: 'poly', pts: p, open: true, color: R, w: 2.4 }; }
+  // cartel: industry AR = 6 − 0.6u, MR = 6 − 1.2u, MC = AC = 1.8; joint profit max at u = 3.5, p = 3.9; competitive u = 7
+  var cartel = fig([axes('Price / cost', 'Output'),
+    { t: 'rect', x0: 1, y0: 2.8, x1: 4.5, y1: 4.9, fill: 'greenSoft', color: 'none', w: 0 },
+    { t: 'poly', pts: [P(3.5, 1.8), P(3.5, 3.9), P(7, 1.8)], fill: 'redSoft', color: 'none', w: 0 },
+    sg(P(0, 6), P(8, 1.2), B), tx(P(8, 1.2), 'D = AR', B, 'e'),
+    sg(P(0, 6), P(5, 0), B), tx(P(5, 0), 'MR', B, 'ne'),
+    sg(P(0, 1.8), P(8.4, 1.8), R), tx(P(8.4, 1.8), 'MC = AC', R, 'n', true),
+    { t: 'seg', a: P(0, 3.9), b: P(3.5, 3.9), color: M, w: 1.2, dash: true }, { t: 'seg', a: P(3.5, 3.9), b: P(3.5, 0), color: M, w: 1.2, dash: true },
+    { t: 'seg', a: P(7, 1.8), b: P(7, 0), color: M, w: 1.2, dash: true },
+    { t: 'dot', at: P(3.5, 3.9), color: K }, { t: 'dot', at: P(3.5, 1.8), color: K },
+    tx(P(0, 3.9), 'P cartel', K, 'w', true), tx(P(0, 1.8), 'P comp', K, 'w', true),
+    tx(P(3.5, 0), 'Q cartel', K, 's', true), tx(P(7, 0), 'Q comp', K, 's', true),
+    tx(P(1.75, 2.85), 'joint profit', G, 'c', true), tx(P(4.4, 2.3), 'DWL', R, 'c', true)]);
   // kinked demand: kink at u = 4, p = 4; AR1 = 5.2 − 0.3u (elastic), AR2 = 7.2 − 0.8u (inelastic)
   var kink = fig([axes('Price / cost', 'Output'),
     sg(P(0, 5.2), P(4, 4), B), sg(P(4, 4), P(7.5, 1.2), B), tx(P(7.5, 1.2), 'D = AR', B, 'e'),
     sg(P(0, 5.2), P(4, 2.8), B, false), sg(P(4, 0.8), P(4.5, 0), B), tx(P(2, 4), 'MR', B, 'sw'),
     { t: 'seg', a: P(4, 2.8), b: P(4, 0.8), color: B, w: 1.4, dash: true },
-    sg(P(0.6, 0.55), P(7.4, 2.25), R), tx(P(7.4, 2.25), 'MC1', R, 'e'),
-    sg(P(0.6, 1.45), P(7.4, 3.15), R), tx(P(7.4, 3.15), 'MC2', R, 'e'),
+    mc(0.9, 0.4, 6.9), tx(P(6.9, 0.9 + 0.12 * 23.8), 'MC1', R, 'e'),
+    mc(1.7, 0.4, 6.4), tx(P(6.4, 1.7 + 0.12 * 19.36), 'MC2', R, 'e'),
     { t: 'seg', a: P(0, 4), b: P(4, 4), color: M, w: 1.2, dash: true }, { t: 'seg', a: P(4, 4), b: P(4, 0), color: M, w: 1.2, dash: true },
     tx(P(0, 4), 'P', K, 'w', true), tx(P(4, 0), 'Q', K, 's', true), { t: 'dot', at: P(4, 4), color: K },
     tx(P(1.2, 5.5), 'elastic: rivals do not follow a rise', M, 'e', true), tx(P(6.9, 0.45), 'inelastic: rivals match a cut', M, 'c', true)]);
@@ -79,7 +94,7 @@
         'Result: demand has a kink at P; a price change in either direction lowers revenue',
         '>price rise on elastic demand: revenue falls',
         '>price cut on inelastic demand: revenue falls'] },
-      { id: 'e-fig', type: 'fig', geo: kink, alt: 'Kinked demand curve: the demand curve is flatter above the current price P and steeper below it, with a kink at P and Q. The marginal revenue curve has a vertical gap at Q. Two marginal cost curves, MC1 and MC2, both pass through the gap, so the profit-maximising price and output stay at P and Q.' },
+      { id: 'e-fig', type: 'fig', geo: kink, alt: 'Kinked demand curve: the demand curve is flatter above the current price P and steeper below it, with a kink at P and Q. The marginal revenue curve has a vertical gap at Q. Two U-shaped marginal cost curves, MC1 and MC2, both pass through the gap, so the profit-maximising price and output stay at P and Q.' },
       { id: 'e-2', type: 'p', lines: ['The kink creates a <b>vertical gap</b> in the MR curve at Q',
         '>each part of the demand curve has its own MR curve; they do not meet at Q',
         'If MC moves anywhere inside the gap (MC1 to MC2), MC = MR still at Q, so the firm keeps price P',
@@ -116,6 +131,17 @@
         '<b>Tacit collusion</b>: no agreement, but firms behave as if they had one',
         '>e.g. <b>price leadership</b>: firms follow the prices set by a dominant or barometric firm',
         '>hard to prove, so hard for regulators to stop'] },
+      { id: 'g-fig', type: 'fig', geo: cartel, alt: 'Collusive oligopoly (cartel) diagram for the whole industry: downward-sloping demand (AR), marginal revenue twice as steep, and a horizontal MC = AC line. The cartel restricts output to Q cartel where MC = MR and charges P cartel read off the demand curve. The shaded rectangle between P cartel and AC up to Q cartel is the joint supernormal profit. If the firms competed, output would rise to Q comp where price equals MC; the triangle between Q cartel and Q comp is the deadweight loss.' },
+      { id: 'g-fig-1', type: 'p', lines: ['Reading the cartel diagram (the whole industry)',
+        '>the firms agree to act as one monopolist: output where industry <b>MC = MR</b> (Q cartel)',
+        '>price is read off demand at that output: P cartel, well above MC',
+        '>joint supernormal profit = (P cartel − AC) × Q cartel, shared out by agreed <b>quotas</b>',
+        'Compare with competition between the firms',
+        '>output would rise to Q comp where P = MC; price would fall to P comp',
+        '>so the cartel raises price, cuts output and creates a <b>deadweight loss</b> (allocative inefficiency)',
+        'Why each member is tempted to cheat',
+        '>at P cartel, the price is far above MC, so selling one extra unit beyond its quota adds a lot to its own profit',
+        '>but if all members do this, industry output rises and the price falls back towards P comp'] },
       { id: 'g-2', type: 'p', lines: ['Collusion is more likely when',
         '>there are few firms (easier to agree and to monitor)',
         '>products are similar and costs are similar (easier to agree a price)',

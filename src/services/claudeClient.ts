@@ -448,6 +448,8 @@ export async function callClaudeTutor(params: {
   cacheHistory?: boolean;
   // sent in front of the newest message exactly as it is: it has been through the personal-information filter already
   context?: string;
+  // pictures (PNG, base64) of what the student wrote with the pen, each with a line saying where it is: sent with the newest message only
+  images?: { label: string; data: string }[];
 }): Promise<string> {
   await gateLocks(params.userId);
   // the tutor's own filter: it knows a phone number from working, and the student is told what was taken out (safety/personalInfo.ts)
@@ -455,8 +457,13 @@ export async function callClaudeTutor(params: {
   while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
   if (params.context && turns.length) turns[turns.length - 1].content = `${params.context}\n\n${turns[turns.length - 1].content}`;
   // everything up to the message before the newest one is the same next turn
-  const mark = params.cacheHistory ? turns.length - 2 : -1;
-  const messages = turns.map((m, i) => (i === mark ? { role: m.role, content: [{ type: 'text' as const, text: m.content, cache_control: { type: 'ephemeral' as const } }] } : m));
+  const mark = params.cacheHistory ? turns.length - 2 : -1, newest = turns.length - 1;
+  const pictures = (params.images || []).flatMap((p) => [
+    { type: 'text' as const, text: p.label },
+    { type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: p.data } },
+  ]);
+  const messages: any[] = turns.map((m, i) => (i === mark ? { role: m.role, content: [{ type: 'text' as const, text: m.content, cache_control: { type: 'ephemeral' as const } }] }
+    : i === newest && pictures.length ? { role: m.role, content: [{ type: 'text' as const, text: m.content }, ...pictures] } : m));
   const response: any = await withTransientRetry(() => anthropic.beta.promptCaching.messages.create({
     model: params.model, max_tokens: outputLimit(params.model, params.maxTokens), system: params.system, messages,
     // without this, the model thinks first: billed as output, and able to use up max_tokens before the answer is finished

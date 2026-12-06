@@ -220,7 +220,7 @@ Working for a question: compare it with that question's mark scheme. Say whether
 When everything is right, be genuinely delighted and say in the chat exactly what was good, briefly. When it is nearly right, say so with warmth and be exact about the gap.
 Find the real cause of a mistake: if an error comes from an earlier idea (${econ ? 'shifts versus movements along a curve, the margin, percentage change, what elasticity measures, real versus nominal, what a diagram axis shows' : phys ? 'converting units, rearranging an equation, energy stores, resultant force, what current and potential difference are' : chem ? 'electronic structure, ions and their charges, formulae, balancing equations, moles' : bio ? 'diffusion, enzymes, cell structure, what a gene is' : 'expanding, signs, fractions, square roots, factorising'}), say which, and explain that idea.
 The part in square brackets at the start of their newest message is added by the page, not typed by them: where they are, and what is on their page.
-You only see what the student types. If their page is empty, say so briefly.
+You see what they type, and pictures of anything they write or draw with the pen. Read handwriting as an examiner reads a script, as part of their page. Most of the time you will read it without trouble: then say nothing about it. When you cannot make out a word, number, symbol or drawing, say so plainly and say which bit (for example: I can't read the second line under Question 2: is it 3x or 5x?); mark or comment on only what you can read, never guess what it says, and never count it wrong for being hard to read. If their page is empty, say so briefly.
 Every mistake you point out that reflects their understanding (not a slip) goes into your records as a specific issue; when they get right something an open issue was about, without help, mark it resolved. When they have worked through this lesson and answered its questions well, record the lesson id as covered.
 ${NEXT_STEP}
 
@@ -265,7 +265,13 @@ export function cleanDiagram(d: any) {
   return { w, h, view, items, ...(axes ? { axes: true, grid: view[1] - view[0] <= 24 && view[3] - view[2] <= 24, ticks: view[1] - view[0] <= 24 && view[3] - view[2] <= 24 } : {}) };
 }
 
-// POST /tutor/lesson  { lessonId, view: 'notes' | 'practice', questionId?, work?, check?, messages, memory? }  ->  { reply, notes?, board?, memory }
+// pictures of pen writing sent by the page: PNGs only, a few at most, each of a sensible size
+function penPictures(v: any, max: number): any[] {
+  return (Array.isArray(v) ? v : []).filter((p: any) => p && typeof p.data === 'string' && p.data.length > 100 && p.data.length < 1_500_000
+    && p.data.startsWith('iVBORw0KGgo') && /^[A-Za-z0-9+/]+=*$/.test(p.data)).slice(0, max);
+}
+
+// POST /tutor/lesson  { lessonId, view: 'notes' | 'practice', questionId?, work?, ink?: [{q, data}], check?, messages, memory? }  ->  { reply, notes?, board?, memory }
 router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   if (!req.userEmail) return res.status(401).json({ error: 'sign up to talk to LastMind' });
   const lessonId = String(req.body?.lessonId || '');
@@ -276,6 +282,10 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
   if (view === 'practice' && !question) return res.status(400).json({ error: 'unknown question' });
   const check = view === 'practice' && req.body?.check === true;
   const page = takeOutPersonal(typeof req.body?.work === 'string' ? req.body.work.slice(0, 8000) : ''), work = page.text;
+  const ink = view === 'practice' ? penPictures(req.body?.ink, 6).map((p: any) => {
+    const q = lesson.questions.find((x) => x.id === p.q);
+    return { label: q ? `What they wrote with the pen under ${q.id} on their page:` : 'What they wrote with the pen on their page, above any question (their notes):', data: p.data };
+  }) : [];
   const messages = cleanTurns(req.body?.messages, LESSON_TURNS);
   const given = messages.length;
   // what they have already been told is on their page: said again only when they ask for a check
@@ -292,12 +302,12 @@ router.post('/tutor/lesson', requireAuth, costlyEndpointLimiter, async (req: Req
     const memory = await loadMemory(userId, req.body?.memory);
     const now = view === 'notes'
       ? 'The student is in Notes.'
-      : `The student is in Practice. The question showing beside their page is ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir notes page, top to bottom (a question they dragged onto it is shown as [Question ...]; powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || '(nothing written yet)'}${check ? '\nThey have pressed check: check their page.' : '\nThey have NOT asked for a check. Answer their message below and nothing else.'}`;
+      : `The student is in Practice. The question showing beside their page is ${question!.id} (${question!.marks} marks): ${question!.text}\nTheir notes page, top to bottom (a question they dragged onto it is shown as [Question ...]; powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${work || (ink.length ? '(nothing typed)' : '(nothing written yet)')}${ink.length ? '\nThey have also written or drawn with the pen: the pictures with their message show it, one for each question it is under. In them their pen writing is blue; anything grey is typed text or a question already given above, shown only so you can see where the writing sits.' : ''}${check ? '\nThey have pressed check: check their page.' : '\nThey have NOT asked for a check. Answer their message below and nothing else.'}`;
     // where they are and what is on their page changes every turn, so it goes in with the newest message and what comes before it stays cached
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       system: [cached(lessonBlock(lessonId)), cached(progressText(memory, [lesson.subject])), cached(memoryText(memory))],
-      messages: turns, context: `[${now}]`, cacheHistory: given < LESSON_TURNS_SENT[view], maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
+      messages: turns, context: `[${now}]`, images: ink, cacheHistory: given < LESSON_TURNS_SENT[view], maxTokens: 2200, userId, meteredReason: check ? 'tutor-check' : 'tutor-lesson',
     });
     const out = parseReply(raw);
     const blocks = new Set(lesson.blockIds);
@@ -353,6 +363,7 @@ ${paper.parts.map((p) => `${p.part} [${p.marks} marks, lesson ${p.lesson}]: ${p.
 
 HOW TO MARK
 ${bio ? HOW_TO_MARK_SCIENCE(subject[0].toUpperCase() + subject.slice(1)) : HOW_TO_MARK_MATHS}
+What they wrote with the pen on the paper comes as pictures, each labelled with the part it is beside: their pen writing is blue, and anything black or grey is the printed paper (a diagram it is drawn on). It is part of their script, so mark it as working, and as their answer where they wrote the answer by hand (also when the answer box is blank). Most handwriting you will read without trouble: then say nothing about it. When you cannot make out some of it, say so plainly in the note on that part and in the summary (which part, and what you could not read), give the marks for what you can read, and never guess at it or mark it wrong for being hard to read.
 Then annotate their paper as a teacher would in red pen, so they can see where each mark was won or lost. Annotate every part that did not get full marks, and say what was wrong and what the correct ${bio ? 'answer' : 'method'} needed, specifically, without a lecture. You may give the correct answer now that the paper is finished. A part with full marks may get a short tick note, or none.
 Every mistake that shows a gap in understanding (not a slip) becomes an issue in your records, on that part's lesson. Do not record covered lessons from a paper.
 
@@ -362,7 +373,7 @@ Give a result for every part. Put the annotation where the problem is: on the wo
 ${MEMORY_FORMAT}`;
 }
 
-// POST /tutor/paper/mark  { paperId, answers: {part: text}, work: [{id, q, text}], memory?, today? }  ->  { results, notes, summary, total, max, memory }
+// POST /tutor/paper/mark  { paperId, answers: {part: text}, work: [{id, q, text}], ink?: [{q, part, data}], memory?, today? }  ->  { results, notes, summary, total, max, memory }
 router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   if (!req.userEmail) return res.status(401).json({ error: 'sign up to have papers marked' });
   const paper = PAPERS[String(req.body?.paperId || '')];
@@ -374,6 +385,10 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
     .filter((w: any) => w && typeof w.text === 'string' && w.text.trim())
     .map((w: any) => ({ id: String(w.id || '').slice(0, 24), q: parseInt(w.q, 10) || 0, beside: paper.parts.some((p) => p.part === w.part) ? String(w.part) : '', text: w.text.slice(0, 2000) }));
   const workIds = new Set(work.map((w: any) => w.id));
+  const ink = penPictures(req.body?.ink, 14).map((p: any) => {
+    const q = parseInt(p.q, 10) || 0, part = paper.parts.some((x) => x.part === p.part) ? String(p.part) : '';
+    return { q, label: `Pen writing on the paper beside ${part ? `part ${part}` : `question ${q || '(unknown)'}`}:`, data: p.data };
+  });
   // answers and working are filtered one at a time, so that nothing runs over from one into the next
   const personal: string[] = [];
   const clean = (t: string) => { const c = takeOutPersonal(t); c.kinds.forEach((k) => { if (!personal.includes(k)) personal.push(k); }); return c.text; };
@@ -383,7 +398,8 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
   const script = questions.map((q) => {
     const parts = paper.parts.filter((p) => p.q === q);
     const boxes = work.filter((w: any) => w.q === q);
-    return `QUESTION ${q}\n${boxes.map((w: any) => `  working box ${w.id}${w.beside ? ` (beside ${w.beside})` : ''}: ${w.text}`).join('\n') || '  (no working)'}\n${parts.map((p) => p.answerBox ? `  answer box ${p.part}: ${answers[p.part] || '(blank)'}` : `  part ${p.part} has no answer box: it is marked from the working`).join('\n')}`;
+    const pen = ink.filter((p: any) => p.q === q).length;
+    return `QUESTION ${q}${pen ? ` (and ${pen} picture${pen === 1 ? '' : 's'} of pen writing, below)` : ''}\n${boxes.map((w: any) => `  working box ${w.id}${w.beside ? ` (beside ${w.beside})` : ''}: ${w.text}`).join('\n') || '  (no working)'}\n${parts.map((p) => p.answerBox ? `  answer box ${p.part}: ${answers[p.part] || '(blank)'}` : `  part ${p.part} has no answer box: it is marked from the working`).join('\n')}`;
   }).join('\n');
 
   try {
@@ -395,13 +411,14 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
       // marked once per paper, so it is only worth caching while several students are having the same one marked
       system: [usedRecently(MODELS.compile, marking) ? cached(marking) : { type: 'text', text: marking }, { type: 'text', text: memoryText(memory) }],
       messages: [{ role: 'user', content: `My paper (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${script}` }],
+      images: ink.map((p: any) => ({ label: p.label, data: p.data })),
       maxTokens: 10000, userId, meteredReason: 'paper-mark',
     });
     const out = parseReply(raw);
     const got = new Map<string, number>();
     (Array.isArray(out.results) ? out.results : []).forEach((r: any) => { if (r && typeof r.part === 'string') got.set(r.part, Number(r.awarded) || 0); });
     // a part the marker left out is never given 0, unless the student wrote nothing for it
-    const unmarked = paper.parts.filter((p) => !got.has(p.part) && (answers[p.part].trim() || work.some((w: any) => w.q === p.q)));
+    const unmarked = paper.parts.filter((p) => !got.has(p.part) && (answers[p.part].trim() || work.some((w: any) => w.q === p.q) || ink.some((w: any) => w.q === p.q)));
     if (unmarked.length || !got.size) throw new Error(`the marking came back incomplete (${unmarked.map((p) => p.part).join(', ') || 'no results'})`);
     const results = paper.parts.map((p) => ({ part: p.part, q: p.q, awarded: Math.max(0, Math.min(p.marks, Math.round(got.get(p.part) || 0))), max: p.marks }));
     const partIds = new Set(paper.parts.map((p) => p.part));

@@ -1,0 +1,92 @@
+/* Lesson: Consumption: Keynes, the life cycle and permanent income (Warwick EC108 Macroeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wma-consumption',
+    subject: 'warwick-macro',
+    title: 'Consumption: Keynes, the life cycle and permanent income',
+    spec: ['EC108'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['The Keynesian consumption function $C = c_0 + c_1 Y_D$ (goods market lesson)',
+        'Present value: £1 next year is worth $\\dfrac{1}{1 + r}$ today',
+        'Intertemporal choice with borrowing and lending (endowments lesson in micro): the same tools, now used for the whole economy'] },
+
+      { id: 'b-h', type: 'h', text: 'Why consumption matters' },
+      { id: 'b-1', type: 'p', lines: ['Household consumption is about 60% of UK GDP: whatever drives it drives the economy',
+        'Policy questions depend on how consumption responds',
+        '>will a one-off £400 energy bill discount (2022) be spent or saved?',
+        '>does a temporary VAT cut have the same effect as a permanent one?',
+        '>do house price falls make people cut back?'] },
+
+      { id: 'c-h', type: 'h', text: 'Keynes and the consumption puzzle' },
+      { id: 'c-1', type: 'p', lines: ['Keynes (1936): consumption depends on <b>current</b> income, with an MPC below 1 and an <b>average</b> propensity to consume ($C/Y$) that falls as income rises',
+        '>cross-section data agree: richer households save a larger share of income',
+        'But Kuznets (1946) found that in long US time series $C/Y$ was roughly <b>constant</b> as incomes multiplied over decades',
+        '>and short-run consumption moves much less than income in recessions',
+        'Two theories from the 1950s resolve this by making consumers look ahead'] },
+
+      { id: 'd-h', type: 'h', text: 'The two-period model' },
+      { id: 'd-1', type: 'p', lines: ['A household lives two periods, earns $Y_1$ and $Y_2$, can borrow or save at interest rate $r$',
+        '>budget: $C_1 + \\dfrac{C_2}{1 + r} = Y_1 + \\dfrac{Y_2}{1 + r}$: the present value of consumption equals the present value of income (<b>wealth</b>)',
+        '>utility $\\ln C_1 + \\beta \\ln C_2$, where $\\beta < 1$ is patience',
+        'Optimum: the slope of the indifference curve equals the slope of the budget line',
+        '>$\\dfrac{C_2}{\\beta C_1} = 1 + r$, i.e. the <b>Euler equation</b> $C_2 = \\beta(1 + r)\\, C_1$',
+        '>if $\\beta(1 + r) = 1$, the household consumes the same in both periods: <b>consumption smoothing</b>'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'A student and a graduate', lines: ['Income as a student $Y_1 = 20$; as a graduate $Y_2 = 63$ (£000); $r = 5\\%$; $\\beta(1 + r) = 1$',
+        'Wealth $= 20 + \\dfrac{63}{1.05} = 20 + 60 = 80$',
+        '$C_1 = C_2 = C$: $C\\left(1 + \\dfrac{1}{1.05}\\right) = 80$, $C \\approx 40.98$',
+        'Borrows $40.98 - 20 = 20.98$ now and repays $20.98 \\times 1.05 \\approx 22.02$ later ($63 - 40.98$ ✓)',
+        'Consumption depends on <b>lifetime</b> resources, not this year’s income'] },
+      { id: 'd-fig', type: 'fig', plot: { w: 440, h: 380, x: [0, 90], y: [0, 90], stepX: 10, stepY: 10, xLabel: 'C₁ (now)', yLabel: 'C₂ (later)', polylines: [{ pts: [[0, 84], [80, 0]], color: 'navy' }, { pts: [[0, 0], [90, 90]], color: 'muted', dash: true }], curves: [{ fn: function (x) { return x < 19 ? NaN : 1679.2 / x; }, color: 'green' }], dots: [{ at: [20, 63], color: 'ink', label: 'income (20, 63)', pos: 'ne' }, { at: [40.98, 40.98], color: 'green', label: 'choice (41, 41)', pos: 'ne' }], labels: [{ at: [76, 8], text: 'slope −(1 + r)', color: 'navy', pos: 'e', dx: -40, dy: -16 }, { at: [82, 82], text: 'C₁ = C₂', color: 'muted', pos: 'nw' }] }, alt: 'Intertemporal budget line from (0, 84) to (80, 0) with slope −1.05. The income point (20, 63) lies on it. The highest indifference curve touches the line at (41, 41) on the 45-degree line: the student borrows to smooth consumption.' },
+
+      { id: 'e-h', type: 'h', text: 'Permanent income (Friedman, 1957)' },
+      { id: 'e-1', type: 'p', lines: ['Income = <b>permanent</b> part (expected long-run average) + <b>transitory</b> part (temporary ups and downs)',
+        'People consume roughly their permanent income: $C \\approx Y^P$',
+        '>a permanent pay rise of £1,000 a year: spend nearly all of it',
+        '>a one-off £1,000 bonus: spread it over the rest of life, so spend only about $\\dfrac{r}{1 + r} \\times 1000$ a year; with $r = 4\\%$, about £38',
+        'Resolves the puzzle',
+        '>cross-section: high earners this year include many with temporarily high income, who save more: the measured APC falls with income',
+        '>long run: when everyone’s permanent income rises, $C/Y$ stays constant',
+        'Evidence: Alaska pays every resident a known annual oil dividend (about 1,000–2,000 dollars); spending does not jump when it arrives, as predicted for anticipated income (Hsieh, 2003)'] },
+
+      { id: 'f-h', type: 'h', text: 'The life cycle (Modigliani)' },
+      { id: 'f-1', type: 'p', lines: ['People save while working to fund retirement, then run savings down',
+        'Example: 40 working years at £30,000 a year, then 20 years retired, no interest, no starting wealth',
+        '>lifetime income $= 40 \\times 30{,}000 = 1{,}200{,}000$ over 60 years: consume £20,000 a year',
+        '>save £10,000 a year while working: wealth peaks at £400,000 at retirement, then falls to 0',
+        'Implications',
+        '>an economy’s saving rate depends on its age structure and growth: an ageing population (Japan, now the UK) saves less',
+        '>wealth matters: a fall in house or share prices lowers consumption (a <b>wealth effect</b>); UK estimates suggest a few pence per £1 of housing wealth',
+        '>pension design: auto-enrolment since 2012 raised UK workplace pension saving sharply, since many people do not plan as the model assumes'] },
+
+      { id: 'g-h', type: 'h', text: 'When the forward-looking model fails' },
+      { id: 'g-1', type: 'p', lines: ['<b>Borrowing constraints</b>: students, the young, the poor cannot borrow against future income, so their consumption follows current income: MPC close to 1',
+        '>"wealthy hand-to-mouth": households with wealth locked in housing or pensions but little cash also spend windfalls (Kaplan and Violante, 2014)',
+        '<b>Precautionary saving</b>: uncertainty about income makes people save more; UK households’ saving ratio jumped above 20% in 2020',
+        '<b>Behavioural</b> effects: present bias (behavioural lesson), mental accounting',
+        'Evidence: US tax rebates in 2008 were spent faster than permanent income predicts: households spent roughly 50–90% within the quarter on all goods, much of it on cars (Parker and coauthors, 2013)',
+        'So the aggregate MPC out of temporary income is somewhere between the permanent-income prediction (near 0) and Keynes (near 1): estimates around 0.2–0.5'] },
+
+      { id: 'h-h', type: 'h', text: 'Policy consequences' },
+      { id: 'h-1', type: 'p', lines: ['Temporary tax cuts stimulate less than permanent ones; best targeted at constrained households, who spend them',
+        'Expectations matter: news of future tax rises or job losses lowers spending today',
+        '<b>Ricardian equivalence</b> (Barro, 1974): if government borrows to cut taxes now, forward-looking households expect higher taxes later and save the whole cut; it fails when households are constrained or short-sighted, so it holds only partly in practice'] },
+
+      { id: 'i-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Keynes: current income; falling APC; puzzle with long-run data',
+        'Two-period model: PV budget, Euler equation $C_2 = \\beta(1 + r)C_1$; smoothing',
+        'Permanent income: spend permanent income; small MPC from transitory income',
+        'Life cycle: save while working; age structure and wealth matter',
+        'Constraints and precaution raise the MPC from temporary income'] },
+      { id: 'i-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Draw the two-period diagram with the income point, the budget line through it, and the tangency; say whether the household borrows or saves',
+        'Distinguish temporary from permanent and anticipated from unanticipated income changes'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'A household earns 50 now and 42 next period, with $r = 5\\%$ and $\\beta(1 + r) = 1$. Find its wealth, consumption in each period, and saving now.', scheme: 'M1 wealth = 50 + 42/1.05. A1 = 90. A1 C(1 + 1/1.05) = 90, C ≈ 46.10 in both periods. A1 saves 50 − 46.10 ≈ 3.90.' },
+      { id: 'q2', marks: 6, tex: 'With log utility $\\ln C_1 + \\beta \\ln C_2$ and the two-period budget constraint, derive the Euler equation and show that $C_1 = \\dfrac{W}{1 + \\beta}$, where $W$ is wealth. Find $C_1$ when $W = 80$ and $\\beta = 0.9$.', scheme: 'M1 MRS = (1/C₁)/(β/C₂) = C₂/(βC₁). M1 set equal to 1 + r. A1 C₂ = β(1 + r)C₁. M1 substitute: C₁ + βC₁ = W. A1 C₁ = W/(1 + β). A1 80/1.9 ≈ 42.1.' },
+      { id: 'q3', marks: 8, tex: 'A worker expects 40 years of work at £30,000 a year and 20 years of retirement, with zero interest. (a) Find annual consumption and wealth at retirement. (b) After 10 years she receives an unexpected permanent pay rise to £36,000. Find her new consumption. (c) Instead, she receives a one-off £15,000 bonus. Find the change in consumption. Comment on the MPCs.', scheme: 'A1 (a) C = 20,000. A1 wealth at retirement 400,000. M1 (b) after 10 years wealth 100,000; remaining income 30 × 36,000 = 1,080,000; 50 years left. A1 C = 1,180,000/50 = 23,600. M1 (c) bonus spread over 50 years. A1 +300 a year. B1 permanent rise of 6,000 raises C by 3,600 (MPC 0.6, near its working share); bonus MPC 0.02. B1 matches permanent income/life-cycle logic; real MPCs from windfalls are higher due to constraints.' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the effectiveness of a temporary, one-off cash payment to all households as a way of boosting consumer spending in a recession.', scheme: 'Up to 10, levels. Knowledge (up to 3): Keynesian MPC; permanent income/life cycle predict small MPC from transitory income; Ricardian equivalence. Analysis (up to 4): liquidity-constrained and hand-to-mouth households spend most of it; evidence from US 2008 rebates (50–90% within the quarter) and Covid payments; precautionary saving in recessions lowers MPC; targeting low-income households raises impact; one-off nature, timing lags, and expected future taxes; effect amplified by multiplier but reduced by import leakage. Evaluation (up to 3): effective if targeted and fast, less so if universal; compared with permanent measures or direct spending; supported conclusion.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

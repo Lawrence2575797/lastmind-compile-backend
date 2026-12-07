@@ -1,0 +1,75 @@
+/* Lesson: Money demand, interest rates and the central bank (Warwick EC108 Macroeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wma-interest',
+    subject: 'warwick-macro',
+    title: 'Money demand, interest rates and the central bank',
+    spec: ['EC108'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['What money is, and central bank vs commercial bank money (money lesson)',
+        'Nominal income $PY$: real output $Y$ times the price level $P$',
+        'The nominal interest rate $i$ and the real rate $r \\approx i - \\pi^e$ (prices lesson)'] },
+
+      { id: 'b-h', type: 'h', text: 'Why hold money at all?' },
+      { id: 'b-1', type: 'p', lines: ['Simplify wealth into two assets',
+        '><b>money</b>: used for payments, pays little or no interest',
+        '><b>bonds</b>: pay interest $i$, but cannot be spent directly',
+        'Holding money has an <b>opportunity cost</b>: the interest forgone',
+        'So money demand',
+        '>rises with the number of transactions, proportional to nominal income $PY$',
+        '>falls as the interest rate rises (people move more into interest-bearing assets and keep less cash idle)'] },
+      { id: 'b-eq', type: 'eq', tex: 'M^d = PY \\, L(i), \\qquad L\\text{ decreasing in } i' },
+      { id: 'b-2', type: 'p', lines: ['Example: $L(i) = 0.25 - 2i$; with $PY = 2000$ (£bn) and $i = 2.5\\%$, $M^d = 2000 \\times 0.2 = 400$',
+        'Payment technology shifts $L$: contactless cards and phones have cut cash use; cash was used for about 12% of UK payments in 2023, against over half in 2012'] },
+
+      { id: 'c-h', type: 'h', text: 'Equilibrium in the money market' },
+      { id: 'c-1', type: 'p', lines: ['Money supply $M^s$, set (in the simple model) by the central bank; equilibrium $M^s = PY\\,L(i)$',
+        'With $M = 400$, $PY = 2000$: $0.2 = 0.25 - 2i$, $i = 2.5\\%$',
+        '>if nominal income rises to 2200: $\\dfrac{400}{2200} = 0.182 = 0.25 - 2i$, so $i \\approx 3.4\\%$: more transactions need more money; with fixed supply, the interest rate rises until people are content to hold only 400',
+        '>if instead the central bank raises $M$ to 420 with $PY = 2000$: $0.21 = 0.25 - 2i$, $i = 2\\%$'] },
+      { id: 'c-fig', type: 'fig', plot: { w: 440, h: 330, x: [0, 600], y: [0, 14], stepX: 100, stepY: 2, xLabel: 'money M', yLabel: 'i (%)', polylines: [{ pts: [[0, 12.5], [500, 0]], color: 'navy' }, { pts: [[0, 12.5], [550, 0]], color: 'green', dash: true }, { pts: [[400, 0], [400, 13]], color: 'red' }, { pts: [[420, 0], [420, 13]], color: 'red', dash: true }], dots: [{ at: [400, 2.5], color: 'navy', label: '2.5%', pos: 'w' }, { at: [400, 3.41], color: 'green', label: '3.4%', pos: 'ne' }, { at: [420, 2], color: 'red', label: '2%', pos: 'se' }], labels: [{ at: [30, 5], text: 'Mᵈ (PY = 2000)', color: 'navy', pos: 'e' }, { at: [180, 8.4], text: 'Mᵈ (PY = 2200)', color: 'green', pos: 'ne' }, { at: [400, 13], text: 'Mˢ', color: 'red', pos: 'w' }] }, alt: 'Money demand slopes down: i = 12.5 − M/40 (in %) when PY = 2000. Vertical money supply at 400 gives i = 2.5%. Higher income shifts demand right (i = 3.4% at M = 400); more money supply (420) lowers i to 2%.' },
+
+      { id: 'd-h', type: 'h', text: 'How central banks really set interest rates' },
+      { id: 'd-1', type: 'p', lines: ['Central banks today choose an <b>interest rate</b> and supply whatever money is demanded at it; in the diagram, they pick $i$ and let $M$ adjust',
+        'The Bank of England’s <b>Monetary Policy Committee</b> (nine members, eight meetings a year) sets <b>Bank Rate</b> to hit 2% CPI inflation about two years ahead',
+        '>Bank Rate is the interest paid on banks’ reserves; no bank will lend reserves to another for less, so short-term market rates follow it (a "floor" system, since QE made reserves plentiful)',
+        '>before 2009 the Bank kept reserves scarce and steered market rates with daily open market operations: buying bonds adds reserves and pushes rates down, selling does the reverse',
+        'Bank Rate: 0.1% (March 2020) → 5.25% (August 2023) → cuts from August 2024 as inflation fell'] },
+      { id: 'd-2', type: 'p', lines: ['<b>Transmission</b>: how a rise in Bank Rate reaches inflation',
+        '>loan and mortgage rates rise: borrowing and investment fall; savers save more (about 1.5 million UK fixed-rate mortgages were due to reprice in 2024 alone)',
+        '>asset prices fall: lower wealth and collateral',
+        '>the pound tends to rise: imports cheaper, exports dearer',
+        '>expectations: a credible central bank lowers expected inflation, affecting wage and price setting',
+        '>the full effect takes about 18–24 months, so policy must look ahead'] },
+      { id: 'd-box', type: 'box', kind: 'example', title: 'The Taylor rule', lines: ['Taylor (1993) described how central banks behave: $i = r^* + \\pi + 0.5(\\pi - \\pi^*) + 0.5(\\text{output gap})$',
+        '>$r^*$: the neutral real rate; $\\pi^*$: the target',
+        'Example: $r^* = 0.5\\%$, $\\pi = 4\\%$, $\\pi^* = 2\\%$, output 1% below potential',
+        '>$i = 0.5 + 4 + 0.5 \\times 2 + 0.5 \\times (-1) = 5.0\\%$',
+        '<b>Taylor principle</b>: raise the nominal rate by <b>more</b> than any rise in inflation, so the real rate rises and cools demand; in 2021–22 most central banks fell well behind the rule before catching up'] },
+
+      { id: 'e-h', type: 'h', text: 'The quantity theory and monetary targets' },
+      { id: 'e-1', type: 'p', lines: ['Identity: $MV = PY$, where $V$ is the <b>velocity</b> of money: how often each pound is spent on final output per year',
+        '>growth rates: $g_M + g_V = \\pi + g_Y$',
+        'If $V$ is stable, $\\pi \\approx g_M - g_Y$: inflation is money growth beyond output growth (Friedman: "always and everywhere a monetary phenomenon")',
+        '>fits hyperinflations and very long-run data well',
+        'The UK tried targeting money growth (£M3) under the Medium Term Financial Strategy from 1980; financial deregulation made velocity swing, targets were repeatedly missed, and they were dropped by the mid-1980s',
+        'That instability is why central banks now target inflation directly using interest rates'] },
+
+      { id: 'f-box', type: 'box', kind: 'key', title: 'Summary', lines: ['$M^d = PY\\,L(i)$: more transactions, more money; higher $i$, less',
+        'Equilibrium: $M^s = PY\\,L(i)$; a central bank can fix $M$ or $i$, not both independently',
+        'Bank of England sets Bank Rate (paid on reserves) to target 2% CPI; transmission via loans, assets, the pound, expectations; long lags',
+        'Taylor rule and principle; $MV = PY$ and unstable velocity'] },
+      { id: 'f-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Draw money demand and a vertical supply, then show either a shift in demand or a change in supply',
+        'Explain that in practice the central bank sets $i$ and supplies money passively'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'Money demand is $M^d = PY(0.3 - 4i)$. With $PY = 1000$ and money supply 200, find the equilibrium interest rate. Find it again if money supply rises to 220.', scheme: 'M1 200 = 1000(0.3 − 4i). A1 0.2 = 0.3 − 4i, i = 2.5%. M1 220/1000 = 0.22 = 0.3 − 4i. A1 i = 2%.' },
+      { id: 'q2', marks: 6, tex: 'Using the money demand in question 1 with money supply 200, find the interest rate when $PY$ rises to 1250. What money supply would keep the interest rate at 2.5%? Explain why central banks prefer to set the interest rate rather than the quantity of money.', scheme: 'M1 200/1250 = 0.16. A1 0.16 = 0.3 − 4i, i = 3.5%. M1 at i = 2.5%, L = 0.2. A1 M = 250. B1 money demand shifts unpredictably with income and payment technology/financial innovation. B1 fixing M would make interest rates volatile; setting i lets money adjust to demand and gives stable transmission.' },
+      { id: 'q3', marks: 8, tex: 'Using the Taylor rule $i = r^* + \\pi + 0.5(\\pi - \\pi^*) + 0.5\\,\\text{gap}$ with $r^* = 0.5\\%$ and $\\pi^* = 2\\%$, find the recommended rate for (a) $\\pi = 2\\%$, gap 0; (b) $\\pi = 10\\%$, gap $+1\\%$; (c) $\\pi = 1\\%$, gap $-4\\%$. Comment on (b) given that UK Bank Rate was 2.25% in October 2022, when inflation was about 10%, and on (c) given the zero lower bound.', scheme: 'A1 (a) 2.5%. A1 (b) 0.5 + 10 + 4 + 0.5 = 15%. A1 (c) 0.5 + 1 − 0.5 − 2 = −1%. B1 (b) actual 2.25% far below the rule: real rate deeply negative. B1 reasons: shock seen as temporary supply shock, fear of recession, lagged effect. B1 risk that expectations de-anchor; Taylor principle violated. B1 (c) negative rate not feasible (ZLB). B1 so other tools needed (QE, forward guidance).' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the quantity theory of money as an explanation of UK inflation.', scheme: 'Up to 10, levels. Knowledge (up to 3): MV = PY; growth-rate form; assumptions of stable V and independent Y. Analysis (up to 4): strong for hyperinflations and long-run cross-country data; UK 1980s monetary targeting failed as velocity shifted with deregulation; after 2009, QE expanded reserves enormously with low inflation for a decade (velocity of base money collapsed); broad money surged in 2020–21 (about 15%) before inflation of 2022, which some (monetarists) cite in support; but energy and supply shocks were the main proximate drivers; causation may run from nominal income to money. Evaluation (up to 3): useful long-run anchor and warning sign, poor short-run guide; inflation targeting with interest rates is more reliable; supported conclusion.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

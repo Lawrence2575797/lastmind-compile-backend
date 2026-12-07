@@ -1,0 +1,106 @@
+/* Lesson: Behavioural critiques of rational choice (Warwick EC109 Microeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wmi-behavioural',
+    subject: 'warwick-micro',
+    title: 'Behavioural critiques of rational choice',
+    spec: ['EC109'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['The axioms of preference: completeness, transitivity, convexity',
+        'Expected utility and the independence axiom (last lesson)',
+        'Present value and the interest rate (endowments lesson)'] },
+
+      { id: 'b-h', type: 'h', text: 'What the standard model assumes, and why test it' },
+      { id: 'b-1', type: 'p', lines: ['The model so far: people have stable, complete, transitive preferences, process all information, and maximise',
+        'It need not be literally true to be useful: Friedman’s "as if" defence says judge a model by its predictions',
+        'Behavioural economics looks for <b>systematic</b> departures: errors that go the same way for many people, so they do not cancel in a market',
+        '>Kahneman (2002 Nobel), Thaler (2017 Nobel) and many others built it from experiments and field data'] },
+
+      { id: 'c-h', type: 'h', text: 'Bounded rationality and heuristics' },
+      { id: 'c-1', type: 'p', lines: ['Herbert Simon: people have limited time and attention, so they <b>satisfice</b> (pick the first good-enough option) rather than optimise',
+        'Heuristics: quick rules that usually work but fail in predictable ways',
+        '><b>anchoring</b>: estimates pulled towards an irrelevant number; "was £499, now £299" makes £299 look cheap',
+        '><b>availability</b>: judging how likely something is by how easily examples come to mind; flight bookings fall after a crash, though driving is far riskier per mile',
+        '><b>choice overload</b>: too many options can lead to no choice at all; many UK workers left in a pension default fund never move, though dozens of funds are offered',
+        'Mental accounting (Thaler): money is treated differently depending on its label',
+        '>a tax refund is spent more freely than the same sum of wages; the "holiday fund" is not touched for a boiler repair',
+        'Sunk cost fallacy: continuing because of what has already been spent',
+        '>sitting through a bad film because the ticket was paid; governments carrying on with overrunning projects'] },
+
+      { id: 'd-h', type: 'h', text: 'Prospect theory' },
+      { id: 'd-1', type: 'p', lines: ['Kahneman and Tversky (1979): a descriptive model of choices under risk with four features',
+        '>1. <b>reference dependence</b>: people value <b>gains and losses</b> from a reference point (often the status quo), not final wealth',
+        '>2. <b>loss aversion</b>: losses hurt about twice as much as equal gains please ($\\lambda \\approx 2$ to $2.25$)',
+        '>3. <b>diminishing sensitivity</b>: the value function is concave for gains and convex for losses; the difference between losing £100 and £200 feels bigger than between £1,100 and £1,200',
+        '>4. <b>probability weighting</b>: small probabilities are overweighted and large ones underweighted'] },
+      { id: 'd-fig', type: 'fig', plots: [
+        { w: 320, h: 280, x: [-10, 10], y: [-14, 8], stepX: 5, stepY: 5, noTicks: true, xLabel: 'gain / loss', yLabel: 'value v', curves: [{ fn: function (x) { return x >= 0 ? Math.pow(x, 0.88) : -2.25 * Math.pow(-x, 0.88); }, color: 'navy' }], labels: [{ at: [6, 6.5], text: 'gains: concave', color: 'navy', pos: 'w' }, { at: [-3, -11], text: 'losses: steeper, convex', color: 'red', pos: 'e' }] },
+        { w: 320, h: 280, x: [0, 1], y: [0, 1], stepX: 0.25, stepY: 0.25, xLabel: 'probability p', yLabel: 'weight w(p)', curves: [{ fn: function (p) { var g = 0.61, a = Math.pow(p, g); return a / Math.pow(a + Math.pow(1 - p, g), 1 / g); }, color: 'navy' }], polylines: [{ pts: [[0, 0], [1, 1]], color: 'muted', dash: true }], labels: [{ at: [0.3, 0.1], text: 'small p overweighted', color: 'navy', pos: 'e' }] }
+      ], alt: 'Left: the prospect theory value function, concave for gains and steeper and convex for losses. Right: the probability weighting function lies above the 45 degree line for small probabilities and below it for large ones.' },
+      { id: 'd-2', type: 'p', lines: ['What it explains',
+        '>rejecting a 50:50 bet to win £150 or lose £100, though it has a positive expected value: with $\\lambda = 2$ its value is $0.5(150) - 0.5(200) = -25$',
+        '>buying insurance against unlikely events <b>and</b> lottery tickets: both overweight small probabilities',
+        '>the <b>disposition effect</b>: investors sell shares that have risen and hold ones that have fallen, avoiding "realising" a loss',
+        '>golfers putt more accurately for par than for birdie (Pope and Schweitzer, 2011): missing par feels like a loss'] },
+
+      { id: 'e-h', type: 'h', text: 'The endowment effect and status quo bias' },
+      { id: 'e-1', type: 'p', lines: ['Kahneman, Knetsch and Thaler (1990) gave half a class coffee mugs',
+        '>owners asked about 7 dollars to sell; non-owners offered about 3 dollars to buy',
+        '>standard theory predicts willingness to accept (WTA) ≈ willingness to pay (WTP) for a cheap item: no income effect to speak of',
+        '>loss aversion explains it: giving up the mug is a loss',
+        '<b>Status quo bias</b>: defaults are sticky',
+        '>organ donation consent rates are far higher in countries with opt-out systems; England moved to opt-out in 2020'] },
+
+      { id: 'f-h', type: 'h', text: 'Violations of expected utility: the Allais paradox' },
+      { id: 'f-ex', type: 'box', kind: 'example', title: 'Two choices', lines: ['Choice 1: A = £1m for sure; B = 10% £5m, 89% £1m, 1% nothing',
+        'Choice 2: C = 11% £1m, 89% nothing; D = 10% £5m, 90% nothing',
+        'Most people pick A and D',
+        'Under expected utility, A ≻ B means $0.11u(1) > 0.10u(5) + 0.01u(0)$',
+        '>D ≻ C means $0.10u(5) + 0.90u(0) > 0.11u(1) + 0.89u(0)$, i.e. $0.10u(5) + 0.01u(0) > 0.11u(1)$',
+        '>the two inequalities contradict each other, whatever $u$ is',
+        'Why: both choices share a common 89% part (£1m in choice 1, nothing in choice 2); independence says a common part should not matter; but certainty is special to people (the <b>certainty effect</b>)'] },
+
+      { id: 'g-h', type: 'h', text: 'Present bias' },
+      { id: 'g-1', type: 'p', lines: ['Standard discounting is <b>exponential</b>: a benefit $t$ periods away is worth $\\delta^t$ of the same benefit now, so plans stay consistent',
+        'People instead treat "now" as special: the $\\beta$–$\\delta$ model weights now at 1 and every future period at $\\beta\\delta^t$ with $\\beta < 1$',
+        '>it produces <b>preference reversals</b>: plans made for the future are abandoned when the future arrives',
+        'Example: an essay takes 10 units of effort if done today or 12 if left to next week. With $\\beta = 0.5$, $\\delta = 1$',
+        '>planning last week: both are in the future, $0.5 \\times 10 = 5$ vs $0.5 \\times 12 = 6$: plan to do it today',
+        '>today: $10$ now vs $0.5 \\times 12 = 6$ later: put it off',
+        'Real cases: gym memberships bought but rarely used (DellaVigna and Malmendier, 2006, found members paid over 17 dollars per visit when a 10-dollar pay-per-visit option was available); under-saving for retirement',
+        '<b>Commitment devices</b>: deadlines, savings accounts with withdrawal limits, "Save More Tomorrow" plans that commit future pay rises to saving'] },
+
+      { id: 'h-h', type: 'h', text: 'Nudges and policy' },
+      { id: 'h-1', type: 'p', lines: ['A <b>nudge</b> (Thaler and Sunstein, 2008): changing how choices are presented without banning options or changing prices much',
+        'UK pension <b>auto-enrolment</b> (from 2012): workers are enrolled by default and must opt out',
+        '>eligible private-sector employees saving in a workplace pension rose from about 42% in 2012 to around 85% by 2019',
+        'HMRC tax letters: adding "9 out of 10 people in your area pay on time" raised on-time payment (Behavioural Insights Team, 2012)',
+        'Critiques',
+        '>paternalism: who decides what is "better" for people?',
+        '>effects are often smaller at scale than in trials (DellaVigna and Linos, 2022, found published nudge trials overstate effects found by government units)',
+        '>firms use the same tools against consumers ("sludge"): subscription traps, drip pricing; the UK Digital Markets, Competition and Consumers Act 2024 targets some of these'] },
+
+      { id: 'i-h', type: 'h', text: 'How much does this matter for the rest of the course?' },
+      { id: 'i-1', type: 'p', lines: ['In competitive markets with experienced traders, many biases shrink (List, 2003: experienced sports-card dealers show little endowment effect)',
+        'They matter most for rare, complex, long-horizon decisions: pensions, mortgages, insurance, health',
+        'The standard model remains the benchmark: behavioural models are departures from it, measured against it'] },
+
+      { id: 'j-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Heuristics, mental accounting and sunk costs: systematic departures from full rationality',
+        'Prospect theory: reference point, loss aversion ($\\lambda \\approx 2$), concave gains and convex losses, probability weighting',
+        'Endowment effect: WTA well above WTP; defaults are sticky',
+        'Allais paradox violates independence; present bias ($\\beta$–$\\delta$) gives preference reversals',
+        'Nudges (auto-enrolment) work through defaults and framing; critiques: paternalism, scale, sludge'] },
+      { id: 'j-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Name the axiom or assumption each finding violates',
+        'Balance evidence of bias with evidence that markets and experience reduce it'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'Show that choosing A over B and D over C in the Allais paradox is inconsistent with expected utility, where A = £1m for sure, B = (0.10, £5m; 0.89, £1m; 0.01, £0), C = (0.11, £1m; 0.89, £0), D = (0.10, £5m; 0.90, £0).', scheme: 'M1 A ≻ B: u(1) > 0.10u(5) + 0.89u(1) + 0.01u(0), so 0.11u(1) > 0.10u(5) + 0.01u(0). M1 D ≻ C: 0.10u(5) + 0.90u(0) > 0.11u(1) + 0.89u(0). A1 rearranged 0.10u(5) + 0.01u(0) > 0.11u(1). A1 contradiction with the first, for any u: independence violated.' },
+      { id: 'q2', marks: 6, tex: 'Tom must do a task that costs 10 units of effort if done today or 12 if done next week. He weights today’s costs at 1 and any future cost at $\\beta = 0.5$ (with $\\delta = 1$). (a) Last week, when did he plan to do it? (b) What does he do today? (c) Explain how a commitment device could help, and give a real example.', scheme: 'M1 (a) from last week both costs are future: 0.5 × 10 = 5 vs 0.5 × 12 = 6. A1 plans to do it today. M1 (b) today: 10 now vs 0.5 × 12 = 6. A1 delays: a preference reversal. B1 (c) a commitment made last week (e.g. an external deadline with a penalty, booking a study session with a friend) removes the option to delay. B1 real example: Save More Tomorrow, pension auto-enrolment, savings accounts with withdrawal penalties, paying a gym for a fixed class.' },
+      { id: 'q3', marks: 8, tex: 'A person evaluates gains and losses with $v(x) = x$ for gains and $v(x) = 2x$ for losses. (a) Will they accept a 50:50 bet to win £150 or lose £100? (b) Would an expected-utility maximiser with wealth £50,000 and $u = \\ln w$ accept? (c) Explain the endowment effect using this value function, and why it predicts a gap between willingness to accept and willingness to pay for a mug.', scheme: 'M1 (a) 0.5(150) + 0.5(2 × −100) = 75 − 100. A1 −25: reject. M1 (b) 0.5 ln 50,150 + 0.5 ln 49,900 vs ln 50,000. A1 ≈ 10.8202 vs 10.8198: accepts (near risk neutral for small stakes). B1 (c) owning the mug sets the reference point; selling it is coded as a loss. B1 loss weighted by 2, so WTA ≈ 2 × value of the mug. B1 a buyer codes the mug as a gain (and the money as an expected payment), so WTP ≈ value; hence WTA ≈ 2 × WTP, as in the Kahneman–Knetsch–Thaler experiment.' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the use of default options, such as pension auto-enrolment, as a policy tool.', scheme: 'Up to 10, levels. Knowledge (up to 3): nudge definition; status quo bias, present bias, inertia, choice overload; UK auto-enrolment from 2012. Analysis (up to 4): participation rose from about 42% to about 85% of eligible private-sector employees; low cost and preserves choice; but many stay at the default contribution rate, which may be too low (anchoring on the default), default funds may not suit everyone; possible offsetting (higher borrowing elsewhere) though evidence suggests little; effects depend on who sets defaults; standard theory predicts no effect from a costless opt-out, so the result is evidence for behavioural models. Evaluation (up to 3): highly effective for participation, less clear for adequacy; libertarian paternalism critique; compare with compulsion (Australia’s superannuation) or financial incentives; a supported conclusion.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

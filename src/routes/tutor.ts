@@ -6,7 +6,7 @@ import { callClaudeTutor, MODELS, usedRecently, TutorFile } from '../services/cl
 import { TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_ALEVEL } from '../constants/mathsSpecALevel';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
-import { COURSES, LESSONS } from '../constants/lessons/generated';
+import { COURSES, LESSONS, SUBJECT_TITLES, SUBJECT_LEVELS, SUBJECT_ALIASES } from '../constants/lessons/generated';
 import { BIOLOGY_SPEC_AQA } from '../constants/biologySpecAqa';
 import { CHEMISTRY_SPEC_AQA } from '../constants/chemistrySpecAqa';
 import { PHYSICS_SPEC_AQA } from '../constants/physicsSpecAqa';
@@ -120,11 +120,18 @@ function normLevel(v: unknown): string {
   if (/universit|undergrad|degree|\bbsc\b|\bba\b|first year at|fresher/.test(t)) return 'University';
   return LEVELS.find((l) => t.startsWith(l.toLowerCase())) || '';
 }
+// a name that is one of LastMind's university courses, by its title or any of its names ("Microeconomics 1", "macro", "EC108")
+const isUniCourse = (x: string) => {
+  const low = x.replace(/\s+/g, ' ').trim().toLowerCase();
+  return Object.keys(SUBJECT_LEVELS).some((k) => SUBJECT_LEVELS[k] === 'University' && ((SUBJECT_TITLES[k] || '').toLowerCase() === low || (SUBJECT_ALIASES[k] || []).includes(low)));
+};
 function cleanProfile(p: any): Profile | null {
   if (!p || typeof p !== 'object') return null;
   const level = normLevel(p.level);
   const given: Record<string, unknown> = {};
   if (p.levels && typeof p.levels === 'object') for (const [k, v] of Object.entries(p.levels)) given[k] = normLevel(v);
+  // a university course named without a level (the model often leaves "levels" out) is still a university module
+  if (Array.isArray(p.subjects)) for (const s of p.subjects) if (typeof s === 'string' && !SUBJECTS.includes(s) && !given[s] && isUniCourse(s)) given[s] = 'University';
   // a university student's subjects are their own modules, by the names they use; anyone else's come from the list
   const uni = (x: string) => level === 'University' || given[x] === 'University';
   const name = (x: unknown) => (typeof x === 'string' ? takeOutPersonal(x.replace(/\s+/g, ' ').trim()).text.slice(0, 60) : '');
@@ -210,7 +217,8 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
-    const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects, levels: out.profile.levels ?? now.levels }) : null;
+    // a level or a subject's level the reply leaves blank keeps the one the student already has
+    const profile = out.profile ? cleanProfile({ level: out.profile.level || now.level, subjects: out.profile.subjects ?? now.subjects, levels: { ...now.levels, ...(out.profile.levels && typeof out.profile.levels === 'object' ? out.profile.levels : {}) } }) : null;
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
     const lesson = lessonChange(out.lesson, made.ids);
     res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}), ...(lesson ? { lesson } : {}) });

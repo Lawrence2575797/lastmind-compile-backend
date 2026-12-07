@@ -1,0 +1,88 @@
+/* Lesson: Money, banks and how money is created (Warwick EC108 Macroeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wma-money',
+    subject: 'warwick-macro',
+    title: 'Money, banks and how money is created',
+    spec: ['EC108'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['A <b>balance sheet</b>: assets (what you own or are owed) on the left, liabilities (what you owe) and net worth on the right; the two sides always balance',
+        'Stocks vs flows (GDP lesson): the money stock is measured at a point in time',
+        'Geometric series (goods market lesson)'] },
+
+      { id: 'b-h', type: 'h', text: 'What money does' },
+      { id: 'b-1', type: 'p', lines: ['Money is whatever is generally accepted in payment. It does three jobs',
+        '><b>Medium of exchange</b>: avoids barter’s "double coincidence of wants" (a baker who wants a haircut must find a barber who wants bread)',
+        '><b>Unit of account</b>: prices quoted in one measure, so comparing 700 goods needs 700 prices, not 244,650 exchange rates between pairs',
+        '><b>Store of value</b>: holds purchasing power until you spend it',
+        'Money emerges even without a state: in Second World War prisoner-of-war camps, cigarettes became money, with prices quoted in cigarettes (Radford, 1945)',
+        'When a money stops storing value, people abandon it: in Zimbabwe’s 2008 hyperinflation, monthly inflation reached billions of percent and people switched to US dollars and South African rand'] },
+
+      { id: 'c-h', type: 'h', text: 'Forms of money' },
+      { id: 'c-1', type: 'p', lines: ['<b>Commodity money</b>: valuable in itself (gold coins, cigarettes)',
+        '<b>Convertible</b> paper: notes exchangeable for gold on demand; the UK left the gold standard in 1931',
+        '<b>Fiat money</b>: valuable only because it is accepted and the state accepts it for taxes; all modern currencies',
+        'In the UK today money comes in three forms',
+        '><b>notes and coins</b>: issued by the Bank of England and the Royal Mint',
+        '><b>central bank reserves</b>: commercial banks’ accounts at the Bank of England, used to settle payments between banks',
+        '><b>bank deposits</b>: what is in your current account; a promise by your bank to pay',
+        'Broad money (M4ex, about £3 trillion): notes and coins held by the public plus bank deposits; around 97% of it is bank deposits'] },
+
+      { id: 'd-h', type: 'h', text: 'Banks create money when they lend' },
+      { id: 'd-1', type: 'p', lines: ['Common myth: banks take in savers’ deposits and lend them out',
+        'In fact a bank making a loan creates a new deposit at the same moment (Bank of England, 2014: "Money creation in the modern economy")',
+        'Sam takes a £200,000 mortgage from Bank A'] },
+      { id: 'd-eq', type: 'eq', tex: '\\begin{array}{l|l} \\textbf{Bank A: assets} & \\textbf{Bank A: liabilities} \\\\ \\hline \\text{Loan to Sam } +200{,}000 & \\text{Sam’s deposit } +200{,}000 \\end{array}' },
+      { id: 'd-2', type: 'p', lines: ['New money exists: Sam’s deposit did not exist before',
+        'Sam pays the house seller, who banks with Bank B: the deposit moves to Bank B, and Bank A transfers £200,000 of reserves to Bank B'] },
+      { id: 'd-eq2', type: 'eq', tex: '\\begin{array}{l|l} \\textbf{Bank A assets} & \\textbf{liabilities} \\\\ \\hline \\text{Loan } +200\\text{k} & \\text{Sam’s deposit } +200\\text{k} \\\\ \\text{Reserves } -200\\text{k} & \\text{Sam’s deposit } -200\\text{k} \\end{array}' },
+      { id: 'd-eq3', type: 'eq', tex: '\\begin{array}{l|l} \\textbf{Bank B assets} & \\textbf{liabilities} \\\\ \\hline \\text{Reserves } +200\\text{k} & \\text{Seller’s deposit } +200\\text{k} \\end{array}' },
+      { id: 'd-3', type: 'p', lines: ['Across all banks, lending creates deposits; when loans are repaid, deposits (money) disappear',
+        'Each bank must still hold enough reserves to settle payments, so it wants to attract deposits; but across the system, loans come first and deposits follow'] },
+
+      { id: 'e-h', type: 'h', text: 'What limits money creation?' },
+      { id: 'e-1', type: 'p', lines: ['<b>Profitability and risk</b>: a bank lends only if the interest it earns covers its funding costs and expected defaults',
+        '<b>The price of reserves</b>: the Bank of England sets the interest rate it pays on reserves (Bank Rate); this sets the cost of funding for banks and so the rates they charge',
+        '<b>Regulation</b>: capital requirements (Basel III, set in the UK by the Prudential Regulation Authority) require banks to fund a share of their assets with shareholders’ equity, which can absorb losses',
+        '<b>Demand</b>: households and firms must want to borrow; in 2009 lending fell partly because few wanted new loans'] },
+      { id: 'e-box', type: 'box', kind: 'example', title: 'The textbook money multiplier, and why it misleads', lines: ['Suppose banks keep reserves $R = \\theta D$ and the public holds cash $C = cD$; the monetary base $H = C + R$; money $M = C + D$',
+        'Then $\\dfrac{M}{H} = \\dfrac{cD + D}{cD + \\theta D} = \\dfrac{1 + c}{c + \\theta}$',
+        'With $c = 0.1$, $\\theta = 0.1$: multiplier $= \\dfrac{1.1}{0.2} = 5.5$; base of 100 supports money of 550',
+        'In a panic, if $c$ rises to 0.3: multiplier $= \\dfrac{1.3}{0.4} = 3.25$; money falls by about 40% without any action by the central bank: this happened in the US in 1930–33',
+        'Why it misleads today: the UK has no fixed reserve ratio, and the Bank of England supplies whatever reserves banks need at Bank Rate; it controls the <b>price</b> of reserves, not their quantity',
+        '>when the Bank created hundreds of billions of reserves through quantitative easing after 2009, broad money grew far less than the multiplier predicted'] },
+
+      { id: 'f-h', type: 'h', text: 'Fragility: bank runs' },
+      { id: 'f-1', type: 'p', lines: ['Banks fund long, illiquid loans (mortgages) with deposits that can be withdrawn at any time: <b>maturity transformation</b>',
+        'If depositors fear others will withdraw, they all rush to withdraw first: a self-fulfilling run (a stag hunt, Nash lesson in micro)',
+        '>Northern Rock, September 2007: the first UK bank run in over a century',
+        '>Silicon Valley Bank, March 2023: customers tried to withdraw about 42 billion dollars in one day, mostly via phone apps, and the bank failed',
+        'Defences',
+        '>deposit insurance: the FSCS guarantees £85,000 per person per bank, raised to £120,000 from December 2025',
+        '>the central bank as <b>lender of last resort</b>, lending to solvent banks against good collateral',
+        '>liquidity rules: banks must hold enough liquid assets to survive a 30-day stress'] },
+
+      { id: 'g-h', type: 'h', text: 'New kinds of money?' },
+      { id: 'g-1', type: 'p', lines: ['Bitcoin: a weak medium of exchange (few shops accept it, slow and costly to settle) and a poor unit of account (its value swings by over 50% in a year), so it acts more like a speculative asset',
+        'Stablecoins: tokens backed by safe assets and pegged to a currency; regulators worry about runs on them',
+        'Central bank digital currency: the Bank of England and Treasury are designing a possible "digital pound" held directly by the public'] },
+
+      { id: 'h-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Money: medium of exchange, unit of account, store of value',
+        'UK money: notes and coins, reserves (central bank money), bank deposits (about 97% of broad money)',
+        'Banks create deposits when they lend; repayment destroys money',
+        'Limits: profitability, Bank Rate, capital rules, demand; the multiplier story is a poor description today',
+        'Runs are self-fulfilling; deposit insurance and a lender of last resort prevent them'] },
+      { id: 'h-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Use T-accounts to show each step of a loan and a payment between banks',
+        'Explain the difference between central bank money and commercial bank money'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'State the three functions of money and assess how well Bitcoin performs each.', scheme: 'B1 medium of exchange, unit of account, store of value. B1 medium of exchange: few sellers accept it; transactions slow and costly. B1 unit of account: very volatile, so prices are not quoted in it. B1 store of value: large swings; better described as a speculative asset.' },
+      { id: 'q2', marks: 6, tex: 'Using T-accounts, show what happens when Bank X lends £10,000 to Jo, who then pays it to a car dealer that banks with Bank Y. What has happened to the money supply, and to each bank’s reserves?', scheme: 'B1 Bank X: assets loan +10,000; liabilities Jo’s deposit +10,000. B1 money supply rises by 10,000 at that moment. B1 payment: Jo’s deposit −10,000, Bank X reserves −10,000. B1 Bank Y: reserves +10,000, dealer’s deposit +10,000. B1 total deposits still +10,000: the money remains in the system. B1 total reserves unchanged; they move from X to Y.' },
+      { id: 'q3', marks: 8, tex: 'The public holds cash equal to a fraction $c$ of deposits and banks hold reserves equal to a fraction $\\theta$ of deposits. Derive the money multiplier. Find it for $c = 0.2$, $\\theta = 0.05$ and the money supply if the monetary base is £200bn. Then find the change in money if, in a crisis, $c$ rises to 0.4 and $\\theta$ to 0.1, and explain what a central bank should do.', scheme: 'M1 M = C + D = (1 + c)D. M1 H = C + R = (c + θ)D. A1 M/H = (1 + c)/(c + θ). A1 1.2/0.25 = 4.8; M = 960bn. A1 new multiplier 1.4/0.5 = 2.8; M = 560bn. A1 money falls by 400bn (about 42%). B1 the central bank should expand the base (lend freely, buy assets) to offset. B1 link: US 1930–33 the Fed did not, and money and prices collapsed.' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the claim that "the Bank of England controls the amount of money in the UK economy".', scheme: 'Up to 10, levels. Knowledge (up to 3): central bank money vs bank deposits; Bank Rate; money creation by lending. Analysis (up to 4): the Bank directly controls notes and reserves, and indirectly influences broad money via the price of reserves (Bank Rate), which affects loan demand and banks’ margins; capital and liquidity rules constrain lending; QE expanded reserves greatly but broad money responded weakly; banks’ lending depends on profitability and risk, borrowers’ demand on confidence; money multiplier is not a fixed mechanism. Evaluation (up to 3): the Bank influences rather than controls broad money; it targets inflation via interest rates rather than a money quantity; supported conclusion.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

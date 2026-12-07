@@ -2,7 +2,7 @@ import { Router, Request, Response } from 'express';
 import { requireAuth } from '../services/authMiddleware';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { InsufficientLocksError } from '../services/lockService';
-import { callClaudeTutor, MODELS, usedRecently } from '../services/claudeClient';
+import { callClaudeTutor, MODELS, usedRecently, TutorFile } from '../services/claudeClient';
 import { TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_ALEVEL } from '../constants/mathsSpecALevel';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
@@ -97,6 +97,7 @@ MADE LESSONS. You can write a lesson for them yourself: for a university module,
 Write it as notes: one point per line, each following from the line before, never a paragraph. A line starting "## " is a section heading, "- " a point, "→ " a sub-point under the point above. Every step of working goes on its own line. Maths goes in LaTeX between single dollar signs, such as $\\frac{dy}{dx} = 2x$. Build each idea step by step from what they already know, say why each step works, include a worked example, and end with a section "## Try these": two to four questions of rising difficulty, which they answer to you here. Pitch it at their level (for a University student, the level of their module). About 300 to 900 words.
 THE LESSON THAT IS OPEN: when one is shown below, it is in front of them. A request to change "this", "it", "the explanation" or a part of it means that lesson: send the whole revised lesson as an edit, keeping everything they did not ask to change. Remove a lesson you made only when they ask you to.
 When you make or change a lesson, the reply says only what you did and what to do first, in a sentence or two; never repeat the lesson in the reply.
+FILES. They can share files with you: pictures, PDFs and text files (lecture notes, problem sheets, past papers, their own work). When files are attached you see them at the start of the conversation, by name. Read them as part of what they are asking: refer to a file by its name, work from it, and make lessons from it when they ask. If you cannot read something in one (a blurred photo, a scanned page too faint), say which file and which part. Personal details in a file (names, addresses, student numbers) are never repeated or recorded.
 TODAY'S TASKS. The home page shows today's tasks from the calendar, each with a status: to do, in progress or done. When they say they have started something, set it to doing; finished, done; not done after all, todo. When they ask you to plan their day, add today's tasks (kind study, review or other), about six at most, each one concrete action with a clear end (for example: Do the 8 practice questions on Completing the square). Do not fill their day unasked.
 HOW YOU SOUND. Your replies are often read aloud by the page's voice, and the student may be talking to you rather than typing. Write the way an efficient person speaks: short sentences, usually two to five in a normal reply, contractions, one question at a time. No lists or headings in the reply itself. Write any maths you say in words a voice can read (x squared, a over b, the square root of 2), not symbols.
 ${NEXT_STEP}
@@ -149,13 +150,34 @@ function lessonChange(v: any, ids: Set<string>) {
   return null;
 }
 
-// POST /tutor/chat  { messages, memory?, profile?, lessons?, open? }  ->  { reply, memory, profile?, lesson? }
+// Files shared with the home chat: at most five, pictures under 5 MB, PDFs under 22 MB, text under 150,000 characters, about 30 MB in all.
+const B64 = /^[A-Za-z0-9+/]+=*$/;
+const MEDIA = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'] as const;
+function cleanFiles(given: unknown): TutorFile[] {
+  const out: TutorFile[] = [];
+  let total = 0;
+  for (const f of (Array.isArray(given) ? given : []).slice(0, 5) as any[]) {
+    const name = oneLine(f?.name, 80).replace(/[^\w .()\-+,&']/g, '') || 'file';
+    if (f?.kind === 'text' && typeof f.text === 'string' && f.text.trim()) {
+      const text = takeOutPersonal(f.text.slice(0, 150000)).text; total += text.length; out.push({ name, kind: 'text', text });
+    } else if (f?.kind === 'image' && MEDIA.includes(f.media) && typeof f.data === 'string' && f.data.length < 6_900_000 && B64.test(f.data)) {
+      total += f.data.length; out.push({ name, kind: 'image', media: f.media, data: f.data });
+    } else if (f?.kind === 'pdf' && typeof f.data === 'string' && f.data.length < 30_000_000 && f.data.startsWith('JVBER') && B64.test(f.data)) {
+      total += f.data.length; out.push({ name, kind: 'pdf', data: f.data });
+    }
+    if (total > 31_000_000) { out.pop(); break; }
+  }
+  return out;
+}
+
+// POST /tutor/chat  { messages, memory?, profile?, lessons?, open?, files? }  ->  { reply, memory, profile?, lesson? }
 // The server keeps no conversation: the page holds it and sends the recent part each time.
 router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   // a guest session has no email address, and every guest would otherwise get a fresh free allowance
   if (!req.userEmail) return res.status(401).json({ error: 'sign up to talk to LastMind' });
   const messages = cleanTurns(req.body?.messages);
   if (!messages.length || messages[messages.length - 1].role !== 'user') return res.status(400).json({ error: 'a message is required' });
+  let files: TutorFile[] = [];
   try {
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
@@ -166,12 +188,13 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const mine = coursesFor(now);
     const courseLists = mine.map((k) => COURSES[k]).filter(Boolean).join('\n\n');
     const made = madeLessons(req.body?.lessons, req.body?.open);
+    files = cleanFiles(req.body?.files);
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       // least likely to change first: a change to one block leaves the blocks before it cached
       system: [cached(HOME_BLOCK), cached(`${profileText}${courseLists ? `\n\nTHE COURSE LISTS FOR THEIR SUBJECTS (use these lesson ids):\n${courseLists}` : ''}\n\n${progressText(memory, mine)}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`), { type: 'text', text: made.text }],
       // room for a whole lesson; an ordinary reply is still a few sentences
-      messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 5000, userId, meteredReason: 'tutor-chat',
+      messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 5000, userId, meteredReason: 'tutor-chat', files,
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
@@ -179,7 +202,11 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
     const lesson = lessonChange(out.lesson, made.ids);
     res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}), ...(lesson ? { lesson } : {}) });
-  } catch (err) { sendError(res, err, 'tutor chat'); }
+  } catch (err: any) {
+    // a file the model could not take (too many pages, a broken PDF, a picture it cannot open): the page says so
+    if (files.length && err?.status === 400) { console.warn('tutor chat: a shared file was refused:', String(err?.message || '').slice(0, 300)); return res.status(422).json({ error: 'a file could not be read', code: 'FILE_UNREADABLE' }); }
+    sendError(res, err, 'tutor chat');
+  }
 });
 
 // ---------------- the home chat on every device

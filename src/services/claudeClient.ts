@@ -437,6 +437,15 @@ export function buildCachedChatParams(params: {
 
 // The maths tutor's chat. Its instructions are sent exactly as written (constants/tutorPrompt.ts): the app-wide warm voice is deliberately not
 // added, because the tutor is meant to be demanding. The fixed rules and specification come first with the cache marker; what changes goes after.
+// A file the student has shared with the home chat, already checked (routes/tutor.ts cleanFiles).
+export type TutorFile = { name: string; kind: 'image'; media: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif'; data: string }
+  | { name: string; kind: 'pdf'; data: string } | { name: string; kind: 'text'; text: string };
+function fileBlocks(f: TutorFile): any[] {
+  if (f.kind === 'image') return [{ type: 'text', text: `Picture: ${f.name}` }, { type: 'image', source: { type: 'base64', media_type: f.media, data: f.data } }];
+  if (f.kind === 'pdf') return [{ type: 'document', title: f.name, source: { type: 'base64', media_type: 'application/pdf', data: f.data } }];
+  return [{ type: 'text', text: `File: ${f.name}\n----\n${f.text}\n----` }];
+}
+
 export async function callClaudeTutor(params: {
   model: string;
   system: { type: 'text'; text: string; cache_control?: { type: 'ephemeral' } }[];
@@ -450,20 +459,32 @@ export async function callClaudeTutor(params: {
   context?: string;
   // pictures (PNG, base64) of what the student wrote with the pen, each with a line saying where it is: sent with the newest message only
   images?: { label: string; data: string }[];
+  // files the student has shared (pictures, PDFs, text): put at the start of the conversation and cached there, so each later turn reads them cheaply
+  files?: TutorFile[];
 }): Promise<string> {
   await gateLocks(params.userId);
   // the tutor's own filter: it knows a phone number from working, and the student is told what was taken out (safety/personalInfo.ts)
   const turns = params.messages.map((m) => ({ role: m.role, content: m.role === 'user' ? takeOutPersonal(m.content).text : m.content })).filter((m) => m.content.trim());
   while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
   if (params.context && turns.length) turns[turns.length - 1].content = `${params.context}\n\n${turns[turns.length - 1].content}`;
-  // everything up to the message before the newest one is the same next turn
-  const mark = params.cacheHistory ? turns.length - 2 : -1, newest = turns.length - 1;
+  const shared = (params.files || []).flatMap(fileBlocks);
+  if (shared.length) {
+    shared.unshift({ type: 'text', text: 'Files I have shared with you in this conversation (still attached; I can take them off at any time):' });
+    shared[shared.length - 1].cache_control = { type: 'ephemeral' };
+  }
+  // everything up to the message before the newest one is the same next turn (not with files: the files take that cache mark instead)
+  const mark = params.cacheHistory && !shared.length ? turns.length - 2 : -1, newest = turns.length - 1;
   const pictures = (params.images || []).flatMap((p) => [
     { type: 'text' as const, text: p.label },
     { type: 'image' as const, source: { type: 'base64' as const, media_type: 'image/png' as const, data: p.data } },
   ]);
-  const messages: any[] = turns.map((m, i) => (i === mark ? { role: m.role, content: [{ type: 'text' as const, text: m.content, cache_control: { type: 'ephemeral' as const } }] }
-    : i === newest && pictures.length ? { role: m.role, content: [{ type: 'text' as const, text: m.content }, ...pictures] } : m));
+  const messages: any[] = turns.map((m, i) => {
+    if (i !== mark && !(i === newest && pictures.length) && !(i === 0 && shared.length)) return m;
+    const content: any[] = [{ type: 'text', text: m.content, ...(i === mark ? { cache_control: { type: 'ephemeral' } } : {}) }];
+    if (i === 0 && shared.length) content.unshift(...shared);
+    if (i === newest && pictures.length) content.push(...pictures);
+    return { role: m.role, content };
+  });
   const response: any = await withTransientRetry(() => anthropic.beta.promptCaching.messages.create({
     model: params.model, max_tokens: outputLimit(params.model, params.maxTokens), system: params.system, messages,
     // without this, the model thinks first: billed as output, and able to use up max_tokens before the answer is finished

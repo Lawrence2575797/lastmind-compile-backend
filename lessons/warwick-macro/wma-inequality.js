@@ -1,0 +1,87 @@
+/* Lesson: Inequality: measurement and causes (Warwick EC108 Macroeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wma-inequality',
+    subject: 'warwick-macro',
+    title: 'Inequality: measurement and causes',
+    spec: ['EC108'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Labour market: wage setting and the return to skills (labour market lesson)',
+        'Supply and demand; factor shares and the Kaldor facts (facts of growth lesson)',
+        'Technology and trade as drivers of growth (previous lesson)'] },
+
+      { id: 'b-h', type: 'h', text: 'Inequality of what, between whom?' },
+      { id: 'b-1', type: 'p', lines: ['<b>Income</b> (a flow) vs <b>wealth</b> (a stock): wealth is far more unequal; in the UK the top 10% of households hold roughly half of all wealth',
+        'Which income: market income (before taxes and benefits), gross, disposable (after direct taxes and benefits), or after indirect taxes and public services too',
+        'Unit: individuals or households; incomes are usually <b>equivalised</b> to adjust for household size (a couple needs more than a single person, but not twice as much)',
+        'Within a country or across the world'] },
+
+      { id: 'c-h', type: 'h', text: 'The Lorenz curve' },
+      { id: 'c-1', type: 'p', lines: ['Line everyone up from poorest to richest; plot the cumulative share of people (across) against the cumulative share of income (up)',
+        'Perfect equality: the 45° line (the poorest 20% get 20%, and so on)',
+        'The further the curve sags below the line, the more unequal'] },
+      { id: 'c-ex', type: 'box', kind: 'example', title: 'Five people', lines: ['Incomes 10, 20, 30, 40, 100 (total 200)',
+        'Shares 5%, 10%, 15%, 20%, 50%; cumulative 5%, 15%, 30%, 50%, 100%',
+        'The poorest 60% receive 30% of income; the richest 20% receive half'] },
+      { id: 'c-fig', type: 'fig', plot: { w: 360, h: 340, x: [0, 1], y: [0, 1], stepX: 0.2, stepY: 0.2, xLabel: 'cumulative share of people', yLabel: 'cumulative share of income', polylines: [{ pts: [[0, 0], [1, 1]], color: 'muted', dash: true }, { pts: [[0, 0], [0.2, 0.05], [0.4, 0.15], [0.6, 0.3], [0.8, 0.5], [1, 1]], color: 'navy', dots: true }, { pts: [[0, 0], [0.2, 0.08], [0.4, 0.2], [0.6, 0.36], [0.8, 0.56], [1, 1]], color: 'green', dash: true }], labels: [{ at: [0.45, 0.5], text: 'equality', color: 'muted', pos: 'nw' }, { at: [0.64, 0.24], text: 'before: Gini 0.40', color: 'navy', pos: 'e' }, { at: [0.64, 0.15], text: 'after tax: Gini 0.32', color: 'green', pos: 'e' }] }, alt: 'Lorenz curves. The line of equality runs diagonally. The five-person economy’s curve passes through 5%, 15%, 30% and 50% of income at 20%, 40%, 60% and 80% of people: Gini 0.40. After a 20% flat tax returned as equal transfers, the curve moves toward equality: Gini 0.32.' },
+
+      { id: 'd-h', type: 'h', text: 'Summary measures' },
+      { id: 'd-1', type: 'p', lines: ['<b>Gini coefficient</b>: the area between the equality line and the Lorenz curve, divided by the whole triangle under the equality line',
+        '>$G = 1 - 2B$, where $B$ is the area under the Lorenz curve; 0 = perfect equality, 1 = one person has everything',
+        '>equivalently, $G = \\dfrac{\\sum_i \\sum_j |x_i - x_j|}{2n^2\\bar x}$: half the average gap between two randomly chosen people, relative to the mean'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'Gini for the five people', lines: ['Area under the Lorenz curve by trapezia of width 0.2:',
+        '$B = 0.2 \\times \\tfrac{1}{2}[(0 + 0.05) + (0.05 + 0.15) + (0.15 + 0.3) + (0.3 + 0.5) + (0.5 + 1)] = 0.2 \\times 1.5 = 0.3$',
+        '$G = 1 - 2 \\times 0.3 = 0.40$',
+        'Check by pairs: the ten pairwise gaps sum to 400; $G = \\dfrac{2 \\times 400}{2 \\times 25 \\times 40} = 0.40$',
+        'A 20% flat tax with the revenue returned equally (8 each) gives 16, 24, 32, 40, 88: every gap shrinks by 20% and the mean is unchanged, so $G = 0.8 \\times 0.40 = 0.32$'] },
+      { id: 'd-2', type: 'p', lines: ['Other measures',
+        '><b>90/10 ratio</b>: income at the 90th percentile over the 10th; sensitive to both ends',
+        '><b>Top shares</b>: share of income of the top 1% or 10%; captures the very top, which surveys miss (uses tax records: Piketty, Saez, Atkinson)',
+        '><b>Palma ratio</b>: top 10% share over bottom 40% share',
+        'Different measures can rank countries or years differently when Lorenz curves cross'] },
+
+      { id: 'e-h', type: 'h', text: 'The facts' },
+      { id: 'e-1', type: 'p', lines: ['UK disposable income Gini rose sharply in the 1980s, from about 0.25 to about 0.34, and has been roughly flat since',
+        'Taxes and benefits cut UK inequality a lot: the Gini of market income is around 0.5',
+        'US inequality is higher (disposable Gini around 0.39) and has kept rising; Nordic countries are lower (about 0.25–0.28)',
+        'Top 1% pre-tax income shares roughly doubled in the US and UK from 1980 (Piketty and Saez), much less in France or Japan',
+        'Across the world: global inequality between individuals has <b>fallen</b> since about 1990 as China and India grew, even while inequality within many rich countries rose',
+        '>Lakner and Milanovic’s "elephant curve" (1988–2008): big gains for the global middle (much of Asia) and the global top 1%, little for the lower-middle classes of rich countries'] },
+
+      { id: 'f-h', type: 'h', text: 'Causes' },
+      { id: 'f-1', type: 'p', lines: ['<b>Skill-biased technological change</b>: computers raised demand for graduates and replaced routine jobs',
+        '>the graduate wage premium depends on demand for skills vs the supply of graduates: Goldin and Katz’s "race between education and technology"',
+        '>in the US, the college premium rose steeply after 1980 as demand outran supply',
+        '>routine middle-skill jobs (clerks, machine operators) shrank while high- and low-paid jobs grew: <b>job polarisation</b>',
+        '<b>Globalisation</b>: import competition from China hit manufacturing regions hard (the "China shock", Autor, Dorn and Hanson, 2013); offshoring of routine tasks',
+        '<b>Institutions</b>: falling union membership (UK from about 50% of workers in 1979 to around 22% now), changes in minimum wages, top tax rates cut from 83% (UK, 1970s) to 40–45%',
+        '>lower top rates may raise effort to bargain for pay at the top, linking to rising top shares',
+        '<b>Winner-take-all markets and superstar firms</b>: digital scale lets the best firms and performers serve the whole market',
+        '<b>Capital and wealth</b>: Piketty (2014): if the return on wealth $r$ exceeds growth $g$, inherited wealth grows relative to income; contested but influential',
+        '<b>Household changes</b>: more dual-earner couples with similar education (assortative mating)'] },
+
+      { id: 'g-h', type: 'h', text: 'Does inequality matter for macroeconomics?' },
+      { id: 'g-1', type: 'p', lines: ['Richer households have lower marginal propensities to consume: shifting income to the top can weaken demand (links to the goods market and secular stagnation)',
+        'High inequality may reduce investment in children’s education when credit is limited: lower human capital and growth',
+        'Some inequality provides incentives; very high inequality may reduce social mobility (the "Great Gatsby curve": more unequal countries tend to have lower intergenerational mobility)',
+        'Policy: progressive taxes and transfers (the UK system lowers the Gini from about 0.5 to about 0.34), minimum wages (UK National Living Wage from 2016), education spending'] },
+
+      { id: 'h-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Choose the variable, unit and equivalisation carefully',
+        'Lorenz curve; Gini $= 1 - 2B$, or the mean absolute difference over twice the mean',
+        'A flat tax with equal transfers scales the Gini by $(1 - t)$',
+        'UK inequality rose in the 1980s and then levelled off; global inequality has fallen',
+        'Causes: skill-biased technology, trade, institutions, superstar firms, wealth'] },
+      { id: 'h-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Compute a Gini from a small distribution both ways',
+        'Use supply and demand for skills to explain the graduate premium'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'Four people have incomes 20, 20, 40 and 120. Find the share of the top 25% and the Gini coefficient.', scheme: 'A1 top share 120/200 = 60%. M1 pairwise gaps: 0, 20, 100, 20, 100, 80, sum 320. M1 G = 2 × 320 /(2 × 16 × 50). A1 G = 0.40.' },
+      { id: 'q2', marks: 6, tex: 'Show that a flat income tax at rate $t$, with the revenue paid back as an equal lump sum to everyone, multiplies the Gini coefficient by $(1 - t)$. Apply it with $t = 0.3$ to question 1.', scheme: 'M1 new income xᵢ′ = (1 − t)xᵢ + t x̄. B1 mean unchanged: (1 − t)x̄ + t x̄ = x̄. B1 gaps: |xᵢ′ − xⱼ′| = (1 − t)|xᵢ − xⱼ|. A1 so G′ = (1 − t)G. A1 0.7 × 0.40 = 0.28. B1 new incomes 29, 29, 43, 99 confirm (gaps sum 224, 448/1600 = 0.28).' },
+      { id: 'q3', marks: 8, tex: 'Using a supply and demand diagram for graduate relative to non-graduate labour, explain the "race between education and technology". Explain what happened to the US college wage premium after 1980 and why the UK premium rose less than expected despite rapid technological change.', scheme: 'B1 relative wage on vertical axis, relative quantity of graduates on horizontal. B1 relative demand slopes down; relative supply set by education. B1 technology shifts demand right; education expansion shifts supply right. B1 premium rises if demand outpaces supply. B1 US after 1980: supply growth slowed, demand kept rising, premium rose steeply. B1 UK: huge expansion of higher education (participation ~15% to ~50%) shifted supply. B1 so premium broadly stable despite demand growth. B1 job polarisation and graduates in non-graduate jobs as qualifications.' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the main explanations for the rise in UK income inequality in the 1980s.', scheme: 'Up to 10, levels. Knowledge (up to 3): Gini rose ≈ 0.25 to 0.34; measures. Analysis (up to 4): skill-biased technical change and computerisation raising skill premium; decline of manufacturing and import competition; union decline (membership and coverage fell sharply), labour market deregulation, abolition of wages councils; tax and benefit changes: top rate cut from 83% to 60% (1979) and 40% (1988), benefits indexed to prices not earnings; rising unemployment widened gaps; financial sector pay. Evaluation (up to 3): timing: UK rise concentrated in the 1980s then flat, unlike US, suggesting policy and institutions mattered alongside technology common to all rich countries; supported conclusion.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

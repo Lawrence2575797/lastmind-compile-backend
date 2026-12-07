@@ -7,7 +7,7 @@ export interface LockBalance { balance: number; }
 export class InsufficientLocksError extends Error {
   constructor() { super('insufficient Locks'); this.name = 'InsufficientLocksError'; }
 }
-const UNLIMITED_LOCKS_USER_IDS = new Set(['1554f85d-95a0-49de-b48a-aa9c8363f7cd']);
+const UNLIMITED_LOCKS_USER_IDS = new Set<string>([]);
 // Accounts that are never metered, found by their sign-in email as well as by id (the account's own email is read from Supabase auth and kept in
 // memory, so the lookup happens once per account per server start).
 const UNLIMITED_LOCKS_EMAILS = new Set(['jamesmwood@btinternet.com']);

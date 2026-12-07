@@ -10,7 +10,8 @@ export interface TutorIssue { id: string; subject: string; node: string; text: s
 // everything else is added by LastMind when the student asks, or by the student on the calendar page. Anything not to do with study is kept only as "Busy".
 export const EVENT_KINDS = ['exam', 'test', 'review', 'study', 'busy', 'other'] as const;
 export type EventKind = typeof EVENT_KINDS[number];
-export interface CalEvent { id: string; date: string; time: string; title: string; kind: EventKind; subject: string; lesson: string; step: number; done: boolean; note: string }
+// doing: started but not finished (shown as in progress on the home page's list for today)
+export interface CalEvent { id: string; date: string; time: string; title: string; kind: EventKind; subject: string; lesson: string; step: number; done: boolean; doing?: boolean; note: string }
 // covered: lessons LastMind has seen them work through; known: lessons they have said they already know, not yet seen
 export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; known: string[]; calendar: CalEvent[] }
 
@@ -35,7 +36,7 @@ function cleanEvent(e: any, k: number): CalEvent | null {
   const lesson = NODES.has(e.lesson) ? e.lesson : '';
   const title = kind === 'busy' ? 'Busy' : str(e.title, 120) || (lesson ? lessonTitle(lesson) : '');
   if (!title) return null;
-  return { id: str(e.id, 12) || 'e' + (k + 1), date: e.date, time: /^\d{2}:\d{2}$/.test(e.time) ? e.time : '', title, kind, subject: kind === 'busy' ? '' : str(e.subject, 40), lesson, step: Math.max(0, Math.min(REVIEW_DAYS.length - 1, Number(e.step) || 0)), done: e.done === true, note: kind === 'busy' ? '' : str(e.note, 400) };
+  return { id: str(e.id, 12) || 'e' + (k + 1), date: e.date, time: /^\d{2}:\d{2}$/.test(e.time) ? e.time : '', title, kind, subject: kind === 'busy' ? '' : str(e.subject, 40), lesson, step: Math.max(0, Math.min(REVIEW_DAYS.length - 1, Number(e.step) || 0)), done: e.done === true, ...(e.doing === true && e.done !== true ? { doing: true } : {}), note: kind === 'busy' ? '' : str(e.note, 400) };
 }
 
 export function cleanMemory(raw: any): TutorMemory {
@@ -69,6 +70,7 @@ function nextEventId(list: CalEvent[]): () => string {
 // A change to the calendar, from LastMind or from the calendar page.
 //   add: {op, date, time?, title, kind, subject?, lesson?, note?}   move: {op, id, date, time?}   remove: {op, id}
 //   done: {op, id}: a review is done, so the next one is booked at the next, longer gap   note: {op, id, note}
+//   status: {op, id, status: todo | doing | done}: from the home page's list for today
 // Returns the events changed, or null when nothing did.
 export function applyCalendar(memory: TutorMemory, ops: unknown, today: string): CalEvent[] | null {
   if (!Array.isArray(ops) || !ops.length) return null;
@@ -91,8 +93,12 @@ export function applyCalendar(memory: TutorMemory, ops: unknown, today: string):
       list.splice(at, 1); changed = true;
     } else if (op.op === 'note' && at >= 0 && list[at].kind !== 'busy') {
       list[at].note = str(op.note, 400); changed = true;
-    } else if (op.op === 'done' && at >= 0 && !list[at].done) {
-      const e = list[at]; e.done = true; changed = true;
+    } else if (op.op === 'status' && at >= 0 && (op.status === 'todo' || op.status === 'doing') && (list[at].done || !!list[at].doing !== (op.status === 'doing'))) {
+      list[at].done = false;
+      if (op.status === 'doing') list[at].doing = true; else delete list[at].doing;
+      changed = true;
+    } else if ((op.op === 'done' || (op.op === 'status' && op.status === 'done')) && at >= 0 && !list[at].done) {
+      const e = list[at]; e.done = true; delete e.doing; changed = true;
       if (e.kind === 'review' && e.lesson && e.step + 1 < REVIEW_DAYS.length) {
         const step = e.step + 1;
         list.push({ id: newId(), date: addDays(today, REVIEW_DAYS[step]), time: '', title: 'Review: ' + lessonTitle(e.lesson), kind: 'review', subject: lessonSubject(e.lesson), lesson: e.lesson, step, done: false, note: '' });
@@ -124,7 +130,7 @@ export function calendarText(m: TutorMemory, today: string): string {
   const ahead = m.calendar.filter((e) => e.date >= addDays(today, -7) && !(e.done && e.date < today)).slice(0, 40);
   return `TODAY is ${weekday} ${today}.
 THE STUDENT'S CALENDAR (from a week ago onwards):
-${ahead.map((e) => `- ${e.id} ${e.date}${e.time ? ' ' + e.time : ''} [${e.kind}${e.done ? ', done' : ''}] ${e.title}${e.lesson ? ' (lesson ' + e.lesson + ')' : ''}${e.note ? ' | note: ' + e.note : ''}`).join('\n') || '- nothing yet'}`;
+${ahead.map((e) => `- ${e.id} ${e.date}${e.time ? ' ' + e.time : ''} [${e.kind}${e.done ? ', done' : e.doing ? ', in progress' : ''}] ${e.title}${e.lesson ? ' (lesson ' + e.lesson + ')' : ''}${e.note ? ' | note: ' + e.note : ''}`).join('\n') || '- nothing yet'}`;
 }
 
 export async function loadMemory(userId: string, fromBrowser: unknown): Promise<TutorMemory> {

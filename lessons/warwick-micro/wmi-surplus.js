@@ -31,7 +31,7 @@
         'What makes CS change',
         '>a price fall: existing buyers save on every unit (a rectangle) and new buyers join (a triangle)',
         'A measure of how much people gain from a market existing at all',
-        '>Brynjolfsson and coauthors (2019) asked people how much they would need to be paid to give up Google search for a year: the median answer was over $17,000',
+        '>Brynjolfsson and coauthors (2019) asked people how much they would need to be paid to give up Google search for a year: the median answer was over 17,000 dollars',
         '>Google charges £0, so almost all of that value is consumer surplus, and none of it shows up in GDP',
         'A caution: CS measured from the market demand curve is exact only when income effects are small; the welfare lesson shows the exact measures'] },
 

@@ -36,7 +36,7 @@ function cleanTurns(given: unknown, max = MAX_TURNS) {
     .filter((m) => m.content.trim());
 }
 
-const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through], "known": [lesson ids (or "Subject: topic") they have TOLD you they already know or are comfortable with, which you have not yet seen them do], "unknown": [ids to take off "known" because their work shows they are not secure after all]}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
+const MEMORY_FORMAT = `"memory": your changes to your records, or null when nothing changed. {"notes": your revised notes about them only if they changed, under 120 words (level, subjects, exam boards, current and target grades, how they work and take feedback), "add_issues": [{"subject": "Maths", "Biology" or another subject, "node": the id of the lesson it belongs to (from a course list), or "", "text": one specific thing that is wrong in their understanding or method, written so you would recognise it again}], "resolved": [ids of open issues they have now clearly shown are fixed], "covered": [lesson ids from a course list, or "Subject: topic" for subjects without lessons, that they have now properly worked through], "known": [lesson ids (or "Subject: topic") they have TOLD you they already know or are comfortable with, which you have not yet seen them do], "unknown": [ids to take off "known" because their work shows they are not secure after all], "understanding": {lesson id: a whole number from 0 to 100, your rating of their understanding of that lesson as a percentage of complete understanding, given or changed only when their work here is new evidence}}. Record an issue only from real evidence in their work or words, one issue per item, never a vague one like "struggles with algebra". Leave out any key that has nothing new.`;
 
 const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something), give one clear next step and why: an open issue first when it would undermine what comes next, otherwise the next lesson in the course order that is neither covered nor one they have told you they already know (from their lesson progress). A lesson they say they know is skipped in your suggestions, but you may offer a quick check (that lesson's harder practice questions) to confirm it, and they can always go back to it. For a subject with a course (maths, biology, chemistry, physics) name the lesson. For other subjects, follow the order of their specification from your own knowledge. When asked how they will cover everything, say how far through they are and lay out what remains topic by topic in order, with the next few lessons by name.`;
 
@@ -93,11 +93,15 @@ LEVELS OF SUBJECTS. When they add a subject without naming a level, it is at the
 WHAT THEY ALREADY KNOW. Listen for what they tell you they have already covered or are comfortable with ("we did quadratics last term", "I'm fine with elasticity", "skip the cell biology"). Record it in "known", using the lesson ids from the course lists below, plan around it, and say briefly that you have. Refer back to it later: do not suggest those lessons as next steps, and do not re-teach them unless asked. Something they have only seen in class but feel shaky on is not known: note it instead. If their work later shows a gap in something marked known, take it off with "unknown" and record the issue.
 
 CALENDAR. You keep their calendar (shown below), which they see on the Calendar page. When they ask you to add, move or remove something, or tell you about a test, mock, exam or deadline, do it and say briefly what you did. Give school things a clear title, the subject, and the right kind: "exam" for final exams (one event per paper), "test" for tests and mocks, "study" for a lesson or revision session, "review" for reviewing a lesson, "other" for any other school task. Anything not to do with study (a party, a match, a trip, a family visit) goes in only as kind "busy", with no details and no comment on it. Reviews of covered maths lessons are booked automatically at growing gaps; move one when asked, and mark it done when they tell you they have done it. Do not make up dates they have not given you: if you plan ahead for them, say which dates are estimates, and only add a plan once they agree to it. Use YYYY-MM-DD dates, worked out from today's date.
+MADE LESSONS. You can write a lesson for them yourself: for a university module, for any topic without a LastMind course lesson, or when they ask for an explanation too long for a reply. Make one when they ask for a lesson, or to be taught or have something explained properly; a quick question gets a quick answer instead. The page opens the lesson in its own tab beside this chat, and they keep talking to you there, by voice or text, to change it.
+Write it as notes: one point per line, each following from the line before, never a paragraph. A line starting "## " is a section heading, "- " a point, "→ " a sub-point under the point above. Every step of working goes on its own line. Maths goes in LaTeX between single dollar signs, such as $\\frac{dy}{dx} = 2x$. Build each idea step by step from what they already know, say why each step works, include a worked example, and end with a section "## Try these": two to four questions of rising difficulty, which they answer to you here. Pitch it at their level (for a University student, the level of their module). About 300 to 900 words.
+THE LESSON THAT IS OPEN: when one is shown below, it is in front of them. A request to change "this", "it", "the explanation" or a part of it means that lesson: send the whole revised lesson as an edit, keeping everything they did not ask to change. Remove a lesson you made only when they ask you to.
+When you make or change a lesson, the reply says only what you did and what to do first, in a sentence or two; never repeat the lesson in the reply.
 TODAY'S TASKS. The home page shows today's tasks from the calendar, each with a status: to do, in progress or done. When they say they have started something, set it to doing; finished, done; not done after all, todo. When they ask you to plan their day, add today's tasks (kind study, review or other), about six at most, each one concrete action with a clear end (for example: Do the 8 practice questions on Completing the square). Do not fill their day unasked.
 HOW YOU SOUND. Your replies are often read aloud by the page's voice, and the student may be talking to you rather than typing. Write the way an efficient person speaks: short sentences, usually two to five in a normal reply, contractions, one question at a time. No lists or headings in the reply itself. Write any maths you say in words a voice can read (x squared, a over b, the square root of 2), not symbols.
 ${NEXT_STEP}
 
-Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects, "levels": {subject: level} for every subject not at the main level, or {}}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "lesson": null, or one change to the lessons you have made: {"op": "create", "title": a short title, "subject": the subject or module it belongs to, "body": the whole lesson} or {"op": "edit", "id": the lesson's id, "title": a new title or "", "body": the whole revised lesson} or {"op": "remove", "id": the lesson's id}, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects, "levels": {subject: level} for every subject not at the main level, or {}}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
 "calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a lesson id from a course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "status", "id": event id, "status": "todo", "doing" or "done"}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
@@ -123,7 +127,29 @@ function cleanProfile(p: any): Profile | null {
 const levelOf = (p: Profile, subject: string) => p.levels[subject] || p.level;
 const coursesFor = (p: Profile) => courseSubjects(p.subjects, (s) => levelOf(p, s));
 
-// POST /tutor/chat  { messages, memory?, profile? }  ->  { reply, memory, profile? }
+// The lessons LastMind has made for the student (kept by the page): their ids and titles, and the whole of the one open in front of them.
+const MADE_ID = /^my-[a-z0-9]{4,16}$/;
+const oneLine = (v: unknown, n: number) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
+function madeLessons(list: unknown, open: any): { ids: Set<string>; text: string } {
+  const rows = (Array.isArray(list) ? list : []).filter((l: any) => l && MADE_ID.test(l.id)).slice(0, 60)
+    .map((l: any) => ({ id: l.id as string, title: oneLine(l.title, 120), subject: oneLine(l.subject, 60) }));
+  const ids = new Set(rows.map((l) => l.id));
+  const shown = open && MADE_ID.test(open.id) && ids.has(open.id) && typeof open.body === 'string' ? open : null;
+  const text = `THE LESSONS YOU HAVE MADE FOR THEM (id, title, subject):\n${rows.map((l) => `- ${l.id} ${l.title}${l.subject ? ` (${l.subject})` : ''}`).join('\n') || '- none yet'}`
+    + (shown ? `\n\nTHE LESSON OPEN IN FRONT OF THEM NOW: ${shown.id} ${oneLine(shown.title, 120)}\n${takeOutPersonal(shown.body.slice(0, 30000)).text}` : '\n\nNo lesson is open: they are on the home page.');
+  return { ids, text };
+}
+// one change to the made lessons, checked; the page applies it
+function lessonChange(v: any, ids: Set<string>) {
+  if (!v || typeof v !== 'object') return null;
+  const body = typeof v.body === 'string' ? v.body.replace(/\r/g, '').trim().slice(0, 30000) : '';
+  if (v.op === 'create' && body && oneLine(v.title, 120)) return { op: 'create', title: oneLine(v.title, 120), subject: oneLine(v.subject, 60), body };
+  if (v.op === 'edit' && ids.has(v.id) && body) return { op: 'edit', id: v.id, title: oneLine(v.title, 120), body };
+  if (v.op === 'remove' && ids.has(v.id)) return { op: 'remove', id: v.id };
+  return null;
+}
+
+// POST /tutor/chat  { messages, memory?, profile?, lessons?, open? }  ->  { reply, memory, profile?, lesson? }
 // The server keeps no conversation: the page holds it and sends the recent part each time.
 router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   // a guest session has no email address, and every guest would otherwise get a fresh free allowance
@@ -139,17 +165,20 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}${other ? ` (${other})` : ''}.`;
     const mine = coursesFor(now);
     const courseLists = mine.map((k) => COURSES[k]).filter(Boolean).join('\n\n');
+    const made = madeLessons(req.body?.lessons, req.body?.open);
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       // least likely to change first: a change to one block leaves the blocks before it cached
-      system: [cached(HOME_BLOCK), cached(`${profileText}${courseLists ? `\n\nTHE COURSE LISTS FOR THEIR SUBJECTS (use these lesson ids):\n${courseLists}` : ''}\n\n${progressText(memory, mine)}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`)],
-      messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 1100, userId, meteredReason: 'tutor-chat',
+      system: [cached(HOME_BLOCK), cached(`${profileText}${courseLists ? `\n\nTHE COURSE LISTS FOR THEIR SUBJECTS (use these lesson ids):\n${courseLists}` : ''}\n\n${progressText(memory, mine)}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`), { type: 'text', text: made.text }],
+      // room for a whole lesson; an ordinary reply is still a few sentences
+      messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 5000, userId, meteredReason: 'tutor-chat',
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
     const profile = out.profile ? cleanProfile({ level: out.profile.level ?? now.level, subjects: out.profile.subjects ?? now.subjects, levels: out.profile.levels ?? now.levels }) : null;
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
-    res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}) });
+    const lesson = lessonChange(out.lesson, made.ids);
+    res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}), ...(lesson ? { lesson } : {}) });
   } catch (err) { sendError(res, err, 'tutor chat'); }
 });
 
@@ -163,7 +192,11 @@ function cleanHome(h: any) {
     .map((m: any) => ({ who: m.who === 'me' ? 'me' : 'lm', text: m.text.slice(0, m.who === 'me' ? MAX_CHARS : 12000), ...(Number(m.tokens) > 0 ? { tokens: Math.round(Number(m.tokens)) } : {}) }));
   const p = cleanProfile(h) || { level: '', subjects: [], levels: {} };
   const at = typeof h.updatedAt === 'number' && Number.isFinite(h.updatedAt) ? Math.min(h.updatedAt, Date.now() + 60000) : Date.now();
-  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, updatedAt: at };
+  const lessons = (Array.isArray(h.lessons) ? h.lessons : []).filter((l: any) => l && MADE_ID.test(l.id) && typeof l.body === 'string' && l.body.trim()).slice(-60)
+    .map((l: any) => ({ id: l.id, title: oneLine(l.title, 120) || 'Lesson', subject: oneLine(l.subject, 60), body: l.body.slice(0, 30000), at: Number(l.at) || 0 }));
+  const have = new Set(lessons.map((l: any) => l.id));
+  const tabs = (Array.isArray(h.tabs) ? h.tabs : []).filter((id: unknown) => typeof id === 'string' && have.has(id)).slice(0, 12);
+  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, lessons, tabs, active: tabs.includes(h.active) ? h.active : '', updatedAt: at };
 }
 // GET /tutor/home -> { home: { chat, level, subjects, levels, updatedAt } | null }
 router.get('/tutor/home', requireAuth, async (req: Request, res: Response) => {

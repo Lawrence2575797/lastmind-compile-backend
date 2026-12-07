@@ -65,7 +65,7 @@ app.use('/football-mp', express.json({ limit: '1mb' }));   // a manager's plan f
 app.use('/notes-sync', express.json({ limit: '9mb' }));   // a Notes page's pictures, as base64
 app.use('/problem-set', express.json({ limit: '26mb' }));   // pictures and PDFs of a problem set, as base64
 app.use('/playtest/session', express.json({ limit: '1mb' }));
-app.use('/tutor/home', express.json({ limit: '600kb' }));   // the home chat, kept with the account
+app.use('/tutor/home', express.json({ limit: '4mb' }));   // the home chat and the lessons LastMind has made, kept with the account
 app.use('/tutor/lesson', express.json({ limit: '9mb' }));   // pictures of pen writing on the practice page, as base64
 app.use('/tutor/paper/mark', express.json({ limit: '20mb' }));   // pictures of pen writing on a paper, as base64
 app.use('/playtest/duel/create', express.json({ limit: '1mb' }));

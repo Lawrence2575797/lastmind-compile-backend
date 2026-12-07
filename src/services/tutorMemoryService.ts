@@ -13,9 +13,17 @@ export type EventKind = typeof EVENT_KINDS[number];
 // doing: started but not finished (shown as in progress on the home page's list for today)
 export interface CalEvent { id: string; date: string; time: string; title: string; kind: EventKind; subject: string; lesson: string; step: number; done: boolean; doing?: boolean; note: string }
 // covered: lessons LastMind has seen them work through; known: lessons they have said they already know, not yet seen
-export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; known: string[]; calendar: CalEvent[] }
+// understanding: LastMind's rating of how well they understand a lesson (a course lesson's id, or a lesson it made them, my-...), 0 to 100
+export interface TutorMemory { notes: string; issues: TutorIssue[]; covered: string[]; known: string[]; calendar: CalEvent[]; understanding: Record<string, number> }
 
 const NODES = new Set(LESSON_IDS);
+const RATED = (id: unknown): id is string => typeof id === 'string' && (NODES.has(id) || /^my-[a-z0-9]{4,16}$/.test(id));
+const percent = (v: unknown) => { const n = Math.round(Number(v)); return Number.isFinite(n) && v !== null && v !== '' ? Math.max(0, Math.min(100, n)) : null; };
+function cleanUnderstanding(raw: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (raw && typeof raw === 'object') for (const [k, v] of Object.entries(raw).slice(-MAX_COVERED)) { const p = percent(v); if (RATED(k) && p !== null) out[k] = p; }
+  return out;
+}
 const MAX_NOTES = 1500, MAX_ISSUES = 80, MAX_COVERED = 400, MAX_EVENTS = 300;
 // days from one review of a lesson to the next: each gap is longer than the last
 export const REVIEW_DAYS = [3, 7, 14, 30, 60, 120];
@@ -52,7 +60,7 @@ export function cleanMemory(raw: any): TutorMemory {
     .filter((e: CalEvent | null): e is CalEvent => !!e && !seen.has(e.id) && !!seen.add(e.id))
     .sort((a: CalEvent, b: CalEvent) => (a.date + a.time).localeCompare(b.date + b.time));
   const known = [...new Set<string>((Array.isArray(raw?.known) ? raw.known : []).map((c: unknown) => str(c, 80)).filter((c: string) => c && !covered.has(c)))];
-  return { notes, issues: issues.slice(-MAX_ISSUES), covered: [...covered].slice(-MAX_COVERED), known: known.slice(-MAX_COVERED), calendar: trimCalendar(calendar) };
+  return { notes, issues: issues.slice(-MAX_ISSUES), covered: [...covered].slice(-MAX_COVERED), known: known.slice(-MAX_COVERED), calendar: trimCalendar(calendar), understanding: cleanUnderstanding(raw?.understanding) };
 }
 
 // the oldest past events go first when the calendar is long
@@ -148,7 +156,7 @@ export async function loadMemory(userId: string, fromBrowser: unknown): Promise<
 // The model sends changes: revised notes, new issues, issue ids now fixed, and what has newly been covered.
 export function mergeMemory(old: TutorMemory, update: any): TutorMemory | null {
   if (!update || typeof update !== 'object') return null;
-  const next: TutorMemory = { notes: old.notes, issues: old.issues.map((i) => ({ ...i })), covered: [...old.covered], known: [...(old.known || [])], calendar: old.calendar };
+  const next: TutorMemory = { notes: old.notes, issues: old.issues.map((i) => ({ ...i })), covered: [...old.covered], known: [...(old.known || [])], calendar: old.calendar, understanding: { ...(old.understanding || {}) } };
   let changed = false;
   const notes = str(update.notes, MAX_NOTES);
   if (notes && notes !== old.notes) { next.notes = notes; changed = true; }
@@ -171,6 +179,9 @@ export function mergeMemory(old: TutorMemory, update: any): TutorMemory | null {
   }
   for (const c of Array.isArray(update.unknown) ? update.unknown.slice(0, 40) : []) {
     const k = next.known.indexOf(str(c, 80)); if (k >= 0) { next.known.splice(k, 1); changed = true; }
+  }
+  if (update.understanding && typeof update.understanding === 'object') {
+    for (const [k, v] of Object.entries(update.understanding).slice(0, 20)) { const p = percent(v); if (RATED(k) && p !== null && next.understanding[k] !== p) { next.understanding[k] = p; changed = true; } }
   }
   // seen worked through: no longer only something they said
   next.known = next.known.filter((c) => !next.covered.includes(c));
@@ -236,5 +247,6 @@ export function memoryText(m: TutorMemory): string {
 Notes: ${m.notes || '(nothing yet)'}
 Open issues (specific things still wrong, with ids):
 ${open.map((i) => `- ${i.id} [${i.subject}${i.node ? ', ' + i.node : ''}] ${i.text}`).join('\n') || '- none recorded'}
-Recently fixed: ${fixed.map((i) => `${i.id} ${i.text}`).join('; ') || 'none'}`;
+Recently fixed: ${fixed.map((i) => `${i.id} ${i.text}`).join('; ') || 'none'}
+Your ratings of their understanding (lesson id: percent): ${Object.entries(m.understanding || {}).slice(-40).map(([k, v]) => `${k}: ${v}%`).join('; ') || 'none yet'}`;
 }

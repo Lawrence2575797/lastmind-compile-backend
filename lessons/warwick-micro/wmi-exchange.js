@@ -1,0 +1,92 @@
+/* Lesson: Exchange, Pareto efficiency and the welfare theorems (Warwick EC109 Microeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wmi-exchange',
+    subject: 'warwick-micro',
+    title: 'Exchange and general equilibrium: the Edgeworth box and the welfare theorems',
+    spec: ['EC109'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Indifference curves and MRS; Cobb–Douglas demand with an endowment (endowments lesson)',
+        'So far each market was studied alone (<b>partial equilibrium</b>). Now all markets at once: <b>general equilibrium</b>',
+        '>a change in one market spills into others: higher energy prices in 2022 changed demand for cars, holidays and housing'] },
+
+      { id: 'b-h', type: 'h', text: 'Pareto efficiency' },
+      { id: 'b-1', type: 'p', lines: ['An allocation: who gets how much of each good',
+        'A <b>Pareto improvement</b>: a change that makes at least one person better off and nobody worse off',
+        'An allocation is <b>Pareto efficient</b> if no Pareto improvement is possible',
+        '>it says nothing about fairness: giving everything to one person is Pareto efficient',
+        '>it is the minimum standard: an inefficient allocation wastes gains that could make someone better off at no cost to anyone'] },
+
+      { id: 'c-h', type: 'h', text: 'The Edgeworth box' },
+      { id: 'c-1', type: 'p', lines: ['Two people, Ann and Bob; two goods, food ($x$) and clothing ($y$); fixed totals',
+        'Draw a box with width = total food and height = total clothing',
+        '>Ann’s origin at bottom left; Bob’s at top right, upside down',
+        '>every point in the box is one way to split both goods between them',
+        'Example: Ann starts with 8 food and 2 clothing; Bob with 2 food and 8 clothing; totals 10 and 10',
+        'Both have $u = x^{1/2}y^{1/2}$: Ann’s utility at the start is $\\sqrt{16} = 4$, Bob’s is $\\sqrt{16} = 4$'] },
+      { id: 'c-fig', type: 'fig', plot: { w: 440, h: 400, x: [0, 10], y: [0, 10], stepX: 2, stepY: 2, xLabel: 'Ann’s food →', yLabel: 'Ann’s clothing ↑', curves: [{ fn: function (x) { return 16 / x; }, color: 'navy' }, { fn: function (x) { return 10 - 16 / (10 - x); }, color: 'red' }, { fn: function (x) { return 25 / x; }, color: 'navy', dash: true }, { fn: function (x) { return 10 - 25 / (10 - x); }, color: 'red', dash: true }], polylines: [{ pts: [[0, 0], [10, 10]], color: 'green' }, { pts: [[0, 10], [10, 0]], color: 'muted', dash: true }], dots: [{ at: [8, 2], color: 'ink', label: 'endowment', pos: 'w' }, { at: [5, 5], color: 'green', label: 'equilibrium', pos: 'nw' }], labels: [{ at: [9.2, 9.6], text: 'contract curve', color: 'green', pos: 'w' }, { at: [2.2, 9.3], text: 'Ann', color: 'navy', pos: 'e' }, { at: [7.4, 0.6], text: 'Bob', color: 'red', pos: 'w' }] }, alt: 'Edgeworth box 10 by 10. Ann’s indifference curve through the endowment (8, 2) and Bob’s (drawn from the top-right origin) enclose a lens. The contract curve is the diagonal. The price line through the endowment with slope −1 meets the contract curve at (5, 5), where both reach higher indifference curves (dashed).' },
+
+      { id: 'd-h', type: 'h', text: 'Gains from trade and the contract curve' },
+      { id: 'd-1', type: 'p', lines: ['At the endowment Ann’s $MRS = y/x = 2/8 = 0.25$; Bob’s $MRS = 8/2 = 4$',
+        '>Ann would give up a unit of food for just 0.25 clothing; Bob would pay up to 4 clothing for one food',
+        '>so any rate in between makes both better off: there are gains from trade',
+        'The <b>lens</b> between their indifference curves through the endowment: every allocation that is a Pareto improvement on it',
+        'Trade stops being mutually beneficial when the curves are <b>tangent</b>: $MRS_A = MRS_B$',
+        'The <b>contract curve</b>: all such tangencies, the Pareto-efficient allocations',
+        '>here $\\dfrac{y_A}{x_A} = \\dfrac{10 - y_A}{10 - x_A}$, which gives $y_A = x_A$: the diagonal',
+        'The <b>core</b>: the part of the contract curve inside the lens, where both are at least as well off as at the start'] },
+
+      { id: 'e-h', type: 'h', text: 'Competitive equilibrium' },
+      { id: 'e-1', type: 'p', lines: ['Now suppose both act as price takers at prices $p_x$ and $p_y$; only the <b>relative</b> price matters, so set $p_y = 1$ and $p_x = p$',
+        'Each person’s budget line passes through the endowment with slope $-p$; each chooses their best point on it',
+        'A <b>competitive (Walrasian) equilibrium</b>: a price at which total demand equals total supply in every market'] },
+      { id: 'e-ex', type: 'box', kind: 'example', title: 'Finding the price', lines: ['Ann’s income $8p + 2$; Cobb–Douglas: $x_A = \\dfrac{8p + 2}{2p}$',
+        'Bob’s income $2p + 8$: $x_B = \\dfrac{2p + 8}{2p}$',
+        'Food market clears: $\\dfrac{10p + 10}{2p} = 10 \\Rightarrow 10p + 10 = 20p \\Rightarrow p = 1$',
+        'Ann: $(5, 5)$; Bob: $(5, 5)$; utilities rise from 4 to 5 each',
+        'Ann sells 3 food for 3 clothing'] },
+      { id: 'e-2', type: 'p', lines: ['<b>Walras’s law</b>: the total value of excess demands is zero at <b>any</b> prices, because each person spends exactly the value of their endowment',
+        '>so if $n - 1$ markets clear, the last one does too; that is why we only had to solve the food market'] },
+
+      { id: 'f-h', type: 'h', text: 'The two welfare theorems' },
+      { id: 'f-1', type: 'p', lines: ['<b>First Welfare Theorem</b>: every competitive equilibrium is Pareto efficient (with local non-satiation)',
+        '>why: both people set MRS equal to the same price ratio, so their MRSs are equal: a point on the contract curve',
+        '>Adam Smith’s "invisible hand" made precise: self-interested price takers end up wasting no gains from trade, without any planner knowing anyone’s preferences',
+        '<b>Second Welfare Theorem</b>: with convex preferences, any Pareto-efficient allocation can be reached as a competitive equilibrium after a suitable <b>lump-sum</b> redistribution of endowments',
+        '>separates efficiency from fairness: redistribute wealth, then let markets work',
+        '>the catch: true lump-sum transfers are hard to design; real taxes on income or spending change behaviour and create deadweight loss'] },
+
+      { id: 'g-h', type: 'h', text: 'When the first theorem fails' },
+      { id: 'g-1', type: 'p', lines: ['Every assumption matters, and each failure is a later topic',
+        '>market power: price setters do not set $P = MC$ (monopoly lessons)',
+        '>externalities: costs or benefits not priced, like carbon emissions; the UK and EU emissions trading schemes try to put a price on them',
+        '>public goods: street lighting, defence',
+        '>asymmetric information: used cars, insurance (Akerlof’s "lemons")',
+        '>missing markets: you cannot easily insure against your degree turning out less valuable than expected'] },
+
+      { id: 'h-h', type: 'h', text: 'Production too' },
+      { id: 'h-1', type: 'p', lines: ['The same logic extends to production: efficiency needs',
+        '>equal MRTS across firms (inputs cannot be reshuffled to raise output), and',
+        '>MRS of consumers = the economy’s <b>marginal rate of transformation</b> (the slope of the production possibility frontier)',
+        'Competitive markets deliver all three when firms set $P = MC$ and face the same input prices',
+        'Comparative advantage in trade is the same idea: two countries with different MRTs both gain by specialising (the macro module and EC104 return to this)'] },
+
+      { id: 'i-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Pareto efficient: no one can gain without someone losing; says nothing about fairness',
+        'Edgeworth box: lens of mutual gains; contract curve where $MRS_A = MRS_B$; core inside the lens',
+        'Competitive equilibrium: relative prices clear all markets; Walras’s law',
+        'First theorem: competitive equilibria are efficient; second: any efficient allocation is reachable with lump-sum transfers',
+        'Failures: market power, externalities, public goods, information'] },
+      { id: 'i-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['In the box, draw the endowment, both indifference curves through it, the lens, the price line and the contract curve',
+        'Normalise one price to 1 and clear one market; Walras’s law clears the other'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'Define a Pareto improvement and Pareto efficiency. Explain why an allocation giving all goods to one person is Pareto efficient, and what this tells us about the concept.', scheme: 'B1 Pareto improvement: at least one better off, nobody worse off. B1 Pareto efficient: no Pareto improvement possible. B1 any change takes something from the person who has everything, making them worse off (with monotonic preferences). B1 efficiency is silent on distribution and fairness.' },
+      { id: 'q2', marks: 6, tex: 'In an Edgeworth box with totals of 10 food and 10 clothing, both people have $u = x^{1/2}y^{1/2}$. Derive the contract curve. Ann’s endowment is $(8, 2)$. Show that there are gains from trade at the endowment.', scheme: 'M1 MRS_A = y_A/x_A, MRS_B = y_B/x_B = (10 − y_A)/(10 − x_A). M1 set equal and cross-multiply: y_A(10 − x_A) = x_A(10 − y_A). A1 y_A = x_A, the diagonal. B1 at (8, 2) MRS_A = 0.25 and Bob at (2, 8) has MRS_B = 4. B1 MRSs differ, so not on the contract curve. B1 trading food from Ann to Bob at any rate between 0.25 and 4 clothing per food makes both better off.' },
+      { id: 'q3', marks: 8, tex: 'Ann has endowment $(6, 2)$ and Bob $(4, 8)$ of food and clothing, and both have $u = xy$. With $p_y = 1$ and $p_x = p$, find the competitive equilibrium price and allocation, check both markets clear, and compare utilities before and after.', scheme: 'B1 Ann’s income 6p + 2, x_A = (6p + 2)/(2p), y_A = (6p + 2)/2. B1 Bob’s income 4p + 8, x_B = (4p + 8)/(2p), y_B = (4p + 8)/2. M1 food: (10p + 10)/(2p) = 10. A1 p = 1. A1 Ann (4, 4), Bob (6, 6). B1 clothing: 4 + 6 = 10 ✓ (Walras). B1 utilities: Ann 12 → 16, Bob 32 → 36. B1 both gain; allocation on the diagonal contract curve.' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the First Welfare Theorem as an argument for free markets.', scheme: 'Up to 10, levels. Knowledge (up to 3): statement; mechanism via common prices equalising MRS; Pareto efficiency definition. Analysis (up to 4): powerful result: decentralised prices coordinate without central knowledge (Hayek); but it needs price-taking, complete markets, no externalities, full information; real failures: market power (energy, platforms), externalities (carbon), public goods, information problems (insurance, used cars), missing markets; efficiency says nothing about distribution; the Second Theorem suggests separating equity via lump-sum transfers, but real transfers are distortionary. Evaluation (up to 3): it is a benchmark that identifies when intervention can help rather than a proof that markets always work; the case for markets is stronger where the assumptions roughly hold; a supported judgement.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

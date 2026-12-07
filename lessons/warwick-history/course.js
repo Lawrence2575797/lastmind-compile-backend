@@ -1,0 +1,45 @@
+/* Warwick EC104 The World Economy: History and Theory (first year, BSc Economics). Term 1 follows Koyama and Rubin, How the World Became Rich
+   (Polity, 2022), chapter by chapter; term 2 follows Meissner, One from the Many: The Global Economy since 1850 (Oxford University Press, 2024),
+   chapter by chapter. The notes are our own explanations of each chapter's questions, evidence and arguments, with the theory each one needs. */
+module.exports = {
+  subject: 'warwick-history',
+  title: 'The World Economy: History and Theory',
+  level: 'University (Warwick EC104)',
+  aliases: ['economic history', 'the world economy', 'world economy', 'the world economy: history and theory', 'the world economy: history & theory', 'ec104', 'world economy history and theory'],
+  topics: [
+    { id: 'tools', title: 'Tools for long-run economic history', lessons: [
+      { id: 'weh-measuring', title: 'Measuring growth and living standards over centuries', spec: ['EC104'] },
+      { id: 'weh-malthus', title: 'The Malthusian economy and its escape', spec: ['EC104'] },
+    ] },
+    { id: 'kr', title: 'Term 1: How the World Became Rich (Koyama and Rubin, 2022)', lessons: [
+      { id: 'weh-kr1', title: 'K&R 1: Why, when and how did the world become rich?', spec: ['K&R ch. 1'] },
+      { id: 'weh-kr2', title: 'K&R 2: Geography', spec: ['K&R ch. 2'] },
+      { id: 'weh-kr3', title: 'K&R 3: Institutions', spec: ['K&R ch. 3'] },
+      { id: 'weh-kr4', title: 'K&R 4: Culture', spec: ['K&R ch. 4'] },
+      { id: 'weh-kr5', title: 'K&R 5: Demography', spec: ['K&R ch. 5'] },
+      { id: 'weh-kr6', title: 'K&R 6: Colonisation and exploitation', spec: ['K&R ch. 6'] },
+      { id: 'weh-kr7', title: 'K&R 7: Northwestern Europe', spec: ['K&R ch. 7'] },
+      { id: 'weh-kr8', title: 'K&R 8: The Industrial Revolution', spec: ['K&R ch. 8'] },
+      { id: 'weh-kr9', title: 'K&R 9: The rise of the modern economy', spec: ['K&R ch. 9'] },
+      { id: 'weh-kr10', title: 'K&R 10: Catch-up growth', spec: ['K&R ch. 10'] },
+      { id: 'weh-kr11', title: 'K&R 11: The world is rich, and why some of it is not', spec: ['K&R ch. 11'] },
+    ] },
+    { id: 'meissner', title: 'Term 2: One from the Many (Meissner, 2024)', lessons: [
+      { id: 'weh-m1', title: 'Meissner 1: Introduction: globalisation and its measures', spec: ['Meissner ch. 1'] },
+      { id: 'weh-m2', title: 'Meissner 2: The very long run, 10,000 BCE to 1820', spec: ['Meissner ch. 2'] },
+      { id: 'weh-m3', title: 'Meissner 3: The great specialisation, 1820 to 1914', spec: ['Meissner ch. 3'] },
+      { id: 'weh-m4', title: 'Meissner 4: International investment, 1820 to 1914', spec: ['Meissner ch. 4'] },
+      { id: 'weh-m5', title: 'Meissner 5: The classical gold standard: interdependence and instability', spec: ['Meissner ch. 5'] },
+      { id: 'weh-m6', title: 'Meissner 6: The great migrations', spec: ['Meissner ch. 6'] },
+      { id: 'weh-m7', title: 'Meissner 7: Backlash to the first wave of globalisation', spec: ['Meissner ch. 7'] },
+      { id: 'weh-m8', title: 'Meissner 8: World War I and its legacy, 1914 to 1928', spec: ['Meissner ch. 8'] },
+      { id: 'weh-m9', title: 'Meissner 9: The Great Depression', spec: ['Meissner ch. 9'] },
+      { id: 'weh-m10', title: 'Meissner 10: Rebuilding the world economy', spec: ['Meissner ch. 10'] },
+      { id: 'weh-m11', title: 'Meissner 11: The global economy in the post-war era', spec: ['Meissner ch. 11'] },
+      { id: 'weh-m12', title: 'Meissner 12: The Bretton Woods system', spec: ['Meissner ch. 12'] },
+      { id: 'weh-m13', title: 'Meissner 13: Capital flows and financial crises after Bretton Woods', spec: ['Meissner ch. 13'] },
+      { id: 'weh-m14', title: 'Meissner 14: Hyperglobalisation since 2000', spec: ['Meissner ch. 14'] },
+      { id: 'weh-m15', title: 'Meissner 15: Prospects for the global economy in the 21st century', spec: ['Meissner ch. 15'] },
+    ] },
+  ],
+};

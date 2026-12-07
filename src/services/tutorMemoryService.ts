@@ -1,5 +1,5 @@
 import { supabaseAdmin } from './supabaseAdmin';
-import { LESSON_IDS, LESSON_LIST, SUBJECT_TITLES, SUBJECT_LEVELS } from '../constants/lessons/generated';
+import { LESSON_IDS, LESSON_LIST, SUBJECT_TITLES, SUBJECT_LEVELS, SUBJECT_ALIASES } from '../constants/lessons/generated';
 
 // What LastMind remembers about a student. Not a score: its own short notes, the specific issues it has seen in their work
 // (each tied to the maths lesson it belongs to where there is one, and marked fixed once they have shown it is), and what has been covered.
@@ -211,6 +211,9 @@ export function courseSubjects(names: string[], levelOf: (name: string) => strin
     const want = levelOf(n);
     if (n === 'Combined Science') ['biology', 'chemistry', 'physics'].forEach((k) => { if (at(k, want)) out.add(k); });
     Object.keys(SUBJECT_TITLES).forEach((k) => { if (SUBJECT_TITLES[k] === n && at(k, want)) out.add(k); });
+    // a university module by any of its names ("Micro", "EC109", "Microeconomics 1"), only when it is taken at University
+    const low = n.toLowerCase().replace(/\s+/g, ' ').trim();
+    if (want === 'University') Object.keys(SUBJECT_ALIASES).forEach((k) => { if (SUBJECT_LEVELS[k] === 'University' && (SUBJECT_TITLES[k].toLowerCase() === low || SUBJECT_ALIASES[k].includes(low))) out.add(k); });
   });
   return Object.keys(SUBJECT_TITLES).filter((k) => out.has(k));
 }

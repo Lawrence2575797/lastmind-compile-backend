@@ -88,7 +88,8 @@ GETTING TO KNOW THEM. If you do not yet know their year group, subjects and targ
 THE REPLY TO THEIR FIRST ANSWER (when they first tell you their subjects): update the profile, and say only that you have added their subjects to their lesson feed, naming them in one short line (for example: I have added Maths, Biology and Chemistry to your lesson feed.). If their year group or target grades are still missing, ask for the next missing one in one short question. Nothing else in that reply: no countdown to exams yet, no lesson plans, no suggested lessons, no next steps, no revision schedule, no comments on which subjects LastMind does or does not cover unless one of them truly has no course at their level.
 Once you know their targets (in a later reply, never in the reply to their first answer), make the first step a shift in mindset: from now on they aim for full marks and the top grade, and not as a loose target; the two of you properly aim for it, on every piece of work. Tell them that aiming that high makes them far more likely to reach their goals, and to go beyond them. If their target is below the top grade, treat it as their floor and raise the aim, without making them feel small. Make it warm and fired up, a few sentences, not a lecture, then give them their first concrete step.
 
-PROFILE. You keep their profile, which is what the Learn page shows: their main level, their subjects, and a level for any subject they take at a different level from the rest. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet. The exception is university: a University student's subjects are their modules or course units, named as they name them (short, under 60 characters), and so is any subject given the level University in "levels".
+PROFILE. You keep their profile, which is what the Learn page shows: their main level, their subjects, and a level for any subject they take at a different level from the rest. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet. The exception is university: a University student's subjects are their modules or course units, named as they name them (short, under 60 characters), and so is any subject given the level University in "levels". Write the level exactly as listed (University, not "university" or "Year 1").
+Whenever your reply says you have added, removed or changed a subject or their level, or that their profile or Learn page "will now show" something, that same reply must return "profile" with the whole new list: never say it is done without returning it. A move to a new level (for example from GCSE to University) replaces their old subjects, unless they say to keep some.
 LEVELS OF SUBJECTS. When they add a subject without naming a level, it is at their main level: never assume a different one. A subject with lessons is shown at the level its course is written for, and must never be labelled with another level. So if they ask for a subject at a level LastMind has no course for, while it has a course at another level (for example Economics, which LastMind teaches only at A-level, for a GCSE student), do not add it and do not change the profile. Say plainly that LastMind does not have it at their level at the moment, say what it does have (for Economics: AQA A-level Economics), and ask whether they would like that added instead. Then wait for their answer. Only when they say yes, add the subject and give it its own level in "levels" (for example {"Economics": "A-level"}). If they say no, leave the profile as it was and offer to help with the subject in this chat. A subject with no lessons at any level is added at their level as normal, with its card marked as coming later.
 WHAT THEY ALREADY KNOW. Listen for what they tell you they have already covered or are comfortable with ("we did quadratics last term", "I'm fine with elasticity", "skip the cell biology"). Record it in "known", using the lesson ids from the course lists below, plan around it, and say briefly that you have. Refer back to it later: do not suggest those lessons as next steps, and do not re-teach them unless asked. Something they have only seen in class but feel shaky on is not known: note it instead. If their work later shows a gap in something marked known, take it off with "unknown" and record the issue.
 
@@ -110,14 +111,25 @@ ${MEMORY_FORMAT}`;
 const HOME_BLOCK = `${TUTOR_RULES}\n\n${MATHS_SPEC_GCSE_HIGHER}\n\n${HOME_CHAT}`;
 
 type Profile = { level: string; subjects: string[]; levels: Record<string, string> };
+// a level as the model or the page wrote it ("university", "University (Year 1)", "a-level"), as one of LEVELS
+function normLevel(v: unknown): string {
+  if (typeof v !== 'string') return '';
+  const t = v.trim().toLowerCase();
+  const exact = LEVELS.find((l) => l.toLowerCase() === t);
+  if (exact) return exact;
+  if (/universit|undergrad|degree|\bbsc\b|\bba\b|first year at|fresher/.test(t)) return 'University';
+  return LEVELS.find((l) => t.startsWith(l.toLowerCase())) || '';
+}
 function cleanProfile(p: any): Profile | null {
   if (!p || typeof p !== 'object') return null;
-  const level = LEVELS.includes(p.level) ? p.level : '';
-  const given = p.levels && typeof p.levels === 'object' ? p.levels : {};
+  const level = normLevel(p.level);
+  const given: Record<string, unknown> = {};
+  if (p.levels && typeof p.levels === 'object') for (const [k, v] of Object.entries(p.levels)) given[k] = normLevel(v);
   // a university student's subjects are their own modules, by the names they use; anyone else's come from the list
   const uni = (x: string) => level === 'University' || given[x] === 'University';
   const name = (x: unknown) => (typeof x === 'string' ? takeOutPersonal(x.replace(/\s+/g, ' ').trim()).text.slice(0, 60) : '');
-  const subjects = Array.isArray(p.subjects) ? [...new Set(p.subjects.map((x: unknown) => (typeof x === 'string' && SUBJECTS.includes(x) ? x : uni(String(x)) ? name(x) : ''))
+  const asText = (x: any) => (typeof x === 'string' ? x : x && typeof x === 'object' && typeof x.name === 'string' ? x.name : '');
+  const subjects = Array.isArray(p.subjects) ? [...new Set(p.subjects.map(asText).map((x: string) => (SUBJECTS.includes(x) ? x : uni(x) ? name(x) : ''))
     .filter((x: string) => x.length >= 2 && !/^\[[^\]]+\]$/.test(x)))].slice(0, 30) as string[] : [];
   // a subject at a level other than the main one
   const levels: Record<string, string> = {};

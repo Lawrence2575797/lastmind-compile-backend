@@ -1,0 +1,88 @@
+/* Lesson: Cost minimisation (Warwick EC109 Microeconomics 1). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wmi-cost-min',
+    subject: 'warwick-micro',
+    title: 'Cost minimisation: the cheapest way to make a given output',
+    spec: ['EC109'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Isoquants and the MRTS (production lesson); the Lagrangian method (optimal choice lesson)',
+        'This lesson is the mirror image of consumer choice: instead of the best curve on a fixed budget, the firm wants the <b>cheapest budget</b> that reaches a fixed curve'] },
+
+      { id: 'b-h', type: 'h', text: 'What counts as a cost' },
+      { id: 'b-1', type: 'p', lines: ['Economists count <b>opportunity cost</b>: the value of the best alternative use of every input',
+        '>accounting cost records money paid out; economic cost also counts inputs the firm owns',
+        '>a café owner who could earn £35,000 as a manager elsewhere has a cost of £35,000 for their own time, even if they pay themselves nothing',
+        '>capital the firm owns has a cost: the interest it could earn, plus depreciation',
+        '<b>Economic profit</b> = revenue − all opportunity costs; zero economic profit means the owners earn exactly what they could elsewhere',
+        '<b>Sunk costs</b>: already spent and cannot be recovered; they should not affect any future decision',
+        '>a firm’s spent advertising, or HS2 money already spent, are not reasons to carry on; only future costs and benefits count'] },
+
+      { id: 'c-h', type: 'h', text: 'Isocost lines' },
+      { id: 'c-1', type: 'p', lines: ['With wage $w$ per hour of labour and rental rate $r$ per hour of capital, spending $C$ buys any mix with'] },
+      { id: 'c-eq', type: 'eq', tex: 'wL + rK = C \\quad \\Longrightarrow \\quad K = \\frac{C}{r} - \\frac{w}{r}L' },
+      { id: 'c-2', type: 'p', lines: ['An <b>isocost</b> line: every input mix with the same cost; slope $-w/r$, the market rate at which labour trades for capital',
+        'Higher cost → parallel line further out; a higher wage → steeper line'] },
+
+      { id: 'd-h', type: 'h', text: 'The tangency condition' },
+      { id: 'd-1', type: 'p', lines: ['Problem: $\\min_{L,K}\\; wL + rK$ subject to $f(L, K) = Q$',
+        'If $MRTS > w/r$, one worker replaces more capital than they cost in capital terms: hire more labour and less capital, output unchanged, cost falls',
+        'So at an interior cost minimum'] },
+      { id: 'd-eq', type: 'eq', tex: 'MRTS = \\frac{MP_L}{MP_K} = \\frac{w}{r} \\quad \\iff \\quad \\frac{MP_L}{w} = \\frac{MP_K}{r}' },
+      { id: 'd-2', type: 'p', lines: ['The last pound spent on each input brings the same extra output',
+        'Lagrangian: $\\mathcal{L} = wL + rK + \\mu\\,(Q - f(L, K))$',
+        '>FOCs: $w = \\mu MP_L$, $r = \\mu MP_K$, $f(L, K) = Q$',
+        '>$\\mu = w/MP_L$: the cost of one more unit of output using labour, which equals using capital at the optimum: $\\mu$ is <b>marginal cost</b>'] },
+      { id: 'd-ex', type: 'box', kind: 'example', title: 'A warehouse', lines: ['$Q = L^{1/2}K^{1/2}$ (parcels per hour), $w = 16$, $r = 4$',
+        '>$MRTS = K/L$; set equal to $16/4$: $K = 4L$',
+        '>output: $Q = L^{1/2}(4L)^{1/2} = 2L$, so $L = Q/2$, $K = 2Q$',
+        '>cost: $C = 16(Q/2) + 4(2Q) = 16Q$',
+        'For $Q = 20$: $L = 10$, $K = 40$, $C = 320$'] },
+      { id: 'd-fig', type: 'fig', plot: { w: 440, h: 300, x: [0, 30], y: [0, 90], stepX: 5, stepY: 10, xLabel: 'labour L', yLabel: 'capital K', polylines: [{ pts: [[0, 80], [20, 0]], color: 'green' }, { pts: [[0, 60], [15, 0]], color: 'green', dash: true }, { pts: [[0, 0], [22, 88]], color: 'red', dash: true }], curves: [{ fn: function (l) { return 400 / l; }, color: 'navy' }], dots: [{ at: [10, 40], color: 'navy', label: '(10, 40)', pos: 'ne' }], labels: [{ at: [19, 2], text: 'C = 320', color: 'green', pos: 'ne' }, { at: [14, 2], text: 'C = 240', color: 'green', pos: 'nw' }, { at: [21, 84], text: 'expansion path K = 4L', color: 'red', pos: 'w' }, { at: [27, 15], text: 'Q = 20', color: 'navy', pos: 'n' }] }, alt: 'The isoquant Q = 20 (LK = 400) touches the isocost line 16L + 4K = 320 at (10, 40). A cheaper isocost of 240 does not reach the isoquant. The expansion path K = 4L joins the cost-minimising points for every output.' },
+
+      { id: 'e-h', type: 'h', text: 'Conditional factor demands and the cost function' },
+      { id: 'e-1', type: 'p', lines: ['Solving for every $Q$, $w$, $r$ gives the <b>conditional factor demands</b> $L(w, r, Q)$ and $K(w, r, Q)$',
+        '>"conditional" because output is given; the profit lesson lets output vary too',
+        'The <b>cost function</b> $C(w, r, Q) = wL(w, r, Q) + rK(w, r, Q)$: the least cost of each output',
+        'For $Q = L^{1/2}K^{1/2}$ in general'] },
+      { id: 'e-eq', type: 'eq', tex: 'L = Q\\sqrt{\\frac{r}{w}}, \\qquad K = Q\\sqrt{\\frac{w}{r}}, \\qquad C(w, r, Q) = 2Q\\sqrt{wr}' },
+      { id: 'e-2', type: 'p', lines: ['The <b>expansion path</b>: the cost-minimising mixes as $Q$ grows at fixed prices; a ray here because the function is homothetic',
+        'Returns to scale show up in the cost function',
+        '>CRS: $C$ proportional to $Q$ (as here: $16Q$)',
+        '>IRS: $C$ rises less than proportionally: average cost falls',
+        '>DRS: average cost rises'] },
+
+      { id: 'f-h', type: 'h', text: 'Corners: substitutes and fixed proportions' },
+      { id: 'f-1', type: 'p', lines: ['<b>Perfect substitutes</b> $Q = aL + bK$: compare cost per unit of output, $w/a$ against $r/b$; use only the cheaper input',
+        '>a small rise in one price can switch the whole technology',
+        '<b>Fixed proportions</b> $Q = \\min\\{aL, bK\\}$: always at the corner, $L = Q/a$, $K = Q/b$',
+        '>$C = \\left(\\dfrac{w}{a} + \\dfrac{r}{b}\\right)Q$; input prices change cost but not the input mix'] },
+
+      { id: 'g-h', type: 'h', text: 'When input prices change' },
+      { id: 'g-1', type: 'p', lines: ['A wage rise makes isocosts steeper: the firm moves along the isoquant towards capital',
+        '>the conditional demand for labour falls: the <b>substitution effect in production</b>, always non-positive, like the consumer’s',
+        'The size depends on how curved the isoquant is (the elasticity of substitution)',
+        'Real cases',
+        '>as the UK National Living Wage rose (£7.20 in 2016 to £12.21 in 2025), more supermarkets and fast-food chains added self-checkouts and ordering kiosks',
+        '>Acemoglu and Restrepo (2020) found that in the US each extra industrial robot replaced about six workers in its local labour market',
+        '>cheap labour can slow automation: hand car washes multiplied in the UK in the 2000s while automatic roller washes fell'] },
+
+      { id: 'h-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Economic cost = opportunity cost; ignore sunk costs',
+        'Isocost $wL + rK = C$, slope $-w/r$',
+        'Interior minimum: $MRTS = w/r$, or $MP_L/w = MP_K/r$; the multiplier is marginal cost',
+        'Conditional demands $L(w, r, Q)$, $K(w, r, Q)$; cost function $C(w, r, Q)$; for $L^{1/2}K^{1/2}$, $C = 2Q\\sqrt{wr}$',
+        'Substitutes → one input only; fixed proportions → fixed mix; a dearer input is used less at given output'] },
+      { id: 'h-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Draw the isoquant, two isocosts and the tangency; label the slope $-w/r$',
+        'Find the input ratio from MRTS = $w/r$ first, then substitute into the output constraint'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'A firm has $Q = L^{1/2}K^{1/2}$, $w = 9$ and $r = 1$. Find the cost-minimising inputs for $Q = 30$ and the total cost.', scheme: 'M1 MRTS = K/L = 9, so K = 9L. M1 Q = 3L. A1 L = 10, K = 90. A1 C = 90 + 90 = 180.' },
+      { id: 'q2', marks: 6, tex: 'Using the Lagrangian method, derive the conditional factor demands and the cost function for $Q = L^{1/2}K^{1/2}$ with input prices $w$ and $r$. Show that the multiplier equals marginal cost.', scheme: 'B1 L = wL + rK + μ(Q − L^½K^½). M1 FOCs: w = μ½(K/L)^½, r = μ½(L/K)^½. M1 divide: w/r = K/L, K = (w/r)L. A1 Q = L(w/r)^½ → L = Q(r/w)^½, K = Q(w/r)^½. A1 C = wQ(r/w)^½ + rQ(w/r)^½ = 2Q√(wr). B1 μ = 2w(L/K)^½ = 2w(r/w)^½ = 2√(wr) = dC/dQ.' },
+      { id: 'q3', marks: 8, tex: 'A car-wash firm can wash cars with workers or machines. (a) If $Q = 2L + K$, $w = 12$ and $r = 5$, find the cost-minimising method and the cost function. (b) The machine rental rises to $r = 7$: what happens? (c) If instead $Q = \\min\\{L, 2K\\}$, find the cost function with $w = 12$, $r = 5$ and explain why a rise in the wage would not change the input mix.', scheme: 'M1 (a) cost per wash: labour 12/2 = 6, machine 5/1 = 5. A1 machines only, C = 5Q. M1 (b) machine 7 > labour 6. A1 switch to labour only, C = 6Q: a small price change switches the whole technology. M1 (c) L = Q, K = Q/2. A1 C = (12 + 2.5)Q = 14.5Q. B1 inputs must be used in fixed proportions, no substitution possible. B1 a wage rise raises cost per wash but L/K stays 2.' },
+      { id: 'q4', marks: 10, tex: 'Evaluate the claim that rises in the National Living Wage cause firms to replace workers with machines.', scheme: 'Up to 10, levels. Knowledge (up to 3): cost minimisation, isocost slope −w/r; wage rise steepens isocosts; substitution along isoquant towards capital at given output; scale effect from higher costs lowering output. Analysis (up to 4): the size depends on the elasticity of substitution (high for self-checkouts, ordering kiosks; low for care work, hairdressing); fixed-proportion tasks see little substitution; capital cost and falling price of technology also drive automation; scale effect depends on demand elasticity and pass-through; evidence: UK Low Pay Commission finds small employment effects so far, some evidence of task automation in retail and hospitality; monopsony could reverse employment effects. Evaluation (up to 3): substitution likely where technology is ready and wages are a large share of costs; overall effect modest at current levels; the rising "bite" increases risk; a supported conclusion.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

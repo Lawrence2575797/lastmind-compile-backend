@@ -20,7 +20,7 @@
       { id: 'c-1', type: 'p', lines: ['$\\hat\\theta$ is <b>unbiased</b> if $E(\\hat\\theta) = \\theta$: right on average; <b>bias</b> $= E(\\hat\\theta) - \\theta$',
         '$\\bar X$ is unbiased for $\\mu$; $\\hat p$ is unbiased for $p$',
         'The sample variance with $n - 1$ is unbiased for $\\sigma^2$:'] },
-      { id: 'c-box', type: 'box', kind: 'example', title: 'Proof that $E(s^2) = \\sigma^2$', lines: ['$\\sum (X_i - \\bar X)^2 = \\sum X_i^2 - n\\bar X^2$',
+      { id: 'c-box', type: 'box', kind: 'example', title: 'Proof that E(s²) = σ²', lines: ['$\\sum (X_i - \\bar X)^2 = \\sum X_i^2 - n\\bar X^2$',
         '$E(X_i^2) = \\operatorname{Var}(X_i) + \\mu^2 = \\sigma^2 + \\mu^2$',
         '$E(\\bar X^2) = \\operatorname{Var}(\\bar X) + \\mu^2 = \\sigma^2/n + \\mu^2$',
         'So $E\\left[\\sum (X_i - \\bar X)^2\\right] = n(\\sigma^2 + \\mu^2) - n(\\sigma^2/n + \\mu^2) = (n - 1)\\sigma^2$',

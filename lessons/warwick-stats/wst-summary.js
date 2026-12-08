@@ -1,0 +1,95 @@
+/* Lesson: Averages, spread and shape (Warwick EC124 Statistical Techniques B). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wst-summary',
+    subject: 'warwick-stats',
+    title: 'Averages, spread and shape',
+    spec: ['EC124'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Kinds of data and histograms (previous lesson)',
+        'Sigma notation: $\\sum_{i=1}^n x_i = x_1 + x_2 + \\dots + x_n$; $\\sum (a x_i + b) = a\\sum x_i + nb$'] },
+
+      { id: 'b-h', type: 'h', text: 'Three averages' },
+      { id: 'b-1', type: 'p', lines: ['<b>Mean</b> $\\bar{x} = \\dfrac{1}{n}\\sum x_i$: the balance point; every value counts in proportion to its size',
+        '<b>Median</b>: the middle value once sorted (the $\\tfrac{n+1}{2}$th); half below, half above',
+        '<b>Mode</b>: the most common value; the only one that works for nominal data',
+        'Example: five people earn £18k, £22k, £25k, £30k, £205k',
+        '>mean $= 300/5 = $ £60k; median £25k',
+        '>one very high earner pulls the mean up; the median does not move whatever the top value is',
+        'The median is <b>robust</b> to extreme values; the mean is not',
+        '>UK 2024: median full-time pay about £37,400, mean about £44,700: the gap is the right skew of pay'] },
+
+      { id: 'c-h', type: 'h', text: 'Why the mean is still used' },
+      { id: 'c-1', type: 'p', lines: ['The deviations from the mean always add to zero: $\\sum (x_i - \\bar{x}) = \\sum x_i - n\\bar{x} = 0$',
+        '$\\bar{x}$ is the value $c$ that makes $\\sum (x_i - c)^2$ smallest',
+        '>differentiate: $-2\\sum (x_i - c) = 0$ gives $c = \\bar{x}$; this “least squares” idea comes back in regression',
+        'Totals need the mean: GDP per head times population gives GDP; median income times population gives nothing useful',
+        '<b>Weighted mean</b> $\\dfrac{\\sum w_i x_i}{\\sum w_i}$: a module mark with coursework 30% and exam 70%; CPI inflation weights each price by spending on it'] },
+
+      { id: 'd-h', type: 'h', text: 'Grouped data' },
+      { id: 'd-1', type: 'p', lines: ['Use each class’s midpoint $m_j$ and frequency $f_j$: $\\bar{x} \\approx \\dfrac{\\sum f_j m_j}{\\sum f_j}$',
+        'Pay table from last lesson: midpoints 100, 300, 500, 800, 1500 with frequencies 20, 60, 70, 40, 10',
+        '>$\\sum f m = 2000 + 18000 + 35000 + 32000 + 15000 = 102{,}000$; mean $\\approx 102000/200 = $ £510',
+        '>median about £457: mean above median again, as expected with right skew',
+        'An estimate, because it assumes each class’s values sit at the midpoint on average'] },
+
+      { id: 'e-h', type: 'h', text: 'Spread: variance and standard deviation' },
+      { id: 'e-1', type: 'p', lines: ['Two countries can have the same average income and very different inequality; spread measures how far values are from the centre',
+        'Average deviation is useless (always 0); square the deviations so they cannot cancel'] },
+      { id: 'e-eq', type: 'eq', tex: 's^2 = \\dfrac{1}{n-1}\\sum_{i=1}^n (x_i - \\bar{x})^2 = \\dfrac{1}{n-1}\\left(\\sum x_i^2 - n\\bar{x}^2\\right), \\qquad s = \\sqrt{s^2}' },
+      { id: 'e-2', type: 'p', lines: ['<b>Standard deviation</b> $s$ is in the original units (£, %), so it can be compared with the mean',
+        'Why $n - 1$: the deviations are measured from $\\bar{x}$, which was fitted to the same data, so they are a little too small on average',
+        '>only $n - 1$ deviations are free (the last is fixed by summing to 0): $n - 1$ <b>degrees of freedom</b>',
+        '>dividing by $n - 1$ makes $s^2$ an unbiased estimate of the population variance $\\sigma^2$ (proved in the estimators lesson)',
+        'For a whole population, $\\sigma^2 = \\dfrac{1}{N}\\sum (x_i - \\mu)^2$'] },
+      { id: 'e-box', type: 'box', kind: 'example', title: 'Worked example', lines: ['Annual GDP growth (%) for five years: 2, 3, 1, 4, 0',
+        '$\\bar{x} = 10/5 = 2$',
+        'Deviations 0, 1, −1, 2, −2; squares 0, 1, 1, 4, 4; sum 10',
+        '$s^2 = 10/4 = 2.5$, $s \\approx 1.58$ percentage points',
+        'Check with the shortcut: $\\sum x^2 = 4 + 9 + 1 + 16 + 0 = 30$; $(30 - 5 \\times 4)/4 = 2.5$'] },
+
+      { id: 'f-h', type: 'h', text: 'Shifting and scaling' },
+      { id: 'f-1', type: 'p', lines: ['If $y_i = a + bx_i$: $\\bar{y} = a + b\\bar{x}$ and $s_y = |b|\\,s_x$',
+        '>adding a constant moves the centre but not the spread',
+        '>converting £ to dollars at 1.27 multiplies mean and standard deviation by 1.27',
+        '<b>Coefficient of variation</b> $s/\\bar{x}$: spread relative to the level, with no units',
+        '>compares volatility of things on different scales, e.g. house prices in London and in Hull'] },
+
+      { id: 'g-h', type: 'h', text: 'Quartiles, the IQR and box plots' },
+      { id: 'g-1', type: 'p', lines: ['$Q_1$ and $Q_3$: a quarter and three quarters of the way through the sorted data',
+        '<b>Interquartile range</b> $Q_3 - Q_1$: the spread of the middle half; robust like the median',
+        '<b>Box plot</b>: box from $Q_1$ to $Q_3$, line at the median, whiskers to the most extreme values within $1.5 \\times$ IQR, points beyond that marked as possible <b>outliers</b>',
+        'Income ratios work the same way: the <b>90:10 ratio</b> (top-decile income ÷ bottom-decile income) is about 4 in the UK for household disposable income'] },
+
+      { id: 'h-h', type: 'h', text: 'Shape' },
+      { id: 'h-1', type: 'p', lines: ['<b>Symmetric</b>: mean ≈ median (heights, many measurement errors)',
+        '<b>Right-skewed</b>: long upper tail, mean > median (income, wealth, firm size, city size)',
+        '<b>Left-skewed</b>: long lower tail, mean < median (age at death in rich countries, exam marks on an easy paper)',
+        'A skewness measure: $\\dfrac{1}{n}\\sum \\left(\\dfrac{x_i - \\bar{x}}{s}\\right)^3$; cubes keep the sign, so a long right tail makes it positive',
+        '<b>Kurtosis</b> (fourth powers) measures fat tails: daily share returns have far more extreme days than a normal distribution predicts, which matters for risk models'] },
+      { id: 'h-fig', type: 'fig', plot: { w: 460, h: 260, x: [0, 10], y: [0, 0.3], stepX: 2, stepY: 0.1, gridX: 1, gridY: 0.1, xLabel: 'income', yLabel: 'density', noTicks: true, curves: [{ fn: function (x) { return x <= 0 ? 0 : 0.6 * x * Math.exp(-x / 1.3) / 1.3; }, color: 'green' }], lines: [{ from: [1.3, 0], to: [1.3, 0.221], color: 'muted', dash: true }, { from: [2.18, 0], to: [2.18, 0.188], color: 'navy', dash: true }, { from: [2.6, 0], to: [2.6, 0.162], color: 'red', dash: true }], labels: [{ at: [1.3, 0.24], text: 'mode', color: 'muted', pos: 'n' }, { at: [2.18, 0.2], text: 'median', color: 'navy', pos: 'ne' }, { at: [2.6, 0.05], text: 'mean', color: 'red', pos: 'e' }] }, alt: 'A right-skewed income distribution: a peak at low incomes and a long tail to the right. The mode is at the peak, the median to its right and the mean further right still, pulled by the tail.' },
+
+      { id: 'i-h', type: 'h', text: 'Standardising: z-scores' },
+      { id: 'i-1', type: 'p', lines: ['$z_i = \\dfrac{x_i - \\bar{x}}{s}$: how many standard deviations a value is from the mean',
+        '>z-scores have mean 0 and standard deviation 1, whatever the units',
+        'Example: 68 in a module with mean 60 and sd 8 ($z = 1$) beats 72 in one with mean 65 and sd 10 ($z = 0.7$)',
+        '<b>Chebyshev</b>: for any data, at most $1/k^2$ of values are more than $k$ standard deviations from the mean (at most 25% beyond 2 sd); for bell-shaped data it is about 5%'] },
+
+      { id: 'j-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Mean (uses all values, not robust); median (robust); mode (nominal data)',
+        '$s^2 = \\tfrac{1}{n-1}\\sum (x - \\bar{x})^2$; $n - 1$ because $\\bar{x}$ is fitted from the data',
+        '$y = a + bx$: mean $a + b\\bar{x}$, sd $|b|s_x$',
+        'Right skew: mean > median; IQR and box plots resist outliers'] },
+      { id: 'j-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Say which average suits the data and why (skew, outliers, data type)',
+        'Use the shortcut $\\sum x^2 - n\\bar{x}^2$ and check it with a small table'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'Five people earn £18k, £22k, £25k, £30k and £205k. Find the mean and the median, and say which better describes a typical income here, and why.', scheme: 'A1 mean £60k. A1 median £25k. B1 median. B1 mean pulled up by one extreme value; median is robust.' },
+      { id: 'q2', marks: 6, tex: 'Annual growth rates (%) over five years were 2, 3, 1, 4, 0. Find the mean, the sample variance and the standard deviation, and explain why the variance divides by $n - 1$.', scheme: 'A1 mean 2. M1 squared deviations sum to 10 (or Σx² = 30). A1 s² = 2.5. A1 s ≈ 1.58. B1 deviations measured from the fitted mean are too small on average / one degree of freedom used. B1 dividing by n − 1 makes s² unbiased for σ².' },
+      { id: 'q3', marks: 8, tex: 'Weekly pay of 200 workers is grouped as 0–200 (20), 200–400 (60), 400–600 (70), 600–1000 (40), 1000–2000 (10). (a) Estimate the mean. (b) Estimate the standard deviation. (c) Compare the mean with the median of about £457 and explain what this shows. (d) State one reason these are only estimates.', scheme: 'M1 midpoints 100, 300, 500, 800, 1500. A1 mean £510. M1 Σfm² = 200000 + 5400000 + 17500000 + 25600000 + 22500000 = 71,200,000. M1 s² = (71,200,000 − 200×510²)/199. A1 s ≈ √96,382 ≈ £310. B1 mean > median. B1 right skew from the high-pay tail. B1 values assumed at midpoints.' },
+      { id: 'q4', marks: 10, tex: 'A student is choosing between two measures of inequality to report for a country: the standard deviation of household income and the 90:10 ratio. (a) Explain how each is affected if a handful of billionaires move into the country. (b) Explain how each changes if every income is converted from pounds to euros, and if every household receives an extra £1,000. (c) Explain why the coefficient of variation might be preferred to the standard deviation when comparing inequality in the UK in 1980 and today. (d) Recommend a measure, with reasons.', scheme: 'B1 sd rises sharply: squares of huge deviations. B1 90:10 barely changes: the 90th percentile hardly moves. B1 euros: sd multiplied by the exchange rate. B1 90:10 unchanged (ratio, no units). B1 +£1,000: sd unchanged. B1 90:10 falls (ratio of larger numbers closer to 1). B1 CV removes units and the level of income: incomes have risen a lot since 1980 (inflation and growth). B1 so sd would rise even with no change in relative inequality. B1 recommendation with reason (e.g. 90:10 robust and unit-free). B1 noting what it misses (top 1%, or the shape within).' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

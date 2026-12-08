@@ -1,0 +1,86 @@
+/* Lesson: Inequality constraints and corner solutions (Warwick EC140 Mathematical Techniques B). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wmt-inequality',
+    subject: 'warwick-maths',
+    title: 'Inequality constraints and corner solutions',
+    spec: ['EC140'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Lagrange multipliers and $\\lambda$ as a shadow price (Lagrange lesson)',
+        'The envelope theorem: $dV/dc = \\lambda$ (previous lesson)',
+        'Corner solutions in the consumer problem (micro consumer lessons)'] },
+
+      { id: 'b-h', type: 'h', text: 'Why equalities are not enough' },
+      { id: 'b-1', type: 'p', lines: ['Real constraints are mostly inequalities:',
+        '>spending can be <b>at most</b> income: $p_xx + p_yy \\le M$',
+        '>quantities cannot be negative: $x \\ge 0$, $y \\ge 0$',
+        '>rationing, capacity limits, borrowing limits: $x \\le \\bar x$',
+        'An inequality constraint is either <b>binding</b> (holds with equality at the optimum) or <b>slack</b> (the optimum is strictly inside it)',
+        'Most households buy none of most goods in a supermarket: zero is the normal answer for most goods, so corners matter'] },
+
+      { id: 'c-h', type: 'h', text: 'Corner solutions' },
+      { id: 'c-1', type: 'p', lines: ['Quasi-linear utility $U = 10\\ln x + y$, $p_x = 2$, $p_y = 1$, income $M$',
+        '>tangency: $MRS = \\dfrac{10/x}{1} = \\dfrac{2}{1}$, so $x = 5$ whatever the income; then $y = M - 10$',
+        '>$M = 30$: $x = 5$, $y = 20$: an interior solution',
+        '>$M = 6$: the tangency needs $y = -4$: impossible',
+        'Instead the consumer spends everything on $x$: $x = 3$, $y = 0$',
+        '>at $x = 3$, $MRS = \\tfrac{10}{3} \\approx 3.33 > 2$: the consumer would like still more $x$ and would give up $y$ to get it, but $y$ is already zero',
+        'At a corner the tangency condition fails, and it fails in a known direction: the inequality $MRS \\ge p_x/p_y$ replaces the equality'] },
+      { id: 'c-fig', type: 'fig', plot: { w: 420, h: 300, x: [0, 6], y: [0, 8], stepX: 1, stepY: 2, xLabel: 'good x', yLabel: 'good y', curves: [{ fn: function (x) { var v = 10 * Math.log(3 / x); return (x <= 0 || v > 8 || v < -0.01) ? NaN : v; }, color: 'navy' }], polylines: [{ pts: [[0, 6], [3, 0]], color: 'red' }], dots: [{ at: [3, 0], color: 'ink' }], labels: [{ at: [1.6, 7.4], text: 'indifference curve', color: 'navy', pos: 'e' }, { at: [3.3, 2.5], text: 'budget 2x + y = 6', color: 'red', pos: 'e' }, { at: [3.2, 0.8], text: 'corner: x = 3, y = 0', color: 'ink', pos: 'e' }] }, alt: 'The budget line 2x + y = 6 runs from (0, 6) to (3, 0). The highest indifference curve it reaches, 10 ln x + y = 10 ln 3, meets it only at the corner (3, 0), where the indifference curve is steeper (slope −10/3) than the budget line (slope −2).' },
+
+      { id: 'd-h', type: 'h', text: 'Perfect substitutes: corners as the rule' },
+      { id: 'd-1', type: 'p', lines: ['$U = x + 2y$ (one unit of $y$ is worth two of $x$), $p_x = 3$, $p_y = 4$, $M = 60$',
+        'Compare utility per pound: $x$ gives $\\tfrac{1}{3} \\approx 0.33$, $y$ gives $\\tfrac{2}{4} = 0.5$',
+        '>every pound goes to $y$: $y = 15$, $x = 0$, $U = 30$',
+        'If $p_y$ rises to 7: $y$ gives $\\tfrac{2}{7} \\approx 0.29 < 0.33$, so the consumer switches completely: $x = 20$, $y = 0$',
+        'Demand jumps rather than sliding: shoppers switching all their custom between two near-identical petrol stations over a penny a litre'] },
+
+      { id: 'e-h', type: 'h', text: 'The Kuhn–Tucker conditions' },
+      { id: 'e-1', type: 'p', lines: ['Maximise $f(x, y)$ subject to $g(x, y) \\le c$, $x \\ge 0$, $y \\ge 0$; form $\\mathcal{L} = f + \\lambda(c - g)$'] },
+      { id: 'e-eq', type: 'eq', tex: '\\mathcal{L}_x \\le 0,\\ x \\ge 0,\\ x\\,\\mathcal{L}_x = 0 \\qquad \\lambda \\ge 0,\\ c - g \\ge 0,\\ \\lambda(c - g) = 0' },
+      { id: 'e-2', type: 'p', lines: ['(and the same for $y$)',
+        '<b>Complementary slackness</b>: in each pair, at least one holds with equality',
+        '>if $x > 0$ then $\\mathcal{L}_x = 0$: the usual first-order condition',
+        '>if $\\mathcal{L}_x < 0$ (the marginal gain from $x$ is below its shadow cost) then $x = 0$',
+        '>if the constraint is slack ($g < c$) then $\\lambda = 0$: relaxing a constraint that does not bind is worth nothing',
+        '>if $\\lambda > 0$ the constraint binds',
+        '$\\lambda \\ge 0$: relaxing a $\\le$ constraint can never hurt a maximiser',
+        'Method: guess which constraints bind, solve, then check every sign condition; if one fails, try another guess',
+        'Check the corner example: $x = 3$, $y = 0$, $\\mathcal{L}_x = \\tfrac{10}{x} - 2\\lambda = 0$ gives $\\lambda = \\tfrac{5}{3}$; then $\\mathcal{L}_y = 1 - \\lambda = -\\tfrac{2}{3} < 0$ with $y = 0$: all conditions hold'] },
+
+      { id: 'f-h', type: 'h', text: 'Rationing: a second constraint' },
+      { id: 'f-1', type: 'p', lines: ['Wartime Britain rationed sugar, butter and meat by quantity per person, on top of prices',
+        '$U = x^{1/2}y^{1/2}$, $p_x = 2$, $p_y = 4$, $M = 80$, ration $x \\le 15$',
+        '>without the ration, $x = 20$: the ration binds',
+        '>so $x = 15$ and the budget gives $y = (80 - 30)/4 = 12.5$; $U = \\sqrt{187.5} \\approx 13.69$ (against 14.14 unrationed)',
+        '$\\mathcal{L} = U + \\lambda(80 - 2x - 4y) + \\mu(15 - x)$',
+        '>$\\mathcal{L}_y = 0$: $\\tfrac{1}{2}\\sqrt{x/y} = 4\\lambda$, so $\\lambda \\approx 0.137$',
+        '>$\\mathcal{L}_x = 0$: $\\tfrac{1}{2}\\sqrt{y/x} = 2\\lambda + \\mu$, so $\\mu \\approx 0.456 - 0.274 = 0.183$',
+        '$\\mu > 0$ is the value of one more unit of ration: raising it to 16 gives $y = 12$, $U = \\sqrt{192} \\approx 13.86$, a gain of about 0.16',
+        'This is why rationing creates black markets: the ration has a positive shadow price, so people will pay for coupons',
+        'If the ration were 25, it would be slack: $x = 20$ as before and $\\mu = 0$'] },
+
+      { id: 'g-h', type: 'h', text: 'Constraints that bind for some people only' },
+      { id: 'g-1', type: 'p', lines: ['Borrowing limits: a household that would like to borrow against future income but cannot is at a corner; it consumes its current income',
+        '>for such households an extra £1 of income now is mostly spent, so their marginal propensity to consume is high',
+        '>studies of US stimulus payments (Parker et al., 2013) found much larger spending responses among households with little cash',
+        'Labour supply: a person whose wage is below the value they place on their time works zero hours: a corner, explaining why participation (work or not) and hours are studied separately'] },
+
+      { id: 'h-box', type: 'box', kind: 'key', title: 'Summary', lines: ['Constraints bind or are slack; non-negativity creates corners',
+        'At a corner, $MRS \\ge p_x/p_y$ (or $\\le$) replaces the tangency',
+        'Kuhn–Tucker: $\\mathcal{L}_x \\le 0$, $x \\ge 0$, $x\\mathcal{L}_x = 0$; $\\lambda \\ge 0$, $\\lambda(c - g) = 0$',
+        'A slack constraint has zero shadow price; a binding one has $\\lambda \\ge 0$'] },
+      { id: 'h-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Try the interior solution first; if it breaks a constraint, impose that constraint as an equality',
+        'Then check every sign condition and state which constraints bind'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'A consumer has $U = x + 2y$, $p_x = 3$, $p_y = 4$ and income 60. Find the optimal bundle. What happens if $p_y$ rises to 7?', scheme: 'M1 compare MU per pound: 1/3 vs 2/4. A1 y = 15, x = 0. M1 2/7 ≈ 0.29 < 1/3. A1 switches entirely: x = 20, y = 0.' },
+      { id: 'q2', marks: 6, tex: 'A consumer has $U = 10\\ln x + y$ with $p_x = 2$, $p_y = 1$. Find the optimal bundle when income is (a) 30 and (b) 6. In (b), find $\\lambda$ and verify the Kuhn–Tucker conditions.', scheme: 'M1 MRS = 10/x = 2. A1 (a) x = 5, y = 20. M1 (b) tangency needs y = −4 < 0, so y = 0. A1 x = 3. A1 L_x = 10/3 − 2λ = 0: λ = 5/3. A1 L_y = 1 − 5/3 = −2/3 < 0 with y = 0: complementary slackness holds.' },
+      { id: 'q3', marks: 8, tex: 'A consumer has $U = x^{1/2}y^{1/2}$, $p_x = 2$, $p_y = 4$, income 80, and a ration $x \\le 15$. (a) Show the ration binds and find the optimal bundle. (b) Find both multipliers. (c) Check $\\mu$ by computing utility when the ration is 16. (d) What happens if the ration is 25?', scheme: 'A1 unrationed x = 20 > 15: binds. A1 x = 15, y = 12.5. M1 L_y: ½√(x/y) = 4λ. A1 λ ≈ 0.137. M1 L_x: ½√(y/x) = 2λ + μ. A1 μ ≈ 0.183. A1 ration 16: y = 12, U ≈ 13.856 vs 13.693: gain ≈ 0.16, close to μ. B1 ration 25 slack: μ = 0, x = 20, y = 10.' },
+      { id: 'q4', marks: 10, tex: 'Maximise $f(x, y) = -(x - 4)^2 - (y - 3)^2$ subject to $x + y \\le c$. (a) Solve for $c = 5$, finding $\\lambda$. (b) Solve for $c = 8$. (c) For $c = 5.1$, compute the new maximum and compare the change with $\\lambda$. (d) Explain complementary slackness using (a) and (b).', scheme: 'B1 unconstrained peak (4, 3) has x + y = 7. M1 (a) 7 > 5 so binds: −2(x − 4) = λ, −2(y − 3) = λ. A1 x = y + 1, so x = 3, y = 2. A1 λ = 2 ≥ 0, f = −2. A1 (b) 7 < 8: slack, λ = 0, (4, 3), f = 0. M1 (c) x = 3.05, y = 2.05. A1 f = −2(0.95²) = −1.805. A1 change 0.195 ≈ λ × 0.1 = 0.2. B1 (d) in (a) constraint binds and λ > 0; in (b) slack and λ = 0. B1 at least one of λ and (c − g) is zero: a constraint that does not bind has no value at the margin.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

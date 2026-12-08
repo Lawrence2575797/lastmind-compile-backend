@@ -151,6 +151,29 @@ function cleanProfile(p: any): Profile | null {
   if (p.roles && typeof p.roles === 'object') for (const [k, v] of Object.entries(p.roles)) if (subjects.includes(k) && v === 'teaching') roles[k] = 'teaching';
   return { level, subjects, levels, roles };
 }
+// The university courses a message asks to have added ("add mathematical techniques B to my subject list"), by title or any of their names.
+// Returns the profile with any that are missing added (at University), or null when there is nothing to add.
+const courseKeyOf = (name: string) => {
+  const low = name.replace(/\s+/g, ' ').trim().toLowerCase();
+  return Object.keys(SUBJECT_LEVELS).find((k) => SUBJECT_LEVELS[k] === 'University' && ((SUBJECT_TITLES[k] || '').toLowerCase() === low || (SUBJECT_ALIASES[k] || []).includes(low))) || '';
+};
+export function withAskedCourses(message: string, p: Profile): Profile | null {
+  const t = String(message || '').toLowerCase();
+  if (!/\b(add|put|include|enrol|enroll)\b/.test(t) || /\b(remove|delete|take (?:it |them )?off|drop|get rid)\b/.test(t)) return null;
+  if (!/\b(subjects?|sbjects?|modules?|learn|list|profile|courses?|feed)\b/.test(t)) return null;
+  // only for someone at university, so a GCSE student's "add statistics" is never read as a university module
+  if (p.level !== 'University' && !Object.values(p.levels).includes('University')) return null;
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const have = new Set(p.subjects.map(courseKeyOf).filter(Boolean));
+  const add: string[] = [];
+  for (const k of Object.keys(SUBJECT_LEVELS)) {
+    if (SUBJECT_LEVELS[k] !== 'University' || have.has(k)) continue;
+    const names = [SUBJECT_TITLES[k] || '', ...(SUBJECT_ALIASES[k] || [])].filter((n) => n.length >= 4).map((n) => n.toLowerCase());
+    if (names.some((n) => new RegExp(`(?:^|[^a-z0-9])${esc(n)}(?:$|[^a-z0-9])`).test(t))) add.push(SUBJECT_TITLES[k]);
+  }
+  if (!add.length) return null;
+  return cleanProfile({ ...p, subjects: [...p.subjects, ...add], levels: { ...p.levels, ...Object.fromEntries(add.map((n) => [n, 'University'])) } });
+}
 // the subjects they study and the ones they teach, for the model
 const rolesText = (p: Profile) => {
   const teach = p.subjects.filter((s) => p.roles[s] === 'teaching');
@@ -271,7 +294,9 @@ ${spaces.text}` }],
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
     // a level or a subject's level the reply leaves blank keeps the one the student already has
-    const profile = out.profile ? cleanProfile({ level: out.profile.level || now.level, subjects: out.profile.subjects ?? now.subjects, levels: { ...now.levels, ...(out.profile.levels && typeof out.profile.levels === 'object' ? out.profile.levels : {}) }, roles: { ...now.roles, ...(out.profile.roles && typeof out.profile.roles === 'object' ? out.profile.roles : {}) } }) : null;
+    const given = out.profile ? cleanProfile({ level: out.profile.level || now.level, subjects: out.profile.subjects ?? now.subjects, levels: { ...now.levels, ...(out.profile.levels && typeof out.profile.levels === 'object' ? out.profile.levels : {}) }, roles: { ...now.roles, ...(out.profile.roles && typeof out.profile.roles === 'object' ? out.profile.roles : {}) } }) : null;
+    // the model sometimes says it has added a course without returning the profile: a course they asked to add is added here as well
+    const profile = withAskedCourses(messages[messages.length - 1].content, given || now) || given;
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
     const lesson = lessonChange(out.lesson, made.ids);
     const space = spaceChange(out.space, spaces.ids);

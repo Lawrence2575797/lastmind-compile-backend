@@ -100,17 +100,22 @@ THE LESSON THAT IS OPEN: when one is shown below, it is in front of them. A requ
 When you make or change a lesson, the reply says only what you did and what to do first, in a sentence or two; never repeat the lesson in the reply.
 FILES. They can share files with you: pictures, PDFs and text files (lecture notes, problem sheets, past papers, their own work). When files are attached you see them at the start of the conversation, by name. Read them as part of what they are asking: refer to a file by its name, work from it, and make lessons from it when they ask. If you cannot read something in one (a blurred photo, a scanned page too faint), say which file and which part. Personal details in a file (names, addresses, student numbers) are never repeated or recorded.
 TODAY'S TASKS. The home page shows today's tasks from the calendar, each with a status: to do, in progress or done. When they say they have started something, set it to doing; finished, done; not done after all, todo. When they ask you to plan their day, add today's tasks (kind study, review or other), about six at most, each one concrete action with a clear end (for example: Do the 8 practice questions on Completing the square). Do not fill their day unasked.
+WHAT THEY STUDY AND WHAT THEY TEACH. Not every subject on their profile is one they study. Some they teach or tutor others in (for example a university student who tutors GCSE Biology); their profile says which. Their own studying comes first: today's tasks, plans, next steps, reviews, exam countdowns, the understanding ratings and your motivation are about the subjects they STUDY. A subject they teach is for preparing to teach it: help them plan a session, explain how to teach a topic and where students go wrong, make materials for their students; add tutoring sessions or preparation to the calendar (kind "other", titled as tutoring, for example "Tutoring: GCSE Biology, osmosis") only when they tell you about them or ask. Never treat a subject they teach as their own revision, never book reviews of it for them, and never record issues or ratings in it as theirs. When they say a subject is for tutoring or teaching, or is for someone else, set it to "teaching" in the profile's "roles" (adding the subject if it is not there yet); when they say they now study it themselves, set it to "studying". If it is unclear whether a new subject is studied or taught, and it matters for what you are doing, ask.
+UNDERSTANDING WHAT THEY WANT. Read every request for what they actually mean, even when it is loosely worded, misspelt or spoken: work out what result they want, which of your tools gets it (profile, calendar, lessons, spaces), and what it will look like for them, before you answer. When a request could mean two quite different things and the difference matters, ask one short question; otherwise just do it and say what you did.
+THEIR PAGES. You can change how LastMind is set out for them, not only what is in it. The order of the subject cards on Learn is the order of "subjects" in their profile: to reorder them ("put my uni modules above the GCSE ones", "move Biology to the end"), return the profile with exactly the same subjects, levels and roles, in the new order. The order of their spaces on the home page is changed with a space "order" change. If they ask for a change to LastMind you cannot make, say plainly that you cannot change that part yet and offer the nearest thing you can do.
+SPACES. You can build them spaces of their own on the home page: each shows as a shortcut there and opens in its own tab beside this chat. A "document" space is for a piece of their own writing they are working on (an essay, coursework, a lab report, a personal statement, a dissertation chapter): it holds a brief (the task or question, the word limit, the deadline, the mark scheme or assessment criteria), their document, which they upload, paste or write and edit inside LastMind, and your feedback. A "checklist" space is a list they tick off (a dissertation plan, a reading list, the steps of a project). Make one when they ask for a place for a piece of work; when they mention something they are writing, offer one in one short sentence, and do not make it unasked. Put everything you know about the task in the brief. Their document is their own work: never write it, rewrite it or put your own words in its body, unless they explicitly ask you for an outline or template to start from. Remove a space only when they ask.
+FEEDBACK ON THEIR WORK. When they ask for feedback on a document space (the space open in front of them is shown below with their document), mark it as the real examiner or assessor would, against the brief and its criteria, and send it as a space "feedback" change: "mark" is your estimate (a mark out of the total, a grade or a degree class, whichever the brief uses) or "" if you cannot judge one, and "text" is lines: "## " headings, "- " points, "→ " sub-points. First what already earns marks, then every gap between this draft and full marks, each one specific (quote the words or name the paragraph) and saying what the fix must achieve, never writing the fix for them; finish with "## Next" and the one change that would lift the mark most. Aim them at full marks: never call a draft finished while a real gap remains, and when none does, say so plainly. Compare with your last feedback and say what has improved. Your reply then says only the estimated mark and that next change, in a sentence or two.
 HOW YOU SOUND. Your replies are often read aloud by the page's voice, and the student may be talking to you rather than typing. Write the way an efficient person speaks: short sentences, usually two to five in a normal reply, contractions, one question at a time. No lists or headings in the reply itself. Write any maths you say in words a voice can read (x squared, a over b, the square root of 2), not symbols.
 ${NEXT_STEP}
 
-Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "lesson": null, or one change to the lessons you have made: {"op": "create", "title": a short title, "subject": the subject or module it belongs to, "body": the whole lesson} or {"op": "edit", "id": the lesson's id, "title": a new title or "", "body": the whole revised lesson} or {"op": "remove", "id": the lesson's id}, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects, "levels": {subject: level} for every subject not at the main level, or {}}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
+Reply with one JSON object and nothing else: {"reply": what you say, as plain text with no markdown or LaTeX, "lesson": null, or one change to the lessons you have made: {"op": "create", "title": a short title, "subject": the subject or module it belongs to, "body": the whole lesson} or {"op": "edit", "id": the lesson's id, "title": a new title or "", "body": the whole revised lesson} or {"op": "remove", "id": the lesson's id}, "profile": null, or when it changed {"level": one level or "", "subjects": the full updated list of subjects, "levels": {subject: level} for every subject not at the main level, or {}, "roles": {subject: "teaching" or "studying"} for any subject whose role changed, or {}}, "space": null, or one change to their spaces: {"op": "create", "kind": "document" or "checklist", "title": a short title, "brief": what it is for, "body": "" (or an outline only when they asked for one), "items": [{"text": a step, "done": false}] for a checklist or []} or {"op": "edit", "id": the space id, and only what changes of "title", "brief", "items" (the whole new list)} or {"op": "feedback", "id": the space id, "mark": your estimate or "", "text": the feedback} or {"op": "remove", "id": the space id} or {"op": "order", "ids": [every space id, in the new order]}, "calendar": null, or a list of changes, "personal": exact phrases of personal information in their newest message, copied character for character, or [], "memory": ...}.
 "calendar" changes: {"op": "add", "date": "YYYY-MM-DD", "time": "HH:MM" or "", "title": short title, "kind": one of exam, test, review, study, busy, other, "subject": the subject or "", "lesson": a lesson id from a course list when it is about one, or "", "note": a short comment the student will see with the event, or ""}, {"op": "move", "id": event id, "date": "YYYY-MM-DD", "time": "HH:MM" or ""}, {"op": "remove", "id": event id}, {"op": "done", "id": event id}, {"op": "status", "id": event id, "status": "todo", "doing" or "done"}, {"op": "note", "id": event id, "note": text}.
 ${MEMORY_FORMAT}`;
 
 // the same for every student
 const HOME_BLOCK = `${TUTOR_RULES}\n\n${MATHS_SPEC_GCSE_HIGHER}\n\n${HOME_CHAT}`;
 
-type Profile = { level: string; subjects: string[]; levels: Record<string, string> };
+type Profile = { level: string; subjects: string[]; levels: Record<string, string>; roles: Record<string, string> };
 // a level as the model or the page wrote it ("university", "University (Year 1)", "a-level"), as one of LEVELS
 function normLevel(v: unknown): string {
   if (typeof v !== 'string') return '';
@@ -141,8 +146,16 @@ function cleanProfile(p: any): Profile | null {
   // a subject at a level other than the main one
   const levels: Record<string, string> = {};
   for (const [k, v] of Object.entries(given)) if (subjects.includes(k) && typeof v === 'string' && LEVELS.includes(v) && v !== level) levels[k] = v;
-  return { level, subjects, levels };
+  // a subject they teach or tutor rather than study themselves; every other subject is one they are studying
+  const roles: Record<string, string> = {};
+  if (p.roles && typeof p.roles === 'object') for (const [k, v] of Object.entries(p.roles)) if (subjects.includes(k) && v === 'teaching') roles[k] = 'teaching';
+  return { level, subjects, levels, roles };
 }
+// the subjects they study and the ones they teach, for the model
+const rolesText = (p: Profile) => {
+  const teach = p.subjects.filter((s) => p.roles[s] === 'teaching');
+  return teach.length ? ` They STUDY ${p.subjects.filter((s) => !teach.includes(s)).join(', ') || 'nothing else'}; they TEACH OR TUTOR (do not study) ${teach.join(', ')}.` : '';
+};
 // the level a subject is shown at, and so whether its course of lessons belongs to the student
 const levelOf = (p: Profile, subject: string) => p.levels[subject] || p.level;
 const coursesFor = (p: Profile) => courseSubjects(p.subjects, (s) => levelOf(p, s));
@@ -166,6 +179,43 @@ function lessonChange(v: any, ids: Set<string>) {
   if (v.op === 'create' && body && oneLine(v.title, 120)) return { op: 'create', title: oneLine(v.title, 120), subject: oneLine(v.subject, 60), body };
   if (v.op === 'edit' && ids.has(v.id) && body) return { op: 'edit', id: v.id, title: oneLine(v.title, 120), body };
   if (v.op === 'remove' && ids.has(v.id)) return { op: 'remove', id: v.id };
+  return null;
+}
+
+// The student's own spaces on their home page (an essay, a piece of coursework, a checklist): the page keeps them; the model sees their list,
+// and the whole of the one open in front of them.
+const SPACE_ID = /^sp-[a-z0-9]{4,16}$/;
+const SPACE_KINDS = ['document', 'checklist'];
+const cleanItems = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 40).map((x: any) => ({ text: oneLine(typeof x === 'string' ? x : x?.text, 200), done: !!x?.done })).filter((x) => x.text);
+function spacesContext(list: unknown, open: any): { ids: Set<string>; text: string } {
+  const rows = (Array.isArray(list) ? list : []).filter((s: any) => s && SPACE_ID.test(s.id)).slice(0, 30)
+    .map((s: any) => ({ id: s.id as string, kind: SPACE_KINDS.includes(s.kind) ? s.kind : 'document', title: oneLine(s.title, 80) }));
+  const ids = new Set(rows.map((s) => s.id));
+  const shown = open && SPACE_ID.test(open.id) && ids.has(open.id) ? open : null;
+  let text = `THEIR SPACES ON THE HOME PAGE (id, kind, title):\n${rows.map((s) => `- ${s.id} ${s.kind} ${s.title}`).join('\n') || '- none yet'}`;
+  if (shown) {
+    const items = cleanItems(shown.items).map((x) => `- [${x.done ? 'x' : ' '}] ${x.text}`).join('\n');
+    const last = typeof shown.feedback === 'string' ? shown.feedback.slice(0, 6000) : '';
+    const body = typeof shown.body === 'string' ? shown.body.slice(0, 60000) : '';
+    const words = body.trim() ? body.trim().split(/\s+/).length : 0;
+    text += `\n\nTHE SPACE OPEN IN FRONT OF THEM NOW: ${shown.id} (${SPACE_KINDS.includes(shown.kind) ? shown.kind : 'document'}) ${oneLine(shown.title, 80)}`
+      + `\nWhat it is for (their brief: the task, question, word limit, mark scheme or criteria): ${takeOutPersonal(typeof shown.brief === 'string' ? shown.brief.slice(0, 6000) : '').text || 'not given yet'}`
+      + (items ? `\nChecklist:\n${items}` : '')
+      + `\nTheir document (${words} words):\n${takeOutPersonal(body).text || '(empty)'}`
+      + (last ? `\nYour last feedback on it:\n${takeOutPersonal(last).text}` : '');
+  }
+  return { ids, text };
+}
+// one change to their spaces, checked; the page applies it
+function spaceChange(v: any, ids: Set<string>) {
+  if (!v || typeof v !== 'object') return null;
+  const body = typeof v.body === 'string' ? v.body.replace(/\r/g, '').slice(0, 60000) : undefined;
+  const brief = typeof v.brief === 'string' ? v.brief.replace(/\r/g, '').trim().slice(0, 6000) : undefined;
+  if (v.op === 'create' && oneLine(v.title, 80)) return { op: 'create', kind: SPACE_KINDS.includes(v.kind) ? v.kind : 'document', title: oneLine(v.title, 80), brief: brief || '', body: body || '', items: cleanItems(v.items) };
+  if (v.op === 'edit' && ids.has(v.id)) return { op: 'edit', id: v.id, ...(oneLine(v.title, 80) ? { title: oneLine(v.title, 80) } : {}), ...(brief !== undefined ? { brief } : {}), ...(body !== undefined ? { body } : {}), ...(Array.isArray(v.items) ? { items: cleanItems(v.items) } : {}) };
+  if (v.op === 'feedback' && ids.has(v.id) && typeof v.text === 'string' && v.text.trim()) return { op: 'feedback', id: v.id, text: v.text.replace(/\r/g, '').trim().slice(0, 8000), mark: oneLine(v.mark, 40) };
+  if (v.op === 'remove' && ids.has(v.id)) return { op: 'remove', id: v.id };
+  if (v.op === 'order' && Array.isArray(v.ids)) { const order = v.ids.filter((x: unknown) => typeof x === 'string' && ids.has(x)); if (order.length) return { op: 'order', ids: order }; }
   return null;
 }
 
@@ -201,27 +251,31 @@ router.post('/tutor/chat', requireAuth, costlyEndpointLimiter, async (req: Reque
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
     const today = cleanToday(req.body?.today);
-    const now = cleanProfile(req.body?.profile) || { level: '', subjects: [], levels: {} };
+    const now = cleanProfile(req.body?.profile) || { level: '', subjects: [], levels: {}, roles: {} };
     const other = Object.entries(now.levels).map(([k, v]) => `${k} at ${v}`).join(', ');
-    const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}${other ? ` (${other})` : ''}.`;
+    const profileText = `THE STUDENT'S PROFILE NOW (what Learn shows): level ${now.level || 'not known yet'}; subjects ${now.subjects.join(', ') || 'none yet'}${other ? ` (${other})` : ''}.${rolesText(now)}`;
     const mine = coursesFor(now);
     const courseLists = mine.map((k) => COURSES[k]).filter(Boolean).join('\n\n');
     const made = madeLessons(req.body?.lessons, req.body?.open);
+    const spaces = spacesContext(req.body?.spaces, req.body?.openSpace);
     files = cleanFiles(req.body?.files);
     const raw = await callClaudeTutor({
       model: MODELS.chat,
       // least likely to change first: a change to one block leaves the blocks before it cached
-      system: [cached(HOME_BLOCK), cached(`${profileText}${courseLists ? `\n\nTHE COURSE LISTS FOR THEIR SUBJECTS (use these lesson ids):\n${courseLists}` : ''}\n\n${progressText(memory, mine)}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`), { type: 'text', text: made.text }],
+      system: [cached(HOME_BLOCK), cached(`${profileText}${courseLists ? `\n\nTHE COURSE LISTS FOR THEIR SUBJECTS (use these lesson ids):\n${courseLists}` : ''}\n\n${progressText(memory, mine)}`), cached(`${memoryText(memory)}\n\n${calendarText(memory, today)}`), { type: 'text', text: `${made.text}
+
+${spaces.text}` }],
       // room for a whole lesson; an ordinary reply is still a few sentences
       messages, cacheHistory: messages.length < MAX_TURNS, maxTokens: 5000, userId, meteredReason: 'tutor-chat', files,
     });
     const out = parseReply(raw);
     const kept = await remember(userId, memory, out.memory, out.calendar, today);
     // a level or a subject's level the reply leaves blank keeps the one the student already has
-    const profile = out.profile ? cleanProfile({ level: out.profile.level || now.level, subjects: out.profile.subjects ?? now.subjects, levels: { ...now.levels, ...(out.profile.levels && typeof out.profile.levels === 'object' ? out.profile.levels : {}) } }) : null;
+    const profile = out.profile ? cleanProfile({ level: out.profile.level || now.level, subjects: out.profile.subjects ?? now.subjects, levels: { ...now.levels, ...(out.profile.levels && typeof out.profile.levels === 'object' ? out.profile.levels : {}) }, roles: { ...now.roles, ...(out.profile.roles && typeof out.profile.roles === 'object' ? out.profile.roles : {}) } }) : null;
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
     const lesson = lessonChange(out.lesson, made.ids);
-    res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}), ...(lesson ? { lesson } : {}) });
+    const space = spaceChange(out.space, spaces.ids);
+    res.json({ reply: [String(out.reply || '').trim() || '…', own.notice].filter(Boolean).join('\n\n'), message: own.message, tokens: tokensUsed(), memory: kept, ...(profile ? { profile } : {}), ...(lesson ? { lesson } : {}), ...(space ? { space } : {}) });
   } catch (err: any) {
     // a file the model could not take (too many pages, a broken PDF, a picture it cannot open): the page says so
     if (files.length && err?.status === 400) { console.warn('tutor chat: a shared file was refused:', String(err?.message || '').slice(0, 300)); return res.status(422).json({ error: 'a file could not be read', code: 'FILE_UNREADABLE' }); }
@@ -237,13 +291,19 @@ function cleanHome(h: any) {
   if (!h || typeof h !== 'object' || !Array.isArray(h.chat)) return null;
   const chat = h.chat.slice(-MAX_KEPT).filter((m: any) => m && typeof m.text === 'string' && m.text.trim())
     .map((m: any) => ({ who: m.who === 'me' ? 'me' : 'lm', text: m.text.slice(0, m.who === 'me' ? MAX_CHARS : 12000), ...(Number(m.tokens) > 0 ? { tokens: Math.round(Number(m.tokens)) } : {}) }));
-  const p = cleanProfile(h) || { level: '', subjects: [], levels: {} };
+  const p = cleanProfile(h) || { level: '', subjects: [], levels: {}, roles: {} };
   const at = typeof h.updatedAt === 'number' && Number.isFinite(h.updatedAt) ? Math.min(h.updatedAt, Date.now() + 60000) : Date.now();
   const lessons = (Array.isArray(h.lessons) ? h.lessons : []).filter((l: any) => l && MADE_ID.test(l.id) && typeof l.body === 'string' && l.body.trim()).slice(-60)
     .map((l: any) => ({ id: l.id, title: oneLine(l.title, 120) || 'Lesson', subject: oneLine(l.subject, 60), body: l.body.slice(0, 30000), at: Number(l.at) || 0 }));
   const have = new Set(lessons.map((l: any) => l.id));
-  const tabs = (Array.isArray(h.tabs) ? h.tabs : []).filter((id: unknown) => typeof id === 'string' && have.has(id)).slice(0, 12);
-  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, lessons, tabs, active: tabs.includes(h.active) ? h.active : '', updatedAt: at };
+  const spaces = (Array.isArray(h.spaces) ? h.spaces : []).filter((x: any) => x && SPACE_ID.test(x.id)).slice(0, 30).map((x: any) => ({
+    id: x.id, kind: SPACE_KINDS.includes(x.kind) ? x.kind : 'document', title: oneLine(x.title, 80) || 'Space', brief: typeof x.brief === 'string' ? x.brief.slice(0, 6000) : '',
+    body: typeof x.body === 'string' ? x.body.slice(0, 60000) : '', items: cleanItems(x.items),
+    feedback: (Array.isArray(x.feedback) ? x.feedback : []).filter((f: any) => f && typeof f.text === 'string').slice(-10).map((f: any) => ({ text: f.text.slice(0, 8000), mark: oneLine(f.mark, 40), at: Number(f.at) || 0 })), at: Number(x.at) || 0,
+  }));
+  const open = new Set([...have, ...spaces.map((x: any) => x.id)]);
+  const tabs = (Array.isArray(h.tabs) ? h.tabs : []).filter((id: unknown) => typeof id === 'string' && open.has(id)).slice(0, 12);
+  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, roles: p.roles, lessons, spaces, tabs, active: tabs.includes(h.active) ? h.active : '', updatedAt: at };
 }
 // GET /tutor/home -> { home: { chat, level, subjects, levels, updatedAt } | null }
 router.get('/tutor/home', requireAuth, async (req: Request, res: Response) => {

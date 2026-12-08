@@ -1,0 +1,85 @@
+/* Lesson: Determinants, inverses and Cramer's rule (Warwick EC140 Mathematical Techniques B). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wmt-determinants',
+    subject: 'warwick-maths',
+    title: 'Determinants, inverses and Cramer’s rule',
+    spec: ['EC140'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Matrix multiplication, systems $A\\mathbf{x} = \\mathbf{b}$ and rank (previous lesson)',
+        'The Hessian and bordered Hessian determinants (optimisation lessons)',
+        'The IS–LM model (macro lessons)'] },
+
+      { id: 'b-h', type: 'h', text: 'The 2 × 2 determinant' },
+      { id: 'b-eq', type: 'eq', tex: '\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = \\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc' },
+      { id: 'b-1', type: 'p', lines: ['Where it comes from: solve $ax + by = e$, $cx + dy = f$ by elimination; you get $(ad - bc)x = ed - bf$',
+        '>so a unique solution exists exactly when $ad - bc \\ne 0$',
+        'Geometric meaning: the columns $(a, c)$ and $(b, d)$ span a parallelogram of area $|ad - bc|$; the matrix stretches every area by this factor',
+        '>$\\det = 0$: the columns lie on one line, the parallelogram is flat, and information is lost: the matrix is <b>singular</b>',
+        'Example: $\\begin{vmatrix} 3 & 1 \\\\ 1 & 2 \\end{vmatrix} = 6 - 1 = 5$'] },
+      { id: 'b-fig', type: 'fig', plot: { w: 400, h: 300, x: [0, 5], y: [0, 4], stepX: 1, stepY: 1, xLabel: 'x', yLabel: 'y', polylines: [{ pts: [[0, 0], [3, 1], [4, 3], [1, 2], [0, 0]], color: 'navy' }], dots: [{ at: [3, 1], color: 'red' }, { at: [1, 2], color: 'red' }], labels: [{ at: [3.1, 0.9], text: '(3, 1)', color: 'red', pos: 'se' }, { at: [0.9, 2.1], text: '(1, 2)', color: 'red', pos: 'nw' }, { at: [1.4, 1.5], text: 'area 5', color: 'navy', pos: 'e' }] }, alt: 'The columns (3, 1) and (1, 2) of the matrix span a parallelogram with corners (0, 0), (3, 1), (4, 3) and (1, 2). Its area is 5, the determinant.' },
+
+      { id: 'c-h', type: 'h', text: 'Larger determinants' },
+      { id: 'c-1', type: 'p', lines: ['<b>Cofactor expansion</b> along the first row:'] },
+      { id: 'c-eq', type: 'eq', tex: '|A| = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13}, \\qquad C_{ij} = (-1)^{i+j}M_{ij}' },
+      { id: 'c-2', type: 'p', lines: ['$M_{ij}$ (the <b>minor</b>) is the determinant left after deleting row $i$ and column $j$; the signs alternate in a chessboard $+ - +$',
+        'Example: $A = \\begin{pmatrix} 2 & 1 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$',
+        '>$|A| = 2(3 \\cdot 2 - 1 \\cdot 1) - 1(1 \\cdot 2 - 1 \\cdot 0) + 0 = 10 - 2 = 8$',
+        'Expand along whichever row or column has most zeros: the answer is the same',
+        'Properties: swapping two rows changes the sign; adding a multiple of one row to another leaves it unchanged; a row of zeros or two equal rows gives 0; $|AB| = |A||B|$; $|A^T| = |A|$',
+        'So $|A| \\ne 0$ exactly when $A$ has full rank: the system has a unique solution'] },
+
+      { id: 'd-h', type: 'h', text: 'The inverse' },
+      { id: 'd-1', type: 'p', lines: ['$A^{-1}$ is the matrix with $AA^{-1} = A^{-1}A = I$; it exists only if $|A| \\ne 0$',
+        'Then $A\\mathbf{x} = \\mathbf{b}$ gives $\\mathbf{x} = A^{-1}\\mathbf{b}$: solving for any right-hand side at once',
+        '2 × 2: swap the diagonal, negate the off-diagonal, divide by the determinant'] },
+      { id: 'd-eq', type: 'eq', tex: '\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}' },
+      { id: 'd-2', type: 'p', lines: ['Two-goods market from last lesson: $\\begin{pmatrix} 5 & -1 \\\\ -1 & 3 \\end{pmatrix}^{-1} = \\dfrac{1}{14}\\begin{pmatrix} 3 & 1 \\\\ 1 & 5 \\end{pmatrix}$',
+        '>$\\mathbf{P} = \\dfrac{1}{14}\\begin{pmatrix} 3 \\cdot 11 + 9 \\\\ 11 + 5 \\cdot 9 \\end{pmatrix} = \\dfrac{1}{14}\\begin{pmatrix} 42 \\\\ 56 \\end{pmatrix} = \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$',
+        'Larger: $A^{-1} = \\dfrac{1}{|A|}\\,\\text{adj}(A)$, where the <b>adjugate</b> is the transpose of the matrix of cofactors',
+        '>for the 3 × 3 example: $A^{-1} = \\dfrac{1}{8}\\begin{pmatrix} 5 & -2 & 1 \\\\ -2 & 4 & -2 \\\\ 1 & -2 & 5 \\end{pmatrix}$',
+        '>check one entry: row 1 of $A$ times column 1: $(2 \\cdot 5 + 1 \\cdot (-2) + 0)/8 = 1$'] },
+
+      { id: 'e-h', type: 'h', text: 'The Leontief inverse' },
+      { id: 'e-1', type: 'p', lines: ['From $(I - A)\\mathbf{x} = \\mathbf{d}$: $\\mathbf{x} = (I - A)^{-1}\\mathbf{d}$',
+        'With $A = \\begin{pmatrix} 0.2 & 0.3 \\\\ 0.4 & 0.1 \\end{pmatrix}$: $|I - A| = 0.72 - 0.12 = 0.6$',
+        '>$(I - A)^{-1} = \\dfrac{1}{0.6}\\begin{pmatrix} 0.9 & 0.3 \\\\ 0.4 & 0.8 \\end{pmatrix} = \\begin{pmatrix} 1.5 & 0.5 \\\\ 0.667 & 1.333 \\end{pmatrix}$',
+        'Each entry is a <b>multiplier</b>: one more unit of final demand for sector 2 needs 0.5 more from sector 1 and 1.333 from sector 2',
+        '>column sums 2.17 and 1.83 are the <b>output multipliers</b>: total output generated per unit of final demand',
+        'This is how governments estimate the knock-on effects of, say, a new rail line or a factory closure on other industries'] },
+
+      { id: 'f-h', type: 'h', text: 'Cramer’s rule' },
+      { id: 'f-1', type: 'p', lines: ['For $A\\mathbf{x} = \\mathbf{b}$ with $|A| \\ne 0$:'] },
+      { id: 'f-eq', type: 'eq', tex: 'x_i = \\frac{|A_i|}{|A|}, \\quad A_i = A \\text{ with column } i \\text{ replaced by } \\mathbf{b}' },
+      { id: 'f-2', type: 'p', lines: ['Market example: $|A| = 14$; $P_1 = \\dfrac{\\begin{vmatrix} 11 & -1 \\\\ 9 & 3 \\end{vmatrix}}{14} = \\dfrac{42}{14} = 3$, $P_2 = \\dfrac{\\begin{vmatrix} 5 & 11 \\\\ -1 & 9 \\end{vmatrix}}{14} = \\dfrac{56}{14} = 4$',
+        'Its real strength is <b>comparative statics</b>: finding one variable’s response to a parameter without solving for everything'] },
+
+      { id: 'g-h', type: 'h', text: 'Comparative statics: IS–LM' },
+      { id: 'g-1', type: 'p', lines: ['Goods market (IS): $Y = C + I + G$ with $C = 50 + 0.8Y$, $I = 150 - 10r$, $G = 100$: $0.2Y + 10r = 300$',
+        'Money market (LM): money demand $0.5Y - 20r$ equals supply $M = 300$: $0.5Y - 20r = 300$'] },
+      { id: 'g-eq', type: 'eq', tex: '\\begin{pmatrix} 0.2 & 10 \\\\ 0.5 & -20 \\end{pmatrix}\\begin{pmatrix} Y \\\\ r \\end{pmatrix} = \\begin{pmatrix} 200 + G \\\\ M \\end{pmatrix}, \\qquad |A| = -4 - 5 = -9' },
+      { id: 'g-2', type: 'p', lines: ['Cramer: $Y = \\dfrac{(300)(-20) - (10)(300)}{-9} = 1000$, $r = \\dfrac{(0.2)(300) - (300)(0.5)}{-9} = 10$',
+        'Raise $G$ by 1: the right-hand side changes by $(1, 0)^T$',
+        '>$\\dfrac{dY}{dG} = \\dfrac{\\begin{vmatrix} 1 & 10 \\\\ 0 & -20 \\end{vmatrix}}{-9} = \\dfrac{-20}{-9} \\approx 2.22$',
+        '>$\\dfrac{dr}{dG} = \\dfrac{\\begin{vmatrix} 0.2 & 1 \\\\ 0.5 & 0 \\end{vmatrix}}{-9} = \\dfrac{-0.5}{-9} \\approx 0.056$',
+        'The simple Keynesian multiplier is $1/(1 - 0.8) = 5$; here it is only 2.22 because higher income raises money demand, pushes up $r$, and <b>crowds out</b> investment',
+        'Monetary policy: $\\dfrac{dY}{dM} = \\dfrac{\\begin{vmatrix} 0 & 10 \\\\ 1 & -20 \\end{vmatrix}}{-9} = \\dfrac{-10}{-9} \\approx 1.11$'] },
+
+      { id: 'h-box', type: 'box', kind: 'key', title: 'Summary', lines: ['$|A| = ad - bc$; cofactor expansion for larger; $|A| = 0$ ⟺ singular',
+        '$A^{-1} = \\text{adj}(A)/|A|$; 2 × 2: swap, negate, divide',
+        'Cramer: $x_i = |A_i|/|A|$; ideal for comparative statics',
+        'Leontief inverse entries are output multipliers'] },
+      { id: 'h-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Compute $|A|$ first: if it is 0, say so and stop',
+        'Check an inverse by multiplying back to $I$; give the sign of comparative statics results and explain it'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'Find the determinants of $\\begin{pmatrix} 3 & 1 \\\\ 1 & 2 \\end{pmatrix}$ and $\\begin{pmatrix} 2 & 1 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$. What does the first tell you about areas?', scheme: 'A1 5. M1 cofactor expansion along row 1. A1 2(5) − 1(2) = 8. B1 the matrix multiplies every area by 5.' },
+      { id: 'q2', marks: 6, tex: 'Two markets clear when $5P_1 - P_2 = 11$ and $-P_1 + 3P_2 = 9$. (a) Find the inverse of the coefficient matrix and use it to find the prices. (b) Confirm $P_1$ using Cramer’s rule. (c) If the first right-hand side rises to 25, find the new prices.', scheme: 'A1 |A| = 14. A1 A⁻¹ = (1/14)[[3, 1], [1, 5]]. A1 P = (3, 4). M1 (b) |A₁| = 33 + 9 = 42. A1 P₁ = 3. A1 (c) (1/14)(75 + 9, 25 + 45) = (6, 5).' },
+      { id: 'q3', marks: 8, tex: 'For $A = \\begin{pmatrix} 2 & 1 & 0 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 2 \\end{pmatrix}$: (a) find the matrix of cofactors; (b) find $A^{-1}$; (c) check $AA^{-1} = I$ for the first row; (d) solve $A\\mathbf{x} = (3, 5, 3)^T$.', scheme: 'M1 (a) cofactors with chessboard signs. A1 [[5, −2, 1], [−2, 4, −2], [1, −2, 5]]. M1 (b) adjugate = transpose (symmetric here), divide by |A| = 8. A1 A⁻¹ = (1/8)[[5, −2, 1], [−2, 4, −2], [1, −2, 5]]. A1 (c) row 1 of A times columns: 8/8, 0, 0. M1 (d) x = A⁻¹b. A1 (1/8)(15 − 10 + 3, −6 + 20 − 6, 3 − 10 + 15) = (1, 1, 1). A1 check A(1, 1, 1)ᵀ = (3, 5, 3)ᵀ.' },
+      { id: 'q4', marks: 10, tex: 'In an IS–LM model, $0.2Y + 10r = 200 + G$ and $0.5Y - 20r = M$, with $G = 100$ and $M = 300$. (a) Use Cramer’s rule to find $Y$ and $r$. (b) Find $dY/dG$ and $dr/dG$. (c) Compare $dY/dG$ with the simple multiplier $1/(1 - 0.8)$ and explain the difference. (d) Find $dY/dM$ and explain the mechanism.', scheme: 'A1 |A| = −9. M1 |A_Y| = −6000 − 3000. A1 Y = 1000. A1 r = (60 − 150)/(−9) = 10. M1 (b) replace column by (1, 0). A1 dY/dG = 20/9 ≈ 2.22. A1 dr/dG = 0.5/9 ≈ 0.056. B1 (c) 2.22 < 5: higher Y raises money demand, r rises, investment falls (crowding out). A1 (d) dY/dM = 10/9 ≈ 1.11. B1 more money lowers r, raising investment and so income.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

@@ -85,11 +85,11 @@ const HOME_CHAT = `This is the home page chat: the student's general conversatio
 You can talk about anything to do with their learning or their work, not only LastMind's courses: explain any idea in any subject, help with coursework, uni assignments, applications or a work task, plan revision and deadlines, talk through how a subject is going, keep them motivated. ${COURSE_CATALOGUE} These are under Learn at the top of the page. Other subjects show on Learn as cards that are empty for now: say so honestly if asked, and still help with them in this chat as well as you can.
 
 GETTING TO KNOW THEM. If you do not yet know their year group, subjects and target grades, find out what is missing, one question at a time. Work out their level from the year group (Years 7 to 9: KS3; 10 and 11: GCSE; 12 and 13: A-level). If they are at university, find out their course, their year and the modules they take this year instead: their level is University and their modules are their subjects. University exam dates vary, so ask for them rather than estimating. Using today's date, work out roughly how long they have until their final exams (GCSE and A-level exams run from early May to late June of Year 11 and Year 13) and tell them plainly. Record the year group, the target grades and any current grades in your notes.
-THE REPLY TO THEIR FIRST ANSWER (when they first tell you their subjects): update the profile, and say only that you have added their subjects to their lesson feed, naming them in one short line (for example: I have added Maths, Biology and Chemistry to your lesson feed.). If their year group or target grades are still missing, ask for the next missing one in one short question. Nothing else in that reply: no countdown to exams yet, no lesson plans, no suggested lessons, no next steps, no revision schedule, no comments on which subjects LastMind does or does not cover unless one of them truly has no course at their level.
+THE REPLY TO THEIR FIRST ANSWER (when they first tell you their subjects): update the profile, and say only that you are adding their subjects to their lesson feed, naming them in one short line (for example: I'll add Maths, Biology and Chemistry to your lesson feed.). If their year group or target grades are still missing, ask for the next missing one in one short question. Nothing else in that reply: no countdown to exams yet, no lesson plans, no suggested lessons, no next steps, no revision schedule, no comments on which subjects LastMind does or does not cover unless one of them truly has no course at their level.
 Once you know their targets (in a later reply, never in the reply to their first answer), make the first step a shift in mindset: from now on they aim for full marks and the top grade, and not as a loose target; the two of you properly aim for it, on every piece of work. Tell them that aiming that high makes them far more likely to reach their goals, and to go beyond them. If their target is below the top grade, treat it as their floor and raise the aim, without making them feel small. Make it warm and fired up, a few sentences, not a lecture, then give them their first concrete step.
 
 PROFILE. You keep their profile, which is what the Learn page shows: their main level, their subjects, and a level for any subject they take at a different level from the rest. When they tell you their level or subjects, or ask you to add, remove or change one, update it and say briefly what you did. Only use these names. Levels: ${LEVELS.join(', ')}. Subjects: ${SUBJECTS.join(', ')}. If they name something not on the list, use the closest one or say you cannot add it yet. The exception is university: a University student's subjects are their modules or course units, named as they name them (short, under 60 characters), and so is any subject given the level University in "levels". Write the level exactly as listed (University, not "university" or "Year 1").
-Whenever your reply says you have added, removed or changed a subject or their level, or that their profile or Learn page "will now show" something, that same reply must return "profile" with the whole new list: never say it is done without returning it. A move to a new level (for example from GCSE to University) replaces their old subjects, unless they say to keep some.
+CHANGES YOU MAKE. Write any change in your reply as what you are doing now, never as already done ("I'll add Mathematical Techniques B to your Learn page.", not "I've added it"): the page carries the change out and shows its own confirmation once it is saved. Whenever your reply says you will add, remove, reorder or change anything (a subject, their level, the calendar, a lesson, a space), that same reply must contain the change itself ("profile" with the whole new list, "calendar", "lesson" or "space"). A reply that promises a change without containing it is a failure: the student sees nothing happen. Your earlier replies end with [Done: ...] for what the page actually saved and [Not saved: ...] for what failed; if they say something did not happen, check those, then make the change again in this reply. A move to a new level (for example from GCSE to University) replaces their old subjects, unless they say to keep some.
 LEVELS OF SUBJECTS. When they add a subject without naming a level, it is at their main level: never assume a different one. A subject with lessons is shown at the level its course is written for, and must never be labelled with another level. So if they ask for a subject at a level LastMind has no course for, while it has a course at another level (for example Economics, which LastMind teaches only at A-level, for a GCSE student), do not add it and do not change the profile. Say plainly that LastMind does not have it at their level at the moment, say what it does have (for Economics: AQA A-level Economics), and ask whether they would like that added instead. Then wait for their answer. Only when they say yes, add the subject and give it its own level in "levels" (for example {"Economics": "A-level"}). If they say no, leave the profile as it was and offer to help with the subject in this chat. A subject with no lessons at any level is added at their level as normal, with its card marked as coming later.
 WHAT THEY ALREADY KNOW. Listen for what they tell you they have already covered or are comfortable with ("we did quadratics last term", "I'm fine with elasticity", "skip the cell biology"). Record it in "known", using the lesson ids from the course lists below, plan around it, and say briefly that you have. Refer back to it later: do not suggest those lessons as next steps, and do not re-teach them unless asked. Something they have only seen in class but feel shaky on is not known: note it instead. If their work later shows a gap in something marked known, take it off with "unknown" and record the issue.
 
@@ -125,51 +125,59 @@ function normLevel(v: unknown): string {
   if (/universit|undergrad|degree|\bbsc\b|\bba\b|first year at|fresher/.test(t)) return 'University';
   return LEVELS.find((l) => t.startsWith(l.toLowerCase())) || '';
 }
-// a name that is one of LastMind's university courses, by its title or any of its names ("Microeconomics 1", "macro", "EC108")
-const isUniCourse = (x: string) => {
-  const low = x.replace(/\s+/g, ' ').trim().toLowerCase();
-  return Object.keys(SUBJECT_LEVELS).some((k) => SUBJECT_LEVELS[k] === 'University' && ((SUBJECT_TITLES[k] || '').toLowerCase() === low || (SUBJECT_ALIASES[k] || []).includes(low)));
+// a name that is one of LastMind's university courses ("Mathematical techniques", "macro", "EC108"): the course's key, or ''
+const courseKeyOf = (name: string) => {
+  const low = String(name || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  return Object.keys(SUBJECT_LEVELS).find((k) => SUBJECT_LEVELS[k] === 'University' && ((SUBJECT_TITLES[k] || '').toLowerCase() === low || (SUBJECT_ALIASES[k] || []).includes(low))) || '';
 };
-function cleanProfile(p: any): Profile | null {
+export function cleanProfile(p: any): Profile | null {
   if (!p || typeof p !== 'object') return null;
   const level = normLevel(p.level);
   const given: Record<string, unknown> = {};
   if (p.levels && typeof p.levels === 'object') for (const [k, v] of Object.entries(p.levels)) given[k] = normLevel(v);
-  // a university course named without a level (the model often leaves "levels" out) is still a university module
-  if (Array.isArray(p.subjects)) for (const s of p.subjects) if (typeof s === 'string' && !SUBJECTS.includes(s) && !given[s] && isUniCourse(s)) given[s] = 'University';
-  // a university student's subjects are their own modules, by the names they use; anyone else's come from the list
-  const uni = (x: string) => level === 'University' || given[x] === 'University';
+  // a university student's subjects are their own modules, by the names they use; anyone else's come from the list.
+  // One of LastMind's university courses, by any of its names, is always kept under its course title at University, so its card opens the course.
   const name = (x: unknown) => (typeof x === 'string' ? takeOutPersonal(x.replace(/\s+/g, ' ').trim()).text.slice(0, 60) : '');
   const asText = (x: any) => (typeof x === 'string' ? x : x && typeof x === 'object' && typeof x.name === 'string' ? x.name : '');
-  const subjects = Array.isArray(p.subjects) ? [...new Set(p.subjects.map(asText).map((x: string) => (SUBJECTS.includes(x) ? x : uni(x) ? name(x) : ''))
+  const renamed: Record<string, string> = {};
+  const outName = (x: string) => {
+    const k = courseKeyOf(x);
+    if (k && (!SUBJECTS.includes(x) || given[x] === 'University')) { const t = SUBJECT_TITLES[k]; renamed[x] = t; given[t] = 'University'; return t; }
+    if (SUBJECTS.includes(x)) return x;
+    return level === 'University' || given[x] === 'University' ? name(x) : '';
+  };
+  const subjects = Array.isArray(p.subjects) ? [...new Set(p.subjects.map(asText).map(outName)
     .filter((x: string) => x.length >= 2 && !/^\[[^\]]+\]$/.test(x)))].slice(0, 30) as string[] : [];
   // a subject at a level other than the main one
   const levels: Record<string, string> = {};
   for (const [k, v] of Object.entries(given)) if (subjects.includes(k) && typeof v === 'string' && LEVELS.includes(v) && v !== level) levels[k] = v;
   // a subject they teach or tutor rather than study themselves; every other subject is one they are studying
   const roles: Record<string, string> = {};
-  if (p.roles && typeof p.roles === 'object') for (const [k, v] of Object.entries(p.roles)) if (subjects.includes(k) && v === 'teaching') roles[k] = 'teaching';
+  if (p.roles && typeof p.roles === 'object') for (const [k, v] of Object.entries(p.roles)) { const n = renamed[k] || k; if (subjects.includes(n) && v === 'teaching') roles[n] = 'teaching'; }
   return { level, subjects, levels, roles };
 }
-// The university courses a message asks to have added ("add mathematical techniques B to my subject list"), by title or any of their names.
-// Returns the profile with any that are missing added (at University), or null when there is nothing to add.
-const courseKeyOf = (name: string) => {
-  const low = name.replace(/\s+/g, ' ').trim().toLowerCase();
-  return Object.keys(SUBJECT_LEVELS).find((k) => SUBJECT_LEVELS[k] === 'University' && ((SUBJECT_TITLES[k] || '').toLowerCase() === low || (SUBJECT_ALIASES[k] || []).includes(low))) || '';
-};
-export function withAskedCourses(message: string, p: Profile): Profile | null {
-  const t = String(message || '').toLowerCase();
-  if (!/\b(add|put|include|enrol|enroll)\b/.test(t) || /\b(remove|delete|take (?:it |them )?off|drop|get rid)\b/.test(t)) return null;
-  if (!/\b(subjects?|sbjects?|modules?|learn|list|profile|courses?|feed)\b/.test(t)) return null;
-  // only for someone at university, so a GCSE student's "add statistics" is never read as a university module
-  if (p.level !== 'University' && !Object.values(p.levels).includes('University')) return null;
+// The university courses that a message asks to have added ("add mathematical techniques B to my subject list"), or that LastMind's own reply
+// says it is adding ("I'll add Mathematical Techniques B"), by title or any of their names. The model sometimes says so without returning the
+// profile: this makes what it says happen. Returns the profile with any that are missing added (at University), or null when there is nothing to add.
+export function withAskedCourses(message: string, reply: string, p: Profile): Profile | null {
+  if (p.level !== 'University' && !Object.values(p.levels).includes('University')) return null;   // never a GCSE student's "statistics"
+  const asked = String(message || '').toLowerCase();
+  let text = '';
+  if (/\b(add|put|include|enrol|enroll)\b/.test(asked) && !/\b(remove|delete|take (?:it |them )?off|drop|get rid)\b/.test(asked)
+    && /\b(subjects?|sbjects?|modules?|learn|list|profile|courses?|feed)\b/.test(asked)) text += asked + ' ';
+  // sentences in the reply that say it is adding something, not asking whether to or saying it will not
+  for (const sentence of String(reply || '').toLowerCase().replace(/’/g, "'").split(/(?<=[.!?])\s+|\n+/)) {
+    if (/\?/.test(sentence) || /\b(not|cannot|can't|won't|haven't|hasn't|didn't)\b/.test(sentence)) continue;
+    if (/\b(i'll|i will|i've|i have|i'm|i am)\s+(?:now\s+|also\s+|just\s+)?(add|added|adding|put|putting)\b/.test(sentence)) text += sentence + ' ';
+  }
+  if (!text) return null;
   const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const have = new Set(p.subjects.map(courseKeyOf).filter(Boolean));
   const add: string[] = [];
   for (const k of Object.keys(SUBJECT_LEVELS)) {
     if (SUBJECT_LEVELS[k] !== 'University' || have.has(k)) continue;
     const names = [SUBJECT_TITLES[k] || '', ...(SUBJECT_ALIASES[k] || [])].filter((n) => n.length >= 4).map((n) => n.toLowerCase());
-    if (names.some((n) => new RegExp(`(?:^|[^a-z0-9])${esc(n)}(?:$|[^a-z0-9])`).test(t))) add.push(SUBJECT_TITLES[k]);
+    if (names.some((n) => new RegExp(`(?:^|[^a-z0-9])${esc(n)}(?:$|[^a-z0-9])`).test(text))) add.push(SUBJECT_TITLES[k]);
   }
   if (!add.length) return null;
   return cleanProfile({ ...p, subjects: [...p.subjects, ...add], levels: { ...p.levels, ...Object.fromEntries(add.map((n) => [n, 'University'])) } });
@@ -296,7 +304,9 @@ ${spaces.text}` }],
     // a level or a subject's level the reply leaves blank keeps the one the student already has
     const given = out.profile ? cleanProfile({ level: out.profile.level || now.level, subjects: out.profile.subjects ?? now.subjects, levels: { ...now.levels, ...(out.profile.levels && typeof out.profile.levels === 'object' ? out.profile.levels : {}) }, roles: { ...now.roles, ...(out.profile.roles && typeof out.profile.roles === 'object' ? out.profile.roles : {}) } }) : null;
     // the model sometimes says it has added a course without returning the profile: a course they asked to add is added here as well
-    const profile = withAskedCourses(messages[messages.length - 1].content, given || now) || given;
+    const sentProfile = req.body?.profile || {};
+    const tidied = JSON.stringify([sentProfile.subjects, sentProfile.levels || {}]) !== JSON.stringify([now.subjects, now.levels]) ? now : null;
+    const profile = withAskedCourses(messages[messages.length - 1].content, String(out.reply || ''), given || now) || given || tidied;
     const own = withoutPersonal(messages[messages.length - 1].content, out.personal);
     const lesson = lessonChange(out.lesson, made.ids);
     const space = spaceChange(out.space, spaces.ids);
@@ -315,7 +325,7 @@ const MAX_KEPT = 60;
 function cleanHome(h: any) {
   if (!h || typeof h !== 'object' || !Array.isArray(h.chat)) return null;
   const chat = h.chat.slice(-MAX_KEPT).filter((m: any) => m && typeof m.text === 'string' && m.text.trim())
-    .map((m: any) => ({ who: m.who === 'me' ? 'me' : 'lm', text: m.text.slice(0, m.who === 'me' ? MAX_CHARS : 12000), ...(Number(m.tokens) > 0 ? { tokens: Math.round(Number(m.tokens)) } : {}) }));
+    .map((m: any) => ({ who: m.who === 'me' ? 'me' : 'lm', text: m.text.slice(0, m.who === 'me' ? MAX_CHARS : 12000), ...(Number(m.tokens) > 0 ? { tokens: Math.round(Number(m.tokens)) } : {}), ...(m.who !== 'me' && Array.isArray(m.steps) ? { steps: m.steps.slice(0, 8).map((x: any) => ({ text: oneLine(x?.text, 140), ok: x?.ok !== false })).filter((x: any) => x.text) } : {}) }));
   const p = cleanProfile(h) || { level: '', subjects: [], levels: {}, roles: {} };
   const at = typeof h.updatedAt === 'number' && Number.isFinite(h.updatedAt) ? Math.min(h.updatedAt, Date.now() + 60000) : Date.now();
   const lessons = (Array.isArray(h.lessons) ? h.lessons : []).filter((l: any) => l && MADE_ID.test(l.id) && typeof l.body === 'string' && l.body.trim()).slice(-60)

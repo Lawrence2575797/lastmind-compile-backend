@@ -1,0 +1,91 @@
+/* Lesson: Matrices and systems of linear equations (Warwick EC140 Mathematical Techniques B). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'wmt-matrices',
+    subject: 'warwick-maths',
+    title: 'Matrices and systems of linear equations',
+    spec: ['EC140'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'What you need first' },
+      { id: 'a-1', type: 'p', lines: ['Solving two simultaneous linear equations by elimination (algebra lesson)',
+        'Supply and demand with several goods (micro market lessons)',
+        'Summation notation (series lesson)'] },
+
+      { id: 'b-h', type: 'h', text: 'Why matrices' },
+      { id: 'b-1', type: 'p', lines: ['Economic models often have many linked equations: markets for several goods, an economy with many sectors, a regression with many variables',
+        'A <b>matrix</b> is a rectangular table of numbers; an $m \\times n$ matrix has $m$ rows and $n$ columns; $a_{ij}$ is the entry in row $i$, column $j$',
+        'A <b>vector</b> is a matrix with one column (or one row)',
+        'Matrices let us write and solve a whole system at once: $A\\mathbf{x} = \\mathbf{b}$'] },
+
+      { id: 'c-h', type: 'h', text: 'Operations' },
+      { id: 'c-1', type: 'p', lines: ['Addition: entry by entry (same size only); scalar multiple: multiply every entry',
+        '<b>Multiplication</b> $AB$: entry $(i, j)$ is row $i$ of $A$ times column $j$ of $B$, multiplied pairwise and added',
+        '>needs (columns of $A$) = (rows of $B$); an $m \\times n$ times an $n \\times p$ gives $m \\times p$'] },
+      { id: 'c-eq', type: 'eq', tex: '\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix} = \\begin{pmatrix} 7 & 2 \\\\ 3 & 1 \\end{pmatrix}, \\qquad \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}\\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix} = \\begin{pmatrix} 1 & 2 \\\\ 3 & 7 \\end{pmatrix}' },
+      { id: 'c-2', type: 'p', lines: ['So $AB \\ne BA$ in general: order matters',
+        'Rules that do hold: $(AB)C = A(BC)$; $A(B + C) = AB + AC$',
+        'Identity $I$ (1s on the diagonal, 0s elsewhere): $AI = IA = A$',
+        'Transpose $A^T$: rows become columns; $(AB)^T = B^TA^T$'] },
+
+      { id: 'd-h', type: 'h', text: 'Multiplication in use: inputs and costs' },
+      { id: 'd-1', type: 'p', lines: ['A firm makes products A and B; each unit needs labour hours and kilos of materials:',
+        '>$R = \\begin{pmatrix} 2 & 3 \\\\ 1 & 4 \\end{pmatrix}$ (rows: labour, materials; columns: A, B)',
+        'Output $\\mathbf{q} = (10, 20)^T$: inputs needed $R\\mathbf{q} = (2 \\cdot 10 + 3 \\cdot 20,\\ 10 + 80)^T = (80, 90)^T$',
+        'Input prices $\\mathbf{w} = (15, 4)$ (a row): unit costs $\\mathbf{w}R = (34, 61)$; total cost $\\mathbf{w}R\\mathbf{q} = 340 + 1220 = 1560$',
+        '>the same as $\\mathbf{w}(R\\mathbf{q}) = 15 \\times 80 + 4 \\times 90 = 1560$: associativity in action'] },
+
+      { id: 'e-h', type: 'h', text: 'Systems of equations' },
+      { id: 'e-1', type: 'p', lines: ['Two related goods (substitutes): demand for each rises with the other’s price',
+        '>good 1: $Q_d = 13 - 2P_1 + P_2$, $Q_s = 2 + 3P_1$; good 2: $Q_d = 10 + P_1 - P_2$, $Q_s = 1 + 2P_2$',
+        '>setting $Q_d = Q_s$ in each market: $5P_1 - P_2 = 11$ and $-P_1 + 3P_2 = 9$'] },
+      { id: 'e-eq', type: 'eq', tex: '\\begin{pmatrix} 5 & -1 \\\\ -1 & 3 \\end{pmatrix}\\begin{pmatrix} P_1 \\\\ P_2 \\end{pmatrix} = \\begin{pmatrix} 11 \\\\ 9 \\end{pmatrix}' },
+      { id: 'e-2', type: 'p', lines: ['Solution $P_1 = 3$, $P_2 = 4$, quantities 11 and 9: each market’s equilibrium depends on the other, so they must be solved together'] },
+      { id: 'e-fig', type: 'fig', plot: { w: 400, h: 300, x: [0, 6], y: [0, 8], stepX: 1, stepY: 2, xLabel: 'P₁', yLabel: 'P₂', curves: [{ fn: function (p) { var v = 5 * p - 11; return (v < 0 || v > 8) ? NaN : v; }, color: 'navy' }, { fn: function (p) { return (9 + p) / 3; }, color: 'green' }], dots: [{ at: [3, 4], color: 'ink' }], labels: [{ at: [3.95, 7.4], text: 'market 1 clears', color: 'navy', pos: 'e' }, { at: [0.2, 2.4], text: 'market 2 clears', color: 'green', pos: 'e' }, { at: [3.15, 3.7], text: '(3, 4)', color: 'ink', pos: 'se' }] }, alt: 'In the (P₁, P₂) plane, the line 5P₁ − P₂ = 11 shows prices that clear market 1 and the line −P₁ + 3P₂ = 9 shows prices that clear market 2. They cross at (3, 4), where both markets clear.' },
+
+      { id: 'f-h', type: 'h', text: 'Gaussian elimination' },
+      { id: 'f-1', type: 'p', lines: ['Allowed row operations (they do not change the solutions): swap rows; multiply a row by a non-zero number; add a multiple of one row to another',
+        'Aim: zeros below the diagonal (echelon form), then back-substitute',
+        'Example: $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$',
+        '>$R_2 - 2R_1$: $-3y - z = -9$; $R_3 - R_1$: $y - 2z = -4$',
+        '>$R_3 + \\tfrac{1}{3}R_2$: $-\\tfrac{7}{3}z = -7$, so $z = 3$',
+        '>back: $-3y - 3 = -9$, $y = 2$; $x = 6 - 2 - 3 = 1$',
+        'Check in every original equation: $1 + 2 + 3 = 6$, $2 - 2 + 3 = 3$, $1 + 4 - 3 = 2$'] },
+
+      { id: 'g-h', type: 'h', text: 'How many solutions?' },
+      { id: 'g-1', type: 'p', lines: ['Elimination ends in one of three ways:',
+        '>a unique solution (each variable pinned down)',
+        '>a row $0 = 0$: one equation was a combination of others; infinitely many solutions',
+        '>a row $0 = k$ with $k \\ne 0$: inconsistent; no solution',
+        '$x + 2y = 4$ with $2x + 4y = 8$: the same line, infinitely many; with $2x + 4y = 9$: parallel lines, none',
+        'The <b>rank</b> of a matrix is the number of non-zero rows left after elimination: the number of genuinely independent equations',
+        '>$n$ unknowns need rank $n$ for a unique solution',
+        'In econometrics, rank failure is "perfect multicollinearity": two regressors carry the same information and their separate effects cannot be identified'] },
+
+      { id: 'h-h', type: 'h', text: 'The Leontief input–output model' },
+      { id: 'h-1', type: 'p', lines: ['Sectors use each other’s output: steel needs electricity, power stations need steel',
+        '$a_{ij}$ = input from sector $i$ needed per unit of sector $j$’s output; with final demand $\\mathbf{d}$, gross output $\\mathbf{x}$ must satisfy'] },
+      { id: 'h-eq', type: 'eq', tex: '\\mathbf{x} = A\\mathbf{x} + \\mathbf{d} \\quad\\Longleftrightarrow\\quad (I - A)\\mathbf{x} = \\mathbf{d}' },
+      { id: 'h-2', type: 'p', lines: ['$A = \\begin{pmatrix} 0.2 & 0.3 \\\\ 0.4 & 0.1 \\end{pmatrix}$, $\\mathbf{d} = (90, 30)^T$',
+        '>$0.8x_1 - 0.3x_2 = 90$, $-0.4x_1 + 0.9x_2 = 30$',
+        '>$2R_2 + R_1$: $1.5x_2 = 150$, $x_2 = 100$; then $x_1 = 150$',
+        '>check sector 1: $0.2(150) + 0.3(100) + 90 = 30 + 30 + 90 = 150$',
+        'Gross output (250) far exceeds final demand (120): the rest is intermediate use',
+        'Wassily Leontief won the 1973 Nobel prize for this; the ONS publishes UK input–output tables, used to trace how a shock to one industry spreads through supply chains'] },
+
+      { id: 'i-box', type: 'box', kind: 'key', title: 'Summary', lines: ['$AB$: rows of $A$ times columns of $B$; $AB \\ne BA$ in general',
+        'Systems as $A\\mathbf{x} = \\mathbf{b}$; Gaussian elimination then back-substitution',
+        'Unique, infinite or no solutions; rank = number of independent equations',
+        'Leontief: $(I - A)\\mathbf{x} = \\mathbf{d}$'] },
+      { id: 'i-exam', type: 'box', kind: 'exam', title: 'In the exam', lines: ['Label each row operation ($R_2 - 2R_1$)',
+        'Always substitute the solution back into the original equations'] },
+    ],
+    questions: [
+      { id: 'q1', marks: 4, tex: 'For $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ and $B = \\begin{pmatrix} 1 & 0 \\\\ 3 & 1 \\end{pmatrix}$, find $AB$, $BA$ and $A^T$. What does the result show?', scheme: 'A1 AB = [[7, 2], [3, 1]]. A1 BA = [[1, 2], [3, 7]]. A1 Aᵀ = [[1, 0], [2, 1]]. B1 AB ≠ BA: multiplication is not commutative.' },
+      { id: 'q2', marks: 6, tex: 'Products A and B need inputs given by $R = \\begin{pmatrix} 2 & 3 \\\\ 1 & 4 \\end{pmatrix}$ (rows: labour hours, kg of materials). Input prices are $\\mathbf{w} = (15, 4)$ and output is $\\mathbf{q} = (10, 20)^T$. Find (a) total inputs, (b) the unit cost of each product, (c) total cost two ways.', scheme: 'M1 Rq. A1 (80, 90). M1 wR. A1 (34, 61). A1 w(Rq) = 1200 + 360 = 1560. A1 (wR)q = 340 + 1220 = 1560: equal.' },
+      { id: 'q3', marks: 8, tex: '(a) Solve $x + y + z = 6$, $2x - y + z = 3$, $x + 2y - z = 2$ by Gaussian elimination. (b) Show that the system $x + y + z = 6$, $2x - y + z = 3$, $3x + 2z = 9$ has infinitely many solutions, and write them in terms of $x$. (c) Change one number in (b) so it has none.', scheme: 'M1 R₂ − 2R₁, R₃ − R₁. A1 −3y − z = −9, y − 2z = −4. A1 z = 3. A1 y = 2, x = 1. M1 (b) R₁ + R₂ = 3x + 2z = 9: dependent. A1 z = (9 − 3x)/2, y = 6 − x − z = (3 + x)/2. B1 rank 2 < 3 unknowns. A1 (c) e.g. 3x + 2z = 10: 0 = 1, inconsistent.' },
+      { id: 'q4', marks: 10, tex: 'An economy has two sectors with $A = \\begin{pmatrix} 0.2 & 0.3 \\\\ 0.4 & 0.1 \\end{pmatrix}$. (a) Interpret $a_{21} = 0.4$. (b) Write the system $(I - A)\\mathbf{x} = \\mathbf{d}$ and solve it for $\\mathbf{d} = (90, 30)^T$. (c) Check the solution for sector 2. (d) Final demand for sector 2 rises to 45. Find the new outputs and the changes. (e) Explain why the rise in total output exceeds the rise in final demand.', scheme: 'B1 (a) each unit of sector 1 output uses 0.4 units of sector 2 output. M1 (b) 0.8x₁ − 0.3x₂ = 90, −0.4x₁ + 0.9x₂ = 30. A1 x₂ = 100. A1 x₁ = 150. A1 (c) 0.4(150) + 0.1(100) + 30 = 100. M1 (d) 0.8x₁ − 0.3x₂ = 90, −0.4x₁ + 0.9x₂ = 45. A1 x₂ = 120, x₁ = 157.5. A1 changes 7.5 and 20. B1 (e) producing more of sector 2 needs inputs from both sectors, which in turn need inputs: rounds of intermediate demand. B1 total rise 27.5 for 15 of final demand: a multiplier of about 1.83.' },
+    ],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

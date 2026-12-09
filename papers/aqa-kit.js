@@ -37,21 +37,21 @@ module.exports = function kit(ID) {
     const cover = `<section class="sheet cover aq"><div class="aqcv">
 <h1>LastMind GCSE (9–1) Practice Paper</h1>
 <div class="cvsub"><h2>${o.heading}</h2><div class="cvref">${o.ref}</div></div>
-<div class="cvline"><span>${o.tier}</span><span>Practice Set A</span></div>
+<div class="cvline"><span>${o.tier}</span><span>${o.set || 'Practice Set A'}</span></div>
 <div class="cvtime">Time allowed: ${o.time}</div>
 <div class="cvgrid"><div class="cvtext">
 <h4>Materials</h4><p>For this paper you need:</p><ul>${o.materials || '<li>a ruler</li><li>a scientific calculator.</li>'}</ul>
 <h4>Instructions</h4><ul><li>Answer <b>all</b> questions.</li><li>Type written answers on the lines. Put the answer to a calculation in its answer box.</li><li>Show your working for calculations in the space above the answer box.</li><li>You can write, draw and make notes anywhere on the paper.</li></ul>
-<h4>Information</h4><ul><li>The maximum mark for this paper is ${o.total}.</li><li>The marks for each question are shown in brackets.</li><li>You are expected to use a calculator where appropriate.</li><li>In questions ${o.longAnswers} the organisation of your answer counts as well as the science in it.</li><li>The paper covers ${o.covers}.</li></ul></div>
+<h4>Information</h4><ul><li>The maximum mark for this paper is ${o.total}.</li><li>The marks for each question are shown in brackets.</li><li>You are expected to use a calculator where appropriate.</li><li>In question${/ and /.test(o.longAnswers) ? 's' : ''} ${o.longAnswers} the organisation of your answer counts as well as the science in it.</li><li>The paper covers ${o.covers}.</li></ul></div>
 <table class="cvmarks"><tr><th>Question</th><th>Mark</th></tr>${Object.keys(qTot).map((q) => `<tr><td>${q}</td><td class="pp-qm" data-q="${q}"></td></tr>`).join('')}<tr class="tt"><td>TOTAL</td><td class="pp-total"></td></tr></table></div>
 </div><div class="grow"></div><div class="aqfoot"><span>LastMind practice material</span><i>Turn over ►</i></div></section>`;
     const sheet = (h, i) => `<section class="sheet aq"><div class="aqpn">${i + 2}</div><div class="aqside"><span>Do not write outside the box</span></div><div class="aqbody">${h}<div class="grow"></div></div><div class="aqfoot"><span></span><i>${i < pages.length - 1 && i % 2 ? 'Turn over ►' : ''}</i></div></section>`;
-    const front = `// LastMind practice paper: ${o.heading}. Question pages only: the mark scheme is kept on the server.\n// Built by lastmind-compile-backend/papers/${ID}.js\nwindow.LM_PAPERS = window.LM_PAPERS || {};\nwindow.LM_PAPERS['${ID}'] = {\n  id: '${ID}',\n  title: '${o.title}',\n  total: ${o.total},\n  look: 'pp-aqa',\n  sheets: [${[cover, ...pages.map(sheet)].map((h) => JSON.stringify(h)).join(',\n    ')}],\n};\n`;
+    const front = `// LastMind practice paper: ${o.heading}. Question pages only: the mark scheme is kept on the server.\n// Built by lastmind-compile-backend/papers/${ID}.js (file ${o.file || 'practice-1'}.js)\nwindow.LM_PAPERS = window.LM_PAPERS || {};\nwindow.LM_PAPERS['${ID}'] = {\n  id: '${ID}',\n  title: '${o.title}',\n  total: ${o.total},\n  look: 'pp-aqa',\n  sheets: [${[cover, ...pages.map(sheet)].map((h) => JSON.stringify(h)).join(',\n    ')}],\n};\n`;
     const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
     const back = `// Built by papers/${ID}.js: edit that, not this. The questions as the student sees them and the mark scheme, which never leaves the backend.\nimport type { Paper } from './mathsPractice1';\n\nexport const ${o.backConst}: Paper = {\n  id: '${ID}',\n  title: ${q(o.markerTitle)},\n  total: ${o.total},\n  subject: '${o.subject}',\n  parts: [\n${PARTS.map((p) => `    { part: '${p.part}', q: ${p.q}, marks: ${p.marks}, lesson: '${p.lesson}', answerBox: true,\n      text: ${q(p.text)},\n      scheme: ${q(p.scheme)} },`).join('\n')}\n  ],\n};\n`;
     const out = path.join(__dirname, '../../lastmind-frontend/assets/papers', o.subject);
     fs.mkdirSync(out, { recursive: true });
-    fs.writeFileSync(path.join(out, 'practice-1.js'), front);
+    fs.writeFileSync(path.join(out, (o.file || 'practice-1') + '.js'), front);
     fs.writeFileSync(path.join(__dirname, '../src/constants/papers', o.backName + '.ts'), back);
     console.log('built', PARTS.length, 'parts,', total, 'marks,', pages.length + 1, 'pages', JSON.stringify(qTot));
   }

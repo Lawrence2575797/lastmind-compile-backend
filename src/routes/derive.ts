@@ -76,7 +76,7 @@ function pageText(blocks: unknown): { text: string; ids: Set<string> } {
     if (b.who === 'me') {
       ids.add(id);
       const work = takeOutPersonal(clip(b.text, 6000)).text.trim();
-      return `[${id}] THEIR WORK${b.sketch ? ' (with a sketch: see the picture labelled ' + id + ')' : ''}:\n${work || '(nothing written yet)'}`;
+      return `[${id}] THEIR WORK${b.sketch ? ' (with handwriting or a sketch: see the picture for ' + id + ')' : ''}:\n${work || '(nothing written yet)'}`;
     }
     return `[${id}] LASTMIND (${line(b.kind, 20) || 'note'}): ${clip(b.text, 3000)}`;
   }).filter(Boolean).join('\n\n');
@@ -87,7 +87,7 @@ function pageText(blocks: unknown): { text: string; ids: Set<string> } {
 function sketches(v: any, ids: Set<string>) {
   return (Array.isArray(v) ? v : []).filter((p: any) => p && ids.has(String(p.block)) && typeof p.data === 'string' && p.data.length > 100 && p.data.length < 1_500_000
     && p.data.startsWith('iVBORw0KGgo') && /^[A-Za-z0-9+/]+=*$/.test(p.data)).slice(0, 4)
-    .map((p: any) => ({ label: `Their sketch in block ${p.block} (their pen is blue; grey lines are axes they drew with the axes button):`, data: p.data }));
+    .map((p: any) => ({ label: `What they wrote or drew by hand at block ${p.block}: their pen is blue; anything grey is their typed text or axes, shown only so you can see where the writing sits. Read their handwriting as part of their work; if you cannot make some of it out, say so plainly rather than guess:`, data: p.data }));
 }
 
 function fail(res: Response, err: unknown) {

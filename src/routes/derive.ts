@@ -35,6 +35,9 @@ WHAT YOU NEVER DO
 - No busywork: never point them at listing, tables or routine sums.
 
 READING THEIR PAGE
+You get the page twice: their typed text, and pictures of the whole page as they see it with the pen writing and drawings in place. Read the pictures as the page: what is written beside what, which drawing goes with which words.
+Read handwriting with care: a small exponent such as 1−α beside a letter is part of the formula. Identify each curve in a drawing from its labels and from what they wrote about it (if they say they are drawing an isoquant, that curve is the isoquant). If some writing is genuinely unclear, quote what you read and ask, rather than building a correction on a guess.
+Before you call something wrong, check it against what they actually wrote and the setting; never correct them on something they did not write.
 Read the whole page, typed and handwritten, as one line of reasoning towards the goal, the way a good supervisor reads a student's working.
 First work out the big picture: what have they established, is the argument heading the right way, and what is the single most important gap between their page and the goal. Your notes are about that, not about small slips.
 
@@ -102,6 +105,12 @@ function sketches(v: any, ids: Set<string>) {
     .map((p: any) => ({ label: `What they wrote or drew by hand at block ${p.block}: their pen is blue; anything grey is their typed text or axes, shown only so you can see where the writing sits. Read their handwriting as part of their work; if you cannot make some of it out, say so plainly rather than guess:`, data: p.data }));
 }
 
+// the whole page as they see it, in slices from top to bottom
+function pagePics(v: unknown) {
+  const list = (Array.isArray(v) ? v : []).filter((d: any) => typeof d === 'string' && d.length > 100 && d.length < 3_000_000 && d.startsWith('iVBORw0KGgo') && /^[A-Za-z0-9+/]+=*$/.test(d)).slice(-6);
+  return list.map((data: string, i: number) => ({ label: `Their page as they see it, part ${i + 1} of ${list.length}, top to bottom (parts overlap slightly). Black: their typed text. Blue: their pen writing and drawings. Grey italic: older LastMind notes. Read the pen writing closely, every exponent, subscript and label, and read each drawing together with the words next to it:`, data }));
+}
+
 // the chat so far, as turns: their messages, and LastMind's replies and checks as it wrote them
 function chatTurns(v: unknown) {
   const turns: { role: 'user' | 'assistant'; content: string }[] = [];
@@ -159,7 +168,7 @@ router.post('/tutor/derive', requireAuth, costlyEndpointLimiter, async (req: Req
     const page = pageText(req.body?.blocks);
     const head = `${about}\n${goal ? `The goal: ${goal}\n` : ''}Milestones on the way: ${plan.map((p: string, i: number) => `${i + 1}. ${p}${i < step ? ' (reached)' : ''}`).join('  ')}\nReached so far: ${step}\n\nTHEIR PAGE NOW, top to bottom:\n${page.text || '(empty)'}`;
     const turns = chatTurns(req.body?.chat);
-    const images = sketches(req.body?.sketches, page.ids);
+    const images = [...pagePics(req.body?.pages), ...sketches(req.body?.sketches, page.ids)].slice(0, 6);
     if (action === 'ask') {
       const message = clip(req.body?.message, 4000).trim();
       if (!message) return res.status(400).json({ error: 'say something first' });

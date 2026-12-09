@@ -253,7 +253,7 @@ function spaceChange(v: any, ids: Set<string>) {
 // Files shared with the home chat: at most five, pictures under 5 MB, PDFs under 22 MB, text under 150,000 characters, about 30 MB in all.
 const B64 = /^[A-Za-z0-9+/]+=*$/;
 const MEDIA = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'] as const;
-function cleanFiles(given: unknown): TutorFile[] {
+export function cleanFiles(given: unknown): TutorFile[] {
   const out: TutorFile[] = [];
   let total = 0;
   for (const f of (Array.isArray(given) ? given : []).slice(0, 5) as any[]) {
@@ -343,6 +343,12 @@ function cleanHome(h: any) {
 }
 // the derivation box: folders, and pages of the student's own work with LastMind's notes on it (assets/derive/derive.js)
 const DV_FOLDER = /^df-[a-z0-9]{4,16}$/, DV_PAGE = /^dp-[a-z0-9]{4,16}$/, DV_BLOCK = /^[a-z]{1,3}[0-9a-z]{1,12}$/;
+// where a block sits on the sheet (the sheet is free: everything stays where it was put)
+const dvAt = (b: any) => {
+  const n = (v: unknown, hi: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.min(hi, Math.round(v))) : undefined);
+  const x = n(b.x, 4000), y = n(b.y, 200000), w = n(b.w, 4000);
+  return { ...(x !== undefined ? { x } : {}), ...(y !== undefined ? { y } : {}), ...(w !== undefined ? { w } : {}) };
+};
 const DV_KINDS = ['purpose', 'goal', 'setting', 'task', 'nudge', 'named', 'summary', 'work'];
 function cleanStrokes(v: any, most = 300, long = 800) {
   return (Array.isArray(v) ? v : []).slice(-most).map((st: any) => (Array.isArray(st) ? st.slice(0, long).map((n: any) => Math.round(Number(n) * 10) / 10).filter((n: number) => Number.isFinite(n)) : [])).filter((st: number[]) => st.length >= 4 && st.length % 2 === 0);
@@ -354,11 +360,21 @@ function cleanDerive(d: any) {
   const pages = (Array.isArray(d.pages) ? d.pages : []).filter((x: any) => x && DV_PAGE.test(x.id)).slice(0, 200).map((x: any) => ({
     id: x.id, folder: fids.has(x.folder) ? x.folder : '', title: oneLine(x.title, 80) || 'Derivation', topic: oneLine(x.topic, 160),
     plan: (Array.isArray(x.plan) ? x.plan : []).map((t: unknown) => oneLine(t, 80)).filter(Boolean).slice(0, 8),
-    step: Math.max(0, Math.min(8, Math.floor(Number(x.step) || 0))), done: x.done === true, at: Number(x.at) || 0, ink: cleanStrokes(x.ink, 1200, 600), ...(typeof x.notesPage === 'string' && x.notesPage.length < 80 ? { notesPage: x.notesPage } : {}),
+    step: Math.max(0, Math.min(8, Math.floor(Number(x.step) || 0))), done: x.done === true, at: Number(x.at) || 0, ink: cleanStrokes(x.ink, 1200, 600),
+    goal: typeof x.goal === 'string' ? x.goal.slice(0, 1500) : '',
+    ...(x.source && typeof x.source === 'object' && typeof x.source.text === 'string' ? { source: { names: (Array.isArray(x.source.names) ? x.source.names : []).map((n: unknown) => oneLine(n, 80)).filter(Boolean).slice(0, 10), text: x.source.text.slice(0, 16000) } } : {}),
+    chat: (Array.isArray(x.chat) ? x.chat : []).filter((m: any) => m && (m.who === 'me' || m.who === 'lm')).slice(-80).map((m: any) => ({
+      who: m.who, text: typeof m.text === 'string' ? m.text.slice(0, 6000) : '', at: Number(m.at) || 0,
+      ...(m.who === 'lm' && Number(m.tokens) > 0 ? { tokens: Math.round(Number(m.tokens)) } : {}),
+      ...(typeof m.kind === 'string' && ['setup', 'check', 'reply', 'source', 'named', 'summary'].includes(m.kind) ? { kind: m.kind } : {}),
+      ...(Array.isArray(m.items) ? { items: m.items.filter((n: any) => n && ['right', 'fix', 'push', 'answer'].includes(n.kind)).slice(0, 8).map((n: any) => ({ kind: n.kind, quote: oneLine(n.quote, 160), text: typeof n.text === 'string' ? n.text.slice(0, 2000) : '', ...(typeof n.block === 'string' && DV_BLOCK.test(n.block) ? { block: n.block } : {}) })) } : {}),
+      ...(Array.isArray(m.files) ? { files: m.files.map((n: unknown) => oneLine(n, 80)).filter(Boolean).slice(0, 10) } : {}),
+    })),
+    ...(typeof x.notesPage === 'string' && x.notesPage.length < 80 ? { notesPage: x.notesPage } : {}),
     blocks: (Array.isArray(x.blocks) ? x.blocks : []).filter((b: any) => b && DV_BLOCK.test(b.id)).slice(0, 120).map((b: any) => b.who === 'me'
-      ? { id: b.id, who: 'me', kind: 'work', html: typeof b.html === 'string' ? b.html.slice(0, 20000) : '', ...(b.sketch && typeof b.sketch === 'object' ? { sketch: { axes: b.sketch.axes === true, strokes: cleanStrokes(b.sketch.strokes) } } : {}),
-        notes: (Array.isArray(b.notes) ? b.notes : []).filter((n: any) => n && typeof n.text === 'string').slice(-6).map((n: any) => ({ kind: ['right', 'fix', 'push'].includes(n.kind) ? n.kind : 'push', quote: oneLine(n.quote, 120), text: n.text.slice(0, 1200) })) }
-      : { id: b.id, who: 'lm', kind: DV_KINDS.includes(b.kind) ? b.kind : 'task', text: typeof b.text === 'string' ? b.text.slice(0, 4000) : '' }),
+      ? { id: b.id, who: 'me', kind: b.kind === 'ask' ? 'ask' : 'work', ...dvAt(b), html: typeof b.html === 'string' ? b.html.slice(0, 20000) : '', ...(b.sketch && typeof b.sketch === 'object' ? { sketch: { axes: b.sketch.axes === true, strokes: cleanStrokes(b.sketch.strokes) } } : {}),
+        notes: (Array.isArray(b.notes) ? b.notes : []).filter((n: any) => n && typeof n.text === 'string').slice(-6).map((n: any) => ({ kind: ['right', 'fix', 'push', 'answer'].includes(n.kind) ? n.kind : 'push', quote: oneLine(n.quote, 120), text: n.text.slice(0, 1200) })) }
+      : { id: b.id, who: 'lm', ...dvAt(b), kind: DV_KINDS.includes(b.kind) ? b.kind : 'task', text: typeof b.text === 'string' ? b.text.slice(0, 4000) : '' }),
   }));
   return { folders, pages, open: pages.some((x: any) => x.id === d.open) ? d.open : '' };
 }

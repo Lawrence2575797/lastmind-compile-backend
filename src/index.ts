@@ -67,7 +67,7 @@ app.use('/notes-sync', express.json({ limit: '9mb' }));   // a Notes page's pict
 app.use('/problem-set', express.json({ limit: '26mb' }));   // pictures and PDFs of a problem set, as base64
 app.use('/playtest/session', express.json({ limit: '1mb' }));
 app.use('/tutor/home', express.json({ limit: '8mb' }));   // the home chat, the lessons LastMind has made and the derivation pages, kept with the account
-app.use('/tutor/derive', express.json({ limit: '9mb' }));   // sketches on a derivation page, as base64
+app.use('/tutor/derive', express.json({ limit: '32mb' }));   // pen writing on a derivation page, and lesson slides (pictures and PDFs), as base64
 app.use('/tutor/chat', express.json({ limit: '32mb' }));   // files shared with the home chat: pictures and PDFs, as base64
 app.use('/tutor/lesson', express.json({ limit: '9mb' }));   // pictures of pen writing on the practice page, as base64
 app.use('/tutor/paper/mark', express.json({ limit: '20mb' }));   // pictures of pen writing on a paper, as base64

@@ -39,10 +39,24 @@ Read all of their work against the current task.
 Pitch everything to their level.
 
 WRITING
-One sentence per line. Short, plain, direct sentences in British English. Maths in $...$ TeX (for example $wL + rK = 1000$). No markdown, no headings, no filler, nothing about how you work.`;
+Write the way their notes are written: one point per line, never a paragraph.
+Anything that follows from the line above (a consequence, a detail, a sub-point) goes on its own line starting with "→ ".
+Be direct. Say it straight, in as few words as it takes. Tasks are plain instructions: "List…", "Sketch…", "Write a rule for…", "Explain why…". No "we want", no "let's", no "try to", no hedging, no filler, no praise padding.
+Example setting:
+A firm makes chairs.
+Budget: £1,000 a week.
+→ a worker costs £100 a week
+→ a machine costs £200 a week
+Example task:
+List every mix of workers and machines that costs exactly £1,000.
+→ what happens to machines each time you add 2 workers?
+Example note on their work:
+Your line bends.
+→ does the fifth worker cost more than the first?
+Maths in $...$ TeX (for example $100L + 200K = 1000$). No markdown, no headings, nothing about how you work.`;
 
 const FORMAT_START = `Reply with one JSON object and nothing else:
-{"title": the topic as a short title, "plan": [3 to 7 short stage titles, in order, from first principles to the whole topic; for isocost curves for example "What the firm can afford", "The shape of the line", "Changing prices and budgets", "The cheapest way to make a given output"], "purpose": the purpose, one or two lines, "setting": the setting for the first stage, "task": the first task}`;
+{"title": the topic as a short title, "plan": [3 to 7 short stage titles, in order, from first principles to the whole topic; for isocost curves for example "What the firm can afford", "The shape of the line", "Changing prices and budgets", "The cheapest way to make a given output"], "purpose": the purpose, one or two short lines, "setting": the setting for the first stage, "task": the first task}`;
 
 const FORMAT_CHECK = `Reply with one JSON object and nothing else:
 {"notes": [{"block": the id of their work block the note is about, "kind": "right" | "fix" | "push", "quote": a few exact words copied from their work that the note is about, or "", "text": the note}], "advance": true or false, "named": when advancing, what they derived and its name, else "", "setting": when advancing to a new stage, its setting, else "", "task": when advancing, the next task, else "", "done": true only when the whole plan is complete, "summary": when done, a few lines on what they built, else ""}

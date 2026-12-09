@@ -354,7 +354,7 @@ function cleanDerive(d: any) {
   const pages = (Array.isArray(d.pages) ? d.pages : []).filter((x: any) => x && DV_PAGE.test(x.id)).slice(0, 200).map((x: any) => ({
     id: x.id, folder: fids.has(x.folder) ? x.folder : '', title: oneLine(x.title, 80) || 'Derivation', topic: oneLine(x.topic, 160),
     plan: (Array.isArray(x.plan) ? x.plan : []).map((t: unknown) => oneLine(t, 80)).filter(Boolean).slice(0, 8),
-    step: Math.max(0, Math.min(8, Math.floor(Number(x.step) || 0))), done: x.done === true, at: Number(x.at) || 0,
+    step: Math.max(0, Math.min(8, Math.floor(Number(x.step) || 0))), done: x.done === true, at: Number(x.at) || 0, ...(typeof x.notesPage === 'string' && x.notesPage.length < 80 ? { notesPage: x.notesPage } : {}),
     blocks: (Array.isArray(x.blocks) ? x.blocks : []).filter((b: any) => b && DV_BLOCK.test(b.id)).slice(0, 120).map((b: any) => b.who === 'me'
       ? { id: b.id, who: 'me', kind: 'work', html: typeof b.html === 'string' ? b.html.slice(0, 20000) : '', ...(b.sketch && typeof b.sketch === 'object' ? { sketch: { axes: b.sketch.axes === true, strokes: cleanStrokes(b.sketch.strokes) } } : {}),
         notes: (Array.isArray(b.notes) ? b.notes : []).filter((n: any) => n && typeof n.text === 'string').slice(-6).map((n: any) => ({ kind: ['right', 'fix', 'push'].includes(n.kind) ? n.kind : 'push', quote: oneLine(n.quote, 120), text: n.text.slice(0, 1200) })) }

@@ -18,6 +18,7 @@ module.exports = {
       { id: 'counting', title: 'Counting: the product rule', spec: ['N5'] },
     ] },
     { id: 'algebra', title: 'Algebra', lessons: [
+      { id: 'variables', title: 'Variables, functions and relations', spec: ['A1', 'A2', 'A3'] },
       { id: 'expanding-factorising', title: 'Expanding and factorising', spec: ['A4'] },
       { id: 'linear-equations', title: 'Solving linear equations', spec: ['A17'] },
       { id: 'rearranging', title: 'Rearranging formulae', spec: ['A5'] },

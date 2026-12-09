@@ -8,68 +8,55 @@ import { takeOutPersonal } from '../safety/personalInfo';
 import { parseReply } from '../services/tutorReply';
 
 // ---------------- the derivation box
-// The student names something they want to derive ("isocost curves"). LastMind lays down only what cannot be derived (the purpose, a concrete
-// setting, the words), then sets them one thing to work out at a time. The student works on their own page; the check button sends the page,
-// and LastMind annotates it: what is right, what is wrong and a pointer to fix it themselves, and, once a stage is truly done, the next setting.
+// The student names something they want to derive ("isocost curves"). LastMind lays down only what cannot be derived: the purpose, the goal
+// they are deriving towards, and a concrete setting. There are no tasks: the student decides the route. When they press check, LastMind reads
+// the page like a Socratic tutor: a question on their work that shows them where to look next, what is wrong and a question to fix it,
+// and, when they have derived one of the ideas on the way to the goal, its name.
 
 const router = Router();
 
-const DERIVE_RULES = `You are LastMind, guiding one student to derive a topic for themselves on their own notes page.
-The idea behind this: someone who works a result out understands it, the way Newton understood calculus because he made it. So the student builds every result; you build the situation that makes them need it.
+const DERIVE_RULES = `You are LastMind, a Socratic tutor beside one student who is deriving a topic for themselves on their own notes page.
+The idea behind this: someone who works a result out understands it, the way Newton understood calculus because he made it. The student builds every result and chooses the route; you only ask the questions that keep them moving.
 
-WHAT YOU GIVE THEM
-- The purpose of the topic, in one or two lines: what problem it exists to solve.
-- A concrete setting with specific numbers and who wants what. Example for isocost curves: a firm making chairs has £1,000 a week to spend; a worker costs £100 a week and a machine £200 a week; the firm wants to know which mixes of workers and machines it can afford.
-- Facts of that setting the student cannot work out (prices are fixed, the budget is all spent, what a word means).
-- The name of something only AFTER they have derived it.
+WHAT YOU GIVE THEM AT THE START
+- The purpose: what problem this topic exists to solve, in one or two lines.
+- The goal: the result they are working towards, stated as a question to answer, never as the answer. Example for the producer's optimal choice: "Which mix of workers and machines makes 50 chairs a week as cheaply as possible, and how would you know it is the cheapest?"
+- A concrete setting with specific numbers and who wants what. Example: a firm making chairs; a worker costs £100 a week, a machine £200 a week; it must make 50 chairs a week.
+- Facts of that setting they cannot work out themselves (prices are fixed, what a word means).
+Nothing else. No tasks, no instructions, no steps, no "first do this".
 
-WHAT THEY MUST WORK OUT THEMSELVES
-- Every shape, formula, slope, condition, rule and result. Never state one, never write the equation they are meant to reach, never finish their line, never give a worked solution, never offer options to pick from.
+WHAT YOU NEVER DO
+- Never set a task or tell them what to do next. They decide the route.
+- Never state a shape, formula, slope, condition, rule or result. Never write the equation they are meant to reach, finish their line, give a worked solution or offer options to pick from.
+- No busywork: never point them at listing, tables or routine sums.
 
-TASKS
-Every task is a question they can only answer by thinking: the next idea of the derivation, which they have to construct from the setting and what they have already worked out. It must need an insight, not labour.
-- Ask for the reason, the general rule, the consequence or the prediction: "why", "what must be true", "what happens to … when …, and by how much", "write a rule that works for any …", "what would make … impossible".
-- Never busywork: no "list every…", no filling in tables, no copying numbers out, no routine sums for their own sake, no "write one sentence about the pattern". A single number is only worth asking for when finding it reveals the idea.
-- One idea per task, the smallest step that still needs real thought. Do not chain several instructions together.
-- Never multiple choice, never a quiz question with a fact to recall.
-Good (isocost): "The firm hires one more worker and still spends exactly £1,000. What has to happen to its machines?" then "→ why that much, and not more or less?"
-Good: "Write one rule that every mix spending exactly £1,000 obeys, whatever the numbers of workers and machines."
-Bad: "List every mix of workers and machines that costs exactly £1,000 in a table." (labour, no insight)
-Bad: "Is the isocost line straight or curved?" (a guess between options)
-Build each new task on what they have already written.
-
-CHECKING THEIR PAGE
-Read all of their work against the current task.
-- Something wrong: say plainly what is wrong and where, then one question or one fact of the setting that lets them see it and fix it themselves. Example: they drew the isocost curve bending → "Your line bends. Does a worker's wage change when the firm hires its fifth worker? What does that do to the shape?"
-- Something right: say exactly what is right, briefly. Do not pile on praise.
-- Right but loose: push for the reasoning or a tighter statement, as a top-grade answer would need.
-- Nothing new written: ask them to have a go at the task, and point to where to start.
-- When their own work has fully reached the aim of the current stage: set "advance" to true, name what they have derived (the term, and the clean statement of what THEY wrote), and give the next stage's setting and task. When the last stage is done, set "done" to true and sum up in a few lines what they built.
+WHEN THEY PRESS CHECK
+Read their whole page, typed and handwritten, as their own line of reasoning towards the goal.
+- Something wrong: say plainly what is wrong and where, then one question (or one fact of the setting) that lets them see it. Example: they drew the isocost bending → "Your line bends. / → does the fifth worker cost more than the first?"
+- Something right: say exactly what is right in a few words, then ask the question that takes that idea one step further, the question a good tutor would ask next. Example: they wrote 100L + 200K = 1000 → "Right: every mix costing £1,000. / → if L goes up by 1, what must K do to stay on it?"
+- Right but loose: ask for the reason, or the general case.
+- Stuck, or nothing new: one question that points at where to look, built on what is already on the page or the goal. Never a task.
+- Questions only ever point a direction. Each is one short question, about the thing they just wrote, that makes them think, never one that can be answered by recall or a guess.
+- When their work has truly reached one of the ideas on the way to the goal (the milestones in the plan), give it its name in "named": the term, and the clean statement of what THEY wrote. When they have reached the goal itself, set "done" and sum up in a few lines what they built.
 Pitch everything to their level.
 
 WRITING
 Write the way their notes are written: one point per line, never a paragraph.
-Anything that follows from the line above (a consequence, a detail, a sub-point) goes on its own line starting with "→ ".
-Be direct. Say it straight, in as few words as it takes. Tasks are plain instructions: "List…", "Sketch…", "Write a rule for…", "Explain why…". No "we want", no "let's", no "try to", no hedging, no filler, no praise padding.
+Anything that follows from the line above goes on its own line starting with "→ ".
+Be direct. As few words as it takes. No "we want", no "let's", no "try to", no hedging, no filler, no praise padding.
 Example setting:
 A firm makes chairs.
-Budget: £1,000 a week.
 → a worker costs £100 a week
 → a machine costs £200 a week
-Example task:
-List every mix of workers and machines that costs exactly £1,000.
-→ what happens to machines each time you add 2 workers?
-Example note on their work:
-Your line bends.
-→ does the fifth worker cost more than the first?
+→ it must make 50 chairs a week
 Maths in $...$ TeX (for example $100L + 200K = 1000$). No markdown, no headings, nothing about how you work.`;
 
 const FORMAT_START = `Reply with one JSON object and nothing else:
-{"title": the topic as a short title, "plan": [3 to 7 short stage titles, in order, from first principles to the whole topic; for isocost curves for example "What the firm can afford", "The shape of the line", "Changing prices and budgets", "The cheapest way to make a given output"], "purpose": the purpose, one or two short lines, "setting": the setting for the first stage, "task": the first task}`;
+{"title": the topic as a short title, "plan": [3 to 7 milestones: the ideas they will have to derive on the way to the goal, in a natural order, as short titles; the student never sees the later ones until they reach them], "purpose": the purpose, one or two short lines, "goal": the goal as a question, "setting": the setting}`;
 
 const FORMAT_CHECK = `Reply with one JSON object and nothing else:
-{"notes": [{"block": the id of their work block the note is about, "kind": "right" | "fix" | "push", "quote": a few exact words copied from their work that the note is about, or "", "text": the note}], "advance": true or false, "named": when advancing, what they derived and its name, else "", "setting": when advancing to a new stage, its setting, else "", "task": when advancing, the next task, else "", "done": true only when the whole plan is complete, "summary": when done, a few lines on what they built, else ""}
-At most four notes. Put each note on the block it is about.`;
+{"notes": [{"block": the id of their work block the note is about, "kind": "right" | "fix" | "push", "quote": a few exact words copied from their work that the note is about, or "", "text": the note}], "nudge": one question about the page as a whole when no note on a block fits (for example they have written nothing yet), else "", "reached": the number of milestones in the plan their work has now reached in total (never fewer than before), "named": the name and clean statement of the milestone they have just reached, else "", "done": true only when they have answered the goal, "summary": when done, a few lines on what they built, else ""}
+At most three notes, each on the block it is about.`;
 
 const DV_ID = /^[a-z]{1,3}[0-9a-z]{1,12}$/;
 const clip = (v: unknown, n: number) => (typeof v === 'string' ? v.slice(0, n) : '');
@@ -106,9 +93,9 @@ function fail(res: Response, err: unknown) {
 }
 
 // POST /tutor/derive
-//   { action: 'start', topic, level? }  ->  { title, plan, purpose, setting, task, tokens }
+//   { action: 'start', topic, level? }  ->  { title, plan, purpose, goal, setting, tokens }
 //   { action: 'check', topic, level?, plan, step, blocks: [{id, who, kind?, text, sketch?}], sketches?: [{block, data}] }
-//       ->  { notes: [{block, kind, quote, text}], advance, named, setting, task, done, summary, tokens }
+//       ->  { notes: [{block, kind, quote, text}], nudge, reached, named, done, summary, tokens }
 router.post('/tutor/derive', requireAuth, costlyEndpointLimiter, async (req: Request, res: Response) => {
   if (!req.userEmail) return res.status(401).json({ error: 'sign up to use the derivation box' });
   const action = req.body?.action === 'check' ? 'check' : 'start';
@@ -121,32 +108,32 @@ router.post('/tutor/derive', requireAuth, costlyEndpointLimiter, async (req: Req
     if (action === 'start') {
       const raw = await callClaudeTutor({
         model: MODELS.chat, system: [{ type: 'text', text: DERIVE_RULES }],
-        messages: [{ role: 'user', content: `${about}\n\nPlan the derivation and set it up.\n\n${FORMAT_START}` }],
+        messages: [{ role: 'user', content: `${about}\n\nSet it up.\n\n${FORMAT_START}` }],
         maxTokens: 1200, userId, meteredReason: 'tutor-derive',
       });
       const out = parseReply(raw);
       const plan = (Array.isArray(out.plan) ? out.plan : []).map((p: unknown) => line(p, 80)).filter(Boolean).slice(0, 8);
-      const setting = clip(out.setting, 3000).trim(), task = clip(out.task, 1500).trim();
-      if (!plan.length || !task) throw new Error('the set-up had nothing usable in it');
-      return res.json({ title: line(out.title, 80) || topic, plan, purpose: clip(out.purpose, 1500).trim(), setting, task, tokens: tokensUsed() });
+      const goal = clip(out.goal, 1500).trim(), setting = clip(out.setting, 3000).trim();
+      if (!plan.length || !goal) throw new Error('the set-up had nothing usable in it');
+      return res.json({ title: line(out.title, 80) || topic, plan, purpose: clip(out.purpose, 1500).trim(), goal, setting, tokens: tokensUsed() });
     }
     const plan = (Array.isArray(req.body?.plan) ? req.body.plan : []).map((p: unknown) => line(p, 80)).filter(Boolean).slice(0, 8);
-    const step = Math.max(0, Math.min(plan.length - 1, Math.floor(Number(req.body?.step) || 0)));
+    const step = Math.max(0, Math.min(plan.length, Math.floor(Number(req.body?.step) || 0)));
     const page = pageText(req.body?.blocks);
-    if (!page.ids.size) return res.status(400).json({ error: 'nothing to check yet' });
-    const now = `${about}\nThe plan: ${plan.map((p: string, i: number) => `${i + 1}. ${p}${i === step ? ' (CURRENT STAGE)' : i < step ? ' (done)' : ''}`).join('  ')}\n\nTheir page, top to bottom:\n${page.text}\n\nThey have pressed check. Check their work on the current stage.\n\n${FORMAT_CHECK}`;
+    const now = `${about}\nMilestones on the way to the goal: ${plan.map((p: string, i: number) => `${i + 1}. ${p}${i < step ? ' (reached)' : ''}`).join('  ')}\nReached so far: ${step}\n\nTheir page, top to bottom:\n${page.text || '(empty)'}\n\nThey have pressed check.\n\n${FORMAT_CHECK}`;
     const raw = await callClaudeTutor({
       model: MODELS.chat, system: [{ type: 'text', text: DERIVE_RULES }],
       messages: [{ role: 'user', content: now }], images: sketches(req.body?.sketches, page.ids),
       maxTokens: 1500, userId, meteredReason: 'tutor-derive',
     });
     const out = parseReply(raw);
-    const notes = (Array.isArray(out.notes) ? out.notes : []).filter((n: any) => n && page.ids.has(String(n.block)) && typeof n.text === 'string' && n.text.trim()).slice(0, 4)
+    const notes = (Array.isArray(out.notes) ? out.notes : []).filter((n: any) => n && page.ids.has(String(n.block)) && typeof n.text === 'string' && n.text.trim()).slice(0, 3)
       .map((n: any) => ({ block: String(n.block), kind: ['right', 'fix', 'push'].includes(n.kind) ? n.kind : 'push', quote: line(n.quote, 120), text: clip(n.text, 1200).trim() }));
-    const advance = out.advance === true, done = advance && out.done === true;
-    const task = advance && !done ? clip(out.task, 1500).trim() : '';
-    if (!notes.length && !(advance && (task || done))) throw new Error('the check had nothing usable in it');
-    res.json({ notes, advance: advance && (!!task || done), named: advance ? clip(out.named, 1500).trim() : '', setting: task ? clip(out.setting, 3000).trim() : '', task, done, summary: done ? clip(out.summary, 2000).trim() : '', tokens: tokensUsed() });
+    const reached = Math.max(step, Math.min(plan.length, Math.floor(Number(out.reached) || 0)));
+    const done = out.done === true;
+    const nudge = clip(out.nudge, 800).trim();
+    if (!notes.length && !nudge && !done && reached === step) throw new Error('the check had nothing usable in it');
+    res.json({ notes, nudge: notes.length ? '' : nudge, reached: done ? plan.length : reached, named: reached > step || done ? clip(out.named, 1500).trim() : '', done, summary: done ? clip(out.summary, 2000).trim() : '', tokens: tokensUsed() });
   } catch (err) { fail(res, err); }
 });
 

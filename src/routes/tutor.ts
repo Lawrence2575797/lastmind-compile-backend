@@ -343,7 +343,7 @@ function cleanHome(h: any) {
 }
 // the derivation box: folders, and pages of the student's own work with LastMind's notes on it (assets/derive/derive.js)
 const DV_FOLDER = /^df-[a-z0-9]{4,16}$/, DV_PAGE = /^dp-[a-z0-9]{4,16}$/, DV_BLOCK = /^[a-z]{1,3}[0-9a-z]{1,12}$/;
-const DV_KINDS = ['purpose', 'setting', 'task', 'named', 'summary', 'work'];
+const DV_KINDS = ['purpose', 'goal', 'setting', 'task', 'nudge', 'named', 'summary', 'work'];
 function cleanStrokes(v: any, most = 300, long = 800) {
   return (Array.isArray(v) ? v : []).slice(-most).map((st: any) => (Array.isArray(st) ? st.slice(0, long).map((n: any) => Math.round(Number(n) * 10) / 10).filter((n: number) => Number.isFinite(n)) : [])).filter((st: number[]) => st.length >= 4 && st.length % 2 === 0);
 }

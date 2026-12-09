@@ -338,7 +338,29 @@ function cleanHome(h: any) {
   }));
   const open = new Set([...have, ...spaces.map((x: any) => x.id)]);
   const tabs = (Array.isArray(h.tabs) ? h.tabs : []).filter((id: unknown) => typeof id === 'string' && open.has(id)).slice(0, 12);
-  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, roles: p.roles, lessons, spaces, tabs, active: tabs.includes(h.active) ? h.active : '', updatedAt: at };
+  const derive = cleanDerive(h.derive);
+  return { chat, level: p.level, subjects: p.subjects, levels: p.levels, roles: p.roles, lessons, spaces, tabs, active: tabs.includes(h.active) ? h.active : '', ...(derive ? { derive } : {}), updatedAt: at };
+}
+// the derivation box: folders, and pages of the student's own work with LastMind's notes on it (assets/derive/derive.js)
+const DV_FOLDER = /^df-[a-z0-9]{4,16}$/, DV_PAGE = /^dp-[a-z0-9]{4,16}$/, DV_BLOCK = /^[a-z]{1,3}[0-9a-z]{1,12}$/;
+const DV_KINDS = ['purpose', 'setting', 'task', 'named', 'summary', 'work'];
+function cleanStrokes(v: any) {
+  return (Array.isArray(v) ? v : []).slice(0, 300).map((st: any) => (Array.isArray(st) ? st.slice(0, 800).map((n: any) => Math.round(Number(n) * 10) / 10).filter((n: number) => Number.isFinite(n)) : [])).filter((st: number[]) => st.length >= 4);
+}
+function cleanDerive(d: any) {
+  if (!d || typeof d !== 'object') return null;
+  const folders = (Array.isArray(d.folders) ? d.folders : []).filter((f: any) => f && DV_FOLDER.test(f.id)).slice(0, 60).map((f: any) => ({ id: f.id, name: oneLine(f.name, 60) || 'Folder' }));
+  const fids = new Set(folders.map((f: any) => f.id));
+  const pages = (Array.isArray(d.pages) ? d.pages : []).filter((x: any) => x && DV_PAGE.test(x.id)).slice(0, 200).map((x: any) => ({
+    id: x.id, folder: fids.has(x.folder) ? x.folder : '', title: oneLine(x.title, 80) || 'Derivation', topic: oneLine(x.topic, 160),
+    plan: (Array.isArray(x.plan) ? x.plan : []).map((t: unknown) => oneLine(t, 80)).filter(Boolean).slice(0, 8),
+    step: Math.max(0, Math.min(8, Math.floor(Number(x.step) || 0))), done: x.done === true, at: Number(x.at) || 0,
+    blocks: (Array.isArray(x.blocks) ? x.blocks : []).filter((b: any) => b && DV_BLOCK.test(b.id)).slice(0, 120).map((b: any) => b.who === 'me'
+      ? { id: b.id, who: 'me', kind: 'work', html: typeof b.html === 'string' ? b.html.slice(0, 20000) : '', ...(b.sketch && typeof b.sketch === 'object' ? { sketch: { axes: b.sketch.axes === true, strokes: cleanStrokes(b.sketch.strokes) } } : {}),
+        notes: (Array.isArray(b.notes) ? b.notes : []).filter((n: any) => n && typeof n.text === 'string').slice(-6).map((n: any) => ({ kind: ['right', 'fix', 'push'].includes(n.kind) ? n.kind : 'push', quote: oneLine(n.quote, 120), text: n.text.slice(0, 1200) })) }
+      : { id: b.id, who: 'lm', kind: DV_KINDS.includes(b.kind) ? b.kind : 'task', text: typeof b.text === 'string' ? b.text.slice(0, 4000) : '' }),
+  }));
+  return { folders, pages, open: pages.some((x: any) => x.id === d.open) ? d.open : '' };
 }
 // GET /tutor/home -> { home: { chat, level, subjects, levels, updatedAt } | null }
 router.get('/tutor/home', requireAuth, async (req: Request, res: Response) => {
@@ -356,6 +378,7 @@ router.put('/tutor/home', requireAuth, async (req: Request, res: Response) => {
     const row = await getUserChatSession(userId, userId);
     const held = row ? cleanHome(row.data) : null;
     if (held && held.updatedAt > home.updatedAt) return res.json({ ok: false, home: held });
+    if (!('derive' in home) && held && (held as any).derive) (home as any).derive = (held as any).derive;
     await upsertUserChatSession(userId, userId, home, new Date(home.updatedAt).toISOString());
     res.json({ ok: true });
   } catch (err) { console.error('home chat save failed:', err); res.status(500).json({ error: 'could not keep the chat' }); }

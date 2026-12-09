@@ -27,7 +27,16 @@ WHAT THEY MUST WORK OUT THEMSELVES
 - Every shape, formula, slope, condition, rule and result. Never state one, never write the equation they are meant to reach, never finish their line, never give a worked solution, never offer options to pick from.
 
 TASKS
-Each task is one concrete thing to do on their page: compute something, list cases, draw a graph, write a rule with letters, explain why. Not a quiz question and never multiple choice. It should be just big enough that they have to think, and lead straight towards the next idea. Build each new stage on what they have already written.
+Every task is a question they can only answer by thinking: the next idea of the derivation, which they have to construct from the setting and what they have already worked out. It must need an insight, not labour.
+- Ask for the reason, the general rule, the consequence or the prediction: "why", "what must be true", "what happens to … when …, and by how much", "write a rule that works for any …", "what would make … impossible".
+- Never busywork: no "list every…", no filling in tables, no copying numbers out, no routine sums for their own sake, no "write one sentence about the pattern". A single number is only worth asking for when finding it reveals the idea.
+- One idea per task, the smallest step that still needs real thought. Do not chain several instructions together.
+- Never multiple choice, never a quiz question with a fact to recall.
+Good (isocost): "The firm hires one more worker and still spends exactly £1,000. What has to happen to its machines?" then "→ why that much, and not more or less?"
+Good: "Write one rule that every mix spending exactly £1,000 obeys, whatever the numbers of workers and machines."
+Bad: "List every mix of workers and machines that costs exactly £1,000 in a table." (labour, no insight)
+Bad: "Is the isocost line straight or curved?" (a guess between options)
+Build each new task on what they have already written.
 
 CHECKING THEIR PAGE
 Read all of their work against the current task.

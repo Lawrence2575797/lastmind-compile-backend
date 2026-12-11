@@ -3,7 +3,7 @@ import { requireAuth } from '../services/authMiddleware';
 import { syncEndpointLimiter, actionEndpointLimiter } from '../services/rateLimiters';
 import { getOrCreateLockBalance, monthlyAllotment, sweepExpiredLockHolds, depositForLessonBooking, InsufficientLocksError } from '../services/lockService';
 import { LESSON_DEPOSIT_LOCK_AMOUNT } from '../constants/locks';
-import { isProjectOwner } from '../services/projectAccess';
+import { isProjectOwner, hasNotesAccess } from '../services/projectAccess';
 import { supabaseAdmin } from '../services/supabaseAdmin';
 
 import { monthlyPeriod } from '../services/subscriptionService';
@@ -27,9 +27,9 @@ router.get('/locks/balance', syncEndpointLimiter, async (req: Request, res: Resp
     await sweepExpiredLockHolds(req.userId as string);
     const userId = req.userId as string;
     const balance = await getOrCreateLockBalance(userId);
-    const [allotment, owner] = await Promise.all([monthlyAllotment(userId), isProjectOwner(userId, req.userEmail)]);
+    const [allotment, owner, notes] = await Promise.all([monthlyAllotment(userId), isProjectOwner(userId, req.userEmail), hasNotesAccess(userId, req.userEmail)]);
     const period = monthlyPeriod();
-    res.json({ ...balance, allotment, monthlyAllotment: allotment, owner, periodStart: period.period_start, periodEnd: period.period_end,
+    res.json({ ...balance, allotment, monthlyAllotment: allotment, owner, notes, periodStart: period.period_start, periodEnd: period.period_end,
       percentageUsed: Math.round(Math.max(0, allotment - balance.balance) / allotment * 100) });
   } catch (err) {
     console.error('Lock balance fetch failed:', err);

@@ -1,12 +1,18 @@
 import { Router, Request, Response } from 'express';
 import { requireAuth } from '../services/authMiddleware';
 import { syncEndpointLimiter } from '../services/rateLimiters';
+import { hasNotesAccess } from '../services/projectAccess';
 import { listNoteNodes, pushNoteNodes, listNoteImageIds, saveNoteImage, getNoteImage } from '../services/notesSyncService';
 
 // The Notes page's own storage, per account - see notesSyncService.ts. Never calls Claude: it only reads and writes
 // the student's own pages, so there is no costly-endpoint limiter, just the global one.
 const router = Router();
 router.use('/notes-sync', requireAuth, syncEndpointLimiter);
+// Notes are kept to one account (services/projectAccess.ts): everyone else is refused here, whatever the browser shows.
+router.use('/notes-sync', async (req: Request, res: Response, next) => {
+  try { if (await hasNotesAccess(req.userId as string, req.userEmail)) return next(); } catch { /* refused below */ }
+  res.status(403).json({ error: 'Notes are not available on this account' });
+});
 
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 

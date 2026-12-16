@@ -1,6 +1,5 @@
 /* Lesson: Cumulative frequency and box plots (Edexcel GCSE Higher, S3, S4). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'cumulative-frequency',
     subject: 'maths',
@@ -11,49 +10,24 @@
       { id: 'a-1', type: 'p', lines: ['<b>Cumulative frequency</b> is a running total: how many values are <b>up to</b> each point',
         '>it is plotted at the <b>upper end</b> of each group, because only then has the whole group been counted'] },
       { id: 'a-eq', type: 'eq', tex: '\\begin{array}{c|c|c} \\text{score } s & f & \\text{c.f.} \\\\ \\hline 0 < s \\le 20 & 5 & 5 \\\\ 20 < s \\le 40 & 12 & 17 \\\\ 40 < s \\le 60 & 24 & 41 \\\\ 60 < s \\le 80 & 27 & 68 \\\\ 80 < s \\le 100 & 12 & 80 \\end{array}' },
-      { id: 'a-fig', type: 'fig', plot: {
-        w: 500, h: 360, x: [0, 104], y: [0, 86], stepX: 20, stepY: 10, gridX: 10, gridY: 5, xLabel: 'score', yLabel: 'c.f.',
-        polylines: [{ pts: [[0, 0], [20, 5], [40, 17], [60, 41], [80, 68], [100, 80]], color: G, dots: true }],
-        lines: [
-          { from: [0, 40], to: [59.2, 40], color: B, dash: true }, { from: [59.2, 40], to: [59.2, 0], color: B, dash: true, arrow: true },
-          { from: [0, 20], to: [42.5, 20], color: M, dash: true }, { from: [42.5, 20], to: [42.5, 0], color: M, dash: true, arrow: true },
-          { from: [0, 60], to: [74.1, 60], color: M, dash: true }, { from: [74.1, 60], to: [74.1, 0], color: M, dash: true, arrow: true },
-        ] },
-        callouts: [
-          { at: [59.2, 40], lines: ['Median: across from half of $80$, so $40$', '>down to about $59$'] },
-          { at: [42.5, 20], lines: ['$Q_1$: across from $20$ (a quarter), down to about $42$'] },
-          { at: [74.1, 60], lines: ['$Q_3$: across from $60$, down to about $74$'] },
-        ],
-        alt: 'A cumulative frequency graph for 80 scores, through (20, 5), (40, 17), (60, 41), (80, 68), (100, 80). Dashed lines across from 20, 40 and 60 meet the curve and drop to about 42, 59 and 74.' },
+      { id: 'a-fig', type: 'fig', plot: { w: 500, h: 360, x: [0, 104], y: [0, 86], stepX: 20, stepY: 10, gridX: 10, gridY: 5, xLabel: 'score', yLabel: 'c.f.', polylines: [{ pts: [[0, 0], [20, 5], [40, 17], [60, 41], [80, 68], [100, 80]], color: 'green', dots: true }], lines: [{ from: [0, 40], to: [59.2, 40], color: 'navy', dash: true }, { from: [59.2, 40], to: [59.2, 0], color: 'navy', dash: true, arrow: true }, { from: [0, 20], to: [42.5, 20], color: 'muted', dash: true }, { from: [42.5, 20], to: [42.5, 0], color: 'muted', dash: true, arrow: true }, { from: [0, 60], to: [74.1, 60], color: 'muted', dash: true }, { from: [74.1, 60], to: [74.1, 0], color: 'muted', dash: true, arrow: true }] }, callouts: [{ at: [59.2, 40], lines: ['Median: across from half of $80$, so $40$', '>down to about $59$'] }, { at: [42.5, 20], lines: ['$Q_1$: across from $20$ (a quarter), down to about $42$'] }, { at: [74.1, 60], lines: ['$Q_3$: across from $60$, down to about $74$'] }], alt: 'A cumulative frequency graph for 80 scores, through (20, 5), (40, 17), (60, 41), (80, 68), (100, 80). Dashed lines across from 20, 40 and 60 meet the curve and drop to about 42, 59 and 74.' },
       { id: 'a-2', type: 'p', lines: ['Join the points with straight lines or a smooth curve: either is accepted',
         'Reading values',
-        '>median: across from $\\tfrac{n}{2}$',
-        '>quartiles: across from $\\tfrac{n}{4}$ and $\\tfrac{3n}{4}$',
+        '>median: across from half of the total frequency',
+        '>quartiles: across from a quarter and from three quarters of it',
         '>>IQR $\\approx 74 - 42 = 32$',
         '“How many scored more than $70$?”: read up from $70$ (about $55$), then subtract from $80$',
         '>>about $25$'] },
 
       { id: 'b-h', type: 'h', text: 'Box plots' },
       { id: 'b-1', type: 'p', lines: ['A box plot shows five numbers: minimum, $Q_1$, median, $Q_3$, maximum'] },
-      { id: 'b-fig', type: 'fig', plot: {
-        w: 500, h: 170, x: [0, 104], y: [0, 3], stepX: 10, stepY: 10, gridX: 10, gridY: 3, xLabel: 'score', yLabel: ' ',
-        rects: [{ x0: 42.5, x1: 74.1, y0: 1, y1: 2.2, fill: 'greenSoft', color: G }],
-        lines: [
-          { from: [8, 1.6], to: [42.5, 1.6], color: G, width: 2 }, { from: [74.1, 1.6], to: [97, 1.6], color: G, width: 2 },
-          { from: [8, 1.2], to: [8, 2], color: G, width: 2 }, { from: [97, 1.2], to: [97, 2], color: G, width: 2 },
-          { from: [59.2, 1], to: [59.2, 2.2], color: B, width: 3 },
-        ] },
-        callouts: [
-          { at: [59.2, 2.2], lines: ['The box: the middle half of the data', '>its width is the IQR'] },
-          { at: [97, 1.6], lines: ['Whiskers reach the lowest ($8$) and highest ($97$)'] },
-        ],
-        alt: 'A box plot on a scale from 0 to 100. Whiskers from 8 to 97; the box from 42.5 to 74 with the median line at 59.' },
+      { id: 'b-fig', type: 'fig', plot: { w: 500, h: 170, x: [0, 104], y: [0, 3], stepX: 10, stepY: 10, gridX: 10, gridY: 3, xLabel: 'score', yLabel: ' ', rects: [{ x0: 42.5, x1: 74.1, y0: 1, y1: 2.2, fill: 'greenSoft', color: 'green' }], lines: [{ from: [8, 1.6], to: [42.5, 1.6], color: 'green', width: 2 }, { from: [74.1, 1.6], to: [97, 1.6], color: 'green', width: 2 }, { from: [8, 1.2], to: [8, 2], color: 'green', width: 2 }, { from: [97, 1.2], to: [97, 2], color: 'green', width: 2 }, { from: [59.2, 1], to: [59.2, 2.2], color: 'navy', width: 3 }] }, callouts: [{ at: [59.2, 2.2], lines: ['The box: the middle half of the data', '>its width is the IQR'] }, { at: [97, 1.6], lines: ['Whiskers reach the lowest ($8$) and highest ($97$)'] }], alt: 'A box plot on a scale from 0 to 100. Whiskers from 8 to 97; the box from 42.5 to 74 with the median line at 59.' },
       { id: 'b-2', type: 'p', lines: ['Comparing two box plots: always make two comparisons, in context',
         '>the <b>median</b>: which group did better on average',
         '>the <b>IQR</b> (or range): which group was more consistent',
         '>>“Class A had a higher median, 59 compared to 52, so did better on average. Class B had a smaller IQR, so its scores were more consistent.”'] },
       { id: 'k-box', type: 'box', kind: 'key', title: 'Remember', ordered: true, lines: ['Plot c.f. at the upper class boundary',
-        'Median at $\\tfrac{n}{2}$; quartiles at $\\tfrac{n}{4}$ and $\\tfrac{3n}{4}$',
+        'Median at half of the total frequency; quartiles at a quarter and three quarters',
         'Box plot: min, $Q_1$, median, $Q_3$, max',
         'Compare a median and a spread, in context'] },
     ],

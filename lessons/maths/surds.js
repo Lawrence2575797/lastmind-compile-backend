@@ -1,6 +1,5 @@
 /* Lesson: Surds (Edexcel GCSE Higher, N8). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'surds',
     subject: 'maths',
@@ -17,7 +16,7 @@
       { id: 'b-h', type: 'h', text: 'The two rules' },
       { id: 'b-1', type: 'p', lines: ['Roots multiply and divide like this',
         '>$$\\sqrt{a} \\times \\sqrt{b} = \\sqrt{ab}, \\qquad \\frac{\\sqrt{a}}{\\sqrt{b}} = \\sqrt{\\frac{a}{b}}$$',
-        '>>check: $\\sqrt{4} \\times \\sqrt{9} = 2 \\times 3 = 6 = \\sqrt{36}$',
+        '>>squaring $\\sqrt{a} \\times \\sqrt{b}$ gives $a \\times b$, so it must be the square root of $ab$',
         'They do <b>not</b> add like this',
         '>$\\sqrt{9} + \\sqrt{16} = 7$, but $\\sqrt{25} = 5$',
         '>>so $\\sqrt{a} + \\sqrt{b} \\neq \\sqrt{a + b}$'] },
@@ -34,7 +33,7 @@
         '>>simplify first, so that they become like terms'] },
 
       { id: 'd-h', type: 'h', text: 'Expanding brackets' },
-      { id: 'd-1', type: 'p', lines: ['Expand exactly as in algebra, then simplify each term'] },
+      { id: 'd-1', type: 'p', lines: ['Expand exactly as you would with letters, then simplify each term'] },
       { id: 'd-eq', type: 'eq', tex: '\\begin{aligned} (3 + \\sqrt{5})(2 - \\sqrt{5}) &= 6 - 3\\sqrt{5} + 2\\sqrt{5} - \\sqrt{5}\\sqrt{5} \\\\ &= 6 - \\sqrt{5} - 5 \\\\ &= 1 - \\sqrt{5} \\end{aligned}' },
       { id: 'd-2', type: 'p', lines: ['A squared bracket has three terms, not two',
         '>$$\\begin{aligned} (\\sqrt{3} + 2)^2 &= 3 + 2\\sqrt{3} + 2\\sqrt{3} + 4 \\\\ &= 7 + 4\\sqrt{3} \\end{aligned}$$'] },
@@ -49,7 +48,7 @@
       { id: 'e-ex1', type: 'box', kind: 'example', title: 'A single surd', lines: ['$$\\frac{6}{\\sqrt{3}} = \\frac{6 \\times \\sqrt{3}}{\\sqrt{3} \\times \\sqrt{3}} = \\frac{6\\sqrt{3}}{3} = 2\\sqrt{3}$$'] },
       { id: 'e-ex2', type: 'box', kind: 'example', title: 'A bracket on the bottom', lines: ['Rationalise $\\dfrac{4}{3 - \\sqrt{5}}$',
         '>multiply by the bracket with the sign changed, $3 + \\sqrt{5}$',
-        '>>' + '$$\\begin{aligned} \\frac{4}{3 - \\sqrt{5}} &= \\frac{4(3 + \\sqrt{5})}{(3 - \\sqrt{5})(3 + \\sqrt{5})} \\\\ &= \\frac{12 + 4\\sqrt{5}}{9 - 5} \\\\ &= \\frac{12 + 4\\sqrt{5}}{4} \\\\ &= 3 + \\sqrt{5} \\end{aligned}$$',
+        '>>$$\\begin{aligned} \\frac{4}{3 - \\sqrt{5}} &= \\frac{4(3 + \\sqrt{5})}{(3 - \\sqrt{5})(3 + \\sqrt{5})} \\\\ &= \\frac{12 + 4\\sqrt{5}}{9 - 5} \\\\ &= \\frac{12 + 4\\sqrt{5}}{4} \\\\ &= 3 + \\sqrt{5} \\end{aligned}$$',
         'The difference of two squares makes the bottom whole'] },
       { id: 'k-box', type: 'box', kind: 'key', title: 'The method', ordered: true, lines: ['Simplify: take out the largest square factor',
         'Add and subtract only like surds',

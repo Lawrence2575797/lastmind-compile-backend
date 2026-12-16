@@ -1,6 +1,5 @@
 /* Lesson: Compound growth and decay (Edexcel GCSE Higher, R16). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'growth-decay',
     subject: 'maths',
@@ -8,20 +7,13 @@
     spec: ['R16'],
     blocks: [
       { id: 'a-h', type: 'h', text: 'Repeated percentage change' },
-      { id: 'a-recap', type: 'box', kind: 'recap', title: 'Multipliers', lines: ['Increase by $r\\%$: multiply by $1 + \\dfrac{r}{100}$',
-        '>$+5\\%$ is $\\times 1.05$',
-        'Decrease by $r\\%$: multiply by $1 - \\dfrac{r}{100}$',
-        '>$-12\\%$ is $\\times 0.88$'] },
-      { id: 'a-1', type: 'p', lines: ['When the same percentage change happens again and again, multiply by the multiplier each time',
-        '>after $n$ periods:',
-        '>>$$\\text{amount} = \\text{start} \\times \\text{multiplier}^n$$'] },
-      { id: 'a-fig', type: 'fig', plot: {
-        x: [0, 10], y: [0, 2000], w: 460, h: 340, stepY: 500, gridY: 250, stepX: 2, xLabel: 'years', yLabel: '£',
-        curves: [{ fn: function (t) { return 1000 * Math.pow(1.07, t); }, color: G, label: 'compound 7%', labelAt: 9.6, labelSide: 'left' }, { fn: function (t) { return 1000 + 70 * t; }, color: B, dash: true, label: 'simple 7%', labelAt: 9.6, labelSide: 'left' }],
-      }, callouts: [
-        { at: [9, 1838], lines: ['Compound: interest is earned on interest', '>the curve gets steeper'] },
-        { at: [5, 1350], lines: ['Simple: the same £$70$ each year', '>a straight line'] },
-      ], alt: 'Over 10 years, £1000 at 7% compound interest curves up to about £1967, while simple interest rises in a straight line to £1700.' },
+      { id: 'a-1', type: 'p', lines: ['To change an amount by a percentage, use a multiplier',
+        '>$5\\%$ up is $\\times 1.05$; $12\\%$ down is $\\times 0.88$',
+        'When the same percentage change happens again and again, multiply by it each time',
+        '>after $3$ years at $5\\%$: $\\times 1.05 \\times 1.05 \\times 1.05$, which is $\\times 1.05^3$',
+        '>so in general',
+        '>>$$\\text{amount} = \\text{start} \\times \\text{multiplier}^{\\text{number of times}}$$'] },
+      { id: 'a-fig', type: 'fig', plot: { x: [0, 10], y: [0, 2000], w: 460, h: 340, stepY: 500, gridY: 250, stepX: 2, xLabel: 'years', yLabel: '£', curves: [{ fn: function (t) { return 1000 * Math.pow(1.07, t); }, color: 'green', label: 'compound 7%', labelAt: 9.6, labelSide: 'left' }, { fn: function (t) { return 1000 + 70 * t; }, color: 'navy', dash: true, label: 'simple 7%', labelAt: 9.6, labelSide: 'left' }] }, callouts: [{ at: [9, 1838], lines: ['Compound: interest is earned on interest', '>the curve gets steeper'] }, { at: [5, 1350], lines: ['Simple: the same £$70$ each year', '>a straight line'] }], alt: 'Over 10 years, £1000 at 7% compound interest curves up to about £1967, while simple interest rises in a straight line to £1700.' },
 
       { id: 'b-h', type: 'h', text: 'Growth' },
       { id: 'b-ex1', type: 'box', kind: 'example', title: 'Compound interest', lines: ['£$1000$ is invested at $7\\%$ compound interest for $10$ years',
@@ -42,11 +34,11 @@
       { id: 'c-2', type: 'p', lines: ['Finding the rate: if £$2000$ becomes £$2205$ after $2$ years',
         '>multiplier $= \\sqrt{\\dfrac{2205}{2000}} = \\sqrt{1.1025} = 1.05$',
         '>>so the rate is $5\\%$ per year'] },
-      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', ordered: true, lines: ['Write the multiplier for one period',
-        'Amount $=$ start $\\times$ multiplier$^n$',
-        'Reverse: divide by multiplier$^n$',
-        '“How many periods”: trial and improvement, showing both sides',
-        'Find the rate: $n$th root of (final ÷ start)'] },
+      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', lines: ['Write the multiplier for one period',
+        'Amount $=$ start $\\times$ multiplier to the power of the number of periods',
+        'Going back to the start: divide by that power instead',
+        '“How many periods”: try values, and show the one before and the one after',
+        'Finding the rate: divide final by start, then take the root'] },
     ],
     questions: [
       { id: 'q1', marks: 3, tex: '£$2500$ is invested at $3.5\\%$ compound interest per year. Find its value after $6$ years.', scheme: 'Answer £3073.14. M1 for 1.035. M1 for 2500 × 1.035⁶. A1 for £3073.14 (accept 3073.1).' },

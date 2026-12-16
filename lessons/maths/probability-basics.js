@@ -1,16 +1,5 @@
-/* Lesson: Probability and relative frequency (Edexcel GCSE Higher, P1-P5). Built by scripts/build-lessons.js. */
+/* Lesson: Probability and relative frequency (Edexcel GCSE Higher, P1, P2, P3, P4, P5). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
-  // two-dice sample space: a 6 by 6 grid of totals, with the totals of 8 shaded
-  var grid = [];
-  for (var i = 1; i <= 6; i++) for (var j = 1; j <= 6; j++) {
-    if (i + j === 8) grid.push({ t: 'rect', x0: i - 0.5, y0: j - 0.5, x1: i + 0.5, y1: j + 0.5, fill: 'greenSoft', color: 'none' });
-    grid.push({ t: 'text', at: [i, j], text: String(i + j), color: i + j === 8 ? G : M });
-  }
-  for (var k = 1; k <= 6; k++) { grid.push({ t: 'text', at: [k, 0.1], text: String(k), color: B }); grid.push({ t: 'text', at: [0.1, k], text: String(k), color: B }); }
-  for (var l = 0; l <= 6; l++) { grid.push({ t: 'seg', a: [l + 0.5, 0.5], b: [l + 0.5, 6.5], color: M, w: 0.8 }); grid.push({ t: 'seg', a: [0.5, l + 0.5], b: [6.5, l + 0.5], color: M, w: 0.8 }); }
-  grid.push({ t: 'text', at: [3.5, -0.55], text: 'first dice', color: B, small: true });
-  grid.push({ t: 'text', at: [-0.75, 3.5], text: 'second', color: B, small: true });
   var LESSON = {
     id: 'probability-basics',
     subject: 'maths',
@@ -20,9 +9,11 @@
       { id: 'a-h', type: 'h', text: 'The scale' },
       { id: 'a-1', type: 'p', lines: ['Probability measures how likely something is, from $0$ (impossible) to $1$ (certain)',
         '>written as a fraction, decimal or percentage, never as “1 in 4” or a ratio',
-        'When all outcomes are equally likely',
+        '$P(\\text{red})$ is short for “the probability of red”'] },
+      { id: 'n2a-p1', type: 'p', lines: ['When all outcomes are equally likely, count them',
         '>$$P(\\text{event}) = \\frac{\\text{number of ways it can happen}}{\\text{total number of outcomes}}$$',
-        '>>a bag of $5$ red, $3$ blue, $2$ green: $P(\\text{red}) = \\dfrac{5}{10} = \\dfrac{1}{2}$'] },
+        '>a bag of $5$ red, $3$ blue and $2$ green counters has $10$ in total',
+        '>>$P(\\text{red}) = \\dfrac{5}{10} = \\dfrac{1}{2}$'] },
 
       { id: 'b-h', type: 'h', text: 'It happens or it does not' },
       { id: 'b-1', type: 'p', lines: ['The probabilities of all possible outcomes add up to $1$',
@@ -30,18 +21,15 @@
         '>>$P(\\text{not blue}) = 1 - \\dfrac{3}{10} = \\dfrac{7}{10}$',
         '<b>Mutually exclusive</b> events cannot happen together',
         '>for these, $P(A \\text{ or } B) = P(A) + P(B)$'] },
-      { id: 'b-ex1', type: 'box', kind: 'example', title: 'A missing probability', lines: ['A spinner lands on A, B, C or D. $P(A) = 0.2$, $P(B) = 0.35$, and D is twice as likely as C. Find $P(D)$.',
-        '>let $P(C) = x$, so $P(D) = 2x$',
-        '>$$\\begin{aligned} 0.2 + 0.35 + x + 2x &= 1 \\\\ 3x &= 0.45 \\\\ x &= 0.15 \\end{aligned}$$',
-        '>>$P(D) = 0.3$'] },
+      { id: 'b-ex1', type: 'box', kind: 'example', title: 'A missing probability', lines: ['A spinner lands on A, B, C or D. $P(\\text{A}) = 0.2$, $P(\\text{B}) = 0.35$, and D is twice as likely as C. Find $P(\\text{D})$.',
+        '>C and D share what is left: $1 - 0.2 - 0.35 = 0.45$',
+        '>D is twice C, so think of $3$ equal parts: $1$ for C and $2$ for D',
+        '>>one part is $0.45 \\div 3 = 0.15$',
+        '>>$P(\\text{D}) = 2 \\times 0.15 = 0.3$'] },
 
       { id: 'c-h', type: 'h', text: 'Two things at once' },
       { id: 'c-1', type: 'p', lines: ['List every combination in a <b>sample space</b> diagram'] },
-      { id: 'c-fig', type: 'fig', geo: { w: 360, h: 340, view: [-1.6, 7, -1, 6.8], items: grid },
-        callouts: [
-          { at: [5, 3], lines: ['$36$ equally likely outcomes', '>$5$ of them total $8$: $P(8) = \\dfrac{5}{36}$'] },
-        ],
-        alt: 'A six by six grid of the totals of two dice. The five cells totalling 8 are shaded.' },
+      { id: 'c-fig', type: 'fig', geo: { w: 360, h: 340, view: [-1.6, 7, -1, 6.8], items: [{ t: 'text', at: [1, 1], text: '2', color: 'muted' }, { t: 'text', at: [1, 2], text: '3', color: 'muted' }, { t: 'text', at: [1, 3], text: '4', color: 'muted' }, { t: 'text', at: [1, 4], text: '5', color: 'muted' }, { t: 'text', at: [1, 5], text: '6', color: 'muted' }, { t: 'text', at: [1, 6], text: '7', color: 'muted' }, { t: 'text', at: [2, 1], text: '3', color: 'muted' }, { t: 'text', at: [2, 2], text: '4', color: 'muted' }, { t: 'text', at: [2, 3], text: '5', color: 'muted' }, { t: 'text', at: [2, 4], text: '6', color: 'muted' }, { t: 'text', at: [2, 5], text: '7', color: 'muted' }, { t: 'rect', x0: 1.5, y0: 5.5, x1: 2.5, y1: 6.5, fill: 'greenSoft', color: 'none' }, { t: 'text', at: [2, 6], text: '8', color: 'green' }, { t: 'text', at: [3, 1], text: '4', color: 'muted' }, { t: 'text', at: [3, 2], text: '5', color: 'muted' }, { t: 'text', at: [3, 3], text: '6', color: 'muted' }, { t: 'text', at: [3, 4], text: '7', color: 'muted' }, { t: 'rect', x0: 2.5, y0: 4.5, x1: 3.5, y1: 5.5, fill: 'greenSoft', color: 'none' }, { t: 'text', at: [3, 5], text: '8', color: 'green' }, { t: 'text', at: [3, 6], text: '9', color: 'muted' }, { t: 'text', at: [4, 1], text: '5', color: 'muted' }, { t: 'text', at: [4, 2], text: '6', color: 'muted' }, { t: 'text', at: [4, 3], text: '7', color: 'muted' }, { t: 'rect', x0: 3.5, y0: 3.5, x1: 4.5, y1: 4.5, fill: 'greenSoft', color: 'none' }, { t: 'text', at: [4, 4], text: '8', color: 'green' }, { t: 'text', at: [4, 5], text: '9', color: 'muted' }, { t: 'text', at: [4, 6], text: '10', color: 'muted' }, { t: 'text', at: [5, 1], text: '6', color: 'muted' }, { t: 'text', at: [5, 2], text: '7', color: 'muted' }, { t: 'rect', x0: 4.5, y0: 2.5, x1: 5.5, y1: 3.5, fill: 'greenSoft', color: 'none' }, { t: 'text', at: [5, 3], text: '8', color: 'green' }, { t: 'text', at: [5, 4], text: '9', color: 'muted' }, { t: 'text', at: [5, 5], text: '10', color: 'muted' }, { t: 'text', at: [5, 6], text: '11', color: 'muted' }, { t: 'text', at: [6, 1], text: '7', color: 'muted' }, { t: 'rect', x0: 5.5, y0: 1.5, x1: 6.5, y1: 2.5, fill: 'greenSoft', color: 'none' }, { t: 'text', at: [6, 2], text: '8', color: 'green' }, { t: 'text', at: [6, 3], text: '9', color: 'muted' }, { t: 'text', at: [6, 4], text: '10', color: 'muted' }, { t: 'text', at: [6, 5], text: '11', color: 'muted' }, { t: 'text', at: [6, 6], text: '12', color: 'muted' }, { t: 'text', at: [1, 0.1], text: '1', color: 'navy' }, { t: 'text', at: [0.1, 1], text: '1', color: 'navy' }, { t: 'text', at: [2, 0.1], text: '2', color: 'navy' }, { t: 'text', at: [0.1, 2], text: '2', color: 'navy' }, { t: 'text', at: [3, 0.1], text: '3', color: 'navy' }, { t: 'text', at: [0.1, 3], text: '3', color: 'navy' }, { t: 'text', at: [4, 0.1], text: '4', color: 'navy' }, { t: 'text', at: [0.1, 4], text: '4', color: 'navy' }, { t: 'text', at: [5, 0.1], text: '5', color: 'navy' }, { t: 'text', at: [0.1, 5], text: '5', color: 'navy' }, { t: 'text', at: [6, 0.1], text: '6', color: 'navy' }, { t: 'text', at: [0.1, 6], text: '6', color: 'navy' }, { t: 'seg', a: [0.5, 0.5], b: [0.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 0.5], b: [6.5, 0.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [1.5, 0.5], b: [1.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 1.5], b: [6.5, 1.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [2.5, 0.5], b: [2.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 2.5], b: [6.5, 2.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [3.5, 0.5], b: [3.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 3.5], b: [6.5, 3.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [4.5, 0.5], b: [4.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 4.5], b: [6.5, 4.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [5.5, 0.5], b: [5.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 5.5], b: [6.5, 5.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [6.5, 0.5], b: [6.5, 6.5], color: 'muted', w: 0.8 }, { t: 'seg', a: [0.5, 6.5], b: [6.5, 6.5], color: 'muted', w: 0.8 }, { t: 'text', at: [3.5, -0.55], text: 'first dice', color: 'navy', small: true }, { t: 'text', at: [-0.75, 3.5], text: 'second', color: 'navy', small: true }] }, callouts: [{ at: [5, 3], lines: ['$36$ equally likely outcomes', '>$5$ of them total $8$: $P(8) = \\dfrac{5}{36}$'] }], alt: 'A six by six grid of the totals of two dice. The five cells totalling 8 are shaded.' },
       { id: 'c-2', type: 'p', lines: ['Events are <b>independent</b> if one does not affect the other',
         '>then $P(A \\text{ and } B) = P(A) \\times P(B)$',
         '>>two sixes: $\\dfrac{1}{6} \\times \\dfrac{1}{6} = \\dfrac{1}{36}$',
@@ -53,7 +41,7 @@
         '>$$\\text{relative frequency} = \\frac{\\text{number of times it happened}}{\\text{number of trials}}$$',
         '>>more trials give a more reliable estimate',
         'If the relative frequency is far from the theoretical probability over many trials, the dice may be biased'] },
-      { id: 'd-2', type: 'p', lines: ['<b>Expected</b> number of times $= $ probability $\\times$ number of trials',
+      { id: 'd-2', type: 'p', lines: ['<b>Expected</b> number of times $=$ probability $\\times$ number of trials',
         '>$P(3) = 0.25$, spun $200$ times: expect $0.25 \\times 200 = 50$'] },
       { id: 'k-box', type: 'box', kind: 'key', title: 'Rules', ordered: true, lines: ['$P(\\text{not } A) = 1 - P(A)$',
         'Mutually exclusive: add',

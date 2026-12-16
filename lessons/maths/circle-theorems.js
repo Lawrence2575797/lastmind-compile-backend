@@ -1,10 +1,5 @@
 /* Lesson: Circle theorems (Edexcel GCSE Higher, G10). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
-  var R = 3, d = Math.PI / 180;
-  var p = function (deg) { return [R * Math.cos(deg * d), R * Math.sin(deg * d)]; };
-  var O = [0, 0];
-  var base = function (items) { return { w: 270, h: 270, view: [-4, 4, -4, 4], items: [{ t: 'circle', c: O, r: R, color: G, w: 2.2 }].concat(items) }; };
   var LESSON = {
     id: 'circle-theorems',
     subject: 'maths',
@@ -19,58 +14,37 @@
         'An angle <b>subtended</b> by an arc is the angle the arc’s two ends make at another point'] },
 
       { id: 'b-h', type: 'h', text: 'Angles from the same arc' },
-      { id: 'b-fig', type: 'fig', geo: {
-        w: 420, h: 400, view: [-4.2, 4.2, -4.2, 4.2],
-        items: [
-          { t: 'circle', c: O, r: R, color: G, w: 2.2 },
-          { t: 'seg', a: p(200), b: O, color: B }, { t: 'seg', a: p(340), b: O, color: B },
-          { t: 'seg', a: p(200), b: p(95), color: M }, { t: 'seg', a: p(340), b: p(95), color: M },
-          { t: 'angle', at: O, a: p(200), b: p(340), r: 22, label: '2x', color: B },
-          { t: 'angle', at: p(95), a: p(200), b: p(340), r: 30, label: 'x', color: M },
-          { t: 'dot', at: O, color: B, label: 'O', pos: 'n' },
-          { t: 'dot', at: p(200), color: G, label: 'A', pos: 'w' }, { t: 'dot', at: p(340), color: G, label: 'B', pos: 'e' }, { t: 'dot', at: p(95), color: G, label: 'P', pos: 'n' },
-        ] },
-        callouts: [
-          { at: [0.35, -0.6], lines: ['The angle at the centre is <b>twice</b> the angle at the circumference', '>when both stand on the same arc $AB$'] },
-          { at: p(95), lines: ['Move $P$ anywhere on the major arc: the angle stays $x$', '>angles in the <b>same segment</b> are equal'] },
-        ],
-        alt: 'A circle with centre O. Chords from A and B meet at P on the circle, making angle x; radii from A and B meet at O, making angle 2x.' },
+      { id: 'b-fig', type: 'fig', geo: { w: 420, h: 400, view: [-4.2, 4.2, -4.2, 4.2], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'green', w: 2.2 }, { t: 'seg', a: [-2.8190778623577253, -1.026060429977006], b: [0, 0], color: 'navy' }, { t: 'seg', a: [2.8190778623577253, -1.0260604299770058], b: [0, 0], color: 'navy' }, { t: 'seg', a: [-2.8190778623577253, -1.026060429977006], b: [-0.2614672282429747, 2.988584094275237], color: 'muted' }, { t: 'seg', a: [2.8190778623577253, -1.0260604299770058], b: [-0.2614672282429747, 2.988584094275237], color: 'muted' }, { t: 'angle', at: [0, 0], a: [-2.8190778623577253, -1.026060429977006], b: [2.8190778623577253, -1.0260604299770058], r: 22, label: '2x', color: 'navy' }, { t: 'angle', at: [-0.2614672282429747, 2.988584094275237], a: [-2.8190778623577253, -1.026060429977006], b: [2.8190778623577253, -1.0260604299770058], r: 30, label: 'x', color: 'muted' }, { t: 'dot', at: [0, 0], color: 'navy', label: 'O', pos: 'n' }, { t: 'dot', at: [-2.8190778623577253, -1.026060429977006], color: 'green', label: 'A', pos: 'w' }, { t: 'dot', at: [2.8190778623577253, -1.0260604299770058], color: 'green', label: 'B', pos: 'e' }, { t: 'dot', at: [-0.2614672282429747, 2.988584094275237], color: 'green', label: 'P', pos: 'n' }] }, callouts: [{ at: [0.35, -0.6], lines: ['The angle at the centre is <b>twice</b> the angle at the circumference', '>when both stand on the same arc $AB$'] }, { at: [-0.2614672282429747, 2.988584094275237], lines: ['Move $P$ anywhere on the major arc: the angle stays $x$', '>angles in the <b>same segment</b> are equal'] }], alt: 'A circle with centre O. Chords from A and B meet at P on the circle, making angle x; radii from A and B meet at O, making angle 2x.' },
       { id: 'b-1', type: 'p', lines: ['A special case: when $AB$ is a diameter, the angle at the centre is $180°$',
         '>so the angle at the circumference is $90°$',
         '>>the <b>angle in a semicircle is a right angle</b>'] },
-      { id: 'b-fig2', type: 'fig', geos: [
-        base([{ t: 'seg', a: p(180), b: p(0), color: B }, { t: 'seg', a: p(180), b: p(60), color: M }, { t: 'seg', a: p(0), b: p(60), color: M }, { t: 'angle', at: p(60), a: p(180), b: p(0), right: true, color: B }, { t: 'dot', at: O, color: B }, { t: 'text', at: [0, -3.6], text: 'angle in a semicircle = 90°', color: B, small: true }]),
-        base([{ t: 'poly', pts: [p(160), p(80), p(10), p(250)], color: M }, { t: 'angle', at: p(160), a: p(80), b: p(250), r: 22, label: 'a', color: B }, { t: 'angle', at: p(10), a: p(80), b: p(250), r: 22, label: 'c', color: B }, { t: 'text', at: [0, -3.6], text: 'cyclic quadrilateral: a + c = 180°', color: B, small: true }]),
-      ], alt: 'Left: a triangle drawn on a diameter with its third corner on the circle has a right angle there. Right: a cyclic quadrilateral with opposite angles a and c.' },
+
+      { id: 'n1b-h', type: 'h', text: 'Why the angle at the centre is twice as big' },
+      { id: 'n1b-p1', type: 'p', lines: ['Draw the radius from $O$ to $P$ as well',
+        '>$OA$, $OB$ and $OP$ are all radii, so there are two isosceles triangles, $OAP$ and $OBP$',
+        '>call the equal angles in the first one $p$ and in the second one $q$',
+        '>>the angle at $P$ is $p + q$',
+        'Now look at the angles at $O$',
+        '>in triangle $OAP$ the angle at $O$ is $180° - 2p$; in triangle $OBP$ it is $180° - 2q$',
+        '>all three angles at $O$ make $360°$, so angle $AOB$ is',
+        '>>$$360° - (180° - 2p) - (180° - 2q) = 2p + 2q$$',
+        '>>$$= 2(p + q)$$',
+        'So the angle at the centre is twice the angle at $P$'] },
+
+      { id: 'n1c-h', type: 'h', text: 'Right angles and cyclic quadrilaterals' },
+      { id: 'b-fig2', type: 'fig', geos: [{ w: 270, h: 270, view: [-4, 4, -4, 4], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'green', w: 2.2 }, { t: 'seg', a: [-3, 3.6739403974420594e-16], b: [3, 0], color: 'navy' }, { t: 'seg', a: [-3, 3.6739403974420594e-16], b: [1.5000000000000004, 2.598076211353316], color: 'muted' }, { t: 'seg', a: [3, 0], b: [1.5000000000000004, 2.598076211353316], color: 'muted' }, { t: 'angle', at: [1.5000000000000004, 2.598076211353316], a: [-3, 3.6739403974420594e-16], b: [3, 0], right: true, color: 'navy' }, { t: 'dot', at: [0, 0], color: 'navy' }, { t: 'text', at: [0, -3.6], text: 'angle in a semicircle = 90°', color: 'navy', small: true }] }, { w: 270, h: 270, view: [-4, 4, -4, 4], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'green', w: 2.2 }, { t: 'poly', pts: [[-2.819077862357725, 1.0260604299770066], [0.5209445330007912, 2.954423259036624], [2.954423259036624, 0.520944533000791], [-1.0260604299770058, -2.8190778623577253]], color: 'muted' }, { t: 'angle', at: [-2.819077862357725, 1.0260604299770066], a: [0.5209445330007912, 2.954423259036624], b: [-1.0260604299770058, -2.8190778623577253], r: 22, label: 'a', color: 'navy' }, { t: 'angle', at: [2.954423259036624, 0.520944533000791], a: [0.5209445330007912, 2.954423259036624], b: [-1.0260604299770058, -2.8190778623577253], r: 22, label: 'c', color: 'navy' }, { t: 'text', at: [0, -3.6], text: 'cyclic quadrilateral: a + c = 180°', color: 'navy', small: true }] }], alt: 'Left: a triangle drawn on a diameter with its third corner on the circle has a right angle there. Right: a cyclic quadrilateral with opposite angles a and c.' },
       { id: 'b-2', type: 'p', lines: ['In a <b>cyclic quadrilateral</b>, opposite angles add up to $180°$',
         '>they stand on arcs that together make the whole circle: angles at the centre $2a + 2c = 360°$'] },
 
       { id: 'c-h', type: 'h', text: 'Chords and tangents' },
       { id: 'c-1', type: 'p', lines: ['The <b>perpendicular from the centre to a chord bisects the chord</b>',
-        '>the two halves are equal, because the triangles made with the radii are congruent',
+        '>the radii to its ends are equal, so they make an isosceles triangle, and its line of symmetry cuts the chord in half',
         'A <b>tangent meets a radius at $90°$</b>',
         'The <b>two tangents</b> from a point outside the circle are <b>equal in length</b>'] },
-      { id: 'c-fig', type: 'fig', geos: [
-        base([{ t: 'seg', a: p(215), b: p(325), color: M }, { t: 'seg', a: O, b: [0, -R * Math.sin(35 * d)], color: B, dash: true }, { t: 'angle', at: [0, -R * Math.sin(35 * d)], a: p(325), b: O, right: true, color: B }, { t: 'tick', a: p(215), b: [0, -R * Math.sin(35 * d)] }, { t: 'tick', a: [0, -R * Math.sin(35 * d)], b: p(325) }, { t: 'dot', at: O, color: B }, { t: 'text', at: [0, -3.6], text: 'perpendicular bisects the chord', color: B, small: true }]),
-        { w: 270, h: 270, view: [-4, 6, -4.5, 4.5], items: [{ t: 'circle', c: O, r: R, color: G, w: 2.2 }, { t: 'seg', a: O, b: p(60), color: B }, { t: 'seg', a: O, b: p(-60), color: B }, { t: 'seg', a: p(60), b: [6, 0], color: M }, { t: 'seg', a: p(-60), b: [6, 0], color: M }, { t: 'angle', at: p(60), a: O, b: [6, 0], right: true, color: B }, { t: 'angle', at: p(-60), a: O, b: [6, 0], right: true, color: B }, { t: 'tick', a: p(60), b: [6, 0], n: 2 }, { t: 'tick', a: p(-60), b: [6, 0], n: 2 }, { t: 'dot', at: O, color: B }, { t: 'text', at: [1, -4.1], text: 'tangent ⟂ radius; equal tangents', color: B, small: true }] },
-      ], alt: 'Left: a chord with a perpendicular from the centre meeting it at its midpoint. Right: two tangents from an outside point, each at right angles to a radius, with equal lengths marked.' },
+      { id: 'c-fig', type: 'fig', geos: [{ w: 270, h: 270, view: [-4, 4, -4, 4], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'green', w: 2.2 }, { t: 'seg', a: [-2.4574561328669753, -1.7207293090531386], b: [2.457456132866975, -1.7207293090531395], color: 'muted' }, { t: 'seg', a: [0, 0], b: [0, -1.7207293090531381], color: 'navy', dash: true }, { t: 'angle', at: [0, -1.7207293090531381], a: [2.457456132866975, -1.7207293090531395], b: [0, 0], right: true, color: 'navy' }, { t: 'tick', a: [-2.4574561328669753, -1.7207293090531386], b: [0, -1.7207293090531381] }, { t: 'tick', a: [0, -1.7207293090531381], b: [2.457456132866975, -1.7207293090531395] }, { t: 'dot', at: [0, 0], color: 'navy' }, { t: 'text', at: [0, -3.6], text: 'perpendicular bisects the chord', color: 'navy', small: true }] }, { w: 270, h: 270, view: [-4, 6, -4.5, 4.5], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'green', w: 2.2 }, { t: 'seg', a: [0, 0], b: [1.5000000000000004, 2.598076211353316], color: 'navy' }, { t: 'seg', a: [0, 0], b: [1.5000000000000004, -2.598076211353316], color: 'navy' }, { t: 'seg', a: [1.5000000000000004, 2.598076211353316], b: [6, 0], color: 'muted' }, { t: 'seg', a: [1.5000000000000004, -2.598076211353316], b: [6, 0], color: 'muted' }, { t: 'angle', at: [1.5000000000000004, 2.598076211353316], a: [0, 0], b: [6, 0], right: true, color: 'navy' }, { t: 'angle', at: [1.5000000000000004, -2.598076211353316], a: [0, 0], b: [6, 0], right: true, color: 'navy' }, { t: 'tick', a: [1.5000000000000004, 2.598076211353316], b: [6, 0], n: 2 }, { t: 'tick', a: [1.5000000000000004, -2.598076211353316], b: [6, 0], n: 2 }, { t: 'dot', at: [0, 0], color: 'navy' }, { t: 'text', at: [1, -4.1], text: 'tangent ⟂ radius; equal tangents', color: 'navy', small: true }] }], alt: 'Left: a chord with a perpendicular from the centre meeting it at its midpoint. Right: two tangents from an outside point, each at right angles to a radius, with equal lengths marked.' },
 
       { id: 'd-h', type: 'h', text: 'The alternate segment theorem' },
-      { id: 'd-fig', type: 'fig', geo: {
-        w: 420, h: 380, view: [-4.5, 4.5, -4.2, 4],
-        items: [
-          { t: 'circle', c: O, r: R, color: G, w: 2.2 },
-          { t: 'seg', a: [-4.3, -R], b: [4.3, -R], color: M },
-          { t: 'poly', pts: [p(270), p(30), p(150)], color: B },
-          { t: 'angle', at: p(270), a: [4.3, -R], b: p(30), r: 34, label: 'y', color: B },
-          { t: 'angle', at: p(150), a: p(270), b: p(30), r: 26, label: 'y', color: B },
-          { t: 'dot', at: p(270), color: G, label: 'T', pos: 's' },
-        ] },
-        callouts: [
-          { at: [2.0, -2.6], lines: ['The angle between a tangent and a chord…'] },
-          { at: p(150), lines: ['…equals the angle in the <b>alternate segment</b>', '>the segment on the other side of the chord'] },
-        ],
-        alt: 'A tangent at T at the bottom of the circle. The chord from T to a point on the right makes angle y with the tangent; the angle at a point on the left of the circle, in the opposite segment, is also y.' },
+      { id: 'd-fig', type: 'fig', geo: { w: 420, h: 380, view: [-4.5, 4.5, -4.2, 4], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'green', w: 2.2 }, { t: 'seg', a: [-4.3, -3], b: [4.3, -3], color: 'muted' }, { t: 'poly', pts: [[-5.51091059616309e-16, -3], [2.598076211353316, 1.4999999999999998], [-2.598076211353316, 1.4999999999999998]], color: 'navy' }, { t: 'angle', at: [-5.51091059616309e-16, -3], a: [4.3, -3], b: [2.598076211353316, 1.4999999999999998], r: 34, label: 'y', color: 'navy' }, { t: 'angle', at: [-2.598076211353316, 1.4999999999999998], a: [-5.51091059616309e-16, -3], b: [2.598076211353316, 1.4999999999999998], r: 26, label: 'y', color: 'navy' }, { t: 'dot', at: [-5.51091059616309e-16, -3], color: 'green', label: 'T', pos: 's' }] }, callouts: [{ at: [2, -2.6], lines: ['The angle between a tangent and a chord…'] }, { at: [-2.598076211353316, 1.4999999999999998], lines: ['…equals the angle in the <b>alternate segment</b>', '>the segment on the other side of the chord'] }], alt: 'A tangent at T at the bottom of the circle. The chord from T to a point on the right makes angle y with the tangent; the angle at a point on the left of the circle, in the opposite segment, is also y.' },
 
       { id: 'e-h', type: 'h', text: 'Using them' },
       { id: 'e-1', type: 'p', lines: ['Look for: radii (equal, so isosceles triangles), diameters (right angles), tangents (right angles with radii), cyclic quadrilaterals',

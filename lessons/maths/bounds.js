@@ -1,10 +1,9 @@
-/* Lesson: Rounding, error intervals and bounds (Edexcel GCSE Higher, N15, N16). Built by scripts/build-lessons.js. */
+/* Lesson: Rounding and bounds (Edexcel GCSE Higher, N15, N16). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'bounds',
     subject: 'maths',
-    title: 'Rounding, error intervals and bounds',
+    title: 'Rounding and bounds',
     spec: ['N15', 'N16'],
     blocks: [
       { id: 'a-h', type: 'h', text: 'Rounding' },
@@ -20,25 +19,14 @@
       { id: 'b-1', type: 'p', lines: ['A length is $7.4$ cm to $1$ decimal place',
         '>it could really be anything that rounds to $7.4$',
         '>>from $7.35$ up to (but not including) $7.45$'] },
-      { id: 'b-fig', type: 'fig', geo: {
-        w: 520, h: 150, view: [7.25, 7.55, 0, 2],
-        items: [
-          { t: 'seg', a: [7.27, 1], b: [7.53, 1], color: M },
-          { t: 'seg', a: [7.3, 0.85], b: [7.3, 1.15], color: M }, { t: 'text', at: [7.3, 0.45], text: '7.3', color: M },
-          { t: 'seg', a: [7.4, 0.85], b: [7.4, 1.15], color: M }, { t: 'text', at: [7.4, 0.45], text: '7.4', color: M },
-          { t: 'seg', a: [7.5, 0.85], b: [7.5, 1.15], color: M }, { t: 'text', at: [7.5, 0.45], text: '7.5', color: M },
-          { t: 'seg', a: [7.35, 1.35], b: [7.45, 1.35], color: G, w: 5 },
-          { t: 'dot', at: [7.35, 1.35], color: G, r: 6, label: '7.35', pos: 'n' },
-          { t: 'circle', c: [7.45, 1.35], r: 0.004, color: G, fill: 'white', w: 2.4 }, { t: 'text', at: [7.45, 1.35], text: '7.45', color: G, pos: 'n', dy: -6 },
-        ] },
-        callouts: [
-          { at: [7.35, 1.35], lines: ['Filled: $7.35$ is included', '>it rounds up to $7.4$'] },
-          { at: [7.45, 1.35], lines: ['Open: $7.45$ is not included', '>it would round to $7.5$'] },
-        ],
-        alt: 'A number line from 7.3 to 7.5. A thick green segment runs from 7.35, marked with a filled dot, to 7.45, marked with an open circle.' },
-      { id: 'b-2', type: 'p', lines: ['Write the error interval as an inequality',
+      { id: 'b-fig', type: 'fig', geo: { w: 520, h: 150, view: [7.25, 7.55, 0, 2], items: [{ t: 'seg', a: [7.27, 1], b: [7.53, 1], color: 'muted' }, { t: 'seg', a: [7.3, 0.85], b: [7.3, 1.15], color: 'muted' }, { t: 'text', at: [7.3, 0.45], text: '7.3', color: 'muted' }, { t: 'seg', a: [7.4, 0.85], b: [7.4, 1.15], color: 'muted' }, { t: 'text', at: [7.4, 0.45], text: '7.4', color: 'muted' }, { t: 'seg', a: [7.5, 0.85], b: [7.5, 1.15], color: 'muted' }, { t: 'text', at: [7.5, 0.45], text: '7.5', color: 'muted' }, { t: 'seg', a: [7.35, 1.35], b: [7.45, 1.35], color: 'green', w: 5 }, { t: 'dot', at: [7.35, 1.35], color: 'green', r: 6, label: '7.35', pos: 'n' }, { t: 'circle', c: [7.45, 1.35], r: 0.004, color: 'green', fill: 'white', w: 2.4 }, { t: 'text', at: [7.45, 1.35], text: '7.45', color: 'green', pos: 'n', dy: -6 }] }, callouts: [{ at: [7.35, 1.35], lines: ['Filled: $7.35$ is included', '>it rounds up to $7.4$'] }, { at: [7.45, 1.35], lines: ['Open: $7.45$ is not included', '>it would round to $7.5$'] }], alt: 'A number line from 7.3 to 7.5. A thick green segment runs from 7.35, marked with a filled dot, to 7.45, marked with an open circle.' },
+      { id: 'b-2', type: 'p', lines: ['Write the error interval with inequality signs',
         '>$$7.35 \\le x < 7.45$$',
-        '>>the bounds are half a unit either side: half of $0.1$ is $0.05$'] },
+        '>>$x$ stands for the true length',
+        '>>$<$ means “is less than”; $\\le$ means “is less than or equal to”',
+        '>>read it as: $x$ is at least $7.35$ and less than $7.45$',
+        '$7.35$ is the <b>lower bound</b> and $7.45$ is the <b>upper bound</b>',
+        '>they are half a unit either side: the length was rounded to the nearest $0.1$, and half of $0.1$ is $0.05$'] },
       { id: 'b-3', type: 'p', lines: ['Truncating is different: the digits are just cut off',
         '>$x$ truncated to $1$ decimal place is $7.4$',
         '>>$7.4 \\le x < 7.5$: it could be anything from $7.4$ up to $7.5$'] },
@@ -51,15 +39,16 @@
         '>dividing: biggest ÷ <b>smallest</b> gives the upper bound',
         '>>dividing by a smaller number gives a bigger answer'] },
       { id: 'c-ex1', type: 'box', kind: 'example', title: 'Speed', lines: ['A car travels $200$ m, to the nearest $10$ m, in $8.4$ s, to the nearest $0.1$ s. Find the upper bound of its speed.',
-        '>distance: $195 \\le d < 205$; time: $8.35 \\le t < 8.45$',
-        '>>' + '$$\\text{UB speed} = \\frac{\\text{UB distance}}{\\text{LB time}}$$', '>>' + '$$= \\frac{205}{8.35} = 24.55\\dots \\text{ m/s}$$'] },
+        '>distance: from $195$ up to $205$ m; time: from $8.35$ up to $8.45$ s',
+        '>>speed is distance $\\div$ time, so use the biggest distance and the smallest time',
+        '>>$$\\text{upper bound} = \\frac{205}{8.35} = 24.55\\dots \\text{ m/s}$$'] },
       { id: 'c-ex2', type: 'box', kind: 'example', title: 'An answer to a suitable degree of accuracy', lines: ['The same car: lower bound speed $= \\dfrac{195}{8.45} = 23.07\\dots$ m/s',
         '>upper $24.55\\dots$ and lower $23.07\\dots$ both round to $20$ m/s to $1$ significant figure',
         '>>but not to the same value to $2$ significant figures ($25$ and $23$)',
         '>>so the speed is $20$ m/s, to $1$ significant figure, with confidence'] },
-      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', ordered: true, lines: ['Bounds: half the unit of rounding either side',
-        'Error interval: lower $\\le x <$ upper',
-        'Upper bound of $a - b$ or $a \\div b$: upper of $a$ with lower of $b$',
+      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', lines: ['Bounds: half the rounding unit either side',
+        'Error interval: lower bound $\\le x <$ upper bound',
+        'Largest result of subtracting or dividing: upper bound first, lower bound second',
         'Suitable accuracy: round both bounds until they agree'] },
     ],
     questions: [

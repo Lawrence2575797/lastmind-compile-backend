@@ -1,6 +1,5 @@
 /* Lesson: Percentages (Edexcel GCSE Higher, N12, R9). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'percentages',
     subject: 'maths',
@@ -22,17 +21,7 @@
         '>>multiplier $1.15$',
         'To decrease by $15\\%$ you end with $85\\%$',
         '>>multiplier $0.85$'] },
-      { id: 'b-fig', type: 'fig', geo: {
-        w: 520, h: 190, view: [0, 13, 0, 4.4],
-        items: [
-          { t: 'rect', x0: 0.5, y0: 2.6, x1: 8.5, y1: 3.6, fill: 'greenSoft', color: G, label: '100%' },
-          { t: 'rect', x0: 8.5, y0: 2.6, x1: 9.7, y1: 3.6, fill: 'navySoft', color: B, label: '15%' },
-          { t: 'text', at: [11.4, 3.1], text: '× 1.15', color: B },
-          { t: 'rect', x0: 0.5, y0: 0.6, x1: 7.3, y1: 1.6, fill: 'greenSoft', color: G, label: '85%' },
-          { t: 'rect', x0: 7.3, y0: 0.6, x1: 8.5, y1: 1.6, fill: 'none', color: M, dash: true, label: '15%' },
-          { t: 'text', at: [11.4, 1.1], text: '× 0.85', color: B },
-        ] },
-        alt: 'Two bars. The first is 100% with an extra 15% added on the end, giving 115%: multiply by 1.15. The second is 100% with 15% taken off the end, leaving 85%: multiply by 0.85.' },
+      { id: 'b-fig', type: 'fig', geo: { w: 520, h: 190, view: [0, 13, 0, 4.4], items: [{ t: 'rect', x0: 0.5, y0: 2.6, x1: 8.5, y1: 3.6, fill: 'greenSoft', color: 'green', label: '100%' }, { t: 'rect', x0: 8.5, y0: 2.6, x1: 9.7, y1: 3.6, fill: 'navySoft', color: 'navy', label: '15%' }, { t: 'text', at: [11.4, 3.1], text: '× 1.15', color: 'navy' }, { t: 'rect', x0: 0.5, y0: 0.6, x1: 7.3, y1: 1.6, fill: 'greenSoft', color: 'green', label: '85%' }, { t: 'rect', x0: 7.3, y0: 0.6, x1: 8.5, y1: 1.6, fill: 'none', color: 'muted', dash: true, label: '15%' }, { t: 'text', at: [11.4, 1.1], text: '× 0.85', color: 'navy' }] }, alt: 'Two bars. The first is 100% with an extra 15% added on the end, giving 115%: multiply by 1.15. The second is 100% with 15% taken off the end, leaving 85%: multiply by 0.85.' },
       { id: 'b-2', type: 'p', lines: ['A multiplier does the whole change in one step',
         '>$£240$ increased by $15\\%$: $240 \\times 1.15 = £276$',
         '>>no need to find $15\\%$ and add it on separately'] },
@@ -50,7 +39,7 @@
         '>>the $20\\%$ was $20\\%$ of the original, not of $£68$'] },
       { id: 'c-ex1', type: 'box', kind: 'example', title: 'VAT', lines: ['A TV costs $£540$ including VAT at $20\\%$. Find the price before VAT.',
         '>$£540$ is $120\\%$ of the price',
-        '>>' + '$$540 \\div 1.2 = £450$$',
+        '>>$$540 \\div 1.2 = £450$$',
         'Check: $450 \\times 1.2 = 540$'] },
 
       { id: 'd-h', type: 'h', text: 'Repeated changes' },
@@ -58,16 +47,18 @@
         '>up $10\\%$ then down $10\\%$: $1.1 \\times 0.9 = 0.99$',
         '>>an overall <b>decrease</b> of $1\\%$, not zero',
         '>>the second $10\\%$ is of a bigger amount'] },
-      { id: 'd-ex1', type: 'box', kind: 'example', title: 'Simple and compound interest', lines: ['$£2000$ invested for $3$ years at $4\\%$ per year',
-        '>simple interest: $4\\%$ of $£2000$ each year, $£80 \\times 3 = £240$',
-        '>>total $£2240$',
-        '>compound interest: the interest earns interest',
-        '>>' + '$$2000 \\times 1.04^3 = £2249.73$$',
-        'Compound growth over $n$ years: multiply by the multiplier $n$ times'] },
-      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', ordered: true, lines: ['Change to a multiplier: increase by $r\\%$ is $\\times (1 + \\tfrac{r}{100})$, decrease is $\\times (1 - \\tfrac{r}{100})$',
-        'Percentage change: change ÷ original × $100$',
+      { id: 'd-ex1', type: 'box', kind: 'example', title: 'Simple and compound interest', lines: ['£$2000$ is invested for $3$ years at $4\\%$ per year',
+        '>simple interest: $4\\%$ of the original £$2000$ each year, £$80 \\times 3 =$ £$240$',
+        '>>total £$2240$',
+        '>compound interest: each year’s $4\\%$ is of the new, bigger amount',
+        '>>$$2000 \\times 1.04 \\times 1.04 \\times 1.04 = 2249.728$$',
+        '>>total £$2249.73$, to the nearest penny',
+        'Compound interest gives £$9.73$ more, because the interest earns interest'] },
+      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', lines: ['Turn the percentage into a decimal by dividing by $100$',
+        'Multiplier: $15\\%$ up is $\\times 1.15$; $15\\%$ down is $\\times 0.85$',
+        'Percentage change: change $\\div$ original $\\times 100$',
         'Reverse: divide by the multiplier',
-        'Repeated: multiply the multipliers, e.g. $\\times 1.04^n$'] },
+        'Repeated changes: multiply by each multiplier in turn'] },
     ],
     questions: [
       { id: 'q1', marks: 2, tex: 'A bike costs £$360$. Its price is reduced by $35\\%$. Find the new price.', scheme: 'Answer £234. M1 for 360 × 0.65 or 360 − 0.35 × 360. A1 for £234.' },

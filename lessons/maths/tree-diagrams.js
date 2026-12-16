@@ -1,27 +1,5 @@
 /* Lesson: Tree diagrams and conditional probability (Edexcel GCSE Higher, P6, P8, P9). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
-  var S = [0, 0], R1 = [3, 1.8], B1 = [3, -1.8];
-  var RR = [6.2, 2.7], RB = [6.2, 0.9], BR = [6.2, -0.9], BB = [6.2, -2.7];
-  var br = function (a, b, p, out, col) {
-    return [
-      { t: 'seg', a: a, b: b, color: col },
-      { t: 'text', at: [(a[0] + b[0]) / 2 - 0.15, (a[1] + b[1]) / 2 + (b[1] > a[1] ? 0.42 : -0.42)], text: p, color: col },
-      { t: 'text', at: [b[0] + 0.25, b[1]], text: out, color: col, pos: 'e' },
-    ];
-  };
-  var items = [].concat(
-    br(S, R1, '4/10', 'R', G), br(S, B1, '6/10', 'B', B),
-    br([R1[0] + 0.55, R1[1]], RR, '3/9', 'R', G), br([R1[0] + 0.55, R1[1]], RB, '6/9', 'B', B),
-    br([B1[0] + 0.55, B1[1]], BR, '4/9', 'R', G), br([B1[0] + 0.55, B1[1]], BB, '5/9', 'B', B),
-    [
-      { t: 'text', at: [9.4, 2.7], text: '4/10 × 3/9 = 12/90', color: G },
-      { t: 'text', at: [9.4, 0.9], text: '4/10 × 6/9 = 24/90', color: M },
-      { t: 'text', at: [9.4, -0.9], text: '6/10 × 4/9 = 24/90', color: M },
-      { t: 'text', at: [9.4, -2.7], text: '6/10 × 5/9 = 30/90', color: B },
-      { t: 'text', at: [1.5, -3.5], text: '1st counter', color: M, small: true },
-      { t: 'text', at: [5, -3.5], text: '2nd counter', color: M, small: true },
-    ]);
   var LESSON = {
     id: 'tree-diagrams',
     subject: 'maths',
@@ -34,14 +12,18 @@
         '>“or” (different routes to the same result): <b>add</b>',
         'A tree diagram shows every route, with the probability on each branch',
         '>the branches from any one point add up to $1$'] },
+      { id: 'n2a-p1', type: 'p', lines: ['Why multiply? Think of $100$ goes',
+        '>if the first thing happens $\\tfrac{1}{2}$ of the time, that is $50$ goes',
+        '>if the second then happens $\\tfrac{1}{5}$ of the time, that is $\\tfrac{1}{5}$ of those $50$, so $10$ goes',
+        '>>$\\tfrac{1}{2} \\times \\tfrac{1}{5} = \\tfrac{1}{10}$ of them all',
+        'Why add? Different routes cannot both happen on the same go'] },
 
       { id: 'b-h', type: 'h', text: 'Without replacement' },
       { id: 'b-1', type: 'p', lines: ['A bag has $4$ red and $6$ blue counters. Two are taken out, one after the other, <b>without</b> putting the first back',
         '>after a red is taken, $3$ red are left out of $9$',
         '>>the second branches change: the events are <b>dependent</b>',
         '>multiply along a route for its probability'] },
-      { id: 'b-fig', type: 'fig', geo: { w: 600, h: 360, view: [-0.6, 12, -3.9, 3.3], items: items },
-        alt: 'A tree diagram. First counter: red 4/10, blue 6/10. After red: red 3/9, blue 6/9. After blue: red 4/9, blue 5/9. The four routes multiply to 12/90, 24/90, 24/90 and 30/90.' },
+      { id: 'b-fig', type: 'fig', geo: { w: 600, h: 360, view: [-0.6, 12, -3.9, 3.3], items: [{ t: 'seg', a: [0, 0], b: [3, 1.8], color: 'green' }, { t: 'text', at: [1.35, 1.32], text: '4/10', color: 'green' }, { t: 'text', at: [3.25, 1.8], text: 'R', color: 'green', pos: 'e' }, { t: 'seg', a: [0, 0], b: [3, -1.8], color: 'navy' }, { t: 'text', at: [1.35, -1.32], text: '6/10', color: 'navy' }, { t: 'text', at: [3.25, -1.8], text: 'B', color: 'navy', pos: 'e' }, { t: 'seg', a: [3.55, 1.8], b: [6.2, 2.7], color: 'green' }, { t: 'text', at: [4.725, 2.67], text: '3/9', color: 'green' }, { t: 'text', at: [6.45, 2.7], text: 'R', color: 'green', pos: 'e' }, { t: 'seg', a: [3.55, 1.8], b: [6.2, 0.9], color: 'navy' }, { t: 'text', at: [4.725, 0.9300000000000002], text: '6/9', color: 'navy' }, { t: 'text', at: [6.45, 0.9], text: 'B', color: 'navy', pos: 'e' }, { t: 'seg', a: [3.55, -1.8], b: [6.2, -0.9], color: 'green' }, { t: 'text', at: [4.725, -0.9300000000000002], text: '4/9', color: 'green' }, { t: 'text', at: [6.45, -0.9], text: 'R', color: 'green', pos: 'e' }, { t: 'seg', a: [3.55, -1.8], b: [6.2, -2.7], color: 'navy' }, { t: 'text', at: [4.725, -2.67], text: '5/9', color: 'navy' }, { t: 'text', at: [6.45, -2.7], text: 'B', color: 'navy', pos: 'e' }, { t: 'text', at: [9.4, 2.7], text: '4/10 × 3/9 = 12/90', color: 'green' }, { t: 'text', at: [9.4, 0.9], text: '4/10 × 6/9 = 24/90', color: 'muted' }, { t: 'text', at: [9.4, -0.9], text: '6/10 × 4/9 = 24/90', color: 'muted' }, { t: 'text', at: [9.4, -2.7], text: '6/10 × 5/9 = 30/90', color: 'navy' }, { t: 'text', at: [1.5, -3.5], text: '1st counter', color: 'muted', small: true }, { t: 'text', at: [5, -3.5], text: '2nd counter', color: 'muted', small: true }] }, alt: 'A tree diagram. First counter: red 4/10, blue 6/10. After red: red 3/9, blue 6/9. After blue: red 4/9, blue 5/9. The four routes multiply to 12/90, 24/90, 24/90 and 30/90.' },
       { id: 'b-2', type: 'p', lines: ['$P(\\text{same colour})$: two routes, so add them',
         '>$$\\begin{aligned} P(RR) + P(BB) &= \\tfrac{12}{90} + \\tfrac{30}{90} \\\\ &= \\tfrac{42}{90} = \\tfrac{7}{15} \\end{aligned}$$',
         '$P(\\text{different colours}) = 1 - \\tfrac{7}{15} = \\tfrac{8}{15}$',
@@ -59,9 +41,11 @@
         '>$P(\\text{dry and late}) = 0.7 \\times 0.1 = 0.07$',
         '>$P(\\text{late}) = 0.12 + 0.07 = 0.19$',
         '>>$P(\\text{rain} \\mid \\text{late}) = \\dfrac{0.12}{0.19} = \\dfrac{12}{19}$'] },
-      { id: 'c-ex2', type: 'box', kind: 'example', title: 'An unknown number', lines: ['A bag has $n$ sweets, $6$ orange. Two are taken without replacement. $P(\\text{both orange}) = \\tfrac{1}{3}$. Find $n$.',
-        '>$$\\begin{aligned} \\frac{6}{n} \\times \\frac{5}{n - 1} &= \\frac{1}{3} \\\\ 90 &= n(n - 1) \\\\ n^2 - n - 90 &= 0 \\\\ (n - 10)(n + 9) &= 0 \\end{aligned}$$',
-        '>>$n = 10$ (a count cannot be negative)'] },
+      { id: 'c-ex2', type: 'box', kind: 'example', title: 'An unknown number', lines: ['A bag has some sweets, and $6$ of them are orange. Two are taken without replacement. $P(\\text{both orange}) = \\tfrac{1}{3}$. How many sweets are in the bag?',
+        '>both orange: $\\dfrac{6}{\\text{total}} \\times \\dfrac{5}{\\text{total} - 1} = \\dfrac{30}{\\text{total} \\times (\\text{total} - 1)}$',
+        '>this equals $\\tfrac{1}{3}$, and $\\dfrac{30}{90} = \\tfrac{1}{3}$',
+        '>>so the total multiplied by the number just below it is $90$',
+        '>>$10 \\times 9 = 90$, so there are $10$ sweets'] },
       { id: 'k-box', type: 'box', kind: 'key', title: 'Method', ordered: true, lines: ['Draw the tree; branches from a point add to $1$',
         'Without replacement: reduce the numbers on the second branches',
         'Multiply along a route; add between routes',

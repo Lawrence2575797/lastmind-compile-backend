@@ -1,7 +1,5 @@
 /* Lesson: Transformations (Edexcel GCSE Higher, G7, G8). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
-  var A = [[1, 1], [3, 1], [1, 2]];
   var LESSON = {
     id: 'transformations',
     subject: 'maths',
@@ -10,8 +8,8 @@
     blocks: [
       { id: 'a-h', type: 'h', text: 'Four ways to move a shape' },
       { id: 'a-1', type: 'p', lines: ['The starting shape is the <b>object</b>; where it lands is the <b>image</b>',
-        'Translation, reflection and rotation keep the size and shape: the image is congruent',
-        'Enlargement changes the size: the image is similar'] },
+        'Translation, reflection and rotation keep the size and shape: the image is <b>congruent</b> to the object, which means identical',
+        'Enlargement keeps the shape but changes the size: the image is <b>similar</b> to the object'] },
 
       { id: 'b-h', type: 'h', text: 'Translation' },
       { id: 'b-1', type: 'p', lines: ['Every point slides the same distance in the same direction',
@@ -21,22 +19,7 @@
         '>>$\\begin{pmatrix} -3 \\\\ 4 \\end{pmatrix}$ moves $(2, 5)$ to $(-1, 9)$'] },
 
       { id: 'c-h', type: 'h', text: 'Reflection and rotation' },
-      { id: 'c-fig', type: 'fig', geo: {
-        w: 440, h: 400, view: [-4.5, 4.5, -4, 4.2], grid: true, axes: true,
-        items: [
-          { t: 'seg', a: [-3.8, -3.8], b: [4, 4], color: M, dash: true },
-          { t: 'text', at: [3.4, 3.9], text: 'y = x', color: M, small: true },
-          { t: 'poly', pts: A, fill: 'greenSoft', color: G, w: 2.4 },
-          { t: 'poly', pts: [[1, 1], [1, 3], [2, 1]], fill: 'navySoft', color: B, w: 2.2 },
-          { t: 'poly', pts: [[1, -1], [1, -3], [2, -1]], fill: 'mutedSoft', color: M, w: 2.2 },
-          { t: 'dot', at: [0, 0], color: 'ink', r: 3.5 },
-          { t: 'text', at: [2.1, 1.35], text: 'A', color: G }, { t: 'text', at: [1.35, 2.2], text: 'B', color: B }, { t: 'text', at: [1.35, -2.1], text: 'C', color: M },
-        ] },
-        callouts: [
-          { at: [1.35, 2.2], lines: ['$B$: $A$ reflected in $y = x$', '>each point the same distance from the mirror, on the other side', '>>$(x, y) \\to (y, x)$'] },
-          { at: [1.35, -2.1], lines: ['$C$: $A$ rotated $90°$ clockwise about $(0, 0)$', '>$(x, y) \\to (y, -x)$'] },
-        ],
-        alt: 'Triangle A at (1,1), (3,1), (1,2). Its reflection B in the line y = x is at (1,1), (1,3), (2,1). Its rotation C, 90° clockwise about the origin, is at (1,−1), (1,−3), (2,−1).' },
+      { id: 'c-fig', type: 'fig', geo: { w: 440, h: 400, view: [-4.5, 4.5, -4, 4.2], grid: true, axes: true, items: [{ t: 'seg', a: [-3.8, -3.8], b: [4, 4], color: 'muted', dash: true }, { t: 'text', at: [3.4, 3.9], text: 'y = x', color: 'muted', small: true }, { t: 'poly', pts: [[1, 1], [3, 1], [1, 2]], fill: 'greenSoft', color: 'green', w: 2.4 }, { t: 'poly', pts: [[1, 1], [1, 3], [2, 1]], fill: 'navySoft', color: 'navy', w: 2.2 }, { t: 'poly', pts: [[1, -1], [1, -3], [2, -1]], fill: 'mutedSoft', color: 'muted', w: 2.2 }, { t: 'dot', at: [0, 0], color: 'ink', r: 3.5 }, { t: 'text', at: [2.1, 1.35], text: 'A', color: 'green' }, { t: 'text', at: [1.35, 2.2], text: 'B', color: 'navy' }, { t: 'text', at: [1.35, -2.1], text: 'C', color: 'muted' }] }, callouts: [{ at: [1.35, 2.2], lines: ['$B$: $A$ reflected in $y = x$', '>each point the same distance from the mirror, on the other side', '>>$(x, y) \\to (y, x)$'] }, { at: [1.35, -2.1], lines: ['$C$: $A$ rotated $90°$ clockwise about $(0, 0)$', '>$(x, y) \\to (y, -x)$'] }], alt: 'Triangle A at (1,1), (3,1), (1,2). Its reflection B in the line y = x is at (1,1), (1,3), (2,1). Its rotation C, 90° clockwise about the origin, is at (1,−1), (1,−3), (2,−1).' },
       { id: 'c-1', type: 'p', lines: ['A <b>reflection</b> is described by its mirror line',
         '>$x = a$ is vertical, $y = b$ horizontal; also $y = x$ and $y = -x$',
         'A <b>rotation</b> needs three things',
@@ -49,20 +32,7 @@
       { id: 'd-h', type: 'h', text: 'Enlargement' },
       { id: 'd-1', type: 'p', lines: ['An enlargement has a <b>centre</b> and a <b>scale factor</b> $k$',
         '>every point moves along a ray from the centre, ending $k$ times as far away'] },
-      { id: 'd-fig', type: 'fig', geo: {
-        w: 440, h: 360, view: [-3.8, 7, -2.6, 4.8], grid: true, axes: true,
-        items: [
-          { t: 'seg', a: [-2.5, -2.5], b: [4.5, 4.5], color: M, dash: true, w: 1.2 }, { t: 'seg', a: [-3.5, -3.5 / 3], b: [6.6, 2.2], color: M, dash: true, w: 1.2 }, { t: 'seg', a: [-1.25, -2.5], b: [2.3, 4.6], color: M, dash: true, w: 1.2 },
-          { t: 'poly', pts: [[1, 1], [3, 1], [1, 2]], fill: 'greenSoft', color: G, w: 2.4 },
-          { t: 'poly', pts: [[2, 2], [6, 2], [2, 4]], fill: 'navySoft', color: B, w: 2.2 },
-          { t: 'poly', pts: [[-1, -1], [-3, -1], [-1, -2]], fill: 'mutedSoft', color: M, w: 2.2 },
-          { t: 'dot', at: [0, 0], color: 'ink', r: 4 },
-        ] },
-        callouts: [
-          { at: [4, 2.6], lines: ['Scale factor $2$, centre $(0, 0)$', '>each point twice as far from the centre'] },
-          { at: [-2, -1.2], lines: ['Scale factor $-1$: through the centre and out the other side', '>the image is upside down'] },
-        ],
-        alt: 'Triangle at (1,1), (3,1), (1,2), its enlargement by scale factor 2 from the origin at (2,2), (6,2), (2,4), and its enlargement by scale factor −1 at (−1,−1), (−3,−1), (−1,−2). Dashed rays run from the origin through matching corners.' },
+      { id: 'd-fig', type: 'fig', geo: { w: 440, h: 360, view: [-3.8, 7, -2.6, 4.8], grid: true, axes: true, items: [{ t: 'seg', a: [-2.5, -2.5], b: [4.5, 4.5], color: 'muted', dash: true, w: 1.2 }, { t: 'seg', a: [-3.5, -1.1666666666666667], b: [6.6, 2.2], color: 'muted', dash: true, w: 1.2 }, { t: 'seg', a: [-1.25, -2.5], b: [2.3, 4.6], color: 'muted', dash: true, w: 1.2 }, { t: 'poly', pts: [[1, 1], [3, 1], [1, 2]], fill: 'greenSoft', color: 'green', w: 2.4 }, { t: 'poly', pts: [[2, 2], [6, 2], [2, 4]], fill: 'navySoft', color: 'navy', w: 2.2 }, { t: 'poly', pts: [[-1, -1], [-3, -1], [-1, -2]], fill: 'mutedSoft', color: 'muted', w: 2.2 }, { t: 'dot', at: [0, 0], color: 'ink', r: 4 }] }, callouts: [{ at: [4, 2.6], lines: ['Scale factor $2$, centre $(0, 0)$', '>each point twice as far from the centre'] }, { at: [-2, -1.2], lines: ['Scale factor $-1$: through the centre and out the other side', '>the image is upside down'] }], alt: 'Triangle at (1,1), (3,1), (1,2), its enlargement by scale factor 2 from the origin at (2,2), (6,2), (2,4), and its enlargement by scale factor −1 at (−1,−1), (−3,−1), (−1,−2). Dashed rays run from the origin through matching corners.' },
       { id: 'd-2', type: 'p', lines: ['$k > 1$: bigger; $0 < k < 1$: smaller (still called an enlargement)',
         '$k$ negative: the image is on the opposite side of the centre, turned upside down',
         'To find the centre from an object and image, draw lines through matching corners: they meet at the centre'] },

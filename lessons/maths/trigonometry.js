@@ -1,6 +1,5 @@
 /* Lesson: Right-angled trigonometry (Edexcel GCSE Higher, G20, G21). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'trigonometry',
     subject: 'maths',
@@ -8,27 +7,19 @@
     spec: ['G20', 'G21'],
     blocks: [
       { id: 'a-h', type: 'h', text: 'Naming the sides' },
-      { id: 'a-1', type: 'p', lines: ['Trigonometry links an angle in a right-angled triangle to the ratios of its sides',
+      { id: 'a-1', type: 'p', lines: ['Pythagoras connects the three sides of a right-angled triangle; <b>trigonometry</b> connects the sides with an angle',
         '>first label the sides relative to the angle you are using, $\\theta$'] },
-      { id: 'a-fig', type: 'fig', geo: {
-        w: 420, h: 300, view: [-0.5, 7, -0.6, 4.6],
-        items: [
-          { t: 'poly', pts: [[0, 0], [6, 0], [6, 4]], fill: 'greenSoft', color: G, w: 2.4 },
-          { t: 'angle', at: [6, 0], a: [0, 0], b: [6, 4], right: true, color: M },
-          { t: 'angle', at: [0, 0], a: [6, 0], b: [6, 4], r: 34, label: 'θ', color: B },
-        ] },
-        callouts: [
-          { at: [3, 2.2], lines: ['<b>Hypotenuse</b>: opposite the right angle, the longest side'] },
-          { at: [6, 2], lines: ['<b>Opposite</b>: across from $\\theta$'] },
-          { at: [3, 0], lines: ['<b>Adjacent</b>: next to $\\theta$ (not the hypotenuse)'] },
-        ],
-        alt: 'A right-angled triangle with angle θ at the bottom left. The hypotenuse is the sloping side, the opposite is the vertical side on the right, and the adjacent is the bottom side.' },
+      { id: 'a-fig', type: 'fig', geo: { w: 420, h: 300, view: [-0.5, 7, -0.6, 4.6], items: [{ t: 'poly', pts: [[0, 0], [6, 0], [6, 4]], fill: 'greenSoft', color: 'green', w: 2.4 }, { t: 'angle', at: [6, 0], a: [0, 0], b: [6, 4], right: true, color: 'muted' }, { t: 'angle', at: [0, 0], a: [6, 0], b: [6, 4], r: 34, label: 'θ', color: 'navy' }] }, callouts: [{ at: [3, 2.2], lines: ['<b>Hypotenuse</b>: opposite the right angle, the longest side'] }, { at: [6, 2], lines: ['<b>Opposite</b>: across from $\\theta$'] }, { at: [3, 0], lines: ['<b>Adjacent</b>: next to $\\theta$ (not the hypotenuse)'] }], alt: 'A right-angled triangle with angle θ at the bottom left. The hypotenuse is the sloping side, the opposite is the vertical side on the right, and the adjacent is the bottom side.' },
 
       { id: 'b-h', type: 'h', text: 'The three ratios' },
       { id: 'b-1', type: 'p', lines: ['For a given angle, these ratios are always the same, whatever the size of the triangle',
-        '>because all right-angled triangles with that angle are similar',
+        '>the third angle is then fixed as well, so every such triangle is the same shape, only bigger or smaller',
+        '>making a triangle bigger multiplies all its sides by the same number, so the ratio of two sides does not change'] },
+      { id: 'n1a-p1', type: 'p', lines: ['The three ratios have names: sine, cosine and tangent',
         '>$$\\sin\\theta = \\frac{O}{H}, \\quad \\cos\\theta = \\frac{A}{H}, \\quad \\tan\\theta = \\frac{O}{A}$$',
-        '>>SOH CAH TOA'] },
+        '>>remember them as SOH CAH TOA',
+        'A calculator knows the ratio for every angle',
+        '>$\\sin 30° = 0.5$: in any right-angled triangle with a $30°$ angle, the opposite side is half the hypotenuse'] },
       { id: 'b-2', type: 'p', lines: ['Choose the ratio that uses the side you know and the side you want',
         '>know the hypotenuse, want the opposite: SOH'] },
 
@@ -42,16 +33,23 @@
         'When the unknown is on the bottom, it ends up dividing'] },
 
       { id: 'd-h', type: 'h', text: 'Finding an angle' },
-      { id: 'd-1', type: 'p', lines: ['Use the inverse function: $\\sin^{-1}$, $\\cos^{-1}$, $\\tan^{-1}$',
-        '>opposite $5$, adjacent $7$: $\\tan\\theta = \\dfrac{5}{7}$',
-        '>>$\\theta = \\tan^{-1}\\left(\\dfrac{5}{7}\\right) = 35.5°$'] },
+      { id: 'd-1', type: 'p', lines: ['To go from a ratio back to its angle, use the inverse: $\\sin^{-1}$, $\\cos^{-1}$ or $\\tan^{-1}$',
+        '>$\\tan^{-1}$ asks “which angle has this tangent?”',
+        '>>the $-1$ is not a power here: it means undo',
+        'Opposite $5$, adjacent $7$: $\\tan\\theta = \\dfrac{5}{7}$',
+        '>$\\theta = \\tan^{-1}\\left(\\dfrac{5}{7}\\right) = 35.5°$'] },
 
       { id: 'e-h', type: 'h', text: 'Exact values' },
       { id: 'e-1', type: 'p', lines: ['Learn these without a calculator'] },
       { id: 'e-eq', type: 'eq', tex: '\\begin{array}{c|ccccc} & 0° & 30° & 45° & 60° & 90° \\\\ \\hline \\sin & 0 & \\tfrac{1}{2} & \\tfrac{\\sqrt{2}}{2} & \\tfrac{\\sqrt{3}}{2} & 1 \\\\ \\cos & 1 & \\tfrac{\\sqrt{3}}{2} & \\tfrac{\\sqrt{2}}{2} & \\tfrac{1}{2} & 0 \\\\ \\tan & 0 & \\tfrac{\\sqrt{3}}{3} & 1 & \\sqrt{3} & \\text{—} \\end{array}' },
-      { id: 'e-2', type: 'p', lines: ['They come from two triangles',
-        '>half an equilateral triangle of side $2$: sides $1$, $\\sqrt{3}$, $2$ with angles $30°$, $60°$',
-        '>half a square of side $1$: sides $1$, $1$, $\\sqrt{2}$ with angles $45°$'] },
+      { id: 'e-2', type: 'p', lines: ['They come from two triangles, with Pythagoras for the missing side',
+        '>cut an equilateral triangle of side $2$ in half: sides $1$ and $2$, so the height is $\\sqrt{2^2 - 1^2} = \\sqrt{3}$',
+        '>>its angles are $30°$, $60°$ and $90°$',
+        '>cut a square of side $1$ along its diagonal: the diagonal is $\\sqrt{1^2 + 1^2} = \\sqrt{2}$',
+        '>>its angles are $45°$, $45°$ and $90°$'] },
+      { id: 'x3a-fig1', type: 'fig', geos: [{ w: 280, h: 250, view: [-0.6, 2.6, -0.4, 2.2], items: [{ t: 'poly', pts: [[0, 0], [1, 0], [1, 1.732]], fill: 'greenSoft', color: 'green' }, { t: 'poly', pts: [[1, 0], [2, 0], [1, 1.732]], color: 'muted', dash: true }, { t: 'angle', at: [1, 0], a: [0, 0], b: [1, 1.732], right: true }, { t: 'angle', at: [0, 0], a: [1, 0], b: [1, 1.732], label: '60°', labelR: 18 }, { t: 'angle', at: [1, 1.732], a: [0, 0], b: [1, 0], label: '30°', r: 30, labelR: 16 }, { t: 'text', at: [0.5, -0.2], text: '1' }, { t: 'text', at: [0.32, 1], text: '2' }, { t: 'text', at: [1.18, 0.75], text: '√3' }] }, { w: 280, h: 250, view: [-0.4, 1.5, -0.25, 1.25], items: [{ t: 'poly', pts: [[0, 0], [1, 0], [1, 1]], fill: 'navySoft', color: 'navy' }, { t: 'poly', pts: [[0, 0], [0, 1], [1, 1]], color: 'muted', dash: true }, { t: 'angle', at: [1, 0], a: [0, 0], b: [1, 1], right: true }, { t: 'angle', at: [0, 0], a: [1, 0], b: [1, 1], label: '45°', labelR: 18 }, { t: 'text', at: [0.5, -0.12], text: '1' }, { t: 'text', at: [1.1, 0.5], text: '1' }, { t: 'text', at: [0.4, 0.62], text: '√2' }] }], alt: 'Left: half of an equilateral triangle, with sides 1, √3 and 2 and angles 60°, 30° and 90°. Right: half of a square, with sides 1, 1 and √2 and angles of 45°.' },
+      { id: 'x3a-p2', type: 'p', lines: ['Read the ratios off the triangles',
+        '>$\\sin 60° = \\dfrac{\\sqrt{3}}{2}$, and $\\sin 45° = \\dfrac{1}{\\sqrt{2}} = \\dfrac{\\sqrt{2}}{2}$'] },
       { id: 'e-3', type: 'p', lines: ['Angles of elevation (looking up from horizontal) and depression (looking down) are measured from the <b>horizontal</b>'] },
       { id: 'k-box', type: 'box', kind: 'key', title: 'The method', ordered: true, lines: ['Label O, A, H from the angle',
         'Pick SOH, CAH or TOA from the two sides involved',

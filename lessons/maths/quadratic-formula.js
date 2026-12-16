@@ -1,10 +1,9 @@
-/* Lesson: The quadratic formula (Edexcel GCSE Higher, A18). Built by scripts/build-lessons.js. */
+/* Lesson: Quadratic formula (Edexcel GCSE Higher, A18). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'quadratic-formula',
     subject: 'maths',
-    title: 'The quadratic formula',
+    title: 'Quadratic formula',
     spec: ['A18'],
     blocks: [
       { id: 'a-h', type: 'h', text: 'The formula' },
@@ -20,7 +19,7 @@
       { id: 'b-h', type: 'h', text: 'Using it' },
       { id: 'b-ex1', type: 'box', kind: 'example', title: 'Step by step', lines: ['Solve $2x^2 - 3x - 7 = 0$, giving answers to $2$ decimal places',
         '>write down $a = 2$, $b = -3$, $c = -7$ first',
-        '>>' + '$$\\begin{aligned} x &= \\frac{-(-3) \\pm \\sqrt{(-3)^2 - 4(2)(-7)}}{2(2)} \\\\ &= \\frac{3 \\pm \\sqrt{9 + 56}}{4} \\\\ &= \\frac{3 \\pm \\sqrt{65}}{4} \\end{aligned}$$',
+        '>>$$\\begin{aligned} x &= \\frac{-(-3) \\pm \\sqrt{(-3)^2 - 4(2)(-7)}}{2(2)} \\\\ &= \\frac{3 \\pm \\sqrt{9 + 56}}{4} \\\\ &= \\frac{3 \\pm \\sqrt{65}}{4} \\end{aligned}$$',
         '>>$x = 2.77$ or $x = -1.27$',
         'Brackets round negative values stop sign mistakes: $(-3)^2 = 9$, not $-9$'] },
       { id: 'b-1', type: 'p', lines: ['Make sure the equation is $= 0$ first',
@@ -31,11 +30,7 @@
       { id: 'c-h', type: 'h', text: 'The discriminant' },
       { id: 'c-1', type: 'p', lines: ['The part under the root, $b^2 - 4ac$, is the <b>discriminant</b>',
         '>it decides how many solutions there are'] },
-      { id: 'c-fig', type: 'fig', plots: [
-        { x: [-1, 5], y: [-3, 5], w: 210, h: 210, noTicks: true, curves: [{ fn: function (x) { return (x - 2) * (x - 2) - 2; }, color: G }], labels: [{ at: [2, 4.3], text: 'b² − 4ac > 0', color: G, pos: 'c' }] },
-        { x: [-1, 5], y: [-3, 5], w: 210, h: 210, noTicks: true, curves: [{ fn: function (x) { return (x - 2) * (x - 2); }, color: B }], labels: [{ at: [2, 4.3], text: 'b² − 4ac = 0', color: B, pos: 'c' }] },
-        { x: [-1, 5], y: [-3, 5], w: 210, h: 210, noTicks: true, curves: [{ fn: function (x) { return (x - 2) * (x - 2) + 1.5; }, color: M }], labels: [{ at: [2, 4.3], text: 'b² − 4ac < 0', color: M, pos: 'c' }] },
-      ], alt: 'Three parabolas: one crossing the x-axis twice (discriminant positive), one touching it once (discriminant zero), one above it (discriminant negative).' },
+      { id: 'c-fig', type: 'fig', plots: [{ x: [-1, 5], y: [-3, 5], w: 210, h: 210, noTicks: true, curves: [{ fn: function (x) { return (x - 2) * (x - 2) - 2; }, color: 'green' }], labels: [{ at: [2, 4.3], text: 'b² − 4ac > 0', color: 'green', pos: 'c' }] }, { x: [-1, 5], y: [-3, 5], w: 210, h: 210, noTicks: true, curves: [{ fn: function (x) { return (x - 2) * (x - 2); }, color: 'navy' }], labels: [{ at: [2, 4.3], text: 'b² − 4ac = 0', color: 'navy', pos: 'c' }] }, { x: [-1, 5], y: [-3, 5], w: 210, h: 210, noTicks: true, curves: [{ fn: function (x) { return (x - 2) * (x - 2) + 1.5; }, color: 'muted' }], labels: [{ at: [2, 4.3], text: 'b² − 4ac < 0', color: 'muted', pos: 'c' }] }], alt: 'Three parabolas: one crossing the x-axis twice (discriminant positive), one touching it once (discriminant zero), one above it (discriminant negative).' },
       { id: 'c-2', type: 'p', lines: ['$b^2 - 4ac > 0$: two different solutions (the graph crosses the $x$-axis twice)',
         '$b^2 - 4ac = 0$: one repeated solution (it touches the axis)',
         '$b^2 - 4ac < 0$: no real solutions (a negative has no square root)'] },

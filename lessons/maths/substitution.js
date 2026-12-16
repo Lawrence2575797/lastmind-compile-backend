@@ -1,0 +1,68 @@
+/* Lesson: Substitution (Edexcel GCSE Higher, A2). Built by scripts/build-lessons.js. */
+(function (root) {
+  var LESSON = {
+    id: 'substitution',
+    subject: 'maths',
+    title: 'Substitution',
+    spec: ['A2'],
+    blocks: [
+      { id: 'a-h', type: 'h', text: 'Putting a number in' },
+      { id: 'a-p1', type: 'p', lines: ['A baker needs $500$ g of flour for each loaf: $F = 500L$',
+        '>$L$ is the <b>input</b>: the baker chooses it',
+        '>$F$ is the <b>output</b>: its value follows from $L$',
+        'Putting a number in place of a letter is called <b>substitution</b>',
+        '>$L = 40$: $F = 500 \\times 40 = 20\\,000$ g'] },
+      { id: 'a-fig1', type: 'fig', geo: { w: 520, h: 130, view: [0, 13, 0, 3], items: [{ t: 'text', at: [0.9, 1.5], text: 'L = 40', color: 'navy' }, { t: 'seg', a: [2, 1.5], b: [3.8, 1.5], color: 'muted', arrow: true }, { t: 'rect', x0: 3.9, y0: 0.6, x1: 8.1, y1: 2.4, fill: 'greenSoft', color: 'green', label: '× 500', round: 8 }, { t: 'seg', a: [8.2, 1.5], b: [10, 1.5], color: 'muted', arrow: true }, { t: 'text', at: [11.6, 1.5], text: 'F = 20 000', color: 'navy' }] }, alt: 'A function machine: the input L = 40 goes into a box labelled × 500 and the output F = 20 000 comes out.' },
+      { id: 'a-p2', type: 'p', lines: ['The baker also uses $200$ g of flour each day to dust the bench, however many loaves there are',
+        '>$$F = 500L + 200$$',
+        '>$L = 12$: $F = 500 \\times 12 + 200 = 6200$ g',
+        '>>the usual order: multiply first, then add'] },
+
+      { id: 'b-h', type: 'h', text: 'Reading the algebra correctly' },
+      { id: 'b-p1', type: 'p', lines: ['Put back the signs that were left out',
+        '>$x = 4$: $3x$ is $3 \\times 4 = 12$, not $34$',
+        '>$a = 2$, $b = 5$: $ab = 2 \\times 5 = 10$',
+        'A power belongs only to the letter or bracket it sits on',
+        '>$x = 5$: $2x^2 = 2 \\times 5^2 = 2 \\times 25 = 50$',
+        '>$x = 5$: $(2x)^2 = 10^2 = 100$',
+        'A fraction line works like brackets',
+        '>$a = 7$, $b = 5$: $\\dfrac{a + b}{4} = \\dfrac{12}{4} = 3$'] },
+
+      { id: 'c-h', type: 'h', text: 'Negative numbers' },
+      { id: 'c-p1', type: 'p', lines: ['Put a negative number in brackets when you substitute it',
+        '>it stops signs from getting lost',
+        '>here are some expressions when $x = -3$'] },
+      { id: 'c-eq1', type: 'eq', tex: '\\begin{array}{c|c|c} \\text{expression} & \\text{substitute} & \\text{value} \\\\ \\hline x^2 & (-3)^2 & 9 \\\\ -x^2 & -(-3)^2 & -9 \\\\ 2x^2 & 2 \\times (-3)^2 & 18 \\\\ x^3 & (-3)^3 & -27 \\\\ 5 - x & 5 - (-3) & 8 \\\\ 4x + 1 & 4 \\times (-3) + 1 & -11 \\end{array}' },
+      { id: 'c-p2', type: 'p', lines: ['On a calculator, type the brackets as well',
+        '>typing $-3^2$ gives $-9$, because it squares first'] },
+
+      { id: 'd-h', type: 'h', text: 'Formulae with several letters' },
+      { id: 'd-p1', type: 'p', lines: ['Write the formula, write it again with the numbers in, then work it out'] },
+      { id: 'd-ex1', type: 'box', kind: 'example', title: 'A formula from science', lines: ['$v = u + at$. Find $v$ when $u = 5$, $a = 2$ and $t = 10$.',
+        '>$$\\begin{aligned} v &= u + at \\\\ &= 5 + 2 \\times 10 \\\\ &= 25 \\end{aligned}$$'] },
+      { id: 'd-ex2', type: 'box', kind: 'example', title: 'A square and a negative', lines: ['$s = ut + \\tfrac{1}{2}at^2$. Find $s$ when $u = 4$, $a = -2$ and $t = 3$.',
+        '>$$\\begin{aligned} s &= 4 \\times 3 + \\tfrac{1}{2} \\times (-2) \\times 3^2 \\\\ &= 12 + \\tfrac{1}{2} \\times (-2) \\times 9 \\\\ &= 12 - 9 \\\\ &= 3 \\end{aligned}$$',
+        'Only $t$ is squared, not the whole of $\\tfrac{1}{2}at$'] },
+      { id: 'd-ex3', type: 'box', kind: 'example', title: 'Fractions and powers', lines: ['Find the value of $6x + x^{-2}$ when $x = \\dfrac{1}{2}$',
+        '>$6 \\times \\dfrac{1}{2} = 3$',
+        '>$\\left(\\dfrac{1}{2}\\right)^{-2} = 2^2 = 4$',
+        '>>$3 + 4 = 7$'] },
+
+      { id: 'e-h', type: 'h', text: 'Tables of values' },
+      { id: 'e-p1', type: 'p', lines: ['Substitute several inputs and record the outputs in a table',
+        '>for $y = x^2 - 2x$'] },
+      { id: 'e-eq1', type: 'eq', tex: '\\begin{array}{c|ccccc} x & -2 & -1 & 0 & 1 & 2 \\\\ \\hline x^2 & 4 & 1 & 0 & 1 & 4 \\\\ -2x & 4 & 2 & 0 & -2 & -4 \\\\ \\hline y & 8 & 3 & 0 & -1 & 0 \\end{array}' },
+      { id: 'e-p2', type: 'p', lines: ['Working out each term on its own row makes a slip easy to spot',
+        'Substituting is also a way to check algebra',
+        '>is $3x + 5x = 8x$? Try $x = 2$: $6 + 10 = 16$ and $8 \\times 2 = 16$ ✓',
+        '>>if the two sides came out different, the algebra would be wrong'] },
+      { id: 'k-box', type: 'box', kind: 'key', title: 'The method', lines: ['Write the formula, then write it again with numbers in place of the letters',
+        'Put negative numbers and fractions in brackets',
+        'Follow the order of operations: powers before multiplying, multiplying before adding',
+        '$2x^2$ squares only the $x$; $(2x)^2$ squares the $2$ as well'] },
+    ],
+    questions: [],
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = LESSON;
+  else { root.LM_LESSONS = root.LM_LESSONS || {}; root.LM_LESSONS[LESSON.id] = LESSON; }
+})(this);

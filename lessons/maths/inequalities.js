@@ -15,7 +15,7 @@
         w: 520, h: 130, view: [-4, 6, 0, 2],
         items: [
           { t: 'seg', a: [-3.8, 0.9], b: [5.8, 0.9], color: M },
-          { t: 'tick', a: [-3, 0.9], b: [-3, 0.9] },
+          ...[-3, -2, -1, 0, 1, 2, 3, 4, 5].map(function (i) { return { t: 'seg', a: [i, 0.78], b: [i, 1.02], color: M }; }),
           { t: 'text', at: [-3, 0.3], text: '−3', color: M }, { t: 'text', at: [-2, 0.3], text: '−2', color: M }, { t: 'text', at: [-1, 0.3], text: '−1', color: M },
           { t: 'text', at: [0, 0.3], text: '0', color: M }, { t: 'text', at: [1, 0.3], text: '1', color: M }, { t: 'text', at: [2, 0.3], text: '2', color: M },
           { t: 'text', at: [3, 0.3], text: '3', color: M }, { t: 'text', at: [4, 0.3], text: '4', color: M }, { t: 'text', at: [5, 0.3], text: '5', color: M },

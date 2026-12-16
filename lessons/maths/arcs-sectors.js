@@ -1,14 +1,9 @@
-/* Lesson: Circles, arcs and sectors (Edexcel GCSE Higher, G9, G17, G18). Built by scripts/build-lessons.js. */
+/* Lesson: Arcs and sectors (Edexcel GCSE Higher, G9, G17, G18). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
-  var d = Math.PI / 180;
-  var at = function (c, r, deg) { return [c[0] + r * Math.cos(deg * d), c[1] + r * Math.sin(deg * d)]; };
-  var sector = function (c, r, from, to) { var pts = [c]; for (var a = from; a <= to + 0.01; a += 3) pts.push(at(c, r, a)); return pts; };
-  var O = [0, 0];
   var LESSON = {
     id: 'arcs-sectors',
     subject: 'maths',
-    title: 'Circles, arcs and sectors',
+    title: 'Arcs and sectors',
     spec: ['G9', 'G17', 'G18'],
     blocks: [
       { id: 'a-h', type: 'h', text: 'The whole circle' },
@@ -26,56 +21,21 @@
 
       { id: 'b-h', type: 'h', text: 'A fraction of the circle' },
       { id: 'b-1', type: 'p', lines: ['A <b>sector</b> is a slice cut by two radii, with angle $\\theta$ at the centre',
-        '>it is $\\dfrac{\\theta}{360}$ of the whole circle',
+        '>a full turn is $360°$, so the sector is $\\dfrac{\\theta}{360}$ of the whole circle',
         '>>so its arc is that fraction of the circumference, and its area that fraction of the area'] },
-      { id: 'b-fig', type: 'fig', geo: {
-        w: 420, h: 330, view: [-4, 4.4, -2.2, 4.2],
-        items: [
-          { t: 'circle', c: O, r: 3, color: M, dash: true },
-          { t: 'poly', pts: sector(O, 3, 20, 140), fill: 'greenSoft', color: 'none' },
-          { t: 'seg', a: O, b: at(O, 3, 20), color: B }, { t: 'seg', a: O, b: at(O, 3, 140), color: B },
-          { t: 'arc', c: O, r: 3, from: 20, to: 140, color: G, w: 3.4 },
-          { t: 'angle', at: O, a: at(O, 3, 20), b: at(O, 3, 140), r: 24, label: 'θ', color: B },
-          { t: 'text', at: [1.6, 0.25], text: 'r', color: B },
-          { t: 'dot', at: O, color: B },
-        ] },
-        callouts: [
-          { at: at(O, 3, 70), lines: ['Arc length $= \\dfrac{\\theta}{360} \\times 2\\pi r$'] },
-          { at: [-0.4, 1.6], lines: ['Sector area $= \\dfrac{\\theta}{360} \\times \\pi r^2$'] },
-        ],
-        alt: 'A circle with a shaded sector between two radii with angle θ at the centre; the curved edge of the sector, the arc, is drawn thick.' },
+      { id: 'b-fig', type: 'fig', geo: { w: 420, h: 330, view: [-4, 4.4, -2.2, 4.2], items: [{ t: 'circle', c: [0, 0], r: 3, color: 'muted', dash: true }, { t: 'poly', pts: [[0, 0], [2.8190778623577253, 1.0260604299770062], [2.761514560357321, 1.1721933854678213], [2.6963821388975013, 1.3151134403672322], [2.623859121418187, 1.4544288607390112], [2.544144288469278, 1.5897577926996147], [2.4574561328669753, 1.7207293090531381], [2.364032260820166, 1.846984425976975], [2.264128740668316, 1.9681770869715218], [2.1580194010159537, 2.0839751113769918], [2.0459950801874953, 2.1940611048575116], [1.9283628290596182, 2.298133329356934], [1.8054450694561448, 2.3959065301418785], [1.6775787104122404, 2.4871127176651253], [1.5451142247301624, 2.571501902106337], [1.4084146883576727, 2.6488427785767805], [1.2678547852220983, 2.7189233611099497], [1.1238197802477359, 2.7815515637003623], [0.9767044633714703, 2.8365557267979504], [0.8269120674509975, 2.8837850878149567], [0.6748531630315948, 2.9231101943557056], [0.5209445330007912, 2.954423259036624], [0.36560803021544247, 2.977638454923966], [0.20926942123237569, 2.9926921507794724], [0.05235721931185079, 2.999543085469174], [-0.10469849010750287, 2.998172481057287], [-0.2614672282429747, 2.988584094275237], [-0.41751930288019606, 2.9708042062247113], [-0.5724269861296344, 2.944881550342992], [-0.7257656867990033, 2.9108871788279895], [-0.87711511416821, 2.8689142678891066], [-1.0260604299770062, 2.8190778623577253], [-1.1721933854678213, 2.7615145603573206], [-1.3151134403672327, 2.696382138897501], [-1.454428860739011, 2.6238591214181874], [-1.5897577926996145, 2.544144288469278], [-1.7207293090531386, 2.457456132866975], [-1.846984425976975, 2.3640322608201663], [-1.9681770869715214, 2.2641287406683164], [-2.083975111376992, 2.1580194010159532], [-2.1940611048575116, 2.0459950801874958], [-2.2981333293569337, 1.9283628290596184]], fill: 'greenSoft', color: 'none' }, { t: 'seg', a: [0, 0], b: [2.8190778623577253, 1.0260604299770062], color: 'navy' }, { t: 'seg', a: [0, 0], b: [-2.2981333293569337, 1.9283628290596184], color: 'navy' }, { t: 'arc', c: [0, 0], r: 3, from: 20, to: 140, color: 'green', w: 3.4 }, { t: 'angle', at: [0, 0], a: [2.8190778623577253, 1.0260604299770062], b: [-2.2981333293569337, 1.9283628290596184], r: 24, label: 'θ', color: 'navy' }, { t: 'text', at: [1.6, 0.25], text: 'r', color: 'navy' }, { t: 'dot', at: [0, 0], color: 'navy' }] }, callouts: [{ at: [1.0260604299770064, 2.819077862357725], lines: ['Arc length $= \\dfrac{\\theta}{360} \\times 2\\pi r$'] }, { at: [-0.4, 1.6], lines: ['Sector area $= \\dfrac{\\theta}{360} \\times \\pi r^2$'] }], alt: 'A circle with a shaded sector between two radii with angle θ at the centre; the curved edge of the sector, the arc, is drawn thick.' },
       { id: 'b-ex1', type: 'box', kind: 'example', title: 'Radius 5 cm, angle 120°', lines: ['$\\dfrac{120}{360} = \\dfrac{1}{3}$ of the circle',
         '>arc $= \\tfrac{1}{3} \\times 2\\pi \\times 5 = \\dfrac{10\\pi}{3} = 10.5$ cm',
         '>area $= \\tfrac{1}{3} \\times \\pi \\times 25 = \\dfrac{25\\pi}{3} = 26.2$ cm²',
         'Perimeter of the sector: the arc plus the two radii',
         '>$10.47\\dots + 5 + 5 = 20.5$ cm'] },
-      { id: 'b-2', type: 'p', lines: ['Working backwards: given the area or arc, put it equal to the formula and solve for $\\theta$ or $r$',
+      { id: 'b-2', type: 'p', lines: ['Working backwards: given the area or arc, put it equal to the formula, then rearrange to find $\\theta$ or $r$',
         '>sector area $40$, radius $8$: $\\dfrac{\\theta}{360} \\times 64\\pi = 40$',
         '>>$\\theta = \\dfrac{40 \\times 360}{64\\pi} = 71.6°$'] },
-
-      { id: 'c-h', type: 'h', text: 'Segments' },
-      { id: 'c-fig', type: 'fig', geo: {
-        w: 420, h: 360, view: [-4, 4.4, -3.4, 3.8],
-        items: [
-          { t: 'circle', c: O, r: 3, color: M, dash: true },
-          { t: 'poly', pts: sector(O, 3, 50, 130).slice(1), fill: 'greenSoft', color: 'none' },
-          { t: 'poly', pts: [O, at(O, 3, 50), at(O, 3, 130)], fill: 'navySoft', color: B },
-          { t: 'arc', c: O, r: 3, from: 50, to: 130, color: G, w: 3 },
-          { t: 'angle', at: O, a: at(O, 3, 50), b: at(O, 3, 130), r: 22, label: 'θ', color: B },
-          { t: 'dot', at: O, color: B },
-        ] },
-        callouts: [
-          { at: [0, 2.6], lines: ['<b>Segment</b>: between the chord and the arc'] },
-          { at: [0.4, 1.1], lines: ['Triangle: area $= \\tfrac{1}{2} r^2 \\sin\\theta$'] },
-        ],
-        alt: 'A sector split by a chord into a triangle, next to the centre, and a segment, between the chord and the arc.' },
-      { id: 'c-1', type: 'p', lines: ['Segment $=$ sector $-$ triangle',
-        '>the triangle has two sides $r$ with $\\theta$ between them, so use $\\tfrac{1}{2}ab\\sin C$'] },
-      { id: 'c-ex1', type: 'box', kind: 'example', title: 'Radius 8 cm, angle 60°', lines: ['$$\\begin{aligned} \\text{sector} &= \\tfrac{60}{360} \\times \\pi \\times 64 = 33.51\\dots \\\\ \\text{triangle} &= \\tfrac{1}{2} \\times 8 \\times 8 \\times \\sin 60° = 27.71\\dots \\\\ \\text{segment} &= 33.51 - 27.71 = 5.80 \\text{ cm}^2 \\end{aligned}$$'] },
-      { id: 'k-box', type: 'box', kind: 'key', title: 'The formulae', ordered: true, lines: ['$C = 2\\pi r$, $A = \\pi r^2$',
+      { id: 'k-box', type: 'box', kind: 'key', title: 'The formulae', lines: ['$C = \\pi d = 2\\pi r$ and $A = \\pi r^2$',
         'Fraction of the circle: $\\dfrac{\\theta}{360}$',
-        'Sector perimeter: arc $+ 2r$',
-        'Segment: sector $-$ $\\tfrac{1}{2}r^2\\sin\\theta$',
+        'Arc $= \\dfrac{\\theta}{360} \\times 2\\pi r$ and sector area $= \\dfrac{\\theta}{360} \\times \\pi r^2$',
+        'Perimeter of a sector: arc $+ 2r$',
         'Exact answers stay in terms of $\\pi$'] },
     ],
     questions: [

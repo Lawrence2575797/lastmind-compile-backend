@@ -1,13 +1,5 @@
 /* Lesson: Speed, density and pressure (Edexcel GCSE Higher, R11). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
-  var tri = function (top, l, r) {
-    return { w: 240, h: 200, view: [0, 6, 0, 5], items: [
-      { t: 'poly', pts: [[0.5, 0.5], [5.5, 0.5], [3, 4.6]], fill: 'greenSoft', color: G },
-      { t: 'seg', a: [1.6, 2.2], b: [4.4, 2.2], color: G }, { t: 'seg', a: [3, 0.5], b: [3, 2.2], color: G },
-      { t: 'text', at: [3, 3.0], text: top, big: true }, { t: 'text', at: [2.0, 1.25], text: l, big: true }, { t: 'text', at: [4.0, 1.25], text: r, big: true },
-    ] };
-  };
   var LESSON = {
     id: 'compound-measures',
     subject: 'maths',
@@ -20,10 +12,12 @@
         '>density in g/cm³ is grams per cm³: mass ÷ volume',
         '>pressure in N/m² is newtons per m²: force ÷ area',
         '>>read the units and you have the formula'] },
-      { id: 'a-fig', type: 'fig', geos: [tri('D', 'S', 'T'), tri('M', 'D', 'V'), tri('F', 'P', 'A')],
-        alt: 'Three formula triangles: distance over speed times time; mass over density times volume; force over pressure times area.' },
+      { id: 'a-fig', type: 'fig', geos: [{ w: 240, h: 200, view: [0, 6, 0, 5], items: [{ t: 'poly', pts: [[0.5, 0.5], [5.5, 0.5], [3, 4.6]], fill: 'greenSoft', color: 'green' }, { t: 'seg', a: [1.6, 2.2], b: [4.4, 2.2], color: 'green' }, { t: 'seg', a: [3, 0.5], b: [3, 2.2], color: 'green' }, { t: 'text', at: [3, 3], text: 'D', big: true }, { t: 'text', at: [2, 1.25], text: 'S', big: true }, { t: 'text', at: [4, 1.25], text: 'T', big: true }] }, { w: 240, h: 200, view: [0, 6, 0, 5], items: [{ t: 'poly', pts: [[0.5, 0.5], [5.5, 0.5], [3, 4.6]], fill: 'greenSoft', color: 'green' }, { t: 'seg', a: [1.6, 2.2], b: [4.4, 2.2], color: 'green' }, { t: 'seg', a: [3, 0.5], b: [3, 2.2], color: 'green' }, { t: 'text', at: [3, 3], text: 'M', big: true }, { t: 'text', at: [2, 1.25], text: 'D', big: true }, { t: 'text', at: [4, 1.25], text: 'V', big: true }] }, { w: 240, h: 200, view: [0, 6, 0, 5], items: [{ t: 'poly', pts: [[0.5, 0.5], [5.5, 0.5], [3, 4.6]], fill: 'greenSoft', color: 'green' }, { t: 'seg', a: [1.6, 2.2], b: [4.4, 2.2], color: 'green' }, { t: 'seg', a: [3, 0.5], b: [3, 2.2], color: 'green' }, { t: 'text', at: [3, 3], text: 'F', big: true }, { t: 'text', at: [2, 1.25], text: 'P', big: true }, { t: 'text', at: [4, 1.25], text: 'A', big: true }] }], alt: 'Three formula triangles: distance over speed times time; mass over density times volume; force over pressure times area.' },
       { id: 'a-2', type: 'p', lines: ['$$\\text{speed} = \\frac{\\text{distance}}{\\text{time}}, \\quad \\text{density} = \\frac{\\text{mass}}{\\text{volume}}, \\quad \\text{pressure} = \\frac{\\text{force}}{\\text{area}}$$',
-        'Each can be rearranged: distance $=$ speed $\\times$ time, time $=$ distance $\\div$ speed'] },
+        'Rearrange the formula to find either of the other two',
+        '>distance $=$ speed $\\times$ time, and time $=$ distance $\\div$ speed',
+        '>mass $=$ density $\\times$ volume, and volume $=$ mass $\\div$ density',
+        '>force $=$ pressure $\\times$ area, and area $=$ force $\\div$ pressure'] },
 
       { id: 'b-h', type: 'h', text: 'Units and time' },
       { id: 'b-1', type: 'p', lines: ['Keep units consistent',
@@ -32,7 +26,7 @@
         '>$45$ minutes $= 0.75$ hours; $1$ h $20$ min $= 1\\tfrac{1}{3}$ h, not $1.2$ h'] },
       { id: 'b-2', type: 'p', lines: ['Converting a speed: $72$ km/h to m/s',
         '>$72$ km in $1$ hour $= 72\\,000$ m in $3600$ s',
-        '>>' + '$$72\\,000 \\div 3600 = 20 \\text{ m/s}$$'] },
+        '>>$$72\\,000 \\div 3600 = 20 \\text{ m/s}$$'] },
 
       { id: 'c-h', type: 'h', text: 'Worked examples' },
       { id: 'c-ex1', type: 'box', kind: 'example', title: 'Average speed over a journey', lines: ['A car goes $60$ km at $40$ km/h, then $60$ km at $60$ km/h. Find its average speed.',

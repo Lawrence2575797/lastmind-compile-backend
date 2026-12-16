@@ -77,12 +77,17 @@ SUBJECTS.forEach((SUBJECT) => {
     checkMaths(l).forEach((m) => problems.push(`${entry.id} ${m}`));
     // the site's copy: the same file without the mark schemes
     const source = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
-    const site = source.replace(/, scheme: '(?:[^'\\]|\\.)*'/g, '');
+    let site = source.replace(/, scheme: '(?:[^'\\]|\\.)*'/g, '');
+    // a course with practice: false keeps its questions in the source only
+    if (course.practice === false) {
+      site = site.replace(/\n    questions: \[[\s\S]*?\n?(?:    )?\],\n  \};/, '\n    questions: [],\n  };');
+      if (/marks:/.test(site)) problems.push(`${entry.id}: its questions could not be left out`);
+    }
     if (/scheme:/.test(site)) problems.push(`${entry.id}: a mark scheme could not be removed (write each question on one line, scheme last)`);
     fs.writeFileSync(path.join(OUT, entry.id + '.js'), site);
     entry.ready = true;
     entry.v = crypto.createHash('sha1').update(site).digest('hex').slice(0, 8);
-    lessons[entry.id] = { subject: SUBJECT, title: l.title, topic: t.title, notes: notesText(l), blockIds: l.blocks.map((b) => b.id), questions: l.questions.map((q) => ({ id: q.id, marks: q.marks, text: plain(q.tex), scheme: q.scheme })) };
+    lessons[entry.id] = { subject: SUBJECT, title: l.title, topic: t.title, notes: notesText(l), blockIds: l.blocks.map((b) => b.id), questions: (course.practice === false ? [] : l.questions).map((q) => ({ id: q.id, marks: q.marks, text: plain(q.tex), scheme: q.scheme })) };
     all.push({ id: entry.id, title: entry.title, topic: t.title, subject: SUBJECT, spec: entry.spec, ready: true });
   }));
 
@@ -97,8 +102,8 @@ SUBJECTS.forEach((SUBJECT) => {
   if (tagRe.test(html)) html = html.replace(tagRe, `/assets/lessons/${SUBJECT}/course.js?v=${courseV}`);
   else html = html.replace(/(<script src="\/assets\/lessons\/maths\/course\.js\?v=[a-z0-9]+"><\/script>)/, `$1\n<script src="/assets/lessons/${SUBJECT}/course.js?v=${courseV}"></script>`);
 
-  courseTexts[SUBJECT] = [`THE COURSE: ${course.level} ${course.title}, by topic, in teaching order. Each lesson teaches its own prerequisites. Lessons marked (written) have a lesson page with notes and practice.`]
-    .concat(course.topics.map((t) => `${t.title}: ` + t.lessons.map((l) => `${l.id} "${l.title}" [${l.spec.join(', ')}]${l.ready ? ' (written)' : ''}`).join('; '))).join('\n');
+  courseTexts[SUBJECT] = [`THE COURSE: ${course.level} ${course.title}, by topic, in teaching order. ${course.ordered ? 'Each lesson assumes the lessons named after "after" (and what those need) and nothing else, so the order matters.' : 'Each lesson teaches its own prerequisites.'} Lessons marked (written) have a lesson page with notes${course.practice === false ? ' and a video; there is no Practice section and there are no lesson questions at the moment, so never send them to any' : ' and practice'}.`]
+    .concat(course.topics.map((t) => `${t.title}: ` + t.lessons.map((l) => `${l.id} "${l.title}" [${l.spec.join(', ')}]${(l.needs || []).length ? ' after ' + l.needs.join(' + ') : ''}${l.ready ? ' (written)' : ''}`).join('; '))).join('\n');
 });
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }
 fs.writeFileSync(indexFile, html);

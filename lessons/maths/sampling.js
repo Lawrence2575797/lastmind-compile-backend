@@ -1,6 +1,5 @@
 /* Lesson: Sampling (Edexcel GCSE Higher, S1). Built by scripts/build-lessons.js. */
 (function (root) {
-  var G = 'green', B = 'navy', M = 'muted';
   var LESSON = {
     id: 'sampling',
     subject: 'maths',
@@ -39,9 +38,12 @@
         '>catch some, tag them, release them',
         '>later, catch another sample and count how many are tagged',
         'The tagged fraction in the sample should match the tagged fraction in the whole population',
-        '>$$\\frac{\\text{tagged in sample}}{\\text{sample size}} = \\frac{\\text{total tagged}}{N}$$'] },
-      { id: 'd-ex1', type: 'box', kind: 'example', title: 'Fish in a lake', lines: ['$40$ fish are tagged and released. Later $50$ are caught, and $8$ of them are tagged.',
-        '>$$\\begin{aligned} \\frac{8}{50} &= \\frac{40}{N} \\\\ N &= \\frac{40 \\times 50}{8} = 250 \\end{aligned}$$',
+        '>$$\\frac{\\text{tagged in sample}}{\\text{sample size}} = \\frac{\\text{total tagged}}{\\text{population}}$$'] },
+      { id: 'd-ex1', type: 'box', kind: 'example', title: 'Fish in a lake', lines: ['$40$ fish are tagged and released. Later $50$ are caught, and $8$ of them are tagged. Estimate the number of fish.',
+        '>$\\dfrac{8}{50}$ of the sample is tagged, so about $\\dfrac{8}{50}$ of the whole lake should be',
+        '>the $40$ tagged fish are $\\dfrac{8}{50}$ of the population',
+        '>>$\\dfrac{1}{50}$ of it is $40 \\div 8 = 5$ fish',
+        '>>all of it is $5 \\times 50 = 250$ fish',
         'This assumes',
         '>the population does not change in between (no births, deaths or migration)',
         '>the tagged fish mix evenly and are as easy to catch as the others',
@@ -49,7 +51,7 @@
       { id: 'k-box', type: 'box', kind: 'key', title: 'Remember', ordered: true, lines: ['Sample: cheaper and quicker; census: exact but costly',
         'Random: every member has the same chance',
         'Stratified: group size $\\div$ population $\\times$ sample size',
-        'Capture–recapture: $N = \\dfrac{\\text{first} \\times \\text{second}}{\\text{tagged in second}}$, and state the assumptions'] },
+        'Capture–recapture: the tagged fraction of the sample matches the tagged fraction of the population; state the assumptions'] },
     ],
     questions: [
       { id: 'q1', marks: 2, tex: 'A school has $1200$ students, $260$ of them in Year 8. A stratified sample of $60$ is taken. How many Year 8 students should be in it?', scheme: 'Answer 13. M1 for 260/1200 × 60. A1 for 13.' },

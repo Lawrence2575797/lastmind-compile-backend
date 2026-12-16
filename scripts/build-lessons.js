@@ -102,7 +102,7 @@ SUBJECTS.forEach((SUBJECT) => {
   if (tagRe.test(html)) html = html.replace(tagRe, `/assets/lessons/${SUBJECT}/course.js?v=${courseV}`);
   else html = html.replace(/(<script src="\/assets\/lessons\/maths\/course\.js\?v=[a-z0-9]+"><\/script>)/, `$1\n<script src="/assets/lessons/${SUBJECT}/course.js?v=${courseV}"></script>`);
 
-  courseTexts[SUBJECT] = [`THE COURSE: ${course.level} ${course.title}, by topic, in teaching order. ${course.ordered ? 'Each lesson assumes the lessons named after "after" (and what those need) and nothing else, so the order matters.' : 'Each lesson teaches its own prerequisites.'} Lessons marked (written) have a lesson page with notes${course.practice === false ? ' and a video; there is no Practice section and there are no lesson questions at the moment, so never send them to any' : ' and practice'}.`]
+  courseTexts[SUBJECT] = [`THE COURSE: ${course.level} ${course.title}, in stages, in teaching order. ${course.ordered ? 'Each lesson assumes the lessons named after "after" (and what those need) and nothing else, so the order matters.' : 'Each lesson teaches its own prerequisites.'} Lessons marked (written) have a lesson page with notes${course.practice === false ? ' and a video; there is no Practice section and there are no lesson questions at the moment, so never send them to any' : ' and practice'}.`]
     .concat(course.topics.map((t) => `${t.title}: ` + t.lessons.map((l) => `${l.id} "${l.title}" [${l.spec.join(', ')}]${(l.needs || []).length ? ' after ' + l.needs.join(' + ') : ''}${l.ready ? ' (written)' : ''}`).join('; '))).join('\n');
 });
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

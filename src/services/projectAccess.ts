@@ -65,8 +65,8 @@ export async function isProjectOwner(userId: string, email?: string | null): Pro
   return !!e && ALL_PROJECT_EMAILS.has(e) && (await emailIsConfirmed(userId));
 }
 
-// Notes (the sidebar tree and the Notes pages) are kept to one account only, with its address confirmed.
-const NOTES_EMAILS = new Set(['austinjwood095@gmail.com']);
+// Notes (the sidebar tree and the Notes pages) are kept to these accounts only, with the address confirmed.
+const NOTES_EMAILS = new Set(['austinjwood095@gmail.com', 'jamesmwood@btinternet.com']);
 export async function hasNotesAccess(userId: string, email?: string | null): Promise<boolean> {
   const e = await emailOf(userId, email);
   return !!e && NOTES_EMAILS.has(e) && (await emailIsConfirmed(userId));

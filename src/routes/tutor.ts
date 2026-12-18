@@ -400,16 +400,18 @@ router.put('/tutor/home', requireAuth, async (req: Request, res: Response) => {
   } catch (err) { console.error('home chat save failed:', err); res.status(500).json({ error: 'could not keep the chat' }); }
 });
 
-// Mastery of ideas from the lesson checks: { concept: { s, from, at } }. Kept in user_chat_sessions under the id 'mastery' (no new table).
+// Mastery of ideas from the lesson checks: { concept: { s, from, at, c?, n?, r?, d? } } (c confidence 0-100, n times asked, r reviews passed, d next review due: frontend assets/lessons/check/sure.js). Kept in user_chat_sessions under the id 'mastery' (no new table).
 // Each idea keeps whichever copy is newest, so two devices merge instead of overwriting each other.
 const MASTERY_ID = 'mastery';
-function cleanMastery(raw: any): Record<string, { s: string; from: string; at: number }> {
-  const out: Record<string, { s: string; from: string; at: number }> = {};
+interface Shown { s: string; from: string; at: number; c?: number; n?: number; r?: number; d?: number }
+function cleanMastery(raw: any): Record<string, Shown> {
+  const out: Record<string, Shown> = {};
   if (!raw || typeof raw !== 'object') return out;
   for (const c of Object.keys(raw).slice(0, 3000)) {
     const x = raw[c];
     if (!/^[a-z0-9.-]{1,60}$/.test(c) || !x || !['yes', 'fixed', 'no'].includes(x.s)) continue;
     out[c] = { s: x.s, from: typeof x.from === 'string' ? x.from.slice(0, 60) : '', at: Number.isFinite(x.at) ? x.at : 0 };
+    for (const [k, max] of [['c', 100], ['n', 1e6], ['r', 100], ['d', 1e14]] as const) if (typeof x[k] === 'number' && x[k] >= 0 && x[k] <= max) out[c][k] = x[k];
   }
   return out;
 }

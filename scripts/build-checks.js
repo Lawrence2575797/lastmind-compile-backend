@@ -36,7 +36,7 @@ function checkQ(id) {
   if (!q.q) bad(w, 'no question text');
   if (q.k === 'pick') { if (q.o.filter((o) => o[1] === true).length !== 1) bad(w, 'needs exactly one right option'); q.o.forEach((o) => { if (o[1] && o[1] !== true && !MIS[o[1]]) bad(w, 'unknown misconception ' + o[1]); }); }
   else if (q.k === 'many') { if (!q.o.some((o) => o[1] === true)) bad(w, 'needs a right option'); q.o.forEach((o) => { if (o[2] && !MIS[o[2]]) bad(w, 'unknown misconception ' + o[2]); }); }
-  else if (q.k === 'num') { if (!Array.isArray(q.a) || !q.a.every(Number.isFinite)) bad(w, 'a must be a list of numbers'); Object.entries(q.w || {}).forEach(([k, v]) => { if (!nums(k)) bad(w, 'unreadable wrong answer ' + k); if (v[0] && !MIS[v[0]]) bad(w, 'unknown misconception ' + v[0]); if (K.grade(q, k).ok) bad(w, 'wrong answer ' + k + ' is marked right'); }); if (!K.grade(q, q.a.join(', ')).ok) bad(w, 'its own answer is not accepted'); }
+  else if (q.k === 'num') { if (!Array.isArray(q.a) || !q.a.every(Number.isFinite)) bad(w, 'a must be a list of numbers'); Object.entries(q.w || {}).forEach(([k, v]) => { if (!nums(k)) bad(w, 'unreadable wrong answer ' + k); if (v[0] && !MIS[v[0]]) bad(w, 'unknown misconception ' + v[0]); const r = K.grade(q, k); if (r.ok) bad(w, 'wrong answer ' + k + ' is marked right'); else if (r.why !== v[1] && !q.simplest) bad(w, 'wrong answer ' + k + ' is not recognised (got: ' + r.why + ')'); }); if (!K.grade(q, q.a.join(', ')).ok) bad(w, 'its own answer is not accepted'); }
   else if (q.k === 'expr') { if (!K.grade(q, q.a).ok) bad(w, 'its own answer is not accepted'); Object.entries(q.w || {}).forEach(([k, v]) => { if (K.grade(q, k).unread) bad(w, 'unreadable wrong answer ' + k); else if (K.grade(q, k).ok) bad(w, 'wrong answer ' + k + ' is marked right'); if (v[0] && !MIS[v[0]]) bad(w, 'unknown misconception ' + v[0]); }); (q.alt || []).forEach((x) => { if (!K.grade(q, x).ok) bad(w, 'other right form ' + x + ' is not accepted'); }); }
   else if (q.k === 'step') {
     if (!q.st || !Array.isArray(q.s) || !q.s.length) return bad(w, 'step questions need st and s (the lines a student would say)');
@@ -65,7 +65,7 @@ for (const { d } of src) {
     const wrongOf = (id) => { const q = data.Q[id]; if (q.k === 'pick') return a(q.o.findIndex((o) => o[1] !== true)); if (q.k === 'many') return a([]); if (q.k === 'num') return a(Object.keys(q.w || {})[0] || '999999'); if (q.k === 'expr') return a(Object.keys(q.w || {})[0] || '999'); return { e: 'step', t: q.bad || 'x=999' }; };
     const run = (mode) => {
       const ev = [{ e: 'start' }]; let S = X.replay(ev), guard = 0;
-      while (S.phase !== 'done' && guard++ < 80) {
+      while (S.phase !== 'done' && guard++ < 400) {
         if (S.phase === 'teach') { const L = X.lesson(S.L.m, S.L.row); ev.push({ e: 'guided', v: L.g[1] }); }
         else if (S.phase === 'marked') ev.push({ e: 'next' });
         else if (S.phase === 'wrong') ev.push(mode === 'help' ? { e: 'help' } : { e: 'retry' });

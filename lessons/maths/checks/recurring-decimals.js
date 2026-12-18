@@ -16,7 +16,7 @@ module.exports = {
     'RD-2a': { k: 'many', q: 'Tick every fraction that is a terminating decimal.', o: [['`3/8`', true], ['`7/20`', true], ['`1/3`', false, 'D-TERM'], ['`5/12`', false, 'D-TERM'], ['`2/7`', false, 'D-TERM']] },
     'RD-2b': { k: 'pick', q: 'Does `9/24` terminate?', o: [['Yes: it simplifies to `3/8`, and `8=2^3`', true], ['No: `24` has a factor of `3`', 'D-TERM', 'Did not simplify first'], ['No: `9` is not a factor of `24`', 'D-TERM', 'Looked at the numerator']] },
     'RD-2c': { k: 'pick', q: 'Decimals are tenths, hundredths, thousandths. Which primes multiply to make `10`?', o: [['`2` and `5`', true], ['`2` and `3`', 'D-TERM', 'Not the factors of 10']] },
-    'RD-3a': { k: 'num', q: 'Write `0.7̇` as a fraction.', a: [7 / 9], w: { '7/10': ['D-TENTHS', 'Wrote it as tenths'], '0.7': ['D-TENTHS', 'Wrote it as a terminating decimal'], '1/7': [null, 'Turned it over'] } },
+    'RD-3a': { k: 'num', q: 'Write `0.7̇` as a fraction.', a: [7 / 9], w: { '7/10': ['D-TENTHS', 'Wrote it as tenths'], '1/7': [null, 'Turned it over'] } },
     'RD-3b': { k: 'num', q: 'Write `0.4̇` as a fraction.', a: [4 / 9], w: { '4/10': ['D-TENTHS', 'Wrote it as tenths'], '2/5': ['D-TENTHS', 'Wrote it as tenths'] } },
     'RD-3c': { k: 'num', q: '`x=0.777…` and `10x=7.777…`. What is `10x-x`?', a: [7], w: { '7.777': ['D-TENTHS', 'Did not subtract the tails'], '9': [null, 'Subtracted the multipliers only'] } },
     'RD-4a': { k: 'num', q: 'Write `0.3̇6̇` as a fraction in its simplest form.', a: [4 / 11], simplest: true, w: { '36/100': ['D-POWER', 'Wrote it as hundredths'], '9/25': ['D-POWER', 'Wrote it as hundredths'], '36/90': ['D-POWER', 'Multiplied by 10 instead of 100'], '2/5': ['D-POWER', 'Multiplied by 10 instead of 100'] } },

@@ -25,6 +25,8 @@ for (const { f, d } of src) {
   for (const [k, v] of Object.entries(d.Q || {})) { if (Q[k]) bad(f, 'question ' + k + ' is used twice'); Q[k] = { ...v, from: d.lesson }; }
   for (const [k, v] of Object.entries(d.MIS || {})) { if (MIS[k]) bad(f, 'misconception ' + k + ' is used twice'); MIS[k] = v; }
 }
+// diagrams for the geometry questions
+for (const [k, svg] of Object.entries(require('../lessons/maths/figs.js'))) { if (!Q[k]) bad('figs.js', 'no question ' + k); else if (/NaN|undefined|Infinity/.test(svg)) bad('figs.js', 'broken diagram for ' + k); else Q[k].svg = svg; }
 const nums = K.nums;
 function checkTeach(where, L) {
   if (!L) return bad(where, 'no teaching');

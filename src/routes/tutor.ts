@@ -400,6 +400,40 @@ router.put('/tutor/home', requireAuth, async (req: Request, res: Response) => {
   } catch (err) { console.error('home chat save failed:', err); res.status(500).json({ error: 'could not keep the chat' }); }
 });
 
+// Mastery of ideas from the lesson checks: { concept: { s, from, at } }. Kept in user_chat_sessions under the id 'mastery' (no new table).
+// Each idea keeps whichever copy is newest, so two devices merge instead of overwriting each other.
+const MASTERY_ID = 'mastery';
+function cleanMastery(raw: any): Record<string, { s: string; from: string; at: number }> {
+  const out: Record<string, { s: string; from: string; at: number }> = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const c of Object.keys(raw).slice(0, 3000)) {
+    const x = raw[c];
+    if (!/^[a-z0-9.-]{1,60}$/.test(c) || !x || !['yes', 'fixed', 'no'].includes(x.s)) continue;
+    out[c] = { s: x.s, from: typeof x.from === 'string' ? x.from.slice(0, 60) : '', at: Number.isFinite(x.at) ? x.at : 0 };
+  }
+  return out;
+}
+function mergeMastery(a: ReturnType<typeof cleanMastery>, b: ReturnType<typeof cleanMastery>) {
+  const out = { ...a };
+  for (const c of Object.keys(b)) if (!out[c] || b[c].at > out[c].at) out[c] = b[c];
+  return out;
+}
+// GET /tutor/mastery -> { mastery }
+router.get('/tutor/mastery', requireAuth, async (req: Request, res: Response) => {
+  try { const row = await getUserChatSession(req.userId as string, MASTERY_ID); res.json({ mastery: cleanMastery(row && row.data) }); }
+  catch (err) { console.error('mastery load failed:', err); res.json({ mastery: {} }); }
+});
+// PUT /tutor/mastery { mastery } -> { ok, mastery }: merged with the account's copy
+router.put('/tutor/mastery', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const userId = req.userId as string;
+    const row = await getUserChatSession(userId, MASTERY_ID);
+    const merged = mergeMastery(cleanMastery(row && row.data), cleanMastery(req.body?.mastery));
+    await upsertUserChatSession(userId, MASTERY_ID, merged, new Date().toISOString());
+    res.json({ ok: true, mastery: merged });
+  } catch (err) { console.error('mastery save failed:', err); res.status(500).json({ error: 'could not keep mastery' }); }
+});
+
 // ---------------- lessons
 // Everything fixed about a lesson goes in one cached block: rules, specification, the course, the notes, the questions and their mark schemes,
 // and the answer format. It is well over Haiku's caching minimum (512 tokens), so repeat turns read it at a tenth of the price.

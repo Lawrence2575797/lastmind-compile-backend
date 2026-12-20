@@ -25,6 +25,15 @@ for (const { f, d } of src) {
   for (const [k, v] of Object.entries(d.Q || {})) { if (Q[k]) bad(f, 'question ' + k + ' is used twice'); Q[k] = { ...v, from: d.lesson }; }
   for (const [k, v] of Object.entries(d.MIS || {})) { if (MIS[k]) bad(f, 'misconception ' + k + ' is used twice'); MIS[k] = v; }
 }
+// review questions (lessons/maths/review): a new question for an idea, so a review does not ask what the lesson asked
+const REVIEW = fs.existsSync(path.join(__dirname, '..', 'lessons', 'maths', 'review', 'index.js')) ? require(path.join(__dirname, '..', 'lessons', 'maths', 'review')) : {};
+for (const [c, q] of Object.entries(REVIEW)) {
+  if (!C[c]) { bad('review', 'no such idea ' + c); continue; }
+  const id = 'RV-' + c; if (Q[id]) { bad('review', id + ' is used twice'); continue; }
+  const text = (q.q || '').replace(/\s+/g, ' ');
+  for (const k of [C[c].main, C[c].spare, ...(C[c].probes || [])]) if (k && Q[k] && Q[k].q && Q[k].q.replace(/\s+/g, ' ') === text) bad('review', id + ' repeats the question ' + k);
+  Q[id] = { ...q, from: C[c].lesson }; C[c].rev = [id];
+}
 // diagrams for the geometry questions
 for (const [k, svg] of Object.entries(require('../lessons/maths/figs.js'))) { if (!Q[k]) bad('figs.js', 'no question ' + k); else if (/NaN|undefined|Infinity/.test(svg)) bad('figs.js', 'broken diagram for ' + k); else Q[k].svg = svg; }
 const nums = K.nums;
@@ -54,7 +63,7 @@ for (const { d } of src) {
   const addC = (c) => {
     const x = C[c]; if (!x) return bad(w, 'unknown concept ' + c);
     if (ORDER.indexOf(x.lesson) > at) bad(w, 'uses ' + c + ', which is taught later, in ' + x.lesson);
-    used[c] = x; [x.main, x.spare, ...(x.probes || [])].forEach(addQ); if (x.mis) addM(x.mis);
+    used[c] = x; [x.main, x.spare, ...(x.probes || []), ...(x.rev || [])].forEach(addQ); if (x.mis) addM(x.mis);
     if (!x.teach && !(x.mis && MIS[x.mis])) bad(w, c + ' has no teaching'); if (x.teach) checkTeach(c, x.teach);
     if (x.main && !x.spare) bad(w, c + ' has no spare question');
   };

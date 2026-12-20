@@ -78,6 +78,10 @@ app.use(cors({ origin: FRONTEND_ORIGIN, methods: ['GET', 'POST', 'PUT', 'PATCH',
 app.use(globalRateLimiter);
 app.use(['/create', '/playtest', '/chancellor', '/football'], screenRequestBody);   // vulgar-language block and PII redaction on everything students type into Create, the Law playtest and the Chancellor sim
 
+// There is no AI chat on the site any more (2026-12-20). Every route that was a conversation with LastMind is shut here, before any router can run,
+// whatever an older page or a hand-made request still asks for. (Marking a typed paper answer, /tutor/paper/mark, is not a chat and stays.)
+const CHAT_OFF = ['/tutor/chat', '/tutor/lesson', '/tutor/derive', '/notes-assistant', '/football/agent', '/football/workbench', '/football/lesson-mark'];
+app.use(CHAT_OFF, (_req, res) => res.status(410).json({ error: 'LastMind no longer has an AI chat.', code: 'FEATURE_OFF' }));
 app.use('/', syncRouter);
 app.use('/', calendarEventsRouter);
 app.use('/', locksRouter);

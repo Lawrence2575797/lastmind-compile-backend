@@ -93,11 +93,17 @@ export const PAYWALL_ON = true;
 
 // The LastMind subscription (sold by the billing backend, which writes `site_subscriptions`): it opens the site, the course map, the lessons and the practice
 // papers. The owner's own accounts have it without paying. Remembered for a minute.
+// accounts that never pay for the site (the owner's own and family accounts), with the address confirmed
+const SITE_FREE_EMAILS = new Set(['lawrencewood821@gmail.com', 'austinjwood095@gmail.com', 'jamesmwood@btinternet.com']);
+async function isSiteFree(userId: string, email?: string | null): Promise<boolean> {
+  const e = await emailOf(userId, email);
+  return !!e && SITE_FREE_EMAILS.has(e) && (await emailIsConfirmed(userId));
+}
 const siteCache = new Map<string, { ok: boolean; at: number }>();
 export async function hasSiteAccess(userId: string, email?: string | null): Promise<boolean> {
   const hit = siteCache.get(userId);
   if (hit && Date.now() - hit.at < 60_000) return hit.ok;
-  let ok = !PAYWALL_ON || (await isProjectOwner(userId, email));
+  let ok = !PAYWALL_ON || (await isProjectOwner(userId, email)) || (await isSiteFree(userId, email));
   if (!ok) {
     const { data, error } = await supabaseAdmin.from('site_subscriptions').select('status,current_period_end').eq('user_id', userId).maybeSingle();
     if (error) { console.error('site_subscriptions lookup failed:', error.message); return false; }

@@ -23,7 +23,7 @@ module.exports = {
     'SE-4a': { k: 'num', q: 'Find the second differences of `4, 9, 18, 31, 48`.', a: [4], w: { '5,9,13,17': ['E-SECOND', 'Gave the first differences'], '5': ['E-SECOND', 'Gave a first difference'] } },
     'SE-4b': { k: 'pick', q: 'Which sequence is quadratic?', o: [['`2, 5, 10, 17, 26`', true], ['`2, 5, 8, 11, 14`', 'E-SECOND', 'Linear'], ['`2, 4, 8, 16, 32`', 'E-SECOND', 'Geometric']] },
     'SE-4c': { k: 'num', q: 'First differences `5, 9, 13, 17`. What are the differences between those?', a: [4], w: { '5': ['E-SECOND', 'Gave a first difference'] } },
-    'SE-5a': { k: 'expr', q: 'Find the `n`th term of `4, 9, 18, 31, 48`.', a: '2n^2-3n+5', w: { '4n^2-11n+11': ['E-HALF', 'Used the second difference as a, not half of it'], 'n^2+2n+1': [null, 'Guessed'] } },
+    'SE-5a': { k: 'expr', q: 'Find the `n`th term of `4, 9, 18, 31, 48`.', a: '2n^2-n+3', w: { '4n^2-7n+7': ['E-HALF', 'Used the second difference as a, not half of it'], 'n^2+2n+1': [null, 'Guessed'] } },
     'SE-5b': { k: 'expr', q: 'Find the `n`th term of `2, 5, 10, 17, 26`.', a: 'n^2+1', w: { '2n^2-3n+3': ['E-HALF', 'Used the second difference as a'], '2n^2+1': ['E-HALF', 'Used the second difference as a'] } },
     'SE-5c': { k: 'num', q: 'The second difference is `4`. `n^2` itself has second difference `2`. What multiple of `n^2` is needed?', a: [2], w: { '4': ['E-HALF', 'Used the second difference'] } },
     'SE-6a': { k: 'num', q: 'A geometric sequence starts `3, 6, 12, 24`. What is the `6`th term?', a: [96], w: { '36': ['E-GEO', 'Added instead of multiplying'], '48': ['E-GEO', 'Stopped one early'], '192': ['E-GEO', 'One too many'] } },

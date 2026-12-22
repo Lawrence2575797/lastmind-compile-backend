@@ -132,15 +132,6 @@ export function scheduleReviews(before: TutorMemory, after: TutorMemory, today: 
   return changed ? trimCalendar(list.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))) : null;
 }
 
-// What LastMind is shown of the calendar: today, and what is coming up (with ids, so it can move or remove them).
-export function calendarText(m: TutorMemory, today: string): string {
-  const weekday = new Date(today + 'T00:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' });
-  const ahead = m.calendar.filter((e) => e.date >= addDays(today, -7) && !(e.done && e.date < today)).slice(0, 40);
-  return `TODAY is ${weekday} ${today}.
-THE STUDENT'S CALENDAR (from a week ago onwards):
-${ahead.map((e) => `- ${e.id} ${e.date}${e.time ? ' ' + e.time : ''} [${e.kind}${e.done ? ', done' : e.doing ? ', in progress' : ''}] ${e.title}${e.lesson ? ' (lesson ' + e.lesson + ')' : ''}${e.note ? ' | note: ' + e.note : ''}`).join('\n') || '- nothing yet'}`;
-}
-
 export async function loadMemory(userId: string, fromBrowser: unknown): Promise<TutorMemory> {
   if (!tableMissing) {
     const { data, error } = await supabaseAdmin.from('tutor_memory').select('data').eq('user_id', userId).maybeSingle();
@@ -203,45 +194,6 @@ export async function saveMemory(userId: string, memory: TutorMemory): Promise<v
 }
 
 const NEXT_LESSONS = 4;
-// the courses with lessons that a student's own subject names stand for, at the level each is taken at ('' = any level)
-export function courseSubjects(names: string[], levelOf: (name: string) => string = () => ''): string[] {
-  const out = new Set<string>();
-  const at = (k: string, want: string) => !want || !SUBJECT_LEVELS[k] || SUBJECT_LEVELS[k] === want;
-  names.forEach((n) => {
-    const want = levelOf(n);
-    if (n === 'Combined Science') ['biology', 'chemistry', 'physics'].forEach((k) => { if (at(k, want)) out.add(k); });
-    Object.keys(SUBJECT_TITLES).forEach((k) => { if (SUBJECT_TITLES[k] === n && at(k, want)) out.add(k); });
-    // a university module by any of its names ("Micro", "EC109", "Microeconomics 1"), only when it is taken at University
-    const low = n.toLowerCase().replace(/\s+/g, ' ').trim();
-    if (want === 'University') Object.keys(SUBJECT_ALIASES).forEach((k) => { if (SUBJECT_LEVELS[k] === 'University' && (SUBJECT_TITLES[k].toLowerCase() === low || SUBJECT_ALIASES[k].includes(low))) out.add(k); });
-  });
-  return Object.keys(SUBJECT_TITLES).filter((k) => out.has(k));
-}
-
-// How far through these subjects' lessons the student is: how many are left in each topic, and the next few by name, in teaching order.
-// It only changes when a lesson is covered or an issue on one opens or closes, so it is sent in a cached block of its own.
-export function progressText(m: TutorMemory, subjects: string[]): string {
-  const cov = new Set(m.covered), said = new Set(m.known || []);
-  const started = new Set(LESSON_LIST.filter((l) => cov.has(l.id)).map((l) => l.subject));
-  const keys = subjects.length ? subjects : Object.keys(SUBJECT_TITLES).filter((k) => started.has(k));
-  const plans = keys.map((subject) => {
-    const list = LESSON_LIST.filter((l) => l.subject === subject);
-    const left = list.filter((l) => !cov.has(l.id));
-    const ids = new Set(list.map((l) => l.id));
-    const open = [...new Set(m.issues.filter((i) => i.status === 'open' && ids.has(i.node)).map((i) => i.node))];
-    const topics = [...new Set(list.map((l) => l.topic))].map((t) => `${t} ${left.filter((l) => l.topic === t).length} of ${list.filter((l) => l.topic === t).length}`);
-    const next = left.filter((l) => l.ready && !said.has(l.id)).slice(0, NEXT_LESSONS);
-    const knownHere = list.filter((l) => said.has(l.id));
-    return `${(SUBJECT_LEVELS[subject] ? SUBJECT_LEVELS[subject] + ' ' : '').toUpperCase()}${(SUBJECT_TITLES[subject] || subject).toUpperCase()}: ${list.length - left.length} of ${list.length} lessons covered.
-Lessons left in each topic, in course order: ${topics.join('; ')}.
-Next lessons in course order: ${next.map((l) => `${l.title} (${l.id})`).join('; ') || 'none left'}.
-${knownHere.length ? `They say they already know (not yet checked, so skipped in suggestions): ${knownHere.map((l) => `${l.title} (${l.id})`).join('; ')}.
-` : ''}Last covered: ${m.covered.filter((id) => ids.has(id)).slice(-NEXT_LESSONS).map(lessonTitle).join('; ') || 'none yet'}.
-Lessons with open issues: ${open.join(', ') || 'none'}.`;
-  });
-  const other = m.covered.filter((id) => !NODES.has(id)), otherKnown = (m.known || []).filter((id) => !NODES.has(id));
-  return `THE STUDENT'S LESSON PROGRESS:\n${plans.join('\n') || 'No lessons covered yet.'}${other.length ? `\nAlso covered: ${other.join('; ')}.` : ''}${otherKnown.length ? `\nThey also say they already know: ${otherKnown.join('; ')}.` : ''}`;
-}
 
 export function memoryText(m: TutorMemory): string {
   const open = m.issues.filter((i) => i.status === 'open');

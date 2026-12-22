@@ -118,60 +118,9 @@ export const MODELS = {
   // the careless-slip micro-probe. Runs on every diagnostic event, so
   // savings here compound across the whole user base.
   simpleQuestion: 'claude-haiku-5-5',
-  // General chat with LastMind (Cortex): a conversation, not a structured
-  // generation, so it runs on the small fast model.
+  // the small fast model (the football game's calls, which are switched off)
   chat: 'claude-haiku-5-5',
 } as const;
-
-const TUTOR_SYSTEM_PROMPT =
-  "You are a thoughtful tutor helping someone turn their own notes into clear, structured revision material. Preserve their meaning, make difficult ideas easier to follow, and write for the learner who will revise from the finished page.";
-
-const FALLBACK_MESSAGE = 'There was an issue processing your notes. Please try again.';
-
-/**
- * Sends already-filtered text to Claude and returns its response.
- * `safeText` must already have passed through both PII filters and the
- * harmful-content filter before it reaches this function — this module
- * does not re-check that; the route handler is responsible for ordering.
- */
-export async function processNotes(safeText: string, userId: string): Promise<string> {
-  assertAiAllowed(undefined);                // nothing calls this any more
-  await gateLocks(userId);
-  try {
-    const response = await anthropic.messages.create({
-      model: MODELS.compile,
-      max_tokens: 1024,
-      system: withUserFacingVoice(TUTOR_SYSTEM_PROMPT),
-      // This call is a raw SDK call rather than going through
-      // makeMessageRequest below, so it doesn't get that function's own
-      // NO_THINKING handling for free - needs the same explicit
-      // opt-out here, or MODELS.compile resolving to a sonnet-5/opus-5
-      // variant silently runs with adaptive thinking on, billed as output
-      // tokens on top of this call's own max_tokens.
-      ...NO_THINKING,
-      messages: [
-        {
-          role: 'user',
-          content: safeText,
-        },
-      ],
-    });
-    // Same raw-SDK-call reasoning as the thinking opt-out above - this
-    // doesn't go through callClaudeJSON, so it doesn't get metered for
-    // free either; charged explicitly here instead.
-    await chargeForClaudeCall(userId, MODELS.compile, response.usage as ClaudeCallUsage, 'compile-notes');
-
-    const textBlock = response.content.find((block) => block.type === 'text');
-    if (textBlock && textBlock.type === 'text') {
-      return textBlock.text;
-    }
-
-    return FALLBACK_MESSAGE;
-  } catch (err) {
-    console.error('Claude API request failed:', err);
-    return FALLBACK_MESSAGE;
-  }
-}
 
 function isTemperatureDeprecatedError(err: unknown): boolean {
   const message = err && typeof err === 'object' && 'message' in err ? String((err as { message: unknown }).message) : '';
@@ -409,41 +358,7 @@ export async function callClaudeJSON(params: {
   return text;
 }
 
-// A chat about one piece of text (the Notes page's side panel): the same page is sent with every question, so the page and the conversation so far
-// are marked cacheable and only the newest question is new. Haiku 5.5 only caches a prefix of at least 512 tokens (Anthropic's per-model minimum),
-// so a short page in a short chat is simply not cached and costs what it always did; a long page, or a chat that has built up, reads the repeated
-// part at a tenth of the price. The marker is harmless below the minimum, and the charge follows the real usage (cache reads and writes included).
-export function buildCachedChatParams(params: {
-  model: string;
-  systemPrompt: string;
-  pageContext: string;
-  messages: { role: 'user' | 'assistant'; content: string }[];
-  maxTokens?: number;
-  temperature?: number;
-}) {
-  const turns = params.messages.map((m) => ({ role: m.role, text: sanitizeForClaude(m.content) })).filter((m) => m.text.trim());
-  while (turns.length && turns[0].role !== 'user') turns.shift();          // a conversation has to open with the student
-  const last = turns.length - 1;
-  const messages = turns.map((m, i) => ({
-    role: m.role,
-    // The breakpoint sits on the last message before the newest question, so the next turn can reuse everything up to there. Once the
-    // history is full (four messages) the oldest drops off each turn, so nothing up to there would match and it is not marked.
-    content: [{ type: 'text' as const, text: m.text, ...(i === last - 1 && last > 0 && turns.length < 5 ? { cache_control: { type: 'ephemeral' as const } } : {}) }],
-  }));
-  return {
-    model: params.model,
-    max_tokens: outputLimit(params.model, params.maxTokens ?? 1024),
-    ...(params.temperature != null && !modelTakesNoTemperature(params.model) ? { temperature: params.temperature } : {}),
-    ...NO_THINKING,
-    system: [
-      { type: 'text' as const, text: withUserFacingVoice(params.systemPrompt) },
-      { type: 'text' as const, text: sanitizeForClaude(params.pageContext), cache_control: { type: 'ephemeral' as const } },
-    ],
-    messages,
-  };
-}
-
-// The maths tutor's chat. Its instructions are sent exactly as written (constants/tutorPrompt.ts): the app-wide warm voice is deliberately not
+// Marking a practice paper (routes/papers.ts). Its instructions are sent exactly as written (constants/tutorPrompt.ts): the app-wide warm voice is deliberately not
 // added, because the tutor is meant to be demanding. The fixed rules and specification come first with the cache marker; what changes goes after.
 // A file the student has shared with the home chat, already checked (routes/tutor.ts cleanFiles).
 export type TutorFile = { name: string; kind: 'image'; media: 'image/jpeg' | 'image/png' | 'image/webp' | 'image/gif'; data: string }
@@ -505,60 +420,6 @@ export async function callClaudeTutor(params: {
   return textBlock.text;
 }
 
-export async function callClaudeChatCached(params: {
-  model: string;
-  systemPrompt: string;
-  pageContext: string;
-  messages: { role: 'user' | 'assistant'; content: string }[];
-  maxTokens?: number;
-  temperature?: number;
-  userId: string;
-  meteredReason: string;
-}): Promise<string> {
-  assertAiAllowed(params.meteredReason);
-  await gateLocks(params.userId);
-  let response;
-  const send = (withTemperature: boolean) => withTransientRetry(() => anthropic.beta.promptCaching.messages
-    .stream(buildCachedChatParams({ ...params, temperature: withTemperature ? params.temperature : undefined }) as any)
-    .finalMessage());
-  try {
-    response = await send(true);
-  } catch (err) {
-    if (!isTemperatureDeprecatedError(err)) throw err;
-    console.warn(`Claude call to "${params.model}" rejected temperature - retrying without it.`);
-    response = await send(false);
-  }
-  const textBlock = response.content.find((block: any) => block.type === 'text') as any;
-  if (!textBlock || textBlock.type !== 'text') {
-    throw new Error(`Claude response contained no text content (model=${params.model}, stop_reason=${response.stop_reason}, output_tokens=${response.usage?.output_tokens})`);
-  }
-  await chargeForClaudeCall(params.userId, params.model, response.usage as ClaudeCallUsage, params.meteredReason);
-  return textBlock.text;
-}
-
-// Same call as callClaudeJSON, but charges NOTHING itself - for a call site
-// that makes several attempts at one deliverable (e.g. derivationGenericGenerate's
-// up-to-3-try loop) and wants to charge once, for the accumulated real usage,
-// ONLY if a usable result actually comes out the other end. Real, reported
-// problem this exists to fix: a student was being charged Locks for every
-// failed attempt even when all of them failed and nothing was ever
-// delivered - a paid-for API cost with literally nothing to show for it.
-// The caller is responsible for calling chargeForClaudeCall itself (summing
-// usage across every attempt actually made) once it knows the outcome.
-export async function callClaudeJSONUnmetered(params: {
-  model: string;
-  systemPrompt: string;
-  userContent: string;
-  maxTokens?: number;
-  temperature?: number;
-  cacheSystemPrompt?: boolean;
-  // Aborting stops the request to Claude (and any retry of it), so generation nobody is waiting for stops costing money.
-  signal?: AbortSignal;
-}): Promise<{ text: string; usage: ClaudeCallUsage }> {
-  assertAiAllowed(undefined);   // unmetered calls are not allowed at all
-  return sendWithTemperatureRetry(params.model, params.systemPrompt, sanitizeForClaude(params.userContent), params.maxTokens, params.temperature, params.cacheSystemPrompt, params.signal);
-}
-
 // Same call and same Locks charge as callClaudeJSON, but also hands back the usage so the caller can keep a
 // dollar budget (LastMind Create's hard testing cap). Thinking stays off for the models that default to it
 // (see NO_THINKING) - every call here is a structured JSON task.
@@ -578,39 +439,6 @@ export async function callClaudeJSONWithUsage(params: {
   const chargeUserId = params.userId ?? currentUserId();
   if (chargeUserId) await chargeForClaudeCall(chargeUserId, params.model, usage, params.meteredReason || 'unlabeled');
   return { text, usage };
-}
-
-export interface ClaudeFileInput {
-  kind: 'image' | 'document';
-  mediaType: string;   // an image type, or application/pdf for a document
-  base64Data: string;
-  label: string;
-}
-
-/**
- * Like callClaudeJSONWithImages, but a file can also be a PDF (sent to Claude as a document block).
- */
-export async function callClaudeJSONWithFiles(params: {
-  model: string;
-  systemPrompt: string;
-  userText: string;
-  files: ClaudeFileInput[];
-  maxTokens?: number;
-  temperature?: number;
-  userId?: string;
-  meteredReason?: string;
-}): Promise<string> {
-  assertAiAllowed(params.meteredReason);
-  await gateLocks(params.userId ?? currentUserId());
-  const content: any[] = [{ type: 'text', text: sanitizeForClaude(params.userText) }];
-  for (const f of params.files) {
-    content.push({ type: 'text', text: f.label });
-    content.push({ type: f.kind, source: { type: 'base64', media_type: f.mediaType, data: f.base64Data } });
-  }
-  const { text, usage } = await sendWithTemperatureRetry(params.model, params.systemPrompt, content, params.maxTokens, params.temperature);
-  const chargeUserId = params.userId ?? currentUserId();
-  if (chargeUserId) await chargeForClaudeCall(chargeUserId, params.model, usage, params.meteredReason || 'unlabeled');
-  return text;
 }
 
 export interface ClaudeImageInput {

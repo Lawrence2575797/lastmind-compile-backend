@@ -14,17 +14,15 @@ import locksRouter from './routes/locks';
 import adminRouter from './routes/admin';
 import onboardingRouter from './routes/onboarding';
 import accountDeletionRouter from './routes/accountDeletion';
-import tutorRouter from './routes/tutor';
-import deriveRouter from './routes/derive';
+import papersRouter from './routes/papers';
+import progressRouter from './routes/progress';
 import personalNotesRouter from './routes/personalNotes';
 import notesSyncRouter from './routes/notesSync';
 import footballMultiplayerRouter from './routes/footballMultiplayer';
 import projectAccessRouter from './routes/projectAccess';
 import { requireProject } from './services/projectAccess';
 import { requireAuth as requireSignedIn } from './services/authMiddleware';
-import notesAssistantRouter from './routes/notesAssistant';
 import footballInstructionsRouter from './routes/footballInstructions';
-import problemSetRouter from './routes/problemSet';
 import footballOpponentRouter from './routes/footballOpponent';
 import footballPicturesRouter from './routes/footballPictures';
 import footballTeachingRouter from './routes/footballTeaching';
@@ -66,13 +64,8 @@ app.use('/sync/folders', express.json({ limit: '3mb' }));
 app.use('/create/projects', express.json({ limit: '6mb' }));
 app.use('/football-mp', express.json({ limit: '1mb' }));   // a manager's plan for a round
 app.use('/notes-sync', express.json({ limit: '9mb' }));   // a Notes page's pictures, as base64
-app.use('/problem-set', express.json({ limit: '26mb' }));   // pictures and PDFs of a problem set, as base64
 app.use('/playtest/session', express.json({ limit: '1mb' }));
-app.use('/tutor/home', express.json({ limit: '8mb' }));   // the home chat, the lessons LastMind has made and the derivation pages, kept with the account
 app.use('/tutor/mastery', express.json({ limit: '1mb' }));   // which ideas a student has shown in the lesson checks
-app.use('/tutor/derive', express.json({ limit: '32mb' }));   // pen writing on a derivation page, and lesson slides (pictures and PDFs), as base64
-app.use('/tutor/chat', express.json({ limit: '32mb' }));   // files shared with the home chat: pictures and PDFs, as base64
-app.use('/tutor/lesson', express.json({ limit: '9mb' }));   // pictures of pen writing on the practice page, as base64
 app.use('/tutor/paper/mark', express.json({ limit: '20mb' }));   // pictures of pen writing on a paper, as base64
 app.use('/playtest/duel/create', express.json({ limit: '1mb' }));
 app.use(express.json({ limit: '200kb' }));
@@ -80,9 +73,9 @@ app.use(cors({ origin: FRONTEND_ORIGIN, methods: ['GET', 'POST', 'PUT', 'PATCH',
 app.use(globalRateLimiter);
 app.use(['/create', '/playtest', '/chancellor', '/football'], screenRequestBody);   // vulgar-language block and PII redaction on everything students type into Create, the Law playtest and the Chancellor sim
 
-// There is no AI chat on the site any more (2026-12-20). Every route that was a conversation with LastMind is shut here, before any router can run,
-// whatever an older page or a hand-made request still asks for. (Marking a typed paper answer, /tutor/paper/mark, is not a chat and stays.)
-const CHAT_OFF = ['/problem-set', '/tutor/chat', '/tutor/lesson', '/tutor/derive', '/notes-assistant', '/football/agent', '/football/workbench', '/football/lesson-mark'];
+// There is no AI chat on the site any more (2026-12-20; its code was deleted 2026-12-22). The old addresses answer 410 here, so an older page gets a clear reply
+// rather than a 404. The only AI left is marking a practice paper (routes/papers.ts).
+const CHAT_OFF = ['/problem-set', '/tutor/chat', '/tutor/home', '/tutor/lesson', '/tutor/derive', '/notes-assistant', '/football/agent', '/football/workbench', '/football/lesson-mark'];
 app.use(CHAT_OFF, (_req, res) => res.status(410).json({ error: 'LastMind no longer has an AI chat.', code: 'FEATURE_OFF' }));
 app.use('/', errorsRouter);
 app.use('/', syncRouter);
@@ -91,8 +84,8 @@ app.use('/', locksRouter);
 app.use('/', adminRouter);
 app.use('/', onboardingRouter);
 app.use('/', accountDeletionRouter);
-app.use('/', tutorRouter);
-app.use('/', deriveRouter);
+app.use('/', papersRouter);
+app.use('/', progressRouter);
 app.use('/', personalNotesRouter);
 app.use('/', notesSyncRouter);
 // The football game is private to the owner's accounts (services/projectAccess.ts), its AI and multiplayer routes included.
@@ -105,9 +98,7 @@ app.use('/football', (req, res, next) => (FOOTBALL_NO_LOCKS.has(req.path) ? res.
 app.use(['/create/criminal-trial', '/create/jobs'], requireSignedIn, requireProject('law'));
 app.use('/', projectAccessRouter);
 app.use('/', footballMultiplayerRouter);
-app.use('/', notesAssistantRouter);
 app.use('/', footballInstructionsRouter);
-app.use('/', problemSetRouter);
 app.use('/', footballOpponentRouter);
 app.use('/', footballPicturesRouter);
 app.use('/', footballTeachingRouter);

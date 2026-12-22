@@ -87,6 +87,39 @@ export async function hasProjectAccess(userId: string, project: Project, email?:
   return hasPaidProjectAccess(userId, project, email);
 }
 
+// Whether the site needs the subscription yet. Off until the Stripe price and the site_subscriptions table are in place (2026-12-22); while it is off,
+// everyone who is signed in has the site, as before.
+export const PAYWALL_ON = false;
+
+// The LastMind subscription (sold by the billing backend, which writes `site_subscriptions`): it opens the site, the course map, the lessons and the practice
+// papers. The owner's own accounts have it without paying. Remembered for a minute.
+const siteCache = new Map<string, { ok: boolean; at: number }>();
+export async function hasSiteAccess(userId: string, email?: string | null): Promise<boolean> {
+  const hit = siteCache.get(userId);
+  if (hit && Date.now() - hit.at < 60_000) return hit.ok;
+  let ok = !PAYWALL_ON || (await isProjectOwner(userId, email));
+  if (!ok) {
+    const { data, error } = await supabaseAdmin.from('site_subscriptions').select('status,current_period_end').eq('user_id', userId).maybeSingle();
+    if (error) { console.error('site_subscriptions lookup failed:', error.message); return false; }
+    ok = !!data && ['active', 'trialing', 'past_due'].includes(String(data.status)) && (!data.current_period_end || Date.parse(data.current_period_end) > Date.now() - 3 * 86_400_000);
+  }
+  siteCache.set(userId, { ok, at: Date.now() });
+  return ok;
+}
+export function forgetSiteAccess(userId: string) { siteCache.delete(userId); }
+
+// Must run after requireAuth (it needs req.userId). The site itself: 402 with code SUBSCRIBE when the account has no subscription.
+export async function requireSite(req: Request, res: Response, next: NextFunction) {
+  try {
+    if (!req.userId) return res.status(401).json({ error: 'Please sign in.' });
+    if (!(await hasSiteAccess(req.userId, req.userEmail))) return res.status(402).json({ error: 'This needs a LastMind subscription.', code: 'SUBSCRIBE' });
+    next();
+  } catch (err) {
+    console.error('Site access check failed:', err);
+    res.status(500).json({ error: 'could not check your subscription' });
+  }
+}
+
 // Must run after requireAuth (it needs req.userId).
 export function requireProject(project: Project) {
   return async (req: Request, res: Response, next: NextFunction) => {

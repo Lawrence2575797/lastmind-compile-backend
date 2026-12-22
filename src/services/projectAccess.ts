@@ -87,9 +87,9 @@ export async function hasProjectAccess(userId: string, project: Project, email?:
   return hasPaidProjectAccess(userId, project, email);
 }
 
-// Whether the site needs the subscription yet. Off until the Stripe price and the site_subscriptions table are in place (2026-12-22); while it is off,
+// Whether the site needs the subscription. Switched on 2026-12-22 once the Stripe price, webhook and site_subscriptions table were in place; while it is off,
 // everyone who is signed in has the site, as before.
-export const PAYWALL_ON = false;
+export const PAYWALL_ON = true;
 
 // The LastMind subscription (sold by the billing backend, which writes `site_subscriptions`): it opens the site, the course map, the lessons and the practice
 // papers. The owner's own accounts have it without paying. Remembered for a minute.

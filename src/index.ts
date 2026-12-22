@@ -34,6 +34,8 @@ import tutoringSlotsRouter from './routes/tutoringSlots';
 import economicsDiagramsRouter from './routes/economicsDiagrams';
 import keysRouter from './routes/keys';
 import { globalRateLimiter } from './services/rateLimiters';
+import errorsRouter from './routes/errors';
+import { installProcessErrorLogging, logError } from './services/errorLog';
 import { startRetentionScheduler } from './services/retentionService';
 
 const PORT = process.env.PORT || 4100;
@@ -80,8 +82,9 @@ app.use(['/create', '/playtest', '/chancellor', '/football'], screenRequestBody)
 
 // There is no AI chat on the site any more (2026-12-20). Every route that was a conversation with LastMind is shut here, before any router can run,
 // whatever an older page or a hand-made request still asks for. (Marking a typed paper answer, /tutor/paper/mark, is not a chat and stays.)
-const CHAT_OFF = ['/tutor/chat', '/tutor/lesson', '/tutor/derive', '/notes-assistant', '/football/agent', '/football/workbench', '/football/lesson-mark'];
+const CHAT_OFF = ['/problem-set', '/tutor/chat', '/tutor/lesson', '/tutor/derive', '/notes-assistant', '/football/agent', '/football/workbench', '/football/lesson-mark'];
 app.use(CHAT_OFF, (_req, res) => res.status(410).json({ error: 'LastMind no longer has an AI chat.', code: 'FEATURE_OFF' }));
+app.use('/', errorsRouter);
 app.use('/', syncRouter);
 app.use('/', calendarEventsRouter);
 app.use('/', locksRouter);
@@ -119,6 +122,14 @@ app.use('/', chancellorRouter);
 app.use('/', keysRouter);
 
 app.get('/health', (_req, res) => res.send('ok'));
+
+// anything a route let through: written to the error log, and the student gets a plain answer rather than a stack trace
+app.use((err: any, req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  logError('server', `${req.method} ${req.path}`, err?.message || err, { detail: err });
+  if (res.headersSent) return;
+  res.status(err?.status && err.status < 600 ? err.status : 500).json({ error: 'something went wrong' });
+});
+installProcessErrorLogging();
 
 startRetentionScheduler();
 

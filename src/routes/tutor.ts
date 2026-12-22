@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import { requireAuth } from '../services/authMiddleware';
+import { logError } from '../services/errorLog';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
 import { InsufficientLocksError } from '../services/lockService';
 import { callClaudeTutor, MODELS, usedRecently, TutorFile } from '../services/claudeClient';
@@ -43,6 +44,7 @@ const NEXT_STEP = `WHEN THEY ASK WHAT TO DO NEXT (or when they finish something)
 function sendError(res: Response, err: unknown, label: string) {
   if (err instanceof InsufficientLocksError) return res.status(402).json({ error: 'LM token limit reached', code: 'LOCK_LIMIT_REACHED' });
   console.error(`${label} failed:`, err);
+  logError('server', label, err instanceof Error ? err.message : err, { detail: err });
   return res.status(500).json({ error: `${label} failed` });
 }
 
@@ -663,6 +665,9 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
     const userId = req.userId as string;
     const memory = await loadMemory(userId, req.body?.memory);
     const marking = paperBlock(paper);
+    // one more go if the model's reply is cut short or does not mark every part: it is rare, and a student should not have to press the button again
+    let out: any, got = new Map<string, number>(), unmarked: typeof paper.parts = [];
+    for (let go = 1; go <= 2; go++) {
     const raw = await callClaudeTutor({
       model: MODELS.compile,
       // marked once per paper, so it is only worth caching while several students are having the same one marked
@@ -671,12 +676,14 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
       images: ink.map((p: any) => ({ label: p.label, data: p.data })),
       maxTokens: 10000, userId, meteredReason: 'paper-mark',
     });
-    const out = parseReply(raw);
-    const got = new Map<string, number>();
+    try { out = parseReply(raw); } catch (e) { if (go === 2) throw e; continue; }
+    got = new Map<string, number>();
     (Array.isArray(out.results) ? out.results : []).forEach((r: any) => { if (r && typeof r.part === 'string') got.set(r.part, Number(r.awarded) || 0); });
     // a part the marker left out is never given 0, unless the student wrote nothing for it
-    const unmarked = paper.parts.filter((p) => !got.has(p.part) && (answers[p.part].trim() || work.some((w: any) => w.q === p.q) || ink.some((w: any) => w.q === p.q)));
-    if (unmarked.length || !got.size) throw new Error(`the marking came back incomplete (${unmarked.map((p) => p.part).join(', ') || 'no results'})`);
+    unmarked = paper.parts.filter((p) => !got.has(p.part) && (answers[p.part].trim() || work.some((w: any) => w.q === p.q) || ink.some((w: any) => w.q === p.q)));
+    if (!unmarked.length && got.size) break;
+    if (go === 2) throw new Error(`the marking came back incomplete (${unmarked.map((p) => p.part).join(', ') || 'no results'})`);
+    }
     const results = paper.parts.map((p) => ({ part: p.part, q: p.q, awarded: Math.max(0, Math.min(p.marks, Math.round(got.get(p.part) || 0))), max: p.marks }));
     const partIds = new Set(paper.parts.map((p) => p.part));
     const notes = (Array.isArray(out.notes) ? out.notes : []).filter((n: any) => {
@@ -686,7 +693,14 @@ router.post('/tutor/paper/mark', requireAuth, costlyEndpointLimiter, async (req:
     }).slice(0, 80).map((n: any) => ({ target: n.target, mark: ['tick', 'cross'].includes(n.mark) ? n.mark : '', text: typeof n.text === 'string' ? n.text.slice(0, 300) : '' }));
     const kept = await remember(userId, memory, out.memory, null, cleanToday(req.body?.today));
     res.json({ results, notes, summary: [String(out.summary || '').slice(0, 800), personalNotice([], personal, 'your paper')].filter(Boolean).join(' '), total: results.reduce((s, r) => s + r.awarded, 0), max: paper.total, memory: kept });
-  } catch (err) { sendError(res, err, 'paper marking'); }
+  } catch (err) {
+    // the marker being down, slow or overloaded is not the student's fault and not a bug in their paper: say so, and keep the paper (it is still on their device)
+    if (!(err instanceof InsufficientLocksError)) {
+      logError('server', 'paper marking', err);
+      return res.status(503).json({ error: 'marking is unavailable just now', code: 'MARKING_UNAVAILABLE' });
+    }
+    sendError(res, err, 'paper marking');
+  }
 });
 
 // PUT /tutor/calendar  { ops, today, memory? }  ->  { memory }: the student's own changes on the calendar page (done, move, remove, add).

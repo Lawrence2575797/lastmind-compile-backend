@@ -89,6 +89,12 @@ const anthropic = new Anthropic({
 // One model per task, not one model for everything. Centralized here so a
 // future model swap is a one-line change, not a search-and-replace across
 // the codebase.
+// The only thing LastMind uses AI for is marking a practice paper ("paper-mark"). Every way into the model goes through a function below, and each one
+// checks its label first, so nothing else (an old page, a hand-made request, a route that was left behind) can reach the model or spend a student's allowance.
+const AI_ALLOWED = new Set(['paper-mark']);
+export class AiOffError extends Error { constructor(reason: string) { super(`AI is switched off for "${reason}": it is only used for marking papers`); this.name = 'AiOffError'; } }
+export function assertAiAllowed(reason?: string): void { if (!reason || !AI_ALLOWED.has(reason)) throw new AiOffError(reason || 'unlabeled'); }
+
 export const MODELS = {
   // Compile — everyday note restructuring, high volume.
   compile: process.env.CLAUDE_MODEL || 'claude-sonnet-5',
@@ -129,6 +135,7 @@ const FALLBACK_MESSAGE = 'There was an issue processing your notes. Please try a
  * does not re-check that; the route handler is responsible for ordering.
  */
 export async function processNotes(safeText: string, userId: string): Promise<string> {
+  assertAiAllowed(undefined);                // nothing calls this any more
   await gateLocks(userId);
   try {
     const response = await anthropic.messages.create({
@@ -385,6 +392,7 @@ export async function callClaudeJSON(params: {
   // than silently omitting the reason column.
   meteredReason?: string;
 }): Promise<string> {
+  assertAiAllowed(params.meteredReason);
   await gateLocks(params.userId ?? currentUserId());
   const { text, usage } = await sendWithTemperatureRetry(params.model, params.systemPrompt, sanitizeForClaude(params.userContent), params.maxTokens, params.temperature, params.cacheSystemPrompt);
   // Every AI call is charged to a student's Locks: the explicit userId if the
@@ -462,6 +470,7 @@ export async function callClaudeTutor(params: {
   // files the student has shared (pictures, PDFs, text): put at the start of the conversation and cached there, so each later turn reads them cheaply
   files?: TutorFile[];
 }): Promise<string> {
+  assertAiAllowed(params.meteredReason);
   await gateLocks(params.userId);
   // the tutor's own filter: it knows a phone number from working, and the student is told what was taken out (safety/personalInfo.ts)
   const turns = params.messages.map((m) => ({ role: m.role, content: m.role === 'user' ? takeOutPersonal(m.content).text : m.content })).filter((m) => m.content.trim());
@@ -506,6 +515,7 @@ export async function callClaudeChatCached(params: {
   userId: string;
   meteredReason: string;
 }): Promise<string> {
+  assertAiAllowed(params.meteredReason);
   await gateLocks(params.userId);
   let response;
   const send = (withTemperature: boolean) => withTransientRetry(() => anthropic.beta.promptCaching.messages
@@ -545,6 +555,7 @@ export async function callClaudeJSONUnmetered(params: {
   // Aborting stops the request to Claude (and any retry of it), so generation nobody is waiting for stops costing money.
   signal?: AbortSignal;
 }): Promise<{ text: string; usage: ClaudeCallUsage }> {
+  assertAiAllowed(undefined);   // unmetered calls are not allowed at all
   return sendWithTemperatureRetry(params.model, params.systemPrompt, sanitizeForClaude(params.userContent), params.maxTokens, params.temperature, params.cacheSystemPrompt, params.signal);
 }
 
@@ -561,6 +572,7 @@ export async function callClaudeJSONWithUsage(params: {
   userId?: string;
   meteredReason?: string;
 }): Promise<{ text: string; usage: ClaudeCallUsage }> {
+  assertAiAllowed(params.meteredReason);
   await gateLocks(params.userId ?? currentUserId());
   const { text, usage } = await sendWithTemperatureRetry(params.model, params.systemPrompt, sanitizeForClaude(params.userContent), params.maxTokens, params.temperature, params.cacheSystemPrompt);
   const chargeUserId = params.userId ?? currentUserId();
@@ -588,6 +600,7 @@ export async function callClaudeJSONWithFiles(params: {
   userId?: string;
   meteredReason?: string;
 }): Promise<string> {
+  assertAiAllowed(params.meteredReason);
   await gateLocks(params.userId ?? currentUserId());
   const content: any[] = [{ type: 'text', text: sanitizeForClaude(params.userText) }];
   for (const f of params.files) {
@@ -624,6 +637,7 @@ export async function callClaudeJSONWithImages(params: {
   // Same ledger label as callClaudeJSON's own meteredReason.
   meteredReason?: string;
 }): Promise<string> {
+  assertAiAllowed(params.meteredReason);
   await gateLocks(params.userId ?? currentUserId());
   const content: Array<Anthropic.Messages.TextBlockParam | Anthropic.Messages.ImageBlockParam> = [{ type: 'text', text: sanitizeForClaude(params.userText) }];
   for (const image of params.images) {

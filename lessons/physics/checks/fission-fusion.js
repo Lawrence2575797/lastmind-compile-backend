@@ -35,7 +35,7 @@ module.exports = {
 
     'PFF-5a': { k: 'text', q: 'What is nuclear fusion?', marks: 2,
       pts: [{ m: 'two light nuclei join to form a heavier nucleus', any: ['two|light|small nuclei join|joining|fuse|combine', 'join form heavier', 'heavier nucleus'], mis: 'PH-FISFUS', not: [['split|splits'], 'PH-FISFUS', 'Fusion joins; fission splits', 'always'] },
-        { m: 'some mass is converted to energy', any: ['mass converted|turned|becomes energy', 'mass energy', 'releases energy|energy released'] }],
+        { m: 'some mass is converted to energy', any: ['mass converted|turned|becomes energy', 'mass energy', 'releases energy', 'energy released'] }],
       good: ['Two light nuclei join to form a heavier nucleus, and some of the mass is converted to energy.'],
       bad: [['A nucleus splits in two.', 0], ['Two nuclei join.', 1]] },
     'PFF-5b': { k: 'pick', q: 'The Sun’s energy comes from', o: [['hydrogen nuclei fusing to make helium', true], ['uranium nuclei splitting', 'PH-FISFUS', 'That is fission'], ['burning hydrogen gas', 'PH-FISFUS', 'It is a nuclear process, not burning']] },

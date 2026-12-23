@@ -37,7 +37,7 @@ module.exports = {
 
     'PGP-6a': { k: 'text', q: 'Why can an aerosol can burst if it is left in a fire?', marks: 2,
       pts: [{ m: 'the gas gets hotter, so its pressure rises', any: ['pressure increase|increases|rises|rise|higher|builds', 'pressure'], mis: 'PH-OFTEN' },
-        { m: 'because the particles hit the walls more often and harder', any: ['more often|frequently', 'harder|more force', 'faster'], mis: 'PH-OFTEN' }],
+        { m: 'because the particles hit the walls more often and harder', any: ['more often|frequently', 'frequently', 'harder', 'more force', 'faster'], mis: 'PH-OFTEN' }],
       good: ['The gas gets hotter, so the particles move faster and hit the walls more often and harder, so the pressure rises until the can bursts.'],
       bad: [['The can melts.', 0], ['The pressure rises.', 1]] },
     'PGP-6b': { k: 'pick', q: 'A car tyre’s pressure is higher after a long drive because', o: [['the air inside is warmer', true], ['more air has got in', 'PH-GASP', 'The amount of air is unchanged'], ['the particles are bigger', 'PH-PARTICLE', 'Particles do not grow']] },

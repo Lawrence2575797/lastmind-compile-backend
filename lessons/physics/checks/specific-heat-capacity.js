@@ -48,7 +48,7 @@ module.exports = {
 
     'PSH-7a': { k: 'text', q: 'A student’s value for c is higher than the true value. Explain why.', marks: 2,
       pts: [{ m: 'some energy was transferred to the surroundings', any: ['energy|heat lost|transferred|dissipated|went|escaped surroundings|air', 'heat|energy lost|loss'], mis: 'PH-RP1' },
-        { m: 'so more energy was supplied than the block received', any: ['more energy supplied|measured|recorded than', 'block|metal not all|less energy', 'not all energy block|metal'], mis: 'PH-RP1' }],
+        { m: 'so more energy was supplied than the block received', any: ['more energy supplied|measured|recorded than', 'block|metal less energy', 'not all energy', 'not all energy block|metal'], mis: 'PH-RP1' }],
       good: ['Some energy was transferred to the surroundings, so more energy was supplied than the block actually received.'],
       bad: [['The thermometer was wrong.', 0], ['Some energy was lost to the surroundings.', 1]] },
     'PSH-7b': { k: 'num', q: 'A `1.00` kg block warms from `20` °C to `45` °C when `25 000` J is supplied. Calculate c.', unit: 'J/kg °C', a: [1000], w: { '555.6': ['PH-DTHETA', 'Used 45 °C, not the rise of 25 °C'], '1250': ['PH-DTHETA', 'Used 20 °C instead of the rise'] } },

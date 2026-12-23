@@ -1,0 +1,68 @@
+// Check: Newton's first and third laws
+module.exports = {
+  lesson: 'newton-first-third',
+  plan: ['pn1.first', 'pn1.moving', 'pn1.change', 'pn1.inertia', 'pn1.third', 'pn1.pair', 'pn1.examples'],
+  C: {
+    'pn1.first': { t: 'Newton’s first law', main: 'PN1-1a', spare: 'PN1-1b', mis: 'PH-FIRSTLAW' },
+    'pn1.moving': { t: 'No force is needed to keep moving', main: 'PN1-2a', spare: 'PN1-2b', mis: 'PH-FIRSTLAW' },
+    'pn1.change': { t: 'A resultant force changes velocity', main: 'PN1-3a', spare: 'PN1-3b', mis: 'PH-FIRSTLAW' },
+    'pn1.inertia': { t: 'Inertia and inertial mass', main: 'PN1-4a', spare: 'PN1-4b', mis: 'PH-INERTIA' },
+    'pn1.third': { t: 'Newton’s third law', main: 'PN1-5a', spare: 'PN1-5b', mis: 'PH-PAIRS' },
+    'pn1.pair': { t: 'Third law pair or balanced forces?', main: 'PN1-6a', spare: 'PN1-6b', mis: 'PH-THIRDPAIR' },
+    'pn1.examples': { t: 'Walking and rockets', main: 'PN1-7a', spare: 'PN1-7b', mis: 'PH-PAIRS' },
+  },
+  Q: {
+    'PN1-1a': { k: 'text', q: 'State Newton’s first law.', marks: 2,
+      pts: [{ m: 'if the resultant force on an object is zero', any: ['resultant force zero|0', 'no resultant force', 'balanced|balance'], mis: 'PH-FIRSTLAW' },
+        { m: 'it stays at rest, or keeps moving at the same velocity', any: ['stays|remains|stay at rest|still|stationary', 'same|constant|steady velocity|speed'], mis: 'PH-FIRSTLAW' }],
+      good: ['If the resultant force on an object is zero, it stays at rest or keeps moving at the same velocity.'],
+      bad: [['Objects need a force to move.', 0], ['It keeps moving at a steady velocity.', 1]] },
+    'PN1-1b': { k: 'pick', q: 'A hockey puck slides across smooth ice with no resultant force on it. It will', o: [['keep moving at the same velocity', true], ['slow down and stop', 'PH-FIRSTLAW', 'Only a resultant force (like friction) slows it'], ['speed up', 'PH-FIRSTLAW', 'Speeding up needs a resultant force']] },
+
+    'PN1-2a': { k: 'pick', q: 'A car moves at a steady speed on a straight road. The driving force', o: [['equals the resistive forces', true], ['is bigger than the resistive forces', 'PH-FIRSTLAW', 'Then it would be accelerating'], ['is zero', 'PH-FIRSTLAW', 'It is needed to balance friction and air resistance']] },
+    'PN1-2b': { k: 'text', q: 'Why does a car need its engine force to keep moving at a steady speed?', marks: 1,
+      pts: [{ m: 'to balance (overcome) the resistive forces, friction and air resistance', any: ['balance|overcome|cancel friction|air_resistance|resistive|drag', 'friction', 'air_resistance|drag|resistive'], mis: 'PH-FIRSTLAW' }],
+      good: ['To balance the resistive forces such as friction and air resistance, so the resultant force is zero.'],
+      bad: [['To keep it going.', 0]] },
+
+    'PN1-3a': { k: 'pick', q: 'A car goes round a bend at a constant speed. There must be', o: [['a resultant force, because its direction is changing', true], ['no resultant force, because its speed is constant', 'PH-CIRCLE', 'A change of direction is a change of velocity'], ['no forces at all', 'PH-FIRSTLAW', 'Changing direction needs a resultant force']] },
+    'PN1-3b': { k: 'pick', q: 'Which needs a resultant force?', o: [['a ball changing direction', true], ['a ball at rest on the floor', 'PH-FIRSTLAW', 'No change of velocity, so no resultant'], ['a ball rolling at a steady velocity on a smooth floor', 'PH-FIRSTLAW', 'No change of velocity, so no resultant']] },
+
+    'PN1-4a': { k: 'pick', q: 'Inertia is', o: [['the tendency of an object to stay at rest or keep moving uniformly', true], ['the force that slows objects down', 'PH-INERTIA', 'That is friction'], ['the same as weight', 'PH-INERTIA', 'Weight is a force due to gravity']] },
+    'PN1-4b': { k: 'num', q: 'A force of `600` N gives an object an acceleration of `1.5` m/s². Calculate its inertial mass.', unit: 'kg', a: [400], w: { '900': ['PH-INERTIA', 'Inertial mass = force ÷ acceleration'], '0.0025': ['PH-INERTIA', 'Divided a by F'] } },
+
+    'PN1-5a': { k: 'text', q: 'State Newton’s third law.', marks: 2,
+      pts: [{ m: 'when two objects interact, they exert equal and opposite forces', any: ['equal & opposite', 'equal opposite'], mis: 'PH-PAIRS' },
+        { m: 'on each other (on different objects)', any: ['each other', 'different objects', 'on other|both'], mis: 'PH-THIRDPAIR' }],
+      good: ['When two objects interact, they exert equal and opposite forces on each other.'],
+      bad: [['Every force is balanced.', 0], ['Forces are equal and opposite.', 1]] },
+    'PN1-5b': { k: 'pick', q: 'The Earth pulls an apple down with `1` N. The apple pulls the Earth', o: [['up with `1` N', true], ['up with much less than `1` N', 'PH-PAIRS', 'The pair are always equal in size'], ['not at all', 'PH-PAIRS', 'Forces come in pairs']] },
+
+    'PN1-6a': { k: 'pick', q: 'A book rests on a table. Which pair is a Newton’s third law pair?', o: [['Earth pulls book down; book pulls Earth up', true], ['book’s weight down; table pushes book up', 'PH-THIRDPAIR', 'Both act on the book and are different types: balanced, not a pair'], ['book pushes table down; Earth pulls book down', 'PH-THIRDPAIR', 'A pair acts on two objects, in opposite directions']] },
+    'PN1-6b': { k: 'text', q: 'Why are the weight of a book and the normal force from the table not a Newton’s third law pair?', marks: 1,
+      pts: [{ m: 'both act on the same object (and are different types of force)', any: ['same object|book', 'both book', 'different types|type'], mis: 'PH-THIRDPAIR' }],
+      good: ['They both act on the book, and they are different types of force.'],
+      bad: [['They are not equal.', 0]] },
+
+    'PN1-7a': { k: 'text', q: 'Use Newton’s third law to explain how a rocket moves upwards.', marks: 2,
+      pts: [{ m: 'the rocket pushes the exhaust gases down', any: ['rocket pushes|push|forces gas|gases|exhaust down|downwards', 'gases|exhaust pushed down'], mis: 'PH-PAIRS' },
+        { m: 'the gases push the rocket up with an equal force', any: ['gases|exhaust push|pushes rocket up|upwards', 'rocket pushed up', 'equal opposite'], mis: 'PH-PAIRS' }],
+      good: ['The rocket pushes the exhaust gases down, so the gases push the rocket up with an equal and opposite force.'],
+      bad: [['The fire lifts it.', 0], ['The gases push the rocket up.', 1]] },
+    'PN1-7b': { k: 'pick', q: 'When you walk forwards, your foot pushes the ground', o: [['backwards, and the ground pushes you forwards', true], ['forwards, and the ground pushes you forwards', 'PH-PAIRS', 'The pair act in opposite directions'], ['down only', 'PH-PAIRS', 'You push back to be pushed forward']] },
+  },
+  MIS: {
+    'PH-FIRSTLAW': { t: 'Thinks a force is needed to keep things moving', check: 'PN1-1b',
+      clash: 'A puck on frictionless ice is given one push. What slows it down?',
+      teach: ['Zero resultant force: stays at rest or keeps the same velocity', 'A resultant force is needed to change speed or direction', 'Cars need engine force only to balance friction and air resistance'],
+      g: ['A spacecraft drifts in empty space with its engines off. Does it slow down?', 'no', 'No resultant force, so constant velocity.', 'it does not|not'] },
+    'PH-INERTIA': { t: 'Mixes up inertia with a force', check: 'PN1-4a',
+      clash: 'Why is a loaded trolley harder to start pushing than an empty one?',
+      teach: ['Inertia: tendency to stay at rest or keep moving uniformly', 'Inertial mass = F ÷ a: how hard it is to change the velocity'],
+      g: ['`10` N gives `2` m/s². Inertial mass in kg?', '5', '`10 ÷ 2`.'] },
+    'PH-THIRDPAIR': { t: 'Mistakes balanced forces for a third law pair', check: 'PN1-6a',
+      clash: 'A third law pair act on two different objects. Do weight and normal force both act on the book?',
+      teach: ['A third law pair: same size and type, opposite directions, on different objects', 'Weight and normal force on a book are balanced, both on the book: not a pair'],
+      g: ['Do the forces in a third law pair act on the same object or different objects?', 'different', 'One on each object.', 'different objects|two objects'] },
+  },
+};

@@ -32,14 +32,14 @@ module.exports = {
 
     'PCS-5a': { k: 'text', q: 'Explain why sweating cools you down.', marks: 2,
       pts: [{ m: 'the fastest (most energetic) particles escape from the surface', any: ['fastest|fast|faster|energetic|most energy particles|molecules escape|leave|evaporate', 'fastest escape|leave'], mis: 'PH-INTERNAL' },
-        { m: 'so the average kinetic energy of those left falls: it is cooler', any: ['average kinetic energy falls|decreases|lower|drops', 'left|remaining slower|cooler|colder|less energy', 'temperature falls|drops|decreases'], mis: 'PH-INTERNAL' }],
+        { m: 'so the average kinetic energy of those left falls: it is cooler', any: ['average kinetic energy falls|decreases|lower|drops', 'left|remaining slower|cooler|colder', 'left|remaining less energy', 'temperature falls|drops|decreases'], mis: 'PH-INTERNAL' }],
       good: ['The fastest particles escape from the surface of the sweat, so the average kinetic energy of the particles left falls and the skin is cooled.'],
       bad: [['Water is cold.', 0], ['The sweat evaporates.', 0]] },
     'PCS-5b': { k: 'pick', q: 'Evaporation happens', o: [['at any temperature, from the surface', true], ['only at the boiling point', 'PH-INTERNAL', 'Boiling is at one temperature; evaporation happens at any'], ['only in a gas', 'PH-INTERNAL', 'It is liquid particles escaping from the surface']] },
 
     'PCS-6a': { k: 'text', q: 'A heating graph for ice has a flat part at `0` °C. Explain why the temperature stays constant there.', marks: 2,
       pts: [{ m: 'the energy is changing the state (breaking forces between particles)', any: ['change|changing state', 'melting|melt', 'break|breaks|breaking|weaken|weakens forces|bonds'], mis: 'PH-FLAT' },
-        { m: 'it increases the potential energy, not the kinetic energy', any: ['potential energy', 'not kinetic', 'kinetic energy same|constant|unchanged|not increase'], mis: 'PH-FLAT' }],
+        { m: 'it increases the potential energy, not the kinetic energy', any: ['potential energy', 'not kinetic', 'kinetic energy same|constant|unchanged', 'kinetic energy not increase'], mis: 'PH-FLAT' }],
       good: ['The energy is changing the state by breaking the forces between particles, so it increases their potential energy, not their kinetic energy.'],
       bad: [['The heater stopped.', 0], ['The ice is melting.', 1]] },
     'PCS-6b': { k: 'pick', q: 'On a heating graph, the flat parts show', o: [['a change of state, with the temperature constant', true], ['the substance cooling down', 'PH-FLAT', 'Energy is still going in'], ['the particles moving faster', 'PH-FLAT', 'That is the sloping parts']] },

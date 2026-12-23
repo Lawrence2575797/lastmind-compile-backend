@@ -29,7 +29,7 @@ module.exports = {
 
     'PPV-5a': { k: 'text', q: 'A bicycle pump gets warm when used. Explain why.', marks: 3,
       pts: [{ m: 'work is done on the gas (by the force moving the piston)', any: ['work done', 'work'], mis: 'PH-WORKGAS' },
-        { m: 'this increases the internal energy of the gas', any: ['internal energy', 'particles speed|faster|kinetic energy', 'energy gas increase|increases'], mis: 'PH-WORKGAS' },
+        { m: 'this increases the internal energy of the gas', any: ['internal energy', 'particles speed|faster', 'particles kinetic energy', 'energy gas increase|increases'], mis: 'PH-WORKGAS' },
         { m: 'so its temperature rises', any: ['temperature rise|rises|increase|increases|higher', 'hotter|warmer|heats'] }],
       good: ['Work is done on the gas when the piston pushes it, which increases its internal energy, so the temperature rises.'],
       bad: [['Friction.', 0], ['Work is done on the gas.', 1]] },

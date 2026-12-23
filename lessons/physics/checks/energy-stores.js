@@ -47,7 +47,7 @@ module.exports = {
 
     'PES-7a': { k: 'text', q: 'A motor gets warm as it runs. Explain what happens to the energy that warms it.', marks: 2,
       pts: [{ m: 'it is dissipated to the thermal store of the surroundings', any: ['dissipated|spread|wasted surroundings|air|thermal', 'thermal store surroundings|air', 'heat|heats|heating surroundings|air'], mis: 'PH-CONSERVE' },
-        { m: 'it is not destroyed, but is too spread out to be useful', any: ['not|never destroyed|lost|disappear', 'spread too|not useful', 'no longer|not useful', 'still there|exists'], mis: 'PH-CONSERVE', not: [['energy destroyed|disappear|disappears|gone'], 'PH-CONSERVE', 'Energy is never destroyed', 'always'] }],
+        { m: 'it is not destroyed, but is too spread out to be useful', any: ['not|never destroyed|lost|disappear', 'too spread', 'spread out', 'no_longer|not useful', 'still there|exists'], mis: 'PH-CONSERVE', not: [['energy destroyed|disappear|disappears|gone'], 'PH-CONSERVE', 'Energy is never destroyed', 'always'] }],
       good: ['It is dissipated to the thermal store of the surroundings. It is not destroyed, but it is too spread out to be useful.'],
       bad: [['The energy is destroyed.', 0], ['It heats the surroundings.', 1]] },
     'PES-7b': { k: 'pick', q: 'Dissipated energy is', o: [['spread out to the surroundings, so less useful', true], ['destroyed', 'PH-CONSERVE', 'Energy is never destroyed'], ['turned back into fuel', 'PH-CONSERVE', 'It ends in thermal stores of the surroundings']] },

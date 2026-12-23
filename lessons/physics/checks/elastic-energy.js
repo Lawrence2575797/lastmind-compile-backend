@@ -36,7 +36,7 @@ module.exports = {
     'PEL-6b': { k: 'num', q: 'A spring stores `2.0` J and fires a `0.10` kg ball straight up. Ignoring losses, how high does it rise? g = `9.8` N/kg.', unit: 'm', a: [2.04], tol: 0.01, w: { '20': ['PH-UNITG', 'Left out g'], '0.196': ['PH-UNITG', 'Multiplied instead of dividing'] } },
 
     'PEL-7a': { k: 'text', q: 'Why can `E_e = ½ke²` not be used for a spring stretched a very long way?', marks: 1,
-      pts: [{ m: 'it only works below the limit of proportionality', any: ['limit proportionality', 'past|beyond|over limit', 'no longer|not proportional'], mis: 'PH-LIMIT' }],
+      pts: [{ m: 'it only works below the limit of proportionality', any: ['limit proportionality', 'past|beyond|over limit', 'no_longer|not proportional'], mis: 'PH-LIMIT' }],
       good: ['It only works up to the limit of proportionality; beyond it the extension is no longer proportional to the force.'],
       bad: [['Because it breaks.', 0]] },
     'PEL-7b': { k: 'pick', q: '`E_e = ½ke²` works', o: [['while the extension is proportional to the force', true], ['for any stretch at all', 'PH-LIMIT', 'Past the limit of proportionality k is no longer constant'], ['only for compressed springs', 'PH-LIMIT', 'It works for stretching and squashing']] },

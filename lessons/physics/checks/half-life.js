@@ -13,7 +13,7 @@ module.exports = {
   },
   Q: {
     'PHL-1a': { k: 'text', q: 'Define half-life.', marks: 1,
-      pts: [{ m: 'the time for the number of radioactive nuclei (or the count-rate) to halve', any: ['time number|nuclei|atoms halve|half', 'time count_rate|activity halve|half|fall half', 'time half nuclei|atoms decay'], mis: 'PH-HALF', not: [['half time decay completely|all'], 'PH-HALF', 'It keeps halving: it never fully decays in two half-lives', 'always'] }],
+      pts: [{ m: 'the time for the number of radioactive nuclei (or the count-rate) to halve', any: ['time number|nuclei|atoms halve|half', 'time count_rate|activity halve|half', 'time count_rate|activity fall half', 'time half nuclei|atoms decay'], mis: 'PH-HALF', not: [['half time decay completely|all'], 'PH-HALF', 'It keeps halving: it never fully decays in two half-lives', 'always'] }],
       good: ['The time taken for the number of radioactive nuclei in a sample to halve.'],
       bad: [['Half the time it takes to decay completely.', 0]] },
     'PHL-1b': { k: 'pick', q: 'After two half-lives, the fraction of the original nuclei left is', o: [['a quarter', true], ['none', 'PH-HALF', 'Half of a half is left'], ['a half', 'PH-HALVING', 'That is after one half-life']] },

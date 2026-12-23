@@ -14,7 +14,7 @@ module.exports = {
   },
   Q: {
     'PER-1a': { k: 'text', q: 'What is meant by a renewable energy resource?', marks: 1,
-      pts: [{ m: 'one that is replenished as it is used', any: ['replenished|replaced|renewed|regenerated|replenish|replace', 'not|never run_out|runs_out'], mis: 'PH-RENEW', not: [['reliable|always available'], 'PH-RENEW', 'Renewable is not the same as reliable', 'say'] }],
+      pts: [{ m: 'one that is replenished as it is used', any: ['replenished|replaced|renewed|regenerated|replenish|replace', 'not|never run_out|runs_out'], mis: 'PH-RENEW', not: [['reliable', 'always available'], 'PH-RENEW', 'Renewable is not the same as reliable', 'say'] }],
       good: ['A resource that is replenished as it is used, so it will not run out.'],
       bad: [['A resource that is always available.', 0]] },
     'PER-1b': { k: 'pick', q: 'Which energy resource is non-renewable?', o: [['nuclear fuel', true], ['geothermal', 'PH-RENEW', 'Hot rocks keep being heated: renewable'], ['tides', 'PH-RENEW', 'The tides keep coming: renewable']] },
@@ -44,12 +44,12 @@ module.exports = {
 
     'PER-5a': { k: 'pick', q: 'A disadvantage of wind turbines is', o: [['no electricity is generated when there is no wind', true], ['they release carbon dioxide while running', 'PH-RENEW', 'They release none while running'], ['the fuel will run out', 'PH-RENEW', 'Wind is renewable']] },
     'PER-5b': { k: 'text', q: 'Why can solar cells not supply all of a country’s electricity on their own?', marks: 1,
-      pts: [{ m: 'they produce none at night and less when cloudy: they are unreliable', any: ['night|dark', 'cloud|cloudy', 'unreliable|not reliable'], mis: 'PH-RENEW' }],
+      pts: [{ m: 'they produce none at night and less when cloudy: they are unreliable', any: ['night|dark', 'cloud|cloudy', 'unreliable', 'not reliable'], mis: 'PH-RENEW' }],
       good: ['They produce no electricity at night and less when it is cloudy, so they are unreliable.'],
       bad: [['They are expensive.', 0]] },
 
     'PER-6a': { k: 'text', q: 'Compare hydro-electric power with wind power.', marks: 2,
-      pts: [{ m: 'hydro is reliable and starts quickly, but wind depends on the weather', any: ['hydro reliable|quick|quickly|demand', 'wind unreliable|weather|not reliable|only windy', 'hydro not depend weather'], mis: 'PH-ENVIRO' },
+      pts: [{ m: 'hydro is reliable and starts quickly, but wind depends on the weather', any: ['hydro reliable|quick|quickly|demand', 'wind unreliable|weather|windy', 'wind not reliable', 'hydro not depend weather'], mis: 'PH-ENVIRO' },
         { m: 'hydro floods valleys and destroys habitats', any: ['flood|floods|flooding|habitat|habitats|valley'], mis: 'PH-ENVIRO' }],
       good: ['Hydro-electric power is reliable and starts quickly, while wind is unreliable because it depends on the weather. But hydro dams flood valleys and destroy habitats.'],
       bad: [['Both are renewable.', 0], ['Hydro is reliable but wind is not.', 1]] },

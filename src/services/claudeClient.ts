@@ -91,7 +91,7 @@ const anthropic = new Anthropic({
 // the codebase.
 // The only thing LastMind uses AI for is marking a practice paper ("paper-mark"). Every way into the model goes through a function below, and each one
 // checks its label first, so nothing else (an old page, a hand-made request, a route that was left behind) can reach the model or spend a student's allowance.
-const AI_ALLOWED = new Set(['paper-mark']);
+const AI_ALLOWED = new Set(['paper-mark', 'paper-mark-retry']);   // the retry is labelled apart so it is not counted as another marking
 export class AiOffError extends Error { constructor(reason: string) { super(`AI is switched off for "${reason}": it is only used for marking papers`); this.name = 'AiOffError'; } }
 export function assertAiAllowed(reason?: string): void { if (!reason || !AI_ALLOWED.has(reason)) throw new AiOffError(reason || 'unlabeled'); }
 

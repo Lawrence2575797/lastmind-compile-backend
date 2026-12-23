@@ -12,7 +12,7 @@ const UNLIMITED_LOCKS_USER_IDS = new Set<string>([]);
 // memory, so the lookup happens once per account per server start).
 const UNLIMITED_LOCKS_EMAILS = new Set(['jamesmwood@btinternet.com']);
 const unlimitedByLookup = new Map<string, boolean>();
-async function hasUnlimitedLocks(userId: string): Promise<boolean> {
+export async function hasUnlimitedLocks(userId: string): Promise<boolean> {
   if (UNLIMITED_LOCKS_USER_IDS.has(userId)) return true;
   const known = unlimitedByLookup.get(userId);
   if (known !== undefined) return known;
@@ -47,7 +47,7 @@ async function ledgerRows(userId: string, table: string, column: string): Promis
   }
 }
 export async function monthlyAllotment(userId: string): Promise<number> {
-  return (await hasFootballSubscription(userId)) ? FOOTBALL_PLAN_LOCKS : MONTHLY_LOCKS;
+  return (await hasFootballSubscription(userId)) ? Math.max(FOOTBALL_PLAN_LOCKS, MONTHLY_LOCKS) : MONTHLY_LOCKS;
 }
 export async function getOrCreateLockBalance(userId: string): Promise<LockBalance> {
   if (await hasUnlimitedLocks(userId)) return { balance: 999_999 };

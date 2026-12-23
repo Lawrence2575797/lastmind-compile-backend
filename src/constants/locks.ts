@@ -1,8 +1,9 @@
 // LM tokens (called Locks in the code and database): usage-based billing, deducted after the real API cost is measured.
 // 1 token = $0.0001 of API cost (modelPricing.ts).
 
-// Every account has the same allowance: £1 of AI use a month at $1.30 to the pound (3 December 2026).
-export const MONTHLY_LOCKS = 13_000;
+// Every account has the same allowance. Since 23 December 2026 the limit a student meets is the number of papers marked (MARKS_PER_MONTH in
+// routes/papers.ts); this is only a backstop on cost, set to cover those markings ($6 of AI use a month).
+export const MONTHLY_LOCKS = 60_000;
 
 // People who already subscribe to the football manager have 30,000 a month, to use anywhere on the site, as they were sold.
 export const FOOTBALL_PLAN_LOCKS = 30_000;

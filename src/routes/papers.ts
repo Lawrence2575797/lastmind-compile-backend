@@ -3,7 +3,9 @@ import { requireAuth } from '../services/authMiddleware';
 import { requireSite } from '../services/projectAccess';
 import { logError } from '../services/errorLog';
 import { costlyEndpointLimiter } from '../services/rateLimiters';
-import { InsufficientLocksError } from '../services/lockService';
+import { InsufficientLocksError, hasUnlimitedLocks } from '../services/lockService';
+import { supabaseAdmin } from '../services/supabaseAdmin';
+import { monthlyPeriod } from '../services/subscriptionService';
 import { callClaudeTutor, MODELS, usedRecently } from '../services/claudeClient';
 import { TUTOR_RULES } from '../constants/tutorPrompt';
 import { MATHS_SPEC_GCSE_HIGHER } from '../constants/mathsSpecGcseHigher';
@@ -97,11 +99,23 @@ Give a result for every part. Put the annotation where the problem is: on the wo
 ${MEMORY_FORMAT}`;
 }
 
+// How many times a paper can be marked in a calendar month, across all papers: enough to do each of them several times.
+// Counted from the usage ledger (one 'paper-mark' row per marking; a retry inside one marking is 'paper-mark-retry'). The owner's accounts are not limited.
+export const MARKS_PER_MONTH = 15;
+async function marksThisMonth(userId: string): Promise<number> {
+  const { count, error } = await supabaseAdmin.from('lock_transactions').select('user_id', { count: 'exact', head: true })
+    .eq('user_id', userId).eq('reason', 'paper-mark').gte('created_at', monthlyPeriod().period_start);
+  if (error) { logError('server', 'counting paper markings', error.message); return 0; }   // the count failing never stops a marking
+  return count || 0;
+}
+
 // POST /tutor/paper/mark  { paperId, answers: {part: text}, work: [{id, q, text}], ink?: [{q, part, data}], memory?, today? }  ->  { results, notes, summary, total, max, memory }
 router.post('/tutor/paper/mark', requireAuth, requireSite, costlyEndpointLimiter, async (req: Request, res: Response) => {
   if (!req.userEmail) return res.status(401).json({ error: 'sign up to have papers marked' });
   const paper = PAPERS[String(req.body?.paperId || '')];
   if (!paper) return res.status(400).json({ error: 'unknown paper' });
+  if (!(await hasUnlimitedLocks(req.userId as string)) && (await marksThisMonth(req.userId as string)) >= MARKS_PER_MONTH)
+    return res.status(402).json({ error: `${MARKS_PER_MONTH} papers have been marked this month`, code: 'MARK_LIMIT', limit: MARKS_PER_MONTH });
   const given = req.body?.answers && typeof req.body.answers === 'object' ? req.body.answers : {};
   const answers: Record<string, string> = {};
   paper.parts.forEach((p) => { const a = given[p.part]; answers[p.part] = typeof a === 'string' ? a.slice(0, 3000) : ''; });
@@ -139,7 +153,7 @@ router.post('/tutor/paper/mark', requireAuth, requireSite, costlyEndpointLimiter
       system: [usedRecently(MODELS.compile, marking) ? cached(marking) : { type: 'text', text: marking }, { type: 'text', text: memoryText(memory) }],
       messages: [{ role: 'user', content: `My paper (powers as ^(...), fractions as (a)/(b), roots as √(...)):\n${script}` }],
       images: ink.map((p: any) => ({ label: p.label, data: p.data })),
-      maxTokens: 10000, userId, meteredReason: 'paper-mark',
+      maxTokens: 10000, userId, meteredReason: go === 1 ? 'paper-mark' : 'paper-mark-retry',
     });
     try { out = parseReply(raw); } catch (e) { if (go === 2) throw e; continue; }
     got = new Map<string, number>();

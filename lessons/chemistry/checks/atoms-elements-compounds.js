@@ -1,0 +1,67 @@
+// Check: Atoms, elements, compounds and equations
+module.exports = {
+  lesson: 'atoms-elements-compounds',
+  plan: ['kae.element', 'kae.compound', 'kae.split', 'kae.name', 'kae.count', 'kae.conserve', 'kae.balance'],
+  C: {
+    'kae.element': { t: 'An element has one type of atom', main: 'KAE-1a', spare: 'KAE-1b', mis: 'CHM-ELCOMP' },
+    'kae.compound': { t: 'A compound: elements chemically combined in fixed proportions', main: 'KAE-2a', spare: 'KAE-2b', mis: 'CHM-ELCOMP' },
+    'kae.split': { t: 'Only a reaction splits a compound', main: 'KAE-3a', spare: 'KAE-3b', mis: 'CHM-ELCOMP' },
+    'kae.name': { t: 'Naming compounds: -ide, -ate, prefixes', main: 'KAE-4a', spare: 'KAE-4b', mis: 'CHM-IDEATE' },
+    'kae.count': { t: 'Counting atoms in a formula', main: 'KAE-5a', spare: 'KAE-5b', mis: 'CHM-COUNT' },
+    'kae.conserve': { t: 'Atoms are rearranged, never made or destroyed', main: 'KAE-6a', spare: 'KAE-6b', mis: 'CHM-BALANCE' },
+    'kae.balance': { t: 'Balancing with the big numbers only', main: 'KAE-7a', spare: 'KAE-7b', mis: 'CHM-BALANCE' },
+  },
+  Q: {
+    'KAE-1a': { k: 'text', q: 'What is an element?', marks: 1,
+      pts: [{ m: 'a substance made of only one type of atom', any: ['one|single|same type|kind|sort atom', 'only one atom', 'one type'], mis: 'CHM-ELCOMP', not: [['two|more|different atoms|elements'], 'CHM-ELCOMP', 'That describes a compound or a mixture', 'always'] }],
+      good: ['A substance made of only one type of atom.'],
+      bad: [['A substance made of two different atoms.', 0]] },
+    'KAE-1b': { k: 'pick', q: 'Which of these is an element?', o: [['O₂', true], ['H₂O', 'CHM-ELCOMP', 'Water has hydrogen and oxygen atoms bonded: a compound'], ['CO', 'CHM-ELCOMP', 'Carbon monoxide has carbon and oxygen: a compound']] },
+
+    'KAE-2a': { k: 'text', q: 'Define a compound.', marks: 2,
+      pts: [{ m: 'two or more elements chemically combined (bonded)', any: ['two|more elements|atoms chemically|bonded|joined|combined', 'chemically combined|bonded'], mis: 'CHM-ELCOMP', not: [['not chemically combined|bonded'], 'CHM-ELCOMP', 'Not combined is a mixture', 'always'] },
+        { m: 'in fixed proportions', any: ['fixed|set|definite proportion|proportions|ratio|amounts'] }],
+      good: ['Two or more elements chemically combined in fixed proportions.'],
+      bad: [['Two or more elements mixed together.', 0], ['Two or more elements chemically combined.', 1]] },
+    'KAE-2b': { k: 'pick', q: 'Water is always H₂O. Which part of the definition of a compound does this show?', o: [['the elements are in fixed proportions', true], ['the elements are not bonded', 'CHM-ELCOMP', 'In a compound they are bonded'], ['it has only one type of atom', 'CHM-ELCOMP', 'Water has two types of atom']] },
+
+    'KAE-3a': { k: 'pick', q: 'How can iron sulfide be separated into iron and sulfur?', o: [['only by a chemical reaction', true], ['with a magnet', 'CHM-ELCOMP', 'A magnet separates a mixture of iron and sulfur, not the compound'], ['by filtering', 'CHM-ELCOMP', 'Physical methods cannot break bonds']] },
+    'KAE-3b': { k: 'text', q: 'Why can a compound not be separated into its elements by filtering or distilling?', marks: 1,
+      pts: [{ m: 'its atoms are chemically bonded, so a reaction is needed to break the bonds', any: ['bonded|bonds|chemically combined', 'chemical reaction|change'], mis: 'CHM-ELCOMP' }],
+      good: ['The elements are chemically bonded, so only a chemical reaction can separate them.'],
+      bad: [['It is too small.', 0]] },
+
+    'KAE-4a': { k: 'pick', q: 'Magnesium reacts with oxygen. Name the product.', o: [['magnesium oxide', true], ['magnesium oxygen', 'CHM-IDEATE', 'The non-metal ending changes to -ide'], ['magnesium oxate', 'CHM-IDEATE', '-ate means a third element, oxygen, as well']] },
+    'KAE-4b': { k: 'many', q: 'Tick every element in calcium carbonate.', o: [['calcium', true], ['carbon', true], ['oxygen', true], ['sodium', false, 'CHM-IDEATE'], ['nitrogen', false, 'CHM-IDEATE']] },
+
+    'KAE-5a': { k: 'num', q: 'How many atoms are there altogether in one Ca(OH)₂?', a: [5], w: { '4': ['CHM-COUNT', 'The 2 doubles both O and H'], '3': ['CHM-COUNT', 'The 2 after the bracket multiplies everything inside'] } },
+    'KAE-5b': { k: 'num', q: 'How many hydrogen atoms are in 3H₂O?', a: [6], w: { '2': ['CHM-COUNT', 'The 3 in front means three molecules'], '5': ['CHM-COUNT', 'The 3 multiplies, it does not add'] } },
+
+    'KAE-6a': { k: 'text', q: 'Why must a symbol equation be balanced?', marks: 1,
+      pts: [{ m: 'atoms are not made or destroyed in a reaction', any: ['atoms|mass not|cannot|never made|created|destroyed|lost', 'no atoms made|created|destroyed|lost', 'not made|created|destroyed', 'atoms conserved', 'same number atoms'], mis: 'CHM-BALANCE' }],
+      good: ['Because no atoms are made or destroyed in a reaction.', 'There must be the same number of each atom on both sides because atoms are not created or destroyed.'],
+      bad: [['To make it look neat.', 0]] },
+    'KAE-6b': { k: 'pick', q: '`12` g of magnesium reacts with `8` g of oxygen. What mass of magnesium oxide forms?', o: [['`20` g', true], ['`12` g', 'CHM-BALANCE', 'All the atoms end up in the product'], ['`4` g', 'CHM-BALANCE', 'Mass is not lost: add them']] },
+
+    'KAE-7a': { k: 'pick', q: 'Balance: H₂ + O₂ → H₂O', o: [['2H₂ + O₂ → 2H₂O', true], ['H₂ + O₂ → H₂O₂', 'CHM-BALANCE', 'Changing the small numbers makes a different substance'], ['H₂ + O → H₂O', 'CHM-BALANCE', 'Oxygen is O₂']] },
+    'KAE-7b': { k: 'pick', q: 'Balance: CH₄ + O₂ → CO₂ + H₂O', o: [['CH₄ + 2O₂ → CO₂ + 2H₂O', true], ['CH₄ + O₂ → CO₂ + 2H₂O', 'CHM-BALANCE', 'Count the oxygen: 4 on the right'], ['CH₄ + O₄ → CO₂ + H₄O', 'CHM-BALANCE', 'Only the big numbers in front may change']] },
+  },
+  MIS: {
+    'CHM-ELCOMP': { t: 'Mixes up elements, compounds and mixtures', check: 'KAE-1b',
+      clash: 'Iron and sulfur stirred together can be pulled apart with a magnet. Heated, they make iron sulfide, which a magnet cannot separate. What changed?',
+      teach: ['Element: one type of atom', 'Compound: different elements bonded, in fixed proportions', 'Mixture: not bonded, so it can be separated physically'],
+      g: ['CO₂ has carbon and oxygen atoms bonded together. Element or compound?', 'compound', 'Two elements, bonded.', 'compound'] },
+    'CHM-IDEATE': { t: 'Mixes up -ide and -ate names', check: 'KAE-4b',
+      clash: 'Sodium chloride is NaCl. Sodium chlorate is NaClO₃. What has the -ate added?',
+      teach: ['Metal + one non-metal: the non-metal ends in -ide', '-ate: oxygen is in it as well', 'mono 1, di 2, tri 3'],
+      g: ['Which element does copper sulfate contain that copper sulfide does not?', 'oxygen', '-ate means oxygen too.', 'oxygen'] },
+    'CHM-COUNT': { t: 'Miscounts atoms in a formula', check: 'KAE-5b',
+      clash: 'Ca(OH)₂ is calcium hydroxide: one Ca and two OH groups. How many O atoms is that?',
+      teach: ['A small number counts the atom just before it', 'A number after a bracket multiplies everything inside', 'A big number in front multiplies the whole formula'],
+      g: ['How many oxygen atoms are in 2CO₂?', '4', '2 molecules × 2 O each.'] },
+    'CHM-BALANCE': { t: 'Balances by changing formulae, or forgets atoms are conserved', check: 'KAE-7a',
+      clash: 'H₂O₂ is hydrogen peroxide, a bleach. If you balance by writing H₂O₂ instead of 2H₂O, what have you made?',
+      teach: ['Atoms are rearranged, never made or destroyed', 'Change only the big numbers in front', 'Count every element on both sides at the end'],
+      g: ['Balance: Mg + O₂ → MgO. What number goes in front of MgO?', '2', 'Then 2 in front of Mg as well.'] },
+  },
+};

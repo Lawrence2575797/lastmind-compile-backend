@@ -1,0 +1,67 @@
+// Check: Group 7, the halogens
+module.exports = {
+  lesson: 'group-7',
+  plan: ['kg7.diatomic', 'kg7.states', 'kg7.ion', 'kg7.trend', 'kg7.displace', 'kg7.results', 'kg7.predict'],
+  C: {
+    'kg7.diatomic': { t: 'Seven outer electrons, diatomic molecules', main: 'KG7-1a', spare: 'KG7-1b', mis: 'CHM-HALIDE' },
+    'kg7.states': { t: 'Colours, states and rising boiling points', main: 'KG7-2a', spare: 'KG7-2b', mis: 'CHM-G7STATE' },
+    'kg7.ion': { t: 'Halogens gain an electron to form −1 ions', main: 'KG7-3a', spare: 'KG7-3b', mis: 'CHM-GAINLOSE' },
+    'kg7.trend': { t: 'Why reactivity decreases down Group 7', main: 'KG7-4a', spare: 'KG7-4b', mis: 'CHM-G7TREND' },
+    'kg7.displace': { t: 'A more reactive halogen displaces a less reactive one', main: 'KG7-5a', spare: 'KG7-5b', mis: 'CHM-DISPLACE' },
+    'kg7.results': { t: 'Reading a displacement results grid', main: 'KG7-6a', spare: 'KG7-6b', mis: 'CHM-DISPLACE' },
+    'kg7.predict': { t: 'Predicting astatine', main: 'KG7-7a', spare: 'KG7-7b', mis: 'CHM-G7TREND' },
+  },
+  Q: {
+    'KG7-1a': { k: 'pick', q: 'How is chlorine written in an equation?', o: [['Cl₂', true], ['Cl', 'CHM-HALIDE', 'Halogens exist as pairs of atoms'], ['Cl⁻', 'CHM-HALIDE', 'That is the chloride ion']] },
+    'KG7-1b': { k: 'pick', q: 'How many electrons are in the outer shell of a halogen atom?', o: [['`7`', true], ['`1`', 'CHM-GAINLOSE', 'That is Group 1'], ['`8`', 'CHM-GAINLOSE', 'That is a full shell, Group 0']] },
+
+    'KG7-2a': { k: 'pick', q: 'What does bromine look like at room temperature?', o: [['a red-brown liquid', true], ['a pale green gas', 'CHM-G7STATE', 'That is chlorine'], ['a grey-black solid', 'CHM-G7STATE', 'That is iodine']] },
+    'KG7-2b': { k: 'text', q: 'Explain why the boiling points of the halogens increase down the group.', marks: 2,
+      pts: [{ m: 'the molecules get bigger (larger relative molecular mass)', any: ['bigger|larger|heavier molecules', 'molecules bigger|larger|heavier', 'relative molecular mass', 'bigger|larger|heavier'] },
+        { m: 'so the forces between molecules are stronger', any: ['stronger forces', 'forces stronger', 'intermolecular', 'more energy'], mis: 'CHM-G7STATE', not: [['covalent bonds break|broken'], 'CHM-G7STATE', 'Boiling separates molecules; the bonds inside them stay', 'always'] }],
+      good: ['The molecules get bigger, so the forces between the molecules are stronger and need more energy to overcome.'],
+      bad: [['The covalent bonds get stronger and are broken.', 0], ['The molecules are bigger.', 1]] },
+
+    'KG7-3a': { k: 'pick', q: 'When chlorine reacts with sodium, each chlorine atom', o: [['gains an electron to form Cl⁻', true], ['loses an electron to form Cl⁺', 'CHM-GAINLOSE', 'Halogens need one more electron'], ['shares electrons with sodium', 'CHM-GAINLOSE', 'With a metal it forms ions']] },
+    'KG7-3b': { k: 'pick', q: 'Hydrogen reacts with chlorine. What kind of substance is hydrogen chloride?', o: [['a covalent molecule', true], ['an ionic compound', 'CHM-GAINLOSE', 'Two non-metals share electrons'], ['a mixture', 'CHM-ELCOMP', 'They are bonded']] },
+
+    'KG7-4a': { k: 'text', q: 'Explain why fluorine is more reactive than chlorine.', marks: 3,
+      pts: [{ m: 'fluorine has fewer shells, so the outer shell is closer to the nucleus', any: ['fewer|less shells', 'closer|nearer nucleus', 'closer|nearer', 'smaller'], mis: 'CHM-G7TREND' },
+        { m: 'so an incoming electron is more strongly attracted', any: ['stronger|more|greater attraction', 'attraction stronger|greater', 'more strongly attracted', 'attracted more|strongly'], mis: 'CHM-G7TREND' },
+        { m: 'so it gains an electron more easily', any: ['gains|gain|gained more easily', 'easier gain|gains|gained', 'gain easily|easier'], mis: 'CHM-GAINLOSE' }],
+      good: ['Fluorine has fewer shells, so its outer shell is closer to the nucleus and an incoming electron is more strongly attracted, so it gains an electron more easily.'],
+      bad: [['Fluorine is smaller.', 1], ['Fluorine loses electrons more easily.', 0], ['It has fewer shells, so the electron is more strongly attracted.', 2]] },
+    'KG7-4b': { k: 'pick', q: 'Down Group 7, reactivity', o: [['decreases', true], ['increases', 'CHM-G7TREND', 'That is Group 1: halogens gain electrons, which gets harder'], ['stays the same', 'CHM-G7TREND', 'Fluorine is the most reactive']] },
+
+    'KG7-5a': { k: 'pick', q: 'Chlorine water is added to potassium iodide solution. What happens?', o: [['iodine is displaced and the solution turns brown', true], ['no reaction', 'CHM-DISPLACE', 'Chlorine is more reactive than iodine'], ['chlorine is displaced', 'CHM-DISPLACE', 'The more reactive halogen does the displacing']] },
+    'KG7-5b': { k: 'pick', q: 'Complete: Cl₂ + 2KBr →', o: [['2KCl + Br₂', true], ['2KBr + Cl₂', 'CHM-DISPLACE', 'Chlorine takes the potassium'], ['no reaction', 'CHM-DISPLACE', 'Chlorine is more reactive than bromine']] },
+
+    'KG7-6a': { k: 'pick', q: 'Bromine water is added to potassium chloride solution. What happens?', o: [['no reaction', true], ['chlorine is displaced', 'CHM-DISPLACE', 'Bromine is less reactive than chlorine'], ['the solution turns brown', 'CHM-DISPLACE', 'Brown is iodine, which is not there']] },
+    'KG7-6b': { k: 'text', q: 'Explain why chlorine displaces bromine from potassium bromide.', marks: 2,
+      pts: [{ m: 'chlorine is more reactive than bromine', any: ['chlorine more reactive', 'bromine less reactive'], mis: 'CHM-DISPLACE', not: [['bromine more reactive'], 'CHM-DISPLACE', 'Chlorine is the more reactive one', 'always'] },
+        { m: 'it attracts electrons more strongly, so takes the electron from the bromide ion', any: ['attracts|takes|gains electron|electrons', 'electron|electrons bromide', 'stronger attraction'] }],
+      good: ['Chlorine is more reactive than bromine: it attracts electrons more strongly, so it takes the electron from the bromide ion.'],
+      bad: [['Bromine is more reactive.', 0], ['Chlorine is more reactive.', 1]] },
+
+    'KG7-7a': { k: 'pick', q: 'Astatine is below iodine. Which prediction is right?', o: [['it is a dark solid and less reactive than iodine', true], ['it is a gas and more reactive than iodine', 'CHM-G7TREND', 'Down the group: higher boiling points, less reactive'], ['it will displace iodide', 'CHM-G7TREND', 'It is less reactive than iodine']] },
+    'KG7-7b': { k: 'pick', q: 'Which halogen displaces neither chloride nor bromide?', o: [['iodine', true], ['chlorine', 'CHM-DISPLACE', 'Chlorine displaces bromide and iodide'], ['bromine', 'CHM-DISPLACE', 'Bromine displaces iodide']] },
+  },
+  MIS: {
+    'CHM-HALIDE': { t: 'Mixes up the halogen with its ion or writes single atoms', check: 'KG7-1a',
+      clash: 'Chlorine gas is green and poisonous. Chloride ions in table salt are neither. Are they the same thing?',
+      teach: ['Halogens are diatomic: F₂, Cl₂, Br₂, I₂', 'The element is chlorine, Cl₂; the ion is chloride, Cl⁻', 'Use -ide only in a compound'],
+      g: ['Write the formula of a bromine molecule.', 'Br₂', 'Two atoms share a pair of electrons.', 'br2|br₂'] },
+    'CHM-G7STATE': { t: 'Gets the halogen states or the boiling point reason wrong', check: 'KG7-2a',
+      clash: 'Chlorine is a gas, bromine a liquid, iodine a solid. Which way are boiling points going down the group?',
+      teach: ['Chlorine pale green gas; bromine red-brown liquid; iodine grey-black solid', 'Down the group: bigger molecules', 'Stronger forces between molecules: higher boiling points'],
+      g: ['Which halogen has the highest boiling point: chlorine, bromine or iodine?', 'iodine', 'Biggest molecules.', 'iodine'] },
+    'CHM-G7TREND': { t: 'Gets the reactivity trend in Group 7 wrong', check: 'KG7-4b',
+      clash: 'In Group 1 reactivity goes up because electrons are lost more easily. A halogen has to gain an electron. Is that easier when the nucleus is further away?',
+      teach: ['Halogens react by gaining an electron', 'Down the group the outer shell is further away, more shielded', 'Weaker attraction, so less reactive: F > Cl > Br > I'],
+      g: ['Which is more reactive: bromine or iodine?', 'bromine', 'Higher in the group.', 'bromine'] },
+    'CHM-DISPLACE': { t: 'Gets displacement the wrong way round', check: 'KG7-5a',
+      clash: 'Can a weaker team take the ball off a stronger team?',
+      teach: ['A more reactive halogen displaces a less reactive one from its salt', 'Cl displaces Br⁻ and I⁻; Br displaces I⁻ only; I displaces neither', 'Orange: bromine forms; brown: iodine forms'],
+      g: ['Does bromine displace iodine from potassium iodide?', 'yes', 'Bromine is more reactive than iodine.', 'yes'] },
+  },
+};

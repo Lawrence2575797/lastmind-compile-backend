@@ -1,0 +1,61 @@
+// Check: Mixtures and separating them
+module.exports = {
+  lesson: 'mixtures-separation',
+  plan: ['kms.mixture', 'kms.filter', 'kms.crystal', 'kms.distil', 'kms.fraction', 'kms.choose'],
+  C: {
+    'kms.mixture': { t: 'A mixture is not chemically combined', main: 'KMS-1a', spare: 'KMS-1b', mis: 'CHM-ELCOMP' },
+    'kms.filter': { t: 'Filtration: insoluble solid from a liquid', main: 'KMS-2a', spare: 'KMS-2b', mis: 'CHM-SEPMETH' },
+    'kms.crystal': { t: 'Crystallisation: a soluble solid from its solution', main: 'KMS-3a', spare: 'KMS-3b', mis: 'CHM-SEPMETH' },
+    'kms.distil': { t: 'Simple distillation: the solvent from a solution', main: 'KMS-4a', spare: 'KMS-4b', mis: 'CHM-SEPMETH' },
+    'kms.fraction': { t: 'Fractional distillation: liquids with different boiling points', main: 'KMS-5a', spare: 'KMS-5b', mis: 'CHM-BPORDER' },
+    'kms.choose': { t: 'Choosing and combining methods', main: 'KMS-6a', spare: 'KMS-6b', mis: 'CHM-SEPMETH' },
+  },
+  Q: {
+    'KMS-1a': { k: 'text', q: 'Define a mixture.', marks: 1,
+      pts: [{ m: 'two or more elements or compounds not chemically combined', any: ['not chemically combined|bonded|joined', 'not bonded|combined'], mis: 'CHM-ELCOMP' }],
+      good: ['Two or more elements or compounds not chemically combined together.'],
+      bad: [['Two elements chemically combined.', 0]] },
+    'KMS-1b': { k: 'pick', q: 'Why can a mixture be separated by physical methods?', o: [['its substances are not bonded together', true], ['its substances are bonded in fixed proportions', 'CHM-ELCOMP', 'That is a compound'], ['it contains only one substance', 'CHM-ELCOMP', 'A mixture has two or more']] },
+
+    'KMS-2a': { k: 'pick', q: 'Which method separates sand from salt solution?', o: [['filtration', true], ['crystallisation', 'CHM-SEPMETH', 'That gets the salt out of the solution'], ['fractional distillation', 'CHM-SEPMETH', 'That separates liquids']] },
+    'KMS-2b': { k: 'text', q: 'Explain why sand stays on the filter paper but salt solution passes through.', marks: 2,
+      pts: [{ m: 'sand pieces are too big to pass through the holes', any: ['sand big|bigger|large|larger', 'sand insoluble', 'too big|large'] },
+        { m: 'dissolved salt and water particles are small enough to pass through', any: ['salt|water|dissolved particles small|smaller|tiny', 'small enough', 'dissolved'] }],
+      good: ['The sand grains are too big to pass through the holes, but the dissolved salt and water particles are small enough to go through.'],
+      bad: [['The sand is heavier.', 0], ['The sand is too big.', 1]] },
+
+    'KMS-3a': { k: 'pick', q: 'When crystallising copper sulfate, when should you stop heating the solution?', o: [['when crystals start to form at the edge', true], ['when all the water has boiled away', 'CHM-SEPMETH', 'Boiling dry can decompose the salt and makes it spit'], ['as soon as it is warm', 'CHM-SEPMETH', 'Evaporate some water first so the solution is saturated']] },
+    'KMS-3b': { k: 'pick', q: 'Why do crystals form as the hot saturated solution cools?', o: [['less solid can dissolve in cold water', true], ['the solid reacts with the water', 'CHM-SEPMETH', 'Nothing new is made'], ['the water boils away', 'CHM-SEPMETH', 'It is cooling, not boiling']] },
+
+    'KMS-4a': { k: 'text', q: 'In simple distillation of salt water, explain how pure water is collected.', marks: 2,
+      pts: [{ m: 'the water boils (evaporates) and the salt stays behind', any: ['water boils|evaporates|gas|vapour', 'salt stays|left|remains'] },
+        { m: 'the vapour condenses in the condenser', any: ['condenses|condenser|cooled|cools'] }],
+      good: ['The water boils and turns to vapour, leaving the salt behind, then the vapour condenses back to liquid in the condenser.'],
+      bad: [['The salt is filtered out.', 0], ['The water condenses.', 1]] },
+    'KMS-4b': { k: 'pick', q: 'Why does cold water enter the condenser at the bottom?', o: [['so the jacket fills completely and cools best', true], ['so the water can drip out faster', 'CHM-SEPMETH', 'It is about filling the jacket'], ['to heat the vapour', 'CHM-SEPMETH', 'The condenser cools']] },
+
+    'KMS-5a': { k: 'pick', q: 'A mixture of ethanol (boils at `78` °C) and water (`100` °C) is fractionally distilled. Which reaches the condenser first?', o: [['ethanol', true], ['water', 'CHM-BPORDER', 'The lower boiling point comes over first'], ['both together', 'CHM-BPORDER', 'The column separates them by boiling point']] },
+    'KMS-5b': { k: 'text', q: 'How do you know, during fractional distillation, that the next fraction is coming over?', marks: 1,
+      pts: [{ m: 'the thermometer reading rises to the next boiling point', any: ['thermometer|temperature rises|goes up|increases|changes', 'next boiling point'] }],
+      good: ['The temperature on the thermometer rises to the next boiling point.'],
+      bad: [['It changes colour.', 0]] },
+
+    'KMS-6a': { k: 'text', q: 'Rock salt is salt mixed with sand. Describe how to get dry salt crystals from it.', marks: 3,
+      pts: [{ m: 'dissolve in water', any: ['dissolve', 'add water', 'mix water'] },
+        { m: 'filter off the sand', any: ['filter|filtration'] },
+        { m: 'crystallise (evaporate) the salt from the filtrate', any: ['crystallise|crystallisation|evaporate|heat|evaporating'] }],
+      good: ['Dissolve it in water, filter off the sand, then heat the filtrate to evaporate some water and leave it to crystallise.'],
+      bad: [['Filter it.', 1], ['Dissolve it and filter it.', 2]] },
+    'KMS-6b': { k: 'pick', q: 'Which method gets the dyes apart in a black ink?', o: [['chromatography', true], ['filtration', 'CHM-SEPMETH', 'The dyes are dissolved'], ['crystallisation', 'CHM-SEPMETH', 'That gives one solid, not the separate dyes']] },
+  },
+  MIS: {
+    'CHM-SEPMETH': { t: 'Picks a separation method that uses the wrong property', check: 'KMS-2a',
+      clash: 'Filter paper stops big pieces. Is dissolved salt in big pieces?',
+      teach: ['Insoluble solid + liquid: filtration', 'Solid from a solution: crystallisation; the solvent: simple distillation', 'Liquids that mix: fractional distillation; dyes: chromatography'],
+      g: ['You want pure water from sea water. Which method?', 'simple distillation', 'You want the solvent.', 'distillation|distil'] },
+    'CHM-BPORDER': { t: 'Thinks the higher boiling point comes off first', check: 'KMS-5a',
+      clash: 'At 85 °C, which liquid is boiling: one that boils at 78 °C or one that boils at 100 °C?',
+      teach: ['The column is hot at the bottom, cooler at the top', 'High boiling points condense and drip back', 'The lowest boiling point reaches the condenser first'],
+      g: ['Liquid A boils at 65 °C, liquid B at 118 °C. Which distils first?', 'A', 'Lower boiling point.', 'a'] },
+  },
+};

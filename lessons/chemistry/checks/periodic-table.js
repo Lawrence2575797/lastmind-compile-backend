@@ -1,0 +1,65 @@
+// Check: The periodic table, metals and non-metals
+module.exports = {
+  lesson: 'periodic-table',
+  plan: ['kpt.order', 'kpt.groups', 'kpt.weight', 'kpt.mendeleev', 'kpt.isotopes', 'kpt.metal', 'kpt.props'],
+  C: {
+    'kpt.order': { t: 'Arranged in order of atomic number', main: 'KPT-1a', spare: 'KPT-1b', mis: 'CHM-ORDER' },
+    'kpt.groups': { t: 'Groups share properties because of outer electrons', main: 'KPT-2a', spare: 'KPT-2b', mis: 'CHM-GROUPPER' },
+    'kpt.weight': { t: 'Early tables ordered by atomic weight', main: 'KPT-3a', spare: 'KPT-3b', mis: 'CHM-ORDER' },
+    'kpt.mendeleev': { t: 'Mendeleev: gaps, swaps and predictions', main: 'KPT-4a', spare: 'KPT-4b', mis: 'CHM-MENDEL' },
+    'kpt.isotopes': { t: 'Isotopes explain why weight order failed', main: 'KPT-5a', spare: 'KPT-5b', mis: 'CHM-ORDER' },
+    'kpt.metal': { t: 'Metals form positive ions', main: 'KPT-6a', spare: 'KPT-6b', mis: 'CHM-METAL' },
+    'kpt.props': { t: 'Properties of metals and non-metals', main: 'KPT-7a', spare: 'KPT-7b', mis: 'CHM-METAL' },
+  },
+  Q: {
+    'KPT-1a': { k: 'pick', q: 'The modern periodic table is arranged in order of', o: [['atomic number', true], ['atomic weight', 'CHM-ORDER', 'That was the early tables'], ['date of discovery', 'CHM-ORDER', 'It is by proton number']] },
+    'KPT-1b': { k: 'pick', q: 'Why is it called the “periodic” table?', o: [['similar properties recur at regular intervals', true], ['it was made over a long period of time', 'CHM-ORDER', 'It is about a repeating pattern'], ['the elements are listed in alphabetical order', 'CHM-ORDER', 'They are in atomic number order']] },
+
+    'KPT-2a': { k: 'text', q: 'Why do elements in the same group have similar chemical properties?', marks: 1,
+      pts: [{ m: 'they have the same number of electrons in the outer shell', any: ['same number electrons outer|outside|last', 'same outer|outside electrons', 'same number outer'], mis: 'CHM-GROUPPER' }],
+      good: ['They have the same number of electrons in their outer shell.'],
+      bad: [['They have the same number of shells.', 0]] },
+    'KPT-2b': { k: 'pick', q: 'Elements in the same period have the same number of', o: [['shells', true], ['outer electrons', 'CHM-GROUPPER', 'That is elements in the same group'], ['neutrons', 'CHM-GROUPPER', 'The period is the number of shells']] },
+
+    'KPT-3a': { k: 'pick', q: 'Before protons were known, what did scientists use to order the elements?', o: [['atomic weight', true], ['atomic number', 'CHM-ORDER', 'Atomic number counts protons, which were not yet known'], ['electronic structure', 'CHM-ORDER', 'Electrons in shells came later']] },
+    'KPT-3b': { k: 'text', q: 'Give one problem with early periodic tables that used atomic weight order strictly.', marks: 1,
+      pts: [{ m: 'some elements were put in groups with the wrong properties (or the tables were incomplete)', any: ['wrong|different properties', 'wrong group|groups|place', 'incomplete|missing', 'not all', 'not similar'], mis: 'CHM-ORDER' }],
+      good: ['Some elements were placed in groups with elements that had different properties.', 'The tables were incomplete.'],
+      bad: [['They were too big.', 0]] },
+
+    'KPT-4a': { k: 'text', q: 'Describe two things Mendeleev did that made his table better than earlier ones.', marks: 2,
+      pts: [{ m: 'left gaps for elements not yet discovered', any: ['gaps|gap|spaces', 'left space', 'undiscovered'], mis: 'CHM-MENDEL' },
+        { m: 'changed the order of some atomic weights so elements matched their group', any: ['changed|swapped|switched order', 'swapped|switched|changed elements|some', 'not strictly weight'], mis: 'CHM-MENDEL' },
+        { m: 'predicted the properties of undiscovered elements', any: ['predicted|predict|predictions'] }],
+      good: ['He left gaps for elements not yet discovered and swapped the order of some elements so they fitted their groups.', 'He left gaps and predicted the properties of the missing elements.'],
+      bad: [['He used atomic number.', 0], ['He left gaps.', 1]] },
+    'KPT-4b': { k: 'pick', q: 'What made scientists accept Mendeleev’s table?', o: [['elements were found that fitted his gaps and matched his predictions', true], ['he used atomic numbers', 'CHM-MENDEL', 'Protons were not known then'], ['it included every element', 'CHM-MENDEL', 'It had gaps']] },
+
+    'KPT-5a': { k: 'text', q: 'Explain how the discovery of isotopes showed why ordering by atomic weight was not always right.', marks: 2,
+      pts: [{ m: 'atomic weight depends on the neutrons in the isotopes', any: ['neutrons', 'isotopes different mass|masses|weight'], mis: 'CHM-ORDER' },
+        { m: 'it is the number of protons that decides the element and its place', any: ['protons|atomic number decides|determines|order|place|element', 'protons', 'atomic number'] }],
+      good: ['Atomic weight depends on how many neutrons the isotopes have, but it is the number of protons that decides the element and its place.'],
+      bad: [['Isotopes are radioactive.', 0], ['Atomic weight depends on neutrons.', 1]] },
+    'KPT-5b': { k: 'pick', q: 'Tellurium has a higher relative atomic mass than iodine, but comes before it. Why?', o: [['it has fewer protons', true], ['it was discovered first', 'CHM-ORDER', 'Order is by proton number'], ['it has fewer neutrons', 'CHM-ORDER', 'More neutrons is why it is heavier']] },
+
+    'KPT-6a': { k: 'pick', q: 'A metal is an element that', o: [['reacts to form positive ions', true], ['reacts to form negative ions', 'CHM-METAL', 'Non-metals form negative ions'], ['has a full outer shell', 'CHM-METAL', 'That is Group 0']] },
+    'KPT-6b': { k: 'pick', q: 'An element is 2,8,2. Is it a metal?', o: [['yes: it loses 2 electrons to form a positive ion', true], ['no: it gains 6 electrons', 'CHM-METAL', 'Losing 2 is far easier than gaining 6'], ['no: it has 3 shells', 'CHM-METAL', 'It is the outer electrons that decide']] },
+
+    'KPT-7a': { k: 'many', q: 'Tick every typical property of a non-metal.', o: [['low boiling point', true], ['poor conductor of electricity', true], ['brittle when solid', true], ['shiny', false, 'CHM-METAL'], ['malleable', false, 'CHM-METAL']] },
+    'KPT-7b': { k: 'pick', q: 'Where are most metals found in the periodic table?', o: [['to the left and towards the bottom', true], ['to the top right', 'CHM-METAL', 'That is the non-metals'], ['only in Group 0', 'CHM-METAL', 'Group 0 is the noble gases']] },
+  },
+  MIS: {
+    'CHM-ORDER': { t: 'Thinks the table is ordered by atomic weight', check: 'KPT-1a',
+      clash: 'Argon (A_r 40) comes before potassium (A_r 39). If the order were by weight, which should come first?',
+      teach: ['The modern table: order of atomic number (protons)', 'Early tables used atomic weight, which put some elements in the wrong groups', 'Isotopes explain why: neutrons change the weight, not the element'],
+      g: ['What does the modern periodic table order elements by?', 'atomic number', 'The number of protons.', 'atomic number|protons|proton number'] },
+    'CHM-MENDEL': { t: 'Forgets what Mendeleev actually did', check: 'KPT-4b',
+      clash: 'Mendeleev left a gap below aluminium and described the missing element. Gallium was found and fitted. What did that do for his table?',
+      teach: ['He left gaps for undiscovered elements', 'He swapped some elements so groups matched', 'His predictions came true: gallium, germanium'],
+      g: ['Why did Mendeleev leave gaps in his table?', 'for undiscovered elements', 'He expected them to be found.', 'undiscovered|not yet discovered|missing|discovered'] },
+    'CHM-METAL': { t: 'Mixes up metals and non-metals', check: 'KPT-6a',
+      clash: 'Sodium is 2,8,1. Is it easier to lose 1 electron or gain 7?',
+      teach: ['Metals: 1 to 3 outer electrons, lost to form positive ions', 'Non-metals: gain or share electrons', 'Metals: shiny, conduct, malleable; non-metals: dull, brittle, low boiling points'],
+      g: ['Magnesium forms Mg²⁺ ions. Metal or non-metal?', 'metal', 'It forms a positive ion.', 'metal'] },
+  },
+};

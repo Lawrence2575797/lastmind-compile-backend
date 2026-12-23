@@ -1,0 +1,70 @@
+// Check: Density
+module.exports = {
+  lesson: 'density',
+  plan: ['pde.def', 'pde.calc', 'pde.units', 'pde.mass', 'pde.particles', 'pde.float', 'pde.eureka', 'pde.liquid'],
+  C: {
+    'pde.def': { t: 'Density: mass per unit volume', main: 'PDE-1a', spare: 'PDE-1b', mis: 'PH-DENS' },
+    'pde.calc': { t: 'Working out a density', main: 'PDE-2a', spare: 'PDE-2b', mis: 'PH-DENS' },
+    'pde.units': { t: 'g/cm³ and kg/m³', main: 'PDE-3a', spare: 'PDE-3b', mis: 'PH-DUNITS' },
+    'pde.mass': { t: 'Finding mass or volume', main: 'PDE-4a', spare: 'PDE-4b', mis: 'PH-DENS' },
+    'pde.particles': { t: 'Density and the particle model', main: 'PDE-5a', spare: 'PDE-5b', mis: 'PH-PARTICLE' },
+    'pde.float': { t: 'Floating', main: 'PDE-6a', spare: 'PDE-6b', mis: 'PH-DENS' },
+    'pde.eureka': { t: 'Required practical 5: irregular solid', main: 'PDE-7a', spare: 'PDE-7b', mis: 'PH-RP5' },
+    'pde.liquid': { t: 'Required practical 5: a liquid', main: 'PDE-8a', spare: 'PDE-8b', mis: 'PH-RP5' },
+  },
+  Q: {
+    'PDE-1a': { k: 'pick', q: 'Density is', o: [['mass ÷ volume', true], ['volume ÷ mass', 'PH-DENS', 'Density is the mass in each unit of volume'], ['mass × volume', 'PH-DENS', 'Divide the mass by the volume']] },
+    'PDE-1b': { k: 'pick', q: 'A unit of density is', o: [['kg/m³', true], ['kg', 'PH-DENS', 'That is a unit of mass'], ['m³', 'PH-DENS', 'That is a unit of volume']] },
+
+    'PDE-2a': { k: 'num', q: 'A block has a mass of `5.4` kg and a volume of `0.0020` m³. Calculate its density.', unit: 'kg/m³', a: [2700], w: { '0.00037': ['PH-DENS', 'Divided volume by mass'], '0.0108': ['PH-DENS', 'Multiplied instead of dividing'] } },
+    'PDE-2b': { k: 'num', q: 'A cube has sides of `0.10` m and a mass of `8.9` kg. Calculate its density.', unit: 'kg/m³', a: [8900], w: { '89': ['PH-DENS', 'Used the area (0.01 m²), not the volume'], '0.00011': ['PH-DENS', 'Divided volume by mass'] } },
+
+    'PDE-3a': { k: 'num', q: 'Water has a density of `1.0` g/cm³. What is that in kg/m³?', unit: 'kg/m³', a: [1000], w: { '0.001': ['PH-DUNITS', 'Divided by 1000; 1 g/cm³ = 1000 kg/m³'], '1': ['PH-DUNITS', 'Changed the unit but not the number'] } },
+    'PDE-3b': { k: 'num', q: 'A stone of mass `78` g has a volume of `30` cm³. Calculate its density in kg/m³.', unit: 'kg/m³', a: [2600], w: { '2.6': ['PH-DUNITS', 'That is in g/cm³; multiply by 1000'], '0.0026': ['PH-DUNITS', 'Divided by 1000 instead of multiplying'] } },
+
+    'PDE-4a': { k: 'num', q: 'Oil has a density of `0.92` g/cm³. Calculate the mass of `250` cm³ of oil.', unit: 'g', a: [230], w: { '271.7': ['PH-DENS', 'Divided instead of multiplying'], '0.0037': ['PH-DENS', 'Divided density by volume'] } },
+    'PDE-4b': { k: 'num', q: 'A `540` g piece of aluminium has a density of `2.7` g/cm³. Calculate its volume.', unit: 'cm³', a: [200], w: { '1458': ['PH-DENS', 'Multiplied instead of dividing'], '0.005': ['PH-DENS', 'Divided density by mass'] } },
+
+    'PDE-5a': { k: 'text', q: 'Explain why a gas has a much lower density than a solid, using the particle model.', marks: 2,
+      pts: [{ m: 'gas particles are much further apart', any: ['gas far|further apart|spread', 'far|further apart', 'solid close|closer together|packed'], mis: 'PH-PARTICLE', not: [['particles bigger|smaller|lighter'], 'PH-PARTICLE', 'The particles stay the same size; it is their spacing', 'always'] },
+        { m: 'so there is less mass in each unit of volume', any: ['less mass volume|space|m3|cm3', 'less mass', 'fewer particles volume|space'] }],
+      good: ['The gas particles are much further apart, so there is less mass in each unit of volume.'],
+      bad: [['Gas particles are lighter.', 0], ['Gas particles are far apart.', 1]] },
+    'PDE-5b': { k: 'pick', q: 'In a solid, the particles', o: [['are close together in a regular pattern and vibrate about fixed positions', true], ['are far apart and move randomly', 'PH-PARTICLE', 'That is a gas'], ['are close together but move past each other', 'PH-PARTICLE', 'That is a liquid']] },
+
+    'PDE-6a': { k: 'pick', q: 'Which floats on water (density `1000` kg/m³)?', o: [['wood, `700` kg/m³', true], ['iron, `7900` kg/m³', 'PH-DENS', 'Denser than water: it sinks'], ['glass, `2500` kg/m³', 'PH-DENS', 'Denser than water: it sinks']] },
+    'PDE-6b': { k: 'pick', q: 'An object floats in a liquid if', o: [['its density is less than the liquid’s', true], ['its mass is small', 'PH-DENS', 'A huge ship floats: it is density that matters'], ['its density is more than the liquid’s', 'PH-DENS', 'Denser objects sink']] },
+
+    'PDE-7a': { k: 'text', q: 'Describe how to find the volume of an irregular stone using a eureka can.', marks: 3,
+      pts: [{ m: 'fill the eureka can until water runs out of the spout', any: ['fill eureka|displacement can|water spout|drips|overflows|runs', 'fill can', 'until drip|drips|drips_stop|spout'], mis: 'PH-RP5' },
+        { m: 'lower the stone in and collect the water that comes out in a measuring cylinder', any: ['collect water', 'measuring cylinder', 'lower|put|place stone|it', 'measure water'], mis: 'PH-RP5' },
+        { m: 'the volume of water collected equals the volume of the stone', any: ['volume water equals|equal|same volume stone', 'volume collected|displaced volume stone', 'equals volume'], mis: 'PH-RP5' }],
+      good: ['Fill the eureka can until water runs out of the spout. Lower the stone in and collect the water that comes out in a measuring cylinder. The volume of water collected equals the volume of the stone.'],
+      bad: [['Measure it with a ruler.', 0], ['Put it in water and measure the water.', 1]] },
+    'PDE-7b': { k: 'pick', q: 'Why is the eureka can filled until water just drips from the spout before the stone goes in?', o: [['so that all the displaced water comes out and is measured', true], ['so the stone floats', 'PH-RP5', 'It is about measuring all the displaced water'], ['to clean the can', 'PH-RP5', 'Otherwise the measured volume is too small']] },
+
+    'PDE-8a': { k: 'text', q: 'How should the volume of a liquid in a measuring cylinder be read?', marks: 1,
+      pts: [{ m: 'at the bottom of the meniscus, at eye level', any: ['meniscus', 'eye level'], mis: 'PH-RP5' }],
+      good: ['At the bottom of the meniscus, with your eye level with it.'],
+      bad: [['From the top.', 0]] },
+    'PDE-8b': { k: 'pick', q: 'A graph of mass (y) against volume (x) for a liquid is a straight line. The density is', o: [['the gradient', true], ['the y-intercept', 'PH-RP5', 'Density = mass ÷ volume: the gradient'], ['the area under the line', 'PH-RP5', 'It is mass ÷ volume, the gradient']] },
+  },
+  MIS: {
+    'PH-DENS': { t: 'Divides the wrong way, or thinks heavy things sink', check: 'PDE-6b',
+      clash: 'A huge steel ship floats. So is it mass that decides floating?',
+      teach: ['Density = mass ÷ volume; ρ = m ÷ V', 'Mass = density × volume; volume = mass ÷ density', 'An object floats if it is less dense than the liquid'],
+      g: ['`20` g with a volume of `10` cm³. What is the density in g/cm³?', '2', '`20 ÷ 10 = 2` g/cm³.'] },
+    'PH-DUNITS': { t: 'Mixes up g/cm³ and kg/m³', check: 'PDE-3a',
+      clash: 'Water is 1 g/cm³. Should 1 m³ of water have a mass of 1 kg or 1000 kg?',
+      teach: ['Keep g with cm³, or kg with m³', '1 g/cm³ = 1000 kg/m³', '1 m³ = 1 000 000 cm³'],
+      g: ['`2.5` g/cm³ in kg/m³?', '2500', 'Multiply by 1000.'] },
+    'PH-PARTICLE': { t: 'Says particles change size or mass between states', check: 'PDE-5b',
+      clash: 'When ice melts, do the water molecules themselves get bigger?',
+      teach: ['The particles stay the same; their arrangement and movement change', 'Solid: close, regular, vibrate. Liquid: close, irregular, move past each other. Gas: far apart, random, fast', 'Density depends on spacing and mass of the particles'],
+      g: ['In which state are the particles furthest apart?', 'gas', 'So gases have very low density.', 'a gas|gases'] },
+    'PH-RP5': { t: 'Unsure how to measure density in Required practical 5', check: 'PDE-7b',
+      clash: 'You can’t use a ruler on a stone. What could measure its volume instead?',
+      teach: ['Regular solid: measure sides, volume = l × w × h', 'Irregular: eureka can full to the spout; displaced water = volume of object', 'Liquid: zero the balance, read the meniscus at eye level; gradient of mass–volume = density'],
+      g: ['The water displaced by a stone is `12` cm³. What is the stone’s volume, in cm³?', '12', 'The displaced volume equals the stone’s volume.'] },
+  },
+};

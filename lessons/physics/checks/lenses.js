@@ -1,0 +1,65 @@
+// Check: Lenses
+module.exports = {
+  lesson: 'lenses',
+  plan: ['pln.types', 'pln.focal', 'pln.rays', 'pln.real', 'pln.magglass', 'pln.mag', 'pln.describe'],
+  C: {
+    'pln.types': { t: 'Convex and concave lenses', main: 'PLN-1a', spare: 'PLN-1b', mis: 'PH-LENS' },
+    'pln.focal': { t: 'Principal focus and focal length', main: 'PLN-2a', spare: 'PLN-2b', mis: 'PH-LENS' },
+    'pln.rays': { t: 'Drawing the two rays', main: 'PLN-3a', spare: 'PLN-3b', mis: 'PH-RAYDIAG' },
+    'pln.real': { t: 'Real and virtual images', main: 'PLN-4a', spare: 'PLN-4b', mis: 'PH-REALVIRT' },
+    'pln.magglass': { t: 'Magnifying glass and concave images', main: 'PLN-5a', spare: 'PLN-5b', mis: 'PH-REALVIRT' },
+    'pln.mag': { t: 'Magnification', main: 'PLN-6a', spare: 'PLN-6b', mis: 'PH-MAG' },
+    'pln.describe': { t: 'Describing an image', main: 'PLN-7a', spare: 'PLN-7b', mis: 'PH-REALVIRT' },
+  },
+  Q: {
+    'PLN-1a': { k: 'pick', q: 'A convex lens', o: [['is thicker in the middle and makes parallel rays converge', true], ['is thinner in the middle and makes rays spread out', 'PH-LENS', 'That is a concave lens'], ['reflects light', 'PH-LENS', 'Lenses refract light']] },
+    'PLN-1b': { k: 'pick', q: 'A lens forms an image by', o: [['refracting light', true], ['reflecting light', 'PH-LENS', 'Mirrors reflect; lenses refract'], ['absorbing light', 'PH-LENS', 'Light passes through and bends']] },
+
+    'PLN-2a': { k: 'text', q: 'What is the focal length of a lens?', marks: 1,
+      pts: [{ m: 'the distance from the lens to the principal focus', any: ['distance lens focus|focal_point', 'distance centre focus', 'lens principal focus'], mis: 'PH-LENS' }],
+      good: ['The distance from the centre of the lens to the principal focus.'],
+      bad: [['How strong the lens is.', 0]] },
+    'PLN-2b': { k: 'pick', q: 'Parallel rays pass through a concave lens. They', o: [['spread out, as if from the principal focus', true], ['meet at the principal focus', 'PH-LENS', 'That is a convex lens'], ['carry on parallel', 'PH-LENS', 'A concave lens makes them diverge']] },
+
+    'PLN-3a': { k: 'pick', q: 'In a ray diagram for a convex lens, a ray from the object parallel to the axis', o: [['refracts through the principal focus on the other side', true], ['goes straight through without bending', 'PH-RAYDIAG', 'That is the ray through the centre'], ['reflects back', 'PH-RAYDIAG', 'Lenses refract']] },
+    'PLN-3b': { k: 'pick', q: 'A ray passing through the centre of a lens', o: [['goes straight on', true], ['bends through the focus', 'PH-RAYDIAG', 'Rays parallel to the axis do that'], ['bends towards the axis', 'PH-RAYDIAG', 'Through the centre it is undeviated']] },
+
+    'PLN-4a': { k: 'pick', q: 'A real image', o: [['is where rays actually meet, and can be shown on a screen', true], ['can never be shown on a screen', 'PH-REALVIRT', 'That is a virtual image'], ['is always upright', 'PH-REALVIRT', 'Real images from a convex lens are inverted']] },
+    'PLN-4b': { k: 'text', q: 'What is a virtual image?', marks: 1,
+      pts: [{ m: 'rays only appear to come from it; it cannot be shown on a screen', any: ['appear|seem come from', 'not|cannot|cant shown|projected|screen', 'rays not meet'], mis: 'PH-REALVIRT' }],
+      good: ['An image the rays only appear to come from, so it cannot be shown on a screen.'],
+      bad: [['An image on a screen.', 0]] },
+
+    'PLN-5a': { k: 'pick', q: 'An object is closer to a convex lens than its focal length. The image is', o: [['virtual, upright and magnified', true], ['real, inverted and smaller', 'PH-REALVIRT', 'Inside the focal length it acts as a magnifying glass'], ['real and upright', 'PH-REALVIRT', 'Real images from a convex lens are inverted']] },
+    'PLN-5b': { k: 'pick', q: 'A concave lens always produces an image that is', o: [['virtual, upright and smaller', true], ['real and inverted', 'PH-REALVIRT', 'Concave lenses only make virtual images'], ['magnified', 'PH-REALVIRT', 'Concave lens images are smaller']] },
+
+    'PLN-6a': { k: 'num', q: 'An object is `2.0` cm tall. Its image is `5.0` cm tall. Calculate the magnification.', unit: '', a: [2.5], w: { '0.4': ['PH-MAG', 'Image height ÷ object height'], '10': ['PH-MAG', 'Divide, do not multiply'] } },
+    'PLN-6b': { k: 'pick', q: 'Magnification has no unit because', o: [['it is one height divided by another in the same unit', true], ['it is always `1`', 'PH-MAG', 'It can be any value'], ['lenses have no size', 'PH-MAG', 'The units cancel']] },
+
+    'PLN-7a': { k: 'text', q: 'Give three words that describe an image formed by a lens.', marks: 3,
+      pts: [{ m: 'real or virtual', any: ['real', 'virtual'], mis: 'PH-REALVIRT' },
+        { m: 'upright or inverted', any: ['upright', 'inverted', 'upside down'], mis: 'PH-REALVIRT' },
+        { m: 'magnified or diminished', any: ['magnified', 'diminished', 'smaller|bigger|larger', 'enlarged'], mis: 'PH-REALVIRT' }],
+      good: ['Real, inverted and diminished.', 'Virtual, upright and magnified.'],
+      bad: [['Clear.', 0], ['Real and inverted.', 2]] },
+    'PLN-7b': { k: 'pick', q: 'A camera lens forms a small, upside-down image on the sensor. This image is', o: [['real, inverted and diminished', true], ['virtual, inverted and diminished', 'PH-REALVIRT', 'It forms on a sensor, so it is real'], ['real, upright and magnified', 'PH-REALVIRT', 'It is upside down and small']] },
+  },
+  MIS: {
+    'PH-LENS': { t: 'Mixes up convex and concave lenses', check: 'PLN-1a',
+      clash: 'A magnifying glass is fatter in the middle. Does it bring rays together or spread them?',
+      teach: ['Convex: thicker in the middle, converging; parallel rays meet at the principal focus', 'Concave: thinner in the middle, diverging', 'Focal length: lens to principal focus'],
+      g: ['Which lens is converging?', 'convex', 'Thicker in the middle.', 'a convex lens|convex lens'] },
+    'PH-RAYDIAG': { t: 'Draws the rays through a lens wrongly', check: 'PLN-3b',
+      clash: 'At the very centre the lens is like a thin flat sheet of glass. Does the ray bend there?',
+      teach: ['Ray parallel to the axis → through the principal focus', 'Ray through the centre → straight on', 'Image top is where they cross; ruler, arrows, dotted for virtual'],
+      g: ['Does a ray through the centre of a lens bend?', 'no', 'It goes straight on.', 'it does not|straight'] },
+    'PH-REALVIRT': { t: 'Mixes up real and virtual images', check: 'PLN-4a',
+      clash: 'Can a magnifying glass image be caught on a sheet of paper?',
+      teach: ['Real: rays meet; can be shown on a screen', 'Virtual: rays appear to come from it; no screen', 'Describe: real/virtual, upright/inverted, magnified/diminished'],
+      g: ['Can a virtual image be shown on a screen?', 'no', 'The rays do not actually meet there.', 'cannot|it cannot'] },
+    'PH-MAG': { t: 'Divides magnification the wrong way', check: 'PLN-6b',
+      clash: 'A bigger image should give a magnification above or below 1?',
+      teach: ['Magnification = image height ÷ object height', 'No unit'],
+      g: ['Object `1` cm, image `3` cm. Magnification?', '3', '`3 ÷ 1`.'] },
+  },
+};

@@ -1,0 +1,67 @@
+// Check: Reflection and refraction
+module.exports = {
+  lesson: 'reflection-refraction',
+  plan: ['prr.boundary', 'prr.law', 'prr.diffuse', 'prr.refract', 'prr.wavefront', 'prr.rp9', 'prr.marks'],
+  C: {
+    'prr.boundary': { t: 'Reflected, absorbed or transmitted', main: 'PRR-1a', spare: 'PRR-1b', mis: 'PH-NORMAL' },
+    'prr.law': { t: 'The law of reflection', main: 'PRR-2a', spare: 'PRR-2b', mis: 'PH-NORMAL' },
+    'prr.diffuse': { t: 'Specular and diffuse reflection', main: 'PRR-3a', spare: 'PRR-3b', mis: 'PH-DIFFUSE' },
+    'prr.refract': { t: 'Refraction: towards or away from the normal', main: 'PRR-4a', spare: 'PRR-4b', mis: 'PH-REFRACT' },
+    'prr.wavefront': { t: 'Wavefronts explain refraction', main: 'PRR-5a', spare: 'PRR-5b', mis: 'PH-REFRACT' },
+    'prr.rp9': { t: 'Required practical 9: method', main: 'PRR-6a', spare: 'PRR-6b', mis: 'PH-RP9' },
+    'prr.marks': { t: 'Required practical 9: accuracy', main: 'PRR-7a', spare: 'PRR-7b', mis: 'PH-RP9' },
+  },
+  Q: {
+    'PRR-1a': { k: 'pick', q: 'When a wave reaches a boundary, its energy can be', o: [['reflected, absorbed or transmitted', true], ['only reflected', 'PH-NORMAL', 'It can also be absorbed or pass through'], ['destroyed', 'PH-CONSERVE', 'Energy is never destroyed']] },
+    'PRR-1b': { k: 'pick', q: 'The normal is', o: [['a line at right angles to the surface where the ray hits', true], ['the surface itself', 'PH-NORMAL', 'It is drawn at 90° to the surface'], ['the reflected ray', 'PH-NORMAL', 'It is a construction line at 90°']] },
+
+    'PRR-2a': { k: 'pick', q: 'A ray hits a mirror with an angle of incidence of `35°`. The angle of reflection is', o: [['`35°`', true], ['`55°`', 'PH-NORMAL', 'Angles are measured from the normal, not the surface'], ['`70°`', 'PH-NORMAL', 'i = r']] },
+    'PRR-2b': { k: 'pick', q: 'A ray makes an angle of `60°` with a mirror’s surface. The angle of incidence is', o: [['`30°`', true], ['`60°`', 'PH-NORMAL', 'Measure from the normal: 90° − 60°'], ['`120°`', 'PH-NORMAL', 'Measure from the normal: 90° − 60°']] },
+
+    'PRR-3a': { k: 'text', q: 'Why does a mirror give an image but white paper does not?', marks: 2,
+      pts: [{ m: 'a mirror is smooth, so all rays reflect in the same direction (specular)', any: ['mirror smooth', 'smooth', 'same direction', 'specular'], mis: 'PH-DIFFUSE' },
+        { m: 'paper is rough, so rays scatter in many directions (diffuse)', any: ['paper rough', 'rough', 'scatter|scattered|scatters|different|many directions', 'diffuse'], mis: 'PH-DIFFUSE' }],
+      good: ['A mirror is smooth so all the rays reflect in the same direction, but paper is rough so the rays are scattered in many directions.'],
+      bad: [['Paper absorbs all light.', 0], ['Paper is rough.', 1]] },
+    'PRR-3b': { k: 'pick', q: 'In diffuse reflection from a rough surface, each ray', o: [['still obeys the law of reflection, but the normals point different ways', true], ['breaks the law of reflection', 'PH-DIFFUSE', 'Every ray still has i = r'], ['is absorbed', 'PH-DIFFUSE', 'It is reflected, in many directions']] },
+
+    'PRR-4a': { k: 'pick', q: 'Light passes from air into glass at an angle. It', o: [['slows down and bends towards the normal', true], ['speeds up and bends away from the normal', 'PH-REFRACT', 'Light slows down in glass'], ['slows down and bends away from the normal', 'PH-REFRACT', 'Slowing down bends it towards the normal']] },
+    'PRR-4b': { k: 'pick', q: 'A ray enters a glass block along the normal. It', o: [['changes speed but not direction', true], ['bends towards the normal', 'PH-REFRACT', 'Along the normal there is no bending'], ['is totally reflected', 'PH-REFRACT', 'It passes in, slowing down']] },
+
+    'PRR-5a': { k: 'text', q: 'Use wavefronts to explain why light changes direction when it enters glass at an angle.', marks: 3,
+      pts: [{ m: 'one end of the wavefront reaches the glass first', any: ['one end|side|part first', 'reaches|enters first', 'first'], mis: 'PH-REFRACT' },
+        { m: 'that end slows down while the other end is still faster', any: ['slows|slower', 'other end|side faster|still'], mis: 'PH-REFRACT' },
+        { m: 'so the wavefront turns (changes direction)', any: ['turns|turn|pivots|bends|changes direction', 'direction changes'], mis: 'PH-REFRACT' }],
+      good: ['One end of the wavefront enters the glass first and slows down while the other end is still moving faster, so the wavefront turns and changes direction.'],
+      bad: [['Glass bends light.', 0], ['One end slows down first.', 2]] },
+    'PRR-5b': { k: 'pick', q: 'When light slows down entering glass, its wavelength', o: [['decreases, as the frequency stays the same', true], ['increases', 'PH-FREQSAME', 'λ = v ÷ f; v falls, so λ falls'], ['stays the same', 'PH-FREQSAME', 'The frequency stays the same, not the wavelength']] },
+
+    'PRR-6a': { k: 'text', q: 'In Required practical 9, how is the path of the ray through the glass block found?', marks: 2,
+      pts: [{ m: 'mark the incident and emergent rays with crosses', any: ['cross|crosses|dots|mark|marks', 'incident & emergent'], mis: 'PH-RP9' },
+        { m: 'remove the block and join the entry and exit points', any: ['join|connect entry|in exit|out', 'join points', 'remove block'], mis: 'PH-RP9' }],
+      good: ['Mark the incident and emergent rays with crosses, then remove the block and join the point where the ray entered to where it left.'],
+      bad: [['Look through the block.', 0], ['Mark the rays with crosses.', 1]] },
+    'PRR-6b': { k: 'pick', q: 'In Required practical 9, the angles are measured', o: [['from the normal, with a protractor', true], ['from the surface of the block', 'PH-NORMAL', 'Always measure from the normal'], ['with a ruler', 'PH-RP9', 'Angles need a protractor']] },
+
+    'PRR-7a': { k: 'pick', q: 'Why are the two crosses on each ray placed far apart?', o: [['a longer line gives a smaller error in the angle', true], ['to make the ray brighter', 'PH-RP9', 'It is about accuracy'], ['so the ray bends more', 'PH-RP9', 'The crosses do not affect the ray']] },
+    'PRR-7b': { k: 'pick', q: 'Why is a narrow ray used in a dim room?', o: [['so the ray is thin and clear and can be marked accurately', true], ['so the block does not get hot', 'PH-RP9', 'It is about seeing the ray clearly'], ['so the light slows down', 'PH-RP9', 'The room light does not affect speed']] },
+  },
+  MIS: {
+    'PH-NORMAL': { t: 'Measures angles from the surface instead of the normal', check: 'PRR-2b',
+      clash: 'The normal is at 90° to the surface. Which line do you measure from?',
+      teach: ['Draw the normal at 90° to the surface where the ray hits', 'Measure all angles from the normal', 'Law of reflection: angle of incidence = angle of reflection'],
+      g: ['A ray is `20°` from the surface. What is the angle of incidence?', '70', '`90 − 20`.'] },
+    'PH-DIFFUSE': { t: 'Thinks rough surfaces break the law of reflection', check: 'PRR-3b',
+      clash: 'Zoom in on paper: is it flat, or bumpy with normals pointing every way?',
+      teach: ['Specular: smooth surface, rays reflect together, an image forms', 'Diffuse: rough surface, rays scatter, no image', 'Each ray still obeys i = r'],
+      g: ['Smooth surface: specular or diffuse reflection?', 'specular', 'All rays reflect the same way.', 'specular reflection'] },
+    'PH-REFRACT': { t: 'Bends rays the wrong way, or cannot explain refraction', check: 'PRR-4a',
+      clash: 'A car drives at an angle from road onto sand. Which wheel slows first, and which way does it turn?',
+      teach: ['Refraction: change of direction caused by a change of speed', 'Slows down → towards the normal; speeds up → away', 'Along the normal: speed changes, direction does not', 'Wavefronts: one end slows first, so the front turns'],
+      g: ['Light leaves glass into air. Does it bend towards or away from the normal?', 'away', 'It speeds up.', 'away from the normal|away from normal'] },
+    'PH-RP9': { t: 'Unsure of the method in Required practical 9', check: 'PRR-7a',
+      clash: 'You can’t draw inside the block. How do you find the ray’s path there?',
+      teach: ['Narrow ray, dim room; draw round the block and the normal', 'Mark rays with two crosses well apart; remove the block and join them', 'Measure angles from the normal with a protractor'],
+      g: ['What instrument measures the angles?', 'protractor', 'Measured from the normal.', 'a protractor'] },
+  },
+};

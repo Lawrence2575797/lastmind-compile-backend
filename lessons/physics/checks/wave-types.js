@@ -1,0 +1,65 @@
+// Check: Transverse and longitudinal waves
+module.exports = {
+  lesson: 'wave-types',
+  plan: ['pwt.energy', 'pwt.trans', 'pwt.long', 'pwt.amp', 'pwt.lambda', 'pwt.freq', 'pwt.period'],
+  C: {
+    'pwt.energy': { t: 'Waves transfer energy, not matter', main: 'PWT-1a', spare: 'PWT-1b', mis: 'PH-WAVEMATTER' },
+    'pwt.trans': { t: 'Transverse waves', main: 'PWT-2a', spare: 'PWT-2b', mis: 'PH-TRANSLONG' },
+    'pwt.long': { t: 'Longitudinal waves', main: 'PWT-3a', spare: 'PWT-3b', mis: 'PH-TRANSLONG' },
+    'pwt.amp': { t: 'Amplitude', main: 'PWT-4a', spare: 'PWT-4b', mis: 'PH-AMP' },
+    'pwt.lambda': { t: 'Wavelength', main: 'PWT-5a', spare: 'PWT-5b', mis: 'PH-AMP' },
+    'pwt.freq': { t: 'Frequency', main: 'PWT-6a', spare: 'PWT-6b', mis: 'PH-PERIOD' },
+    'pwt.period': { t: 'T = 1/f', main: 'PWT-7a', spare: 'PWT-7b', mis: 'PH-PERIOD' },
+  },
+  Q: {
+    'PWT-1a': { k: 'text', q: 'A cork floats on a pond as ripples pass. Describe how it moves, and what this shows about waves.', marks: 2,
+      pts: [{ m: 'it bobs up and down but does not travel with the wave', any: ['up & down', 'bobs|oscillates|vibrates', 'not travel|move along|across|with', 'stays same place'], mis: 'PH-WAVEMATTER' },
+        { m: 'waves transfer energy, not matter', any: ['energy not matter|water', 'transfer|carry energy', 'not matter|water'], mis: 'PH-WAVEMATTER' }],
+      good: ['It bobs up and down but does not travel along, which shows waves transfer energy but not matter.'],
+      bad: [['It moves along with the wave.', 0], ['It bobs up and down.', 1]] },
+    'PWT-1b': { k: 'pick', q: 'When sound travels from a loudspeaker to your ear, the air', o: [['vibrates back and forth but does not travel to your ear', true], ['flows from the speaker to your ear', 'PH-WAVEMATTER', 'Waves transfer energy, not matter'], ['does not move at all', 'PH-WAVEMATTER', 'The air particles vibrate']] },
+
+    'PWT-2a': { k: 'text', q: 'Describe a transverse wave.', marks: 1,
+      pts: [{ m: 'the oscillations are perpendicular to the direction of energy transfer', any: ['perpendicular|right_angles|90', 'at right angle'], mis: 'PH-TRANSLONG', not: [['parallel|same direction'], 'PH-TRANSLONG', 'Parallel oscillations are longitudinal', 'always'] }],
+      good: ['The oscillations are perpendicular to the direction of energy transfer.'],
+      bad: [['The oscillations are parallel to the direction of energy transfer.', 0]] },
+    'PWT-2b': { k: 'pick', q: 'Which is a transverse wave?', o: [['light', true], ['sound', 'PH-TRANSLONG', 'Sound is longitudinal'], ['a compression wave in a slinky', 'PH-TRANSLONG', 'Compressions belong to longitudinal waves']] },
+
+    'PWT-3a': { k: 'text', q: 'Describe a longitudinal wave.', marks: 2,
+      pts: [{ m: 'the oscillations are parallel to the direction of energy transfer', any: ['parallel', 'same direction|line'], mis: 'PH-TRANSLONG', not: [['perpendicular|right_angles'], 'PH-TRANSLONG', 'Perpendicular oscillations are transverse', 'always'] },
+        { m: 'it has compressions and rarefactions', any: ['compression|compressions', 'rarefaction|rarefactions'] }],
+      good: ['The oscillations are parallel to the direction of energy transfer, making compressions and rarefactions.'],
+      bad: [['Up and down.', 0], ['It has compressions and rarefactions.', 1]] },
+    'PWT-3b': { k: 'pick', q: 'In a longitudinal wave, a rarefaction is where the particles are', o: [['spread out', true], ['close together', 'PH-TRANSLONG', 'That is a compression'], ['at the top of the wave', 'PH-TRANSLONG', 'Crests belong to transverse waves']] },
+
+    'PWT-4a': { k: 'pick', q: 'The amplitude of a wave is', o: [['the maximum displacement from the rest position', true], ['the distance from a trough to a crest', 'PH-AMP', 'That is twice the amplitude'], ['the distance between two crests', 'PH-AMP', 'That is the wavelength']] },
+    'PWT-4b': { k: 'num', q: 'A wave’s crests are `6.0` cm above its troughs. What is its amplitude?', unit: 'cm', a: [3], w: { '6': ['PH-AMP', 'Amplitude is from the rest position: half of crest-to-trough'], '12': ['PH-AMP', 'Halve it, do not double it'] } },
+
+    'PWT-5a': { k: 'pick', q: 'Wavelength is the distance', o: [['from a point on one wave to the same point on the next', true], ['from the rest position to a crest', 'PH-AMP', 'That is the amplitude'], ['a wave travels in one second', 'PH-AMP', 'That is the wave speed']] },
+    'PWT-5b': { k: 'pick', q: 'In a longitudinal wave, the wavelength is measured', o: [['from the centre of one compression to the centre of the next', true], ['from a compression to the next rarefaction', 'PH-AMP', 'That is half a wavelength'], ['across one compression', 'PH-AMP', 'Measure to the equivalent point on the next wave']] },
+
+    'PWT-6a': { k: 'pick', q: 'A frequency of `50` Hz means', o: [['`50` waves pass a point each second', true], ['each wave takes `50` s', 'PH-PERIOD', 'That would be the period'], ['the wave travels `50` m/s', 'PH-PERIOD', 'Frequency is waves per second']] },
+    'PWT-6b': { k: 'pick', q: 'The period of a wave is', o: [['the time for one complete wave', true], ['the number of waves each second', 'PH-PERIOD', 'That is the frequency'], ['the length of one wave', 'PH-PERIOD', 'That is the wavelength']] },
+
+    'PWT-7a': { k: 'num', q: 'A wave has a frequency of `50` Hz. Calculate its period.', unit: 's', a: [0.02], w: { '50': ['PH-PERIOD', 'T = 1 ÷ f'], '2': ['PH-PERIOD', 'Divide 1 by 50'] } },
+    'PWT-7b': { k: 'num', q: 'A wave has a period of `0.0040` s. Calculate its frequency.', unit: 'Hz', a: [250], w: { '0.004': ['PH-PERIOD', 'f = 1 ÷ T'], '25': ['PH-PERIOD', '1 ÷ 0.0040 = 250'] } },
+  },
+  MIS: {
+    'PH-WAVEMATTER': { t: 'Thinks waves carry matter along', check: 'PWT-1b',
+      clash: 'A cork on a ripple: does it ride to the shore or bob in place?',
+      teach: ['Waves transfer energy (and information), not matter', 'Each particle oscillates about its own position'],
+      g: ['Does a wave transfer matter or energy?', 'energy', 'The particles only oscillate.', 'energy only'] },
+    'PH-TRANSLONG': { t: 'Mixes up transverse and longitudinal', check: 'PWT-2b',
+      clash: 'Push a slinky in and out along its length. Are the coils moving across or along?',
+      teach: ['Transverse: oscillations perpendicular to energy transfer (water ripples, light, all EM waves)', 'Longitudinal: oscillations parallel to energy transfer (sound); compressions and rarefactions'],
+      g: ['Is sound transverse or longitudinal?', 'longitudinal', 'Its oscillations are along the direction of travel.', 'longitudinal wave'] },
+    'PH-AMP': { t: 'Measures amplitude or wavelength wrongly', check: 'PWT-4a',
+      clash: 'The rest line is in the middle. Is the amplitude measured from the trough or from the middle?',
+      teach: ['Amplitude: maximum displacement from the rest position (half crest-to-trough)', 'Wavelength: one point to the equivalent point on the next wave'],
+      g: ['Crest to trough is `10` cm. Amplitude in cm?', '5', 'Half of crest to trough.'] },
+    'PH-PERIOD': { t: 'Mixes up frequency and period', check: 'PWT-6b',
+      clash: 'If 10 waves pass each second, how long does each one take?',
+      teach: ['Frequency: waves per second, in Hz', 'Period: time for one wave, in s', 'T = 1 ÷ f; f = 1 ÷ T'],
+      g: ['f = `10` Hz. Period in s?', '0.1', '`1 ÷ 10`.'] },
+  },
+};

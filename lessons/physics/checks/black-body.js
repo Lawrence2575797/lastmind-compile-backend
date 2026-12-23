@@ -1,0 +1,61 @@
+// Check: Black body radiation
+module.exports = {
+  lesson: 'black-body',
+  plan: ['pbb.def', 'pbb.temp', 'pbb.glow', 'pbb.balance', 'pbb.earth', 'pbb.greenhouse'],
+  C: {
+    'pbb.def': { t: 'A perfect black body', main: 'PBB-1a', spare: 'PBB-1b', mis: 'PH-BLACKBODY' },
+    'pbb.temp': { t: 'Hotter: more intensity, shorter peak', main: 'PBB-2a', spare: 'PBB-2b', mis: 'PH-PEAK' },
+    'pbb.glow': { t: 'Red hot to white hot', main: 'PBB-3a', spare: 'PBB-3b', mis: 'PH-PEAK' },
+    'pbb.balance': { t: 'Constant temperature: rates balance', main: 'PBB-4a', spare: 'PBB-4b', mis: 'PH-EMITBAL' },
+    'pbb.earth': { t: 'The Earth’s temperature', main: 'PBB-5a', spare: 'PBB-5b', mis: 'PH-EMITBAL' },
+    'pbb.greenhouse': { t: 'Greenhouse gases', main: 'PBB-6a', spare: 'PBB-6b', mis: 'PH-GREENHOUSE' },
+  },
+  Q: {
+    'PBB-1a': { k: 'text', q: 'What is a perfect black body?', marks: 2,
+      pts: [{ m: 'it absorbs all the radiation that falls on it', any: ['absorbs|absorb all|every', 'all radiation absorbed', 'absorbs everything'], mis: 'PH-BLACKBODY' },
+        { m: 'it is the best possible emitter', any: ['best|perfect emitter', 'emits best|most', 'best emitter'], mis: 'PH-BLACKBODY' }],
+      good: ['An object that absorbs all the radiation falling on it, and so is the best possible emitter.'],
+      bad: [['A black object.', 0], ['It absorbs all radiation.', 1]] },
+    'PBB-1b': { k: 'pick', q: 'A perfect black body', o: [['reflects and transmits no radiation', true], ['reflects all radiation', 'PH-BLACKBODY', 'It absorbs all radiation'], ['emits no radiation', 'PH-BLACKBODY', 'It is the best emitter']] },
+
+    'PBB-2a': { k: 'text', q: 'How does the radiation emitted by an object change as it gets hotter?', marks: 2,
+      pts: [{ m: 'the intensity of every wavelength increases', any: ['intensity increases|increase|rises|higher', 'more radiation|energy', 'emits more', 'more intense'], mis: 'PH-PEAK' },
+        { m: 'the peak moves to a shorter wavelength', any: ['peak shorter wavelength', 'shorter wavelength', 'peak shifts|moves shorter'], mis: 'PH-PEAK', not: [['longer wavelength'], 'PH-PEAK', 'The peak moves to shorter wavelength as it heats', 'always'] }],
+      good: ['The intensity of every wavelength increases, and the peak moves to a shorter wavelength.'],
+      bad: [['It gets brighter.', 0], ['It emits more radiation.', 1]] },
+    'PBB-2b': { k: 'pick', q: 'Object A is hotter than object B. The peak of A’s radiation is at', o: [['a shorter wavelength than B’s', true], ['a longer wavelength than B’s', 'PH-PEAK', 'Hotter objects peak at shorter wavelengths'], ['the same wavelength as B’s', 'PH-PEAK', 'The peak depends on temperature']] },
+
+    'PBB-3a': { k: 'pick', q: 'A piece of metal is heated. It glows red, then white. This is because', o: [['the peak shifts to shorter wavelengths and more of the visible range is emitted', true], ['it starts to emit infrared', 'PH-PEAK', 'It emitted infrared all along'], ['the metal changes colour chemically', 'PH-PEAK', 'It is the emitted radiation that changes']] },
+    'PBB-3b': { k: 'pick', q: 'A cool object at room temperature emits mostly', o: [['infrared', true], ['visible light', 'PH-PEAK', 'It is too cool to glow'], ['ultraviolet', 'PH-PEAK', 'Its peak is at long wavelengths']] },
+
+    'PBB-4a': { k: 'pick', q: 'An object stays at a constant temperature. It', o: [['absorbs radiation at the same rate as it emits it', true], ['emits no radiation', 'PH-EMITBAL', 'All objects emit radiation'], ['absorbs no radiation', 'PH-EMITBAL', 'It absorbs and emits at equal rates']] },
+    'PBB-4b': { k: 'pick', q: 'An object absorbs radiation faster than it emits it. Its temperature', o: [['rises', true], ['falls', 'PH-EMITBAL', 'It gains more energy than it loses'], ['stays the same', 'PH-EMITBAL', 'The rates are not balanced']] },
+
+    'PBB-5a': { k: 'text', q: 'What decides the temperature of the Earth?', marks: 1,
+      pts: [{ m: 'the balance between the rate it absorbs radiation and the rate it emits radiation', any: ['rate|rates absorb|absorbs|absorption & emit|emits|emission', 'absorb & emit', 'balance'], mis: 'PH-EMITBAL' }],
+      good: ['The balance between the rate at which it absorbs radiation and the rate at which it emits radiation.'],
+      bad: [['The Sun.', 0]] },
+    'PBB-5b': { k: 'pick', q: 'Which would make the Earth’s temperature rise?', o: [['less radiation reflected by ice and clouds', true], ['more radiation reflected by clouds', 'PH-EMITBAL', 'More reflection means less absorbed'], ['less output from the Sun', 'PH-EMITBAL', 'Less energy arriving would cool it']] },
+
+    'PBB-6a': { k: 'text', q: 'How do greenhouse gases make the Earth warmer?', marks: 2,
+      pts: [{ m: 'they absorb (and re-emit) infrared emitted by the Earth', any: ['absorb|absorbs infrared|radiation|heat', 'absorb|absorbs re_emit|reemit|emit'], mis: 'PH-GREENHOUSE', not: [['ozone|hole'], 'PH-GREENHOUSE', 'The ozone layer is a separate issue', 'say'] },
+        { m: 'so less energy leaves the Earth', any: ['less energy|radiation|heat leaves|escapes|lost|space', 'less leaves|escapes', 'trap|traps|trapped'], mis: 'PH-GREENHOUSE' }],
+      good: ['They absorb and re-emit infrared radiated by the Earth’s surface, so less energy escapes to space.'],
+      bad: [['They make a hole in the ozone.', 0], ['They absorb infrared.', 1]] },
+    'PBB-6b': { k: 'pick', q: 'The Sun mostly emits short-wavelength radiation. The Earth’s surface emits', o: [['longer-wavelength infrared', true], ['shorter-wavelength ultraviolet', 'PH-PEAK', 'The cooler Earth peaks at longer wavelength'], ['the same wavelengths as the Sun', 'PH-PEAK', 'The Earth is much cooler than the Sun']] },
+  },
+  MIS: {
+    'PH-BLACKBODY': { t: 'Unsure what a perfect black body is', check: 'PBB-1b',
+      clash: 'If it absorbs everything, does it reflect any? And how well does it emit?',
+      teach: ['Perfect black body: absorbs all incident radiation, reflects and transmits none', 'Good absorber = good emitter, so it is the best emitter'],
+      g: ['How much radiation does a perfect black body reflect?', 'none', 'It absorbs all of it.', 'no|0|nothing|zero'] },
+    'PH-PEAK': { t: 'Gets the peak wavelength change backwards', check: 'PBB-2b',
+      clash: 'Metal glows red, then white as it heats. Is it moving towards red or towards blue?',
+      teach: ['Hotter: intensity of every wavelength increases', 'Hotter: peak moves to shorter wavelength', 'Cool objects emit mostly infrared'],
+      g: ['As an object heats up, does its peak wavelength get longer or shorter?', 'shorter', 'It moves towards blue and ultraviolet.', 'shorter wavelength|decreases'] },
+    'PH-GREENHOUSE': { t: 'Confuses the greenhouse effect with ozone', check: 'PBB-6b',
+      clash: 'Greenhouse gases are about infrared leaving the Earth. Is that what ozone is about?',
+      teach: ['Sun’s short-wavelength radiation warms the surface', 'Surface emits longer-wavelength infrared', 'Greenhouse gases absorb and re-emit it, so less energy escapes'],
+      g: ['Which radiation do greenhouse gases absorb?', 'infrared', 'Emitted by the Earth’s surface.', 'ir|infrared radiation'] },
+  },
+};

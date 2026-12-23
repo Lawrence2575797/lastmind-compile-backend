@@ -1,0 +1,66 @@
+// Check: Infrared radiation and surfaces
+module.exports = {
+  lesson: 'infrared-radiation',
+  plan: ['pir.surface', 'pir.good', 'pir.uses', 'pir.balance', 'pir.leslie', 'pir.absorb', 'pir.control'],
+  C: {
+    'pir.surface': { t: 'Matt black and shiny surfaces', main: 'PIR-1a', spare: 'PIR-1b', mis: 'PH-BLACK' },
+    'pir.good': { t: 'Good absorbers are good emitters', main: 'PIR-2a', spare: 'PIR-2b', mis: 'PH-BLACK' },
+    'pir.uses': { t: 'Using surfaces', main: 'PIR-3a', spare: 'PIR-3b', mis: 'PH-BLACK' },
+    'pir.balance': { t: 'Absorbing and emitting at once', main: 'PIR-4a', spare: 'PIR-4b', mis: 'PH-EMITBAL' },
+    'pir.leslie': { t: 'Required practical 10: emission', main: 'PIR-5a', spare: 'PIR-5b', mis: 'PH-RP10' },
+    'pir.absorb': { t: 'Required practical 10: absorption', main: 'PIR-6a', spare: 'PIR-6b', mis: 'PH-RP10' },
+    'pir.control': { t: 'Control variables', main: 'PIR-7a', spare: 'PIR-7b', mis: 'PH-RP10' },
+  },
+  Q: {
+    'PIR-1a': { k: 'pick', q: 'Which surface is the best emitter of infrared?', o: [['matt black', true], ['shiny silver', 'PH-BLACK', 'Shiny silver is the worst emitter'], ['matt white', 'PH-BLACK', 'Matt black emits best']] },
+    'PIR-1b': { k: 'pick', q: 'Which surface is the best reflector of infrared?', o: [['shiny silver', true], ['matt black', 'PH-BLACK', 'Matt black absorbs best'], ['shiny black', 'PH-BLACK', 'Silver reflects best']] },
+
+    'PIR-2a': { k: 'pick', q: 'A surface that is a good absorber of infrared is also', o: [['a good emitter', true], ['a good reflector', 'PH-BLACK', 'Good absorbers reflect poorly'], ['a poor emitter', 'PH-BLACK', 'Good absorbers are good emitters']] },
+    'PIR-2b': { k: 'pick', q: 'A shiny silver surface is', o: [['a poor absorber and a poor emitter', true], ['a good absorber and a poor emitter', 'PH-BLACK', 'Absorbing and emitting go together'], ['a good emitter', 'PH-BLACK', 'Shiny silver emits least']] },
+
+    'PIR-3a': { k: 'text', q: 'Why are houses in hot countries often painted white?', marks: 2,
+      pts: [{ m: 'white surfaces reflect infrared (are poor absorbers)', any: ['reflect|reflects', 'poor|bad absorber|absorbers', 'absorb less|little'], mis: 'PH-BLACK' },
+        { m: 'so the house absorbs less infrared and stays cooler', any: ['cooler|cool|cold', 'less heating|warming', 'absorb|absorbs less'], mis: 'PH-BLACK' }],
+      good: ['White surfaces reflect infrared, so the house absorbs less and stays cooler.'],
+      bad: [['White looks clean.', 0], ['White reflects infrared.', 1]] },
+    'PIR-3b': { k: 'pick', q: 'An emergency blanket is shiny because', o: [['shiny surfaces emit little infrared, so the person loses less energy', true], ['shiny surfaces absorb infrared from the Sun', 'PH-BLACK', 'Shiny surfaces absorb poorly'], ['shiny surfaces conduct well', 'PH-COND', 'It is about infrared, not conduction']] },
+
+    'PIR-4a': { k: 'text', q: 'A hot mug of tea sits in a cool room. Explain why it cools down, in terms of infrared.', marks: 2,
+      pts: [{ m: 'it emits and absorbs infrared at the same time', any: ['emits & absorbs', 'both emit absorb', 'absorbs|absorb'], mis: 'PH-EMITBAL' },
+        { m: 'it emits more than it absorbs, so it cools', any: ['emits more|faster than absorbs', 'more than absorbs', 'emits more'], mis: 'PH-EMITBAL' }],
+      good: ['The mug emits and absorbs infrared at the same time, but it emits more than it absorbs because it is hotter than the room, so it cools.'],
+      bad: [['Cold gets into the tea.', 0], ['It emits more than it absorbs.', 2]] },
+    'PIR-4b': { k: 'pick', q: 'An object at the same temperature as its surroundings', o: [['emits and absorbs infrared at the same rate', true], ['emits no infrared', 'PH-EMITBAL', 'All objects emit infrared'], ['only absorbs infrared', 'PH-EMITBAL', 'It emits too, at the same rate']] },
+
+    'PIR-5a': { k: 'text', q: 'Describe how a Leslie cube is used to compare how well surfaces emit infrared.', marks: 3,
+      pts: [{ m: 'fill the cube with hot water', any: ['hot|boiling water', 'fill cube'], mis: 'PH-RP10' },
+        { m: 'hold an infrared detector at the same distance from each face', any: ['same|fixed|equal distance', 'detector|sensor|thermometer'], mis: 'PH-RP10' },
+        { m: 'compare the readings for each surface', any: ['compare|record readings|reading', 'each face|surface|side'], mis: 'PH-RP10' }],
+      good: ['Fill the cube with hot water, hold an infrared detector the same distance from each face, and compare the readings.'],
+      bad: [['Look at the cube.', 0], ['Fill it with hot water.', 1]] },
+    'PIR-5b': { k: 'pick', q: 'Leslie cube readings: matt black `8`, shiny black `6`, matt white `4`, shiny silver `2`. The worst emitter is', o: [['shiny silver', true], ['matt black', 'PH-BLACK', 'Matt black gave the highest reading'], ['matt white', 'PH-BLACK', 'Shiny silver gave the lowest reading']] },
+
+    'PIR-6a': { k: 'pick', q: 'Coins are stuck with wax to a matt black plate and a shiny plate, equal distances from a heater. The coin on the matt black plate falls first because', o: [['matt black absorbs infrared faster', true], ['matt black reflects more infrared', 'PH-BLACK', 'Black absorbs; shiny reflects'], ['the shiny plate emits more', 'PH-BLACK', 'Shiny surfaces emit little']] },
+    'PIR-6b': { k: 'pick', q: 'In the absorption experiment, the dependent variable is', o: [['the time for the wax to melt', true], ['the type of surface', 'PH-RP10', 'That is changed on purpose: independent'], ['the distance from the heater', 'PH-RP10', 'That is kept the same: control']] },
+
+    'PIR-7a': { k: 'text', q: 'Why must the detector be the same distance from each face of the Leslie cube?', marks: 1,
+      pts: [{ m: 'infrared intensity decreases with distance (fair test)', any: ['intensity|reading|amount decreases|less|falls distance', 'distance affects', 'fair test', 'further less'], mis: 'PH-RP10' }],
+      good: ['Because the infrared reading falls with distance, so a different distance would not be a fair test.'],
+      bad: [['To be safe.', 0]] },
+    'PIR-7b': { k: 'pick', q: 'Why wait a minute after filling the Leslie cube with hot water?', o: [['so all the faces reach the same temperature', true], ['so the water cools down', 'PH-RP10', 'It is so the faces are at the same temperature'], ['so the detector warms up', 'PH-RP10', 'It is the faces that need to reach the same temperature']] },
+  },
+  MIS: {
+    'PH-BLACK': { t: 'Mixes up absorbing, emitting and reflecting surfaces', check: 'PIR-2b',
+      clash: 'Why is a car’s black seat hotter than a white one in sunshine?',
+      teach: ['Matt black: best absorber and best emitter', 'Shiny silver: best reflector, worst absorber and emitter', 'A good absorber is a good emitter'],
+      g: ['Which surface is the best absorber of infrared?', 'matt black', 'It absorbs and emits best.', 'black|dull black'] },
+    'PH-EMITBAL': { t: 'Thinks objects only emit or only absorb', check: 'PIR-4b',
+      clash: 'A cold drink in a warm room warms up. Is it still emitting infrared?',
+      teach: ['All objects emit and absorb infrared all the time', 'Hotter than surroundings: emits more than absorbs → cools', 'Cooler: absorbs more → warms; same temperature: equal rates'],
+      g: ['Does a cold object emit any infrared?', 'yes', 'All objects emit infrared.', 'it does|does'] },
+    'PH-RP10': { t: 'Unsure of Required practical 10', check: 'PIR-6b',
+      clash: 'If the detector is closer to one face, is the comparison fair?',
+      teach: ['Emission: Leslie cube of hot water, detector at a fixed distance from each face', 'Absorption: wax-stuck coins on plates equal distances from a heater; time to fall', 'Control: temperature, distance, area'],
+      g: ['What is the independent variable in Required practical 10?', 'surface', 'The type of surface.', 'the surface|type of surface|colour'] },
+  },
+};

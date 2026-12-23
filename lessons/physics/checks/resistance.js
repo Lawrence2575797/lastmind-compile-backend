@@ -1,0 +1,73 @@
+// Check: Potential difference and resistance
+module.exports = {
+  lesson: 'resistance',
+  plan: ['prs.pd', 'prs.why', 'prs.vir', 'prs.rearr', 'prs.kohm', 'prs.length', 'prs.heat', 'prs.combo'],
+  C: {
+    'prs.pd': { t: 'Potential difference: energy per coulomb', main: 'PRS-1a', spare: 'PRS-1b', mis: 'PH-PD' },
+    'prs.why': { t: 'Why a wire has resistance', main: 'PRS-2a', spare: 'PRS-2b', mis: 'PH-COLLIDE' },
+    'prs.vir': { t: 'V = IR', main: 'PRS-3a', spare: 'PRS-3b', mis: 'PH-VIR' },
+    'prs.rearr': { t: 'Finding R or I', main: 'PRS-4a', spare: 'PRS-4b', mis: 'PH-VIR' },
+    'prs.kohm': { t: 'kΩ and mA', main: 'PRS-5a', spare: 'PRS-5b', mis: 'PH-VIR' },
+    'prs.length': { t: 'Required practical 3: length of a wire', main: 'PRS-6a', spare: 'PRS-6b', mis: 'PH-PROP' },
+    'prs.heat': { t: 'Keeping the wire at constant temperature', main: 'PRS-7a', spare: 'PRS-7b', mis: 'PH-COLLIDE' },
+    'prs.combo': { t: 'Resistors in series and in parallel', main: 'PRS-8a', spare: 'PRS-8b', mis: 'PH-PARALLEL' },
+  },
+  Q: {
+    'PRS-1a': { k: 'pick', q: 'A potential difference of `1` V means', o: [['`1` J of energy is transferred for each coulomb', true], ['`1` C flows each second', 'PH-PD', 'That is a current of 1 A'], ['`1` J is transferred each second', 'PH-PD', 'That is a power of 1 W']] },
+    'PRS-1b': { k: 'pick', q: 'Potential difference is measured in', o: [['volts', true], ['amperes', 'PH-PD', 'Amperes measure current'], ['ohms', 'PH-PD', 'Ohms measure resistance']] },
+
+    'PRS-2a': { k: 'text', q: 'Explain why a metal wire has resistance.', marks: 2,
+      pts: [{ m: 'moving electrons collide with the ions of the metal', any: ['electron|electrons collide|collision|collisions|bump|hit ion|ions|atom|atoms'], mis: 'PH-COLLIDE' },
+        { m: 'so it is harder for charge to flow', any: ['harder|difficult|oppose|opposes|slow|slows|reduce charge|current|flow', 'harder flow'] }],
+      good: ['The moving electrons collide with the ions of the metal, so it is harder for the charge to flow.'],
+      bad: [['Because it is thin.', 0], ['Electrons collide with ions.', 1]] },
+    'PRS-2b': { k: 'pick', q: 'With the same p.d., a component with greater resistance has', o: [['a smaller current', true], ['a bigger current', 'PH-VIR', 'Resistance opposes the current'], ['the same current', 'PH-VIR', 'I = V ÷ R, so a bigger R gives a smaller I']] },
+
+    'PRS-3a': { k: 'num', q: 'A current of `0.40` A flows through a `30` Ω resistor. Calculate the potential difference across it.', unit: 'V', a: [12], w: { '75': ['PH-VIR', 'Divided R by I instead of multiplying'], '0.013': ['PH-VIR', 'Divided I by R'] } },
+    'PRS-3b': { k: 'num', q: 'A `6.0` Ω resistor carries `1.5` A. What is the p.d. across it?', unit: 'V', a: [9], w: { '4': ['PH-VIR', 'Divided instead of multiplying'], '0.25': ['PH-VIR', 'Divided I by R'] } },
+
+    'PRS-4a': { k: 'num', q: 'A `9.0` V battery drives `0.30` A through a lamp. Calculate the resistance of the lamp.', unit: 'Ω', a: [30], w: { '2.7': ['PH-VIR', 'Multiplied instead of dividing'], '0.033': ['PH-VIR', 'Divided I by V'] } },
+    'PRS-4b': { k: 'num', q: 'A p.d. of `12` V is put across a `48` Ω resistor. Calculate the current.', unit: 'A', a: [0.25], w: { '576': ['PH-VIR', 'Multiplied instead of dividing'], '4': ['PH-VIR', 'Divided R by V'] } },
+
+    'PRS-5a': { k: 'num', q: 'A `2.0` kΩ resistor has `8.0` V across it. Calculate the current in amperes.', unit: 'A', a: [0.004], w: { '4': ['PH-VIR', 'Used 2.0 Ω, not 2000 Ω'], '16000': ['PH-VIR', 'Multiplied instead of dividing'] } },
+    'PRS-5b': { k: 'num', q: 'A current of `20` mA flows through a `150` Ω resistor. Calculate the p.d.', unit: 'V', a: [3], w: { '3000': ['PH-VIR', 'Used 20 mA as 20 A'], '7.5': ['PH-VIR', 'Divided R by the current'] } },
+
+    'PRS-6a': { k: 'text', q: 'A graph of resistance against length of wire is a straight line through the origin. What does this show?', marks: 1,
+      pts: [{ m: 'resistance is directly proportional to length', any: ['directly proportional', 'proportional'], mis: 'PH-PROP', not: [['inversely'], 'PH-PROP', 'A straight line through the origin is direct proportion', 'always'] }],
+      good: ['The resistance is directly proportional to the length of the wire.'],
+      bad: [['Resistance increases with length.', 0]] },
+    'PRS-6b': { k: 'pick', q: 'A `40` cm length of wire has a resistance of `2.0` Ω. What is the resistance of `80` cm of the same wire?', o: [['`4.0` Ω', true], ['`1.0` Ω', 'PH-PROP', 'A longer wire has more resistance'], ['`2.0` Ω', 'PH-PROP', 'Resistance is proportional to length']] },
+
+    'PRS-7a': { k: 'text', q: 'Why should the switch be opened between readings in Required practical 3?', marks: 2,
+      pts: [{ m: 'otherwise the wire heats up', any: ['heat|heats|heating|heated|hot|hotter|warm|warms|temperature'], mis: 'PH-COLLIDE' },
+        { m: 'and a hotter wire has a higher resistance', any: ['hotter|heat|temperature => resistance', 'resistance increase|increases|higher|changes|rise', 'resistance change'], mis: 'PH-COLLIDE' }],
+      good: ['Otherwise the wire heats up, and a hotter wire has a higher resistance, which would change the results.'],
+      bad: [['To save the battery.', 0], ['To stop the wire heating up.', 1]] },
+    'PRS-7b': { k: 'pick', q: 'In Required practical 3, the control variables include', o: [['the material and thickness of the wire', true], ['the length of the wire', 'PH-PROP', 'Length is the independent variable'], ['the resistance', 'PH-PROP', 'Resistance is the dependent variable']] },
+
+    'PRS-8a': { k: 'pick', q: 'Two `10` Ω resistors are joined in series. Their total resistance is', o: [['`20` Ω', true], ['`5` Ω', 'PH-PARALLEL', 'That is them in parallel'], ['`10` Ω', 'PH-PARALLEL', 'In series the resistances add']] },
+    'PRS-8b': { k: 'pick', q: 'Two resistors, `4` Ω and `12` Ω, are joined in parallel. Their total resistance is', o: [['less than `4` Ω', true], ['`16` Ω', 'PH-PARALLEL', 'Adding is for series'], ['between `4` Ω and `12` Ω', 'PH-PARALLEL', 'In parallel the total is less than the smallest']] },
+  },
+  MIS: {
+    'PH-PD': { t: 'Unsure what potential difference measures', check: 'PRS-1b',
+      clash: 'Is p.d. how much charge flows, or how much energy each coulomb carries?',
+      teach: ['Potential difference: the energy transferred for each coulomb of charge', '1 V = 1 J/C', 'It is the push that makes charge flow, measured across a component'],
+      g: ['A `6` V battery: how many joules does each coulomb gain?', '6', '1 V is 1 J per coulomb.'] },
+    'PH-COLLIDE': { t: 'Cannot explain resistance or why it rises with temperature', check: 'PRS-2b',
+      clash: 'What do the moving electrons keep bumping into?',
+      teach: ['Electrons moving through a metal collide with its ions', 'The collisions make it harder for charge to flow: resistance', 'Hotter: ions vibrate more, more collisions, more resistance'],
+      g: ['A wire gets hotter. Does its resistance go up or down?', 'up', 'The ions vibrate more, so there are more collisions.', 'increases|higher|goes up'] },
+    'PH-VIR': { t: 'Rearranges V = IR wrongly or ignores kΩ and mA', check: 'PRS-2b',
+      clash: 'Should a bigger resistance give a bigger or a smaller current?',
+      teach: ['V = I × R; I = V ÷ R; R = V ÷ I', '1 kΩ = 1000 Ω; 1 mA = 0.001 A', 'Check: a bigger R should give a smaller I'],
+      g: ['`10` V across `5` Ω. What is the current in A?', '2', '`I = 10 ÷ 5 = 2` A.'] },
+    'PH-PROP': { t: 'Misreads a straight-line graph or the variables', check: 'PRS-6b',
+      clash: 'If the length doubles, what happens to the number of ions the electrons pass?',
+      teach: ['Directly proportional: straight line through the origin; double one, double the other', 'Resistance of a wire ∝ length', 'Independent variable: length; dependent: resistance; control: material, thickness, temperature'],
+      g: ['`1` m of wire is `5` Ω. What is `3` m of the same wire, in Ω?', '15', 'Resistance is proportional to length.'] },
+    'PH-PARALLEL': { t: 'Mixes up resistors in series and parallel', check: 'PRS-8a',
+      clash: 'Two paths side by side: is it easier or harder for charge to get through?',
+      teach: ['Series: total resistance = sum of the resistances', 'Parallel: total resistance is less than the smallest one, as there are more paths'],
+      g: ['`3` Ω and `5` Ω in series. What is the total, in Ω?', '8', 'In series they add.'] },
+  },
+};

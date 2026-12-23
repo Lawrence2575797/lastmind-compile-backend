@@ -51,6 +51,12 @@
         'Not every plant cell has chloroplasts: a root cell gets no light, so it has none'] },
       { id: 'b-2', type: 'p', lines: ['<b>Cytoplasm</b>: a jelly where most of the cell’s chemical reactions happen, controlled by enzymes',
         '<b>Cell membrane</b>: controls which substances move into and out of the cell',
+        '<b>Nucleus</b>: holds the genetic material that controls the cell’s activities',
+        '<b>Mitochondria</b>: where aerobic respiration happens, which releases energy',
+        '<b>Ribosomes</b>: where proteins are made (protein synthesis)',
+        '<b>Chloroplasts</b>: absorb light for photosynthesis',
+        '<b>Permanent vacuole</b>: holds cell sap and keeps the cell firm',
+        '<b>Cell wall</b>: strengthens and supports the cell',
         'Say what a structure <b>does</b>, not just where it is',
         '>“mitochondria are where respiration happens”, not “mitochondria are the powerhouse”'] },
 

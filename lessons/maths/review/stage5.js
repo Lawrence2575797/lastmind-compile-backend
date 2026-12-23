@@ -17,7 +17,7 @@ module.exports = {
   'tr.or': N('`P(rain)=0.4` each day, independently. What is the probability of rain on exactly one of two days?', 2 * 0.4 * 0.6, { w: { '0.4': 'Gave one route only' } }),
   'tr.without': N('A bag has `3` red and `7` blue counters. Two are taken without replacement. What is the probability both are blue? Give a fraction.', (7 / 10) * (6 / 9), { w: { '49/100': 'Used replacement', '14/20': 'Added the fractions instead of multiplying' } }),
   'tr.atleast': N('`P(rain)=0.4` each day, independently. What is the probability of rain on at least one of two days?', 1 - 0.36, { w: { '0.16': 'Gave the probability of rain on both days', '0.36': 'Gave the probability of no rain' } }),
-  'tr.cond': N('A box has `n` pens, and `4` are red. Two are taken without replacement. `P(both red)=1/10`. Find `n`.', 5, { w: { '10': 'Used the probability’s denominator', '4': 'Gave the number of red pens' } }),
+  'tr.cond': N('A box has `n` pens, and `4` are red. Two are taken without replacement. `P(both red)=2/15`. Find `n`.', 10, { w: { '15': 'Used the probability’s denominator', '4': 'Gave the number of red pens' } }),
   // venn-diagrams
   'vn.notation': N('`A={1,3,5,7}` and `B={3,6,7,9}`. How many elements are in `A∪B`?', 6, { w: { '2': 'Counted the overlap only', '8': 'Counted the shared elements twice' } }),
   'vn.fill': N('In a class of `28`, `15` take art, `11` take music and `4` take both. How many take neither?', 28 - (15 + 11 - 4), { w: { '2': 'Left out the overlap from the total' } }),
@@ -30,7 +30,7 @@ module.exports = {
   'av.table': N('Pets per home: `0` pets in `5` homes, `1` pet in `8`, `2` pets in `4`, `3` pets in `3`. Find the mean number of pets.', (0 * 5 + 8 + 8 + 9) / 20, { w: { '1.5': 'Averaged the numbers of pets', '5': 'Gave the mean frequency' } }),
   'av.grouped': N('Heights: `0<h≤10`: `6` plants; `10<h≤20`: `8`; `20<h≤40`: `6`. Estimate the mean height.', (5 * 6 + 15 * 8 + 30 * 6) / 20, { w: { '17.5': 'Used the ends of the classes', '20': 'Used the middle of the whole range' } }),
   'av.back': N('The mean of `4` numbers is `12`. Three of them are `10, 15, 9`. Find the fourth.', 14, { w: { '12': 'Gave the mean', '34': 'Gave the total of the three' } }),
-  'av.quartile': N('Find the interquartile range of `1, 3, 4, 6, 7, 9, 12`.', 8, { w: { '12': 'Gave the range', '6': 'Used the median instead of Q3' } }),
+  'av.quartile': N('Find the interquartile range of `1, 3, 4, 6, 7, 9, 12`.', 6, { w: { '11': 'Gave the range', '3': 'Used the median instead of Q3' } }),
   // cumulative-frequency
   'cf.total': N('Frequencies `3`, `8`, `10`, `4`. Write the cumulative frequencies. Type them like `a, b, c, d`.', [3, 11, 21, 25], { ord: true, w: { '3,8,10,4': 'Copied the frequencies', '3,11,18,14': 'Added neighbours only' } }),
   'cf.upper': N('The group `30<m≤50` has cumulative frequency `42`. At what value of `m` is the point plotted?', 50, { w: { '30': 'Used the lower boundary', '40': 'Used the middle' } }),

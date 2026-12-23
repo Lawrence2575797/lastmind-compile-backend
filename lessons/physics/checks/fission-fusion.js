@@ -1,0 +1,67 @@
+// Check: Nuclear fission and fusion
+module.exports = {
+  lesson: 'fission-fusion',
+  plan: ['pff.fission', 'pff.steps', 'pff.chain', 'pff.control', 'pff.fusion', 'pff.hard', 'pff.compare'],
+  C: {
+    'pff.fission': { t: 'What fission is', main: 'PFF-1a', spare: 'PFF-1b', mis: 'PH-FISFUS' },
+    'pff.steps': { t: 'The steps of fission', main: 'PFF-2a', spare: 'PFF-2b', mis: 'PH-FISSION' },
+    'pff.chain': { t: 'Chain reactions', main: 'PFF-3a', spare: 'PFF-3b', mis: 'PH-FISSION' },
+    'pff.control': { t: 'Controlling a reactor', main: 'PFF-4a', spare: 'PFF-4b', mis: 'PH-FISSION' },
+    'pff.fusion': { t: 'What fusion is', main: 'PFF-5a', spare: 'PFF-5b', mis: 'PH-FISFUS' },
+    'pff.hard': { t: 'Why fusion needs very high temperatures', main: 'PFF-6a', spare: 'PFF-6b', mis: 'PH-FUSIONHARD' },
+    'pff.compare': { t: 'Comparing fission and fusion', main: 'PFF-7a', spare: 'PFF-7b', mis: 'PH-FISFUS' },
+  },
+  Q: {
+    'PFF-1a': { k: 'pick', q: 'Nuclear fission is', o: [['a large nucleus splitting into two smaller nuclei', true], ['two light nuclei joining', 'PH-FISFUS', 'That is fusion'], ['a nucleus emitting an alpha particle', 'PH-NUCEQ', 'That is alpha decay']] },
+    'PFF-1b': { k: 'pick', q: 'Which nucleus is used as a fission fuel?', o: [['uranium-235', true], ['hydrogen-1', 'PH-FISFUS', 'Hydrogen is used in fusion'], ['helium-4', 'PH-FISFUS', 'Helium is a product of fusion']] },
+
+    'PFF-2a': { k: 'text', q: 'Describe what happens when a uranium-235 nucleus undergoes fission.', marks: 3,
+      pts: [{ m: 'it absorbs a (slow) neutron', any: ['absorbs|absorb|absorbed|takes|hit|hits neutron', 'neutron absorbed'], mis: 'PH-FISSION' },
+        { m: 'it splits into two smaller nuclei', any: ['split|splits two|smaller', 'two smaller nuclei|daughter'], mis: 'PH-FISFUS' },
+        { m: 'releasing two or three neutrons, gamma rays and energy', any: ['two|three|2|3 neutrons', 'releases|release|emits neutrons', 'neutrons released|emitted'], mis: 'PH-FISSION' }],
+      good: ['It absorbs a slow neutron, becomes unstable and splits into two smaller nuclei, releasing two or three neutrons, gamma rays and energy.'],
+      bad: [['It explodes.', 0], ['It splits into two smaller nuclei.', 1]] },
+    'PFF-2b': { k: 'pick', q: 'The energy released in fission is carried mainly as', o: [['kinetic energy of the fission products', true], ['chemical energy', 'PH-STORE', 'This is a nuclear process'], ['the mass of the neutrons', 'PH-FISSION', 'The products fly apart fast: kinetic']] },
+
+    'PFF-3a': { k: 'text', q: 'Explain how a chain reaction happens in fission.', marks: 2,
+      pts: [{ m: 'each fission releases neutrons', any: ['releases|release|emits|produces neutrons', 'neutrons released|produced|emitted'], mis: 'PH-FISSION' },
+        { m: 'which are absorbed by other nuclei, causing more fissions', any: ['absorbed|hit other|more nuclei|uranium', 'more fissions|fission|splits', 'other nuclei split'], mis: 'PH-FISSION' }],
+      good: ['Each fission releases neutrons, which are absorbed by other uranium nuclei, causing them to split and release more neutrons.'],
+      bad: [['It keeps going.', 0], ['Neutrons are released.', 1]] },
+    'PFF-3b': { k: 'pick', q: 'An uncontrolled chain reaction leads to', o: [['a nuclear explosion', true], ['a steady release of energy', 'PH-FISSION', 'That is a controlled reaction'], ['nuclear fusion', 'PH-FISFUS', 'Fusion is joining nuclei']] },
+
+    'PFF-4a': { k: 'pick', q: 'In a nuclear reactor, control rods', o: [['absorb neutrons to keep the reaction steady', true], ['slow the neutrons down', 'PH-FISSION', 'That is the moderator'], ['speed up the reaction', 'PH-FISSION', 'They absorb neutrons']] },
+    'PFF-4b': { k: 'pick', q: 'Lowering the control rods further into a reactor', o: [['reduces the rate of fission', true], ['increases the rate of fission', 'PH-FISSION', 'More neutrons are absorbed'], ['starts fusion', 'PH-FISFUS', 'A reactor uses fission']] },
+
+    'PFF-5a': { k: 'text', q: 'What is nuclear fusion?', marks: 2,
+      pts: [{ m: 'two light nuclei join to form a heavier nucleus', any: ['two|light|small nuclei join|joining|fuse|combine', 'join form heavier', 'heavier nucleus'], mis: 'PH-FISFUS', not: [['split|splits'], 'PH-FISFUS', 'Fusion joins; fission splits', 'always'] },
+        { m: 'some mass is converted to energy', any: ['mass converted|turned|becomes energy', 'mass energy', 'releases energy|energy released'] }],
+      good: ['Two light nuclei join to form a heavier nucleus, and some of the mass is converted to energy.'],
+      bad: [['A nucleus splits in two.', 0], ['Two nuclei join.', 1]] },
+    'PFF-5b': { k: 'pick', q: 'The Sun’s energy comes from', o: [['hydrogen nuclei fusing to make helium', true], ['uranium nuclei splitting', 'PH-FISFUS', 'That is fission'], ['burning hydrogen gas', 'PH-FISFUS', 'It is a nuclear process, not burning']] },
+
+    'PFF-6a': { k: 'text', q: 'Explain why fusion needs a very high temperature.', marks: 2,
+      pts: [{ m: 'nuclei are positive and repel each other', any: ['positive|charged repel|repulsion', 'repel|repulsion'], mis: 'PH-FUSIONHARD' },
+        { m: 'they must move very fast to get close enough to join', any: ['fast|faster|speed|kinetic', 'close enough|get close|overcome'], mis: 'PH-FUSIONHARD' }],
+      good: ['Nuclei are positive and repel each other, so they must move very fast to get close enough to fuse.'],
+      bad: [['To melt them.', 0], ['The nuclei repel each other.', 1]] },
+    'PFF-6b': { k: 'pick', q: 'Fusion power stations are not yet practical because', o: [['containing material at such high temperatures has needed more energy than it produced', true], ['fusion produces lots of radioactive waste', 'PH-FISFUS', 'Fusion makes little long-lived waste'], ['there is not enough fuel', 'PH-FISFUS', 'Hydrogen fuel is abundant']] },
+
+    'PFF-7a': { k: 'pick', q: 'Which statement about fission and fusion is correct?', o: [['both release energy because some mass is converted to energy', true], ['only fusion releases energy', 'PH-FISFUS', 'Both release energy'], ['fusion is used in today’s power stations', 'PH-FISFUS', 'Power stations use fission']] },
+    'PFF-7b': { k: 'pick', q: 'An advantage of fusion over fission would be', o: [['little long-lived radioactive waste', true], ['it is easy to do on Earth', 'PH-FUSIONHARD', 'It needs huge temperatures and pressures'], ['it uses uranium', 'PH-FISFUS', 'Fission uses uranium']] },
+  },
+  MIS: {
+    'PH-FISFUS': { t: 'Mixes up fission and fusion', check: 'PFF-1a',
+      clash: 'Fission sounds like fissure, a crack. Splitting or joining?',
+      teach: ['Fission: a large nucleus splits (uranium-235, plutonium-239); power stations; radioactive waste', 'Fusion: light nuclei join (hydrogen → helium); powers stars; not yet practical', 'Both release energy as some mass becomes energy'],
+      g: ['Which process powers the Sun?', 'fusion', 'Hydrogen nuclei join to make helium.', 'nuclear fusion'] },
+    'PH-FISSION': { t: 'Misses the neutron steps in fission', check: 'PFF-4a',
+      clash: 'What must hit a uranium nucleus first, and what flies out to keep it going?',
+      teach: ['A slow neutron is absorbed → nucleus splits into two smaller nuclei', 'Two or three neutrons, gamma rays and energy are released', 'Those neutrons cause more fissions: a chain reaction', 'Control rods absorb neutrons; a moderator slows them'],
+      g: ['How many neutrons are released in each fission?', '2 or 3', 'Two or three.', '2|3|two or three|2-3|two|three'] },
+    'PH-FUSIONHARD': { t: 'Cannot explain why fusion is hard', check: 'PFF-6b',
+      clash: 'Two positive nuclei approach. What force pushes them apart?',
+      teach: ['Nuclei are positive and repel', 'They need very high temperature and pressure to get close enough', 'Containing such hot material is very difficult'],
+      g: ['Do two nuclei attract or repel when they are not touching?', 'repel', 'Both are positive.', 'they repel|repulsion'] },
+  },
+};

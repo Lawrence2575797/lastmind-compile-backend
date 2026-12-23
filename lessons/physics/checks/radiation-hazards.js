@@ -1,0 +1,68 @@
+// Check: Radiation hazards, contamination and background radiation
+module.exports = {
+  lesson: 'radiation-hazards',
+  plan: ['prh.irr', 'prh.cont', 'prh.inout', 'prh.damage', 'prh.background', 'prh.dose', 'prh.safety'],
+  C: {
+    'prh.irr': { t: 'Irradiation', main: 'PRH-1a', spare: 'PRH-1b', mis: 'PH-IRRCONT' },
+    'prh.cont': { t: 'Contamination', main: 'PRH-2a', spare: 'PRH-2b', mis: 'PH-IRRCONT' },
+    'prh.inout': { t: 'Inside or outside the body', main: 'PRH-3a', spare: 'PRH-3b', mis: 'PH-INOUT' },
+    'prh.damage': { t: 'How radiation harms cells', main: 'PRH-4a', spare: 'PRH-4b', mis: 'PH-INOUT' },
+    'prh.background': { t: 'Background radiation', main: 'PRH-5a', spare: 'PRH-5b', mis: 'PH-BACKGROUND' },
+    'prh.dose': { t: 'Radiation dose and peer review', main: 'PRH-6a', spare: 'PRH-6b', mis: 'PH-DOSE' },
+    'prh.safety': { t: 'Working safely with sources', main: 'PRH-7a', spare: 'PRH-7b', mis: 'PH-IRRCONT' },
+  },
+  Q: {
+    'PRH-1a': { k: 'pick', q: 'Food is irradiated with gamma rays. Afterwards the food is', o: [['not radioactive', true], ['radioactive', 'PH-IRRCONT', 'Irradiated objects do not become radioactive'], ['contaminated', 'PH-IRRCONT', 'No radioactive atoms got onto it']] },
+    'PRH-1b': { k: 'text', q: 'What is meant by irradiation?', marks: 1,
+      pts: [{ m: 'being exposed to radiation from a source outside the object', any: ['exposed|exposure radiation', 'radiation from source'], mis: 'PH-IRRCONT', not: [['becomes radioactive'], 'PH-IRRCONT', 'An irradiated object does not become radioactive', 'always'] }],
+      good: ['Being exposed to radiation from a source, without the object becoming radioactive.'],
+      bad: [['When something becomes radioactive.', 0]] },
+
+    'PRH-2a': { k: 'text', q: 'What is radioactive contamination, and why is it a long-lasting hazard?', marks: 2,
+      pts: [{ m: 'unwanted radioactive atoms get onto or into an object', any: ['radioactive atoms|material|substance|particles on|onto|in|inside|into', 'unwanted radioactive'], mis: 'PH-IRRCONT' },
+        { m: 'they keep emitting radiation until they decay or are removed', any: ['keep|keeps|continue|continues emitting|emit|giving|radiation', 'until decay|removed|washed', 'still emit'], mis: 'PH-IRRCONT' }],
+      good: ['Unwanted radioactive atoms get onto or into an object, and they keep emitting radiation until they decay or are removed.'],
+      bad: [['Being near a source.', 0], ['Radioactive atoms get onto something.', 1]] },
+    'PRH-2b': { k: 'pick', q: 'Which protects against contamination rather than irradiation?', o: [['wearing gloves and washing hands', true], ['standing further away', 'PH-IRRCONT', 'Distance reduces irradiation'], ['a lead shield', 'PH-IRRCONT', 'Shielding reduces irradiation']] },
+
+    'PRH-3a': { k: 'pick', q: 'Which source is most dangerous if swallowed?', o: [['an alpha source', true], ['a gamma source', 'PH-INOUT', 'Gamma mostly passes out of the body'], ['a beta source', 'PH-INOUT', 'Alpha is the most ionising, all absorbed nearby']] },
+    'PRH-3b': { k: 'text', q: 'Explain why an alpha source outside the body is the least dangerous.', marks: 1,
+      pts: [{ m: 'alpha is stopped by the skin (or a few cm of air) so it cannot reach the organs', any: ['stopped|absorbed|blocked skin', 'skin', 'cannot|cant|not reach organs|cells', 'short range'], mis: 'PH-INOUT' }],
+      good: ['Alpha is stopped by the outer layer of skin, so it cannot reach the organs.'],
+      bad: [['Alpha is weak.', 0]] },
+
+    'PRH-4a': { k: 'text', q: 'How can ionising radiation cause cancer?', marks: 2,
+      pts: [{ m: 'it damages DNA in cells', any: ['damage|damages|change|changes dna|genes', 'dna'], mis: 'PH-INOUT' },
+        { m: 'causing mutations, so cells divide uncontrollably', any: ['mutation|mutations|mutate', 'uncontrolled|uncontrollably|divide|grow'], mis: 'PH-INOUT' }],
+      good: ['It damages the DNA in cells, causing mutations that can make cells divide uncontrollably.'],
+      bad: [['It burns you.', 0], ['It damages DNA.', 1]] },
+    'PRH-4b': { k: 'pick', q: 'A very high dose of radiation that kills many cells causes', o: [['radiation sickness', true], ['contamination', 'PH-IRRCONT', 'That is radioactive atoms on or in the body'], ['nothing, if it is gamma', 'PH-INOUT', 'Gamma is still harmful']] },
+
+    'PRH-5a': { k: 'pick', q: 'Which is a natural source of background radiation?', o: [['radon gas from rocks', true], ['medical X-rays', 'PH-BACKGROUND', 'That is man-made'], ['nuclear weapons fallout', 'PH-BACKGROUND', 'That is man-made']] },
+    'PRH-5b': { k: 'pick', q: 'Why does an airline pilot receive more background radiation than most people?', o: [['they are exposed to more cosmic rays at high altitude', true], ['planes are radioactive', 'PH-BACKGROUND', 'It is cosmic rays from space'], ['they eat more food', 'PH-BACKGROUND', 'It is the height they fly at']] },
+
+    'PRH-6a': { k: 'pick', q: 'Radiation dose is measured in', o: [['sieverts', true], ['becquerels', 'PH-DOSE', 'Becquerels measure activity'], ['joules', 'PH-DOSE', 'Dose measures the risk of harm, in sieverts']] },
+    'PRH-6b': { k: 'num', q: 'A person receives `3.0` mSv in a year, of which `1.2` mSv is from radon. What percentage is from radon?', unit: '%', a: [40], w: { '250': ['PH-DOSE', 'Divided the wrong way up'], '0.4': ['PH-DOSE', 'Multiply by 100 for a percentage'] } },
+
+    'PRH-7a': { k: 'text', q: 'Give two ways a teacher reduces the dose when handling a radioactive source.', marks: 2,
+      pts: [{ m: 'use tongs (keep a distance)', any: ['tongs', 'distance', 'arm length|arms length'] },
+        { m: 'short time out of its lead box (or never point it at people, wash hands)', any: ['short time', 'lead box|lead lined|lead-lined', 'not point|never point', 'wash hands', 'shield|shielding'] }],
+      good: ['Use tongs to keep it at a distance, and keep it out of its lead-lined box for as short a time as possible.'],
+      bad: [['Be careful.', 0], ['Use tongs.', 1]] },
+    'PRH-7b': { k: 'pick', q: 'Why are radioactive sources handled with tongs?', o: [['the dose falls with distance from the source', true], ['tongs absorb all the radiation', 'PH-IRRCONT', 'It is the distance that helps'], ['the source is hot', 'PH-IRRCONT', 'It is to keep it far from the hand']] },
+  },
+  MIS: {
+    'PH-IRRCONT': { t: 'Mixes up irradiation and contamination', check: 'PRH-1a',
+      clash: 'A suitcase passes through an X-ray scanner. Is it radioactive afterwards?',
+      teach: ['Irradiation: exposed to radiation; not made radioactive; stops when the source is removed', 'Protect from irradiation: shielding, distance, short time', 'Contamination: radioactive atoms on or in the object; keeps emitting', 'Protect from contamination: gloves, washing, sealed sources'],
+      g: ['Does an irradiated object become radioactive?', 'no', 'Only contamination leaves radioactive atoms behind.', 'not|it does not'] },
+    'PH-INOUT': { t: 'Cannot compare hazards inside and outside the body', check: 'PRH-3a',
+      clash: 'Alpha is stopped by skin. What if it is already inside?',
+      teach: ['Outside: beta and gamma reach organs; alpha is stopped by skin', 'Inside: alpha is most dangerous, most ionising, all energy absorbed nearby', 'Damage to DNA → mutations → cancer; high doses kill cells'],
+      g: ['Which radiation is most dangerous inside the body?', 'alpha', 'It is the most ionising.', 'alpha particles|α'] },
+    'PH-DOSE': { t: 'Mixes up dose and activity', check: 'PRH-6a',
+      clash: 'Does becquerels tell you how much harm a person receives?',
+      teach: ['Dose: risk of harm, in sieverts (1 Sv = 1000 mSv)', 'Depends on radiation type and part of the body', 'Activity is in becquerels; peer review means others check results'],
+      g: ['How many mSv in `1` Sv?', '1000', 'Milli means a thousandth.'] },
+  },
+};

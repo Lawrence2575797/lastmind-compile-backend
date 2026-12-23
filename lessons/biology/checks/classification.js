@@ -1,0 +1,62 @@
+// Check: Classification of living organisms
+module.exports = {
+  lesson: 'classification',
+  plan: ['cf.groups', 'cf.binomial', 'cf.related', 'cf.domains', 'cf.why', 'cf.tree'],
+  C: {
+    'cf.groups': { t: 'The Linnaean groups', main: 'BCF-1a', spare: 'BCF-1b', mis: 'BI-RANKS' },
+    'cf.binomial': { t: 'The binomial system', main: 'BCF-2a', spare: 'BCF-2b', mis: 'BI-BINOMIAL' },
+    'cf.related': { t: 'Which are most closely related?', main: 'BCF-3a', spare: 'BCF-3b', mis: 'BI-BINOMIAL' },
+    'cf.domains': { t: 'The three domains', main: 'BCF-4a', spare: 'BCF-4b', mis: 'BI-DOMAIN' },
+    'cf.why': { t: 'Why classification changed', main: 'BCF-5a', spare: 'BCF-5b', mis: 'BI-DOMAIN' },
+    'cf.tree': { t: 'Evolutionary trees', main: 'BCF-6a', spare: 'BCF-6b', mis: 'BI-TREE' },
+  },
+  Q: {
+    'BCF-1a': { k: 'pick', q: 'Which lists the Linnaean groups from largest to smallest?', o: [['kingdom, phylum, class, order, family, genus, species', true], ['kingdom, class, phylum, order, family, species, genus', 'BI-RANKS', 'Phylum comes before class; genus before species'], ['species, genus, family, order, class, phylum, kingdom', 'BI-RANKS', 'That is smallest to largest']] },
+    'BCF-1b': { k: 'pick', q: 'Which is the smallest group?', o: [['species', true], ['genus', 'BI-RANKS', 'A genus contains several species'], ['kingdom', 'BI-RANKS', 'Kingdom is the largest']] },
+
+    'BCF-2a': { k: 'pick', q: 'The lion is Panthera leo. What is “Panthera”?', o: [['its genus', true], ['its species', 'BI-BINOMIAL', 'The first word is the genus; leo is the species'], ['its family', 'BI-BINOMIAL', 'The family is Felidae']] },
+    'BCF-2b': { k: 'pick', q: 'In the binomial system, an organism is named by its', o: [['genus and species', true], ['kingdom and species', 'BI-BINOMIAL', 'Binomial: genus then species']] },
+
+    'BCF-3a': { k: 'text', q: 'The tiger is Panthera tigris and the cheetah is Acinonyx jubatus. Which is more closely related to the lion (Panthera leo)? Explain.', marks: 2,
+      pts: [{ m: 'the tiger', any: ['tiger|tigris'], mis: 'BI-BINOMIAL' }, { m: 'it is in the same genus, Panthera', any: ['genus|panthera'] }],
+      good: ['The tiger, because it is in the same genus, Panthera, as the lion.'],
+      bad: [['The cheetah, because it is fast.', 0], ['The tiger.', 1]] },
+    'BCF-3b': { k: 'pick', q: 'Two organisms share a family but not a genus. Two others share a genus. Which pair is more closely related?', o: [['the pair sharing a genus', true], ['the pair sharing a family', 'BI-RANKS', 'Genus is a smaller, closer group than family']] },
+
+    'BCF-4a': { k: 'text', q: 'Name the three domains proposed by Carl Woese.', marks: 3, lines: 2,
+      pts: [{ m: 'Archaea', any: ['archaea|archaebacteria'], mis: 'BI-DOMAIN' }, { m: 'Bacteria', any: ['bacteria'] }, { m: 'Eukaryota', any: ['eukaryota|eukaryotes|eukaryote|eukarya'], mis: 'BI-DOMAIN' }],
+      good: ['Archaea, Bacteria and Eukaryota.'],
+      bad: [['Plants, animals and fungi.', 0], ['Bacteria.', 1]] },
+    'BCF-4b': { k: 'pick', q: 'Which domain includes plants, animals, fungi and protists?', o: [['Eukaryota', true], ['Archaea', 'BI-DOMAIN', 'Archaea are primitive bacteria, often in extreme places']] },
+
+    'BCF-5a': { k: 'text', q: 'Explain why new classification systems have been developed since Linnaeus.', marks: 2, lines: 3,
+      pts: [{ m: 'better microscopes revealed internal structures', any: ['microscope|microscopes'] }, { m: 'biochemistry and DNA showed new relationships', any: ['dna|biochemistry|biochemical|chemical|chemistry|genetic'], mis: 'BI-DOMAIN' }],
+      good: ['Better microscopes revealed internal structures, and DNA analysis showed new relationships between organisms.'],
+      bad: [['Linnaeus was forgotten.', 0], ['Better microscopes.', 1]] },
+    'BCF-5b': { k: 'pick', q: 'Carl Woese’s three-domain system was based on', o: [['chemical analysis', true], ['the shapes of organisms', 'BI-DOMAIN', 'He used chemical analysis to find new groupings']] },
+
+    'BCF-6a': { k: 'text', q: 'In an evolutionary tree, species B and C share a branch point closer to the tips than any other. What does this show?', marks: 2,
+      pts: [{ m: 'B and C share a recent common ancestor', any: ['common & ancestor', 'ancestor'], mis: 'BI-TREE' }, { m: 'they are the most closely related', any: ['closely|close|closest|related'] }],
+      good: ['B and C share a recent common ancestor, so they are the most closely related.'],
+      bad: [['B and C are the oldest.', 0], ['They are closely related.', 1]] },
+    'BCF-6b': { k: 'pick', q: 'Evolutionary trees for extinct organisms are built from', o: [['fossil data', true], ['DNA from living cells', 'BI-TREE', 'Extinct organisms have no living cells; fossils are used']] },
+  },
+  MIS: {
+    'BI-RANKS': { t: 'Mixes up the order of the Linnaean groups', check: 'BCF-1b',
+      clash: 'The groups get smaller and more alike as you go down. What is at the bottom?',
+      teach: ['Kingdom, phylum, class, order, family, genus, species', 'Species is the smallest; organisms in the same genus are closely related'],
+      g: ['Which group comes straight after kingdom?', 'phylum', 'Phylum.', 'phyla'] },
+    'BI-BINOMIAL': { t: 'Mixes up genus and species in a name', check: 'BCF-2b',
+      clash: 'Panthera leo and Panthera tigris share one word. Which word is shared by more organisms?',
+      teach: ['Binomial name: Genus species', 'Genus has a capital letter; species does not', 'Same genus = closely related'],
+      g: ['In Homo sapiens, which word is the genus?', 'homo', 'Homo.'] },
+    'BI-DOMAIN': { t: 'Unsure about the three-domain system', check: 'BCF-4b',
+      clash: 'Chemical analysis split “bacteria” into two very different groups. What were they?',
+      teach: ['Archaea: primitive bacteria, often in extreme environments', 'Bacteria: true bacteria', 'Eukaryota: protists, fungi, plants, animals', 'Based on chemical analysis (Carl Woese)'],
+      g: ['Which domain do humans belong to?', 'eukaryota', 'Eukaryota.', 'eukaryotes|eukarya|eukaryote'] },
+    'BI-TREE': { t: 'Misreads an evolutionary tree', check: 'BCF-6b',
+      clash: 'Where two branches join is their common ancestor. The more recent the join, the…?',
+      teach: ['A branch point is a common ancestor', 'Closer to the tips = more recent ancestor = more closely related', 'Built from classification data, and fossils for extinct species'],
+      g: ['What does a branch point in an evolutionary tree represent?', 'common ancestor', 'A common ancestor.', 'a common ancestor|ancestor'] },
+  },
+};

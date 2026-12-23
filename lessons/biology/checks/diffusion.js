@@ -65,7 +65,7 @@ module.exports = {
     'BDF-6c': { k: 'pick', q: 'Why does a good blood supply help an exchange surface?', o: [['it keeps the concentration gradient steep', true], ['it brings more blood', 'BI-BLOOD', 'Say what the blood does to the gradient']] },
 
     'BDF-7a': { k: 'text', q: 'Name one waste product that diffuses from body cells into the blood plasma.', marks: 1,
-      pts: [{ m: 'urea (or carbon dioxide)', any: ['urea', 'carbon dioxide|co2'] }],
+      pts: [{ m: 'urea (or carbon dioxide)', any: ['urea', 'carbon_dioxide|co2'] }],
       good: ['Urea.', 'Carbon dioxide.'],
       bad: [['Glucose.', 0]] },
     'BDF-7b': { k: 'pick', q: 'Which gas diffuses into a leaf for photosynthesis?', o: [['carbon dioxide', true], ['oxygen', 'BI-DDIR', 'Oxygen is made by photosynthesis, so it diffuses out']] },

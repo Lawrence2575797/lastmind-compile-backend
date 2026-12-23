@@ -1,0 +1,60 @@
+// Check: Blood
+module.exports = {
+  lesson: 'blood',
+  plan: ['bl.tissue', 'bl.red', 'bl.white', 'bl.platelet', 'bl.plasma', 'bl.smear'],
+  C: {
+    'bl.tissue': { t: 'Blood is a tissue', main: 'BBL-1a', spare: 'BBL-1b', mis: 'BI-BLOODPART' },
+    'bl.red': { t: 'How red blood cells carry oxygen', main: 'BBL-2a', spare: 'BBL-2b', mis: 'BI-FEAT' },
+    'bl.white': { t: 'What white blood cells do', main: 'BBL-3a', spare: 'BBL-3b', mis: 'BI-BLOODPART' },
+    'bl.platelet': { t: 'Platelets and clotting', main: 'BBL-4a', spare: 'BBL-4b', mis: 'BI-BLOODPART' },
+    'bl.plasma': { t: 'What plasma carries', main: 'BBL-5a', spare: 'BBL-5b', mis: 'BI-BLOODPART' },
+    'bl.smear': { t: 'Blood smears and transfusions', main: 'BBL-6a', spare: 'BBL-6b', mis: 'BI-BLOODPART' },
+  },
+  Q: {
+    'BBL-1a': { k: 'pick', q: 'Blood is described as a tissue because', o: [['it is a group of cells with a shared job, in plasma', true], ['it is a liquid', 'BI-BLOODPART', 'A tissue is a group of cells with a similar function']] },
+    'BBL-1b': { k: 'pick', q: 'When a blood sample settles, the yellow layer on top is', o: [['plasma', true], ['red blood cells', 'BI-BLOODPART', 'The cells sink; the liquid plasma sits on top']] },
+
+    'BBL-2a': { k: 'text', q: 'Explain how red blood cells are adapted to carry oxygen.', marks: 3, lines: 4,
+      pts: [{ m: 'haemoglobin, which combines with oxygen', any: ['haemoglobin|hemoglobin|haemoglobin & oxygen|bind|combine|carry', 'haemoglobin|hemoglobin'], mis: 'BI-FEAT' },
+        { m: 'biconcave shape gives a large surface area', any: ['biconcave|concave & surface|area|diffusion', 'surface area'], mis: 'BI-FEAT' },
+        { m: 'no nucleus, leaving more room for haemoglobin', any: ['no|without nucleus'], mis: 'BI-FEAT' },
+        { m: 'small and flexible, to pass through capillaries', any: ['small|flexible|squeeze & capillary|through'] }],
+      good: ['They contain haemoglobin, which combines with oxygen. Their biconcave shape gives a large surface area for diffusion. They have no nucleus, leaving more room for haemoglobin.'],
+      bad: [['They are red and round.', 0], ['They have no nucleus.', 1]] },
+    'BBL-2b': { k: 'pick', q: 'Why do red blood cells have no nucleus?', o: [['to leave more room for haemoglobin', true], ['so they can make antibodies', 'BI-BLOODPART', 'White blood cells make antibodies, and they do have a nucleus']] },
+
+    'BBL-3a': { k: 'text', q: 'Give two ways white blood cells protect the body.', marks: 2,
+      pts: [{ m: 'engulf and digest pathogens (phagocytosis)', any: ['engulf|engulfs|phagocytosis|ingest|digest'] }, { m: 'make antibodies', any: ['antibody|antibodies'], mis: 'BI-BLOODPART' }, { m: 'make antitoxins', any: ['antitoxin|antitoxins'] }],
+      good: ['They engulf and digest pathogens, and they make antibodies.'],
+      bad: [['They carry oxygen.', 0], ['They make antibodies.', 1]] },
+    'BBL-3b': { k: 'pick', q: 'How can a white blood cell be told apart from a red one under a microscope?', o: [['it has a nucleus', true], ['it is red', 'BI-BLOODPART', 'Red blood cells are the red ones, with no nucleus']] },
+
+    'BBL-4a': { k: 'text', q: 'What are platelets, and what is their function?', marks: 2,
+      pts: [{ m: 'small fragments of cells', any: ['fragment|fragments|piece|pieces|bit|part'] }, { m: 'help the blood to clot at a wound', any: ['clot|clots|clotting|scab'], mis: 'BI-BLOODPART' }],
+      good: ['Small fragments of cells that help the blood to clot at a wound.'],
+      bad: [['Cells that carry oxygen.', 0], ['They help blood clot.', 1]] },
+    'BBL-4b': { k: 'text', q: 'Explain why a blood clot at a cut is important.', marks: 2,
+      pts: [{ m: 'stops more blood being lost', any: ['blood loss|lost|lose', 'bleed|bleeding'] }, { m: 'stops pathogens getting in', any: ['pathogen|bacteria|microorganism|microbe|germ|infection'] }],
+      good: ['It stops more blood being lost and stops pathogens getting into the body.'],
+      bad: [['It looks better.', 0], ['It stops bleeding.', 1]] },
+    'BBL-4c': { k: 'pick', q: 'Which part of the blood helps it to clot?', o: [['platelets', true], ['red blood cells', 'BI-BLOODPART', 'Red cells carry oxygen'], ['plasma', 'BI-BLOODPART', 'Plasma is the liquid that carries dissolved substances']] },
+
+    'BBL-5a': { k: 'text', q: 'Name three substances transported in the plasma.', marks: 3,
+      pts: [{ m: 'carbon dioxide', any: ['carbon_dioxide|co2'] }, { m: 'urea', any: ['urea'] }, { m: 'glucose or amino acids', any: ['glucose|sugar|amino|food'] }, { m: 'hormones', any: ['hormone'] }, { m: 'antibodies', any: ['antibody|antibodies'] }],
+      good: ['Carbon dioxide, urea and glucose.'],
+      bad: [['Oxygen in red cells.', 0], ['Hormones and urea.', 2]] },
+    'BBL-5b': { k: 'pick', q: 'Most oxygen is carried by', o: [['haemoglobin in red blood cells', true], ['the plasma', 'BI-BLOODPART', 'Plasma carries carbon dioxide, urea, glucose and hormones']] },
+
+    'BBL-6a': { k: 'text', q: 'Give two risks of a blood transfusion, and how each is reduced.', marks: 2, lines: 3,
+      pts: [{ m: 'a pathogen passed on, reduced by screening', any: ['pathogen|virus|infection|disease|hiv|hepatitis'] }, { m: 'the wrong blood group attacked, reduced by matching', any: ['group|match|matched|matching|immune|reject|rejected'] }],
+      good: ['A pathogen could be passed on, so donated blood is screened. The blood could be the wrong group, so groups are matched.'],
+      bad: [['It hurts.', 0], ['Blood is screened for viruses.', 1]] },
+    'BBL-6b': { k: 'pick', q: 'In a blood smear there is about one white blood cell for every', o: [['600 red blood cells', true], ['2 red blood cells', 'BI-BLOODPART', 'Red cells far outnumber white cells']] },
+  },
+  MIS: {
+    'BI-BLOODPART': { t: 'Mixes up what each part of the blood does', check: 'BBL-4c',
+      clash: 'Each part has one main job: carry oxygen, fight pathogens, clot, or carry dissolved things. Which is which?',
+      teach: ['Red blood cells: carry oxygen (haemoglobin, biconcave, no nucleus)', 'White blood cells: phagocytosis, antibodies, antitoxins; they have a nucleus', 'Platelets: cell fragments that help blood clot', 'Plasma: the liquid; carries carbon dioxide, urea, glucose, hormones, antibodies'],
+      g: ['Which part of the blood makes antibodies?', 'white blood cells', 'White blood cells make antibodies.', 'white blood cell|white cells|lymphocytes'] },
+  },
+};

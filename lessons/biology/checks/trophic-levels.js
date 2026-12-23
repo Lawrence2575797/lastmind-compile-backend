@@ -1,0 +1,62 @@
+// Check: Trophic levels and pyramids of biomass
+module.exports = {
+  lesson: 'trophic-levels',
+  plan: ['tl.levels', 'tl.decomp', 'tl.pyramid', 'tl.loss', 'tl.eff', 'tl.five'],
+  C: {
+    'tl.levels': { t: 'Trophic levels', main: 'BTL-1a', spare: 'BTL-1b', mis: 'BI-CONSUMER' },
+    'tl.decomp': { t: 'How decomposers feed', main: 'BTL-2a', spare: 'BTL-2b', mis: 'BI-DECOMP' },
+    'tl.pyramid': { t: 'Pyramids of biomass', main: 'BTL-3a', spare: 'BTL-3b', mis: 'BI-PYRAMID' },
+    'tl.loss': { t: 'Where biomass is lost', main: 'BTL-4a', spare: 'BTL-4b', mis: 'BI-BIOLOSS' },
+    'tl.eff': { t: 'Efficiency of transfer', main: 'BTL-5a', spare: 'BTL-5b', mis: 'BI-EFF' },
+    'tl.five': { t: 'Why food chains are short', main: 'BTL-6a', spare: 'BTL-6b', mis: 'BI-BIOLOSS' },
+  },
+  Q: {
+    'BTL-1a': { k: 'text', q: 'What is meant by a producer, a primary consumer and an apex predator?', marks: 3, lines: 4,
+      pts: [{ m: 'producer: makes its own food, level 1', any: ['producer & own|photosynthesis|photosynthesise|plant|plants|alga|algae'], mis: 'BI-CONSUMER' },
+        { m: 'primary consumer: a herbivore eating producers', any: ['primary & herbivore|herbivores|producer|producers|plant|plants'], mis: 'BI-CONSUMER' }, { m: 'apex predator: a carnivore with no predators', any: ['apex & no|top|nothing'] }],
+      good: ['A producer makes its own food by photosynthesis. A primary consumer is a herbivore that eats producers. An apex predator is a carnivore with no predators.'],
+      bad: [['They are all animals.', 0], ['An apex predator has no predators.', 1]] },
+    'BTL-1b': { k: 'pick', q: 'Herbivores are at trophic level', o: [['2', true], ['1', 'BI-CONSUMER', 'Level 1 is producers'], ['3', 'BI-CONSUMER', 'Level 3 is carnivores that eat herbivores']] },
+
+    'BTL-2a': { k: 'text', q: 'Describe how decomposers feed.', marks: 2,
+      pts: [{ m: 'they secrete enzymes onto dead matter', any: ['enzyme|enzymes & secrete|secretes|release|releases|onto|outside'], mis: 'BI-DECOMP' }, { m: 'small soluble molecules diffuse into them', any: ['diffuse|diffuses|absorb|absorbs|absorbed|soluble'] }],
+      good: ['They secrete enzymes onto dead matter, and the small soluble food molecules diffuse into them.'],
+      bad: [['They eat dead animals with their mouths.', 0], ['They secrete enzymes.', 1]] },
+    'BTL-2b': { k: 'pick', q: 'Decomposers digest their food', o: [['outside their cells, using secreted enzymes', true], ['inside a stomach', 'BI-DECOMP', 'Bacteria and fungi secrete enzymes into their surroundings']] },
+
+    'BTL-3a': { k: 'pick', q: 'In a pyramid of biomass, the bottom bar is always', o: [['the producers', true], ['the apex predator', 'BI-PYRAMID', 'Level 1, producers, goes at the bottom']] },
+    'BTL-3b': { k: 'pick', q: 'Oak 5000 g/m², caterpillars 500 g/m², birds 50 g/m². Compared with the oak bar, the bird bar should be', o: [['one hundredth as wide', true], ['half as wide', 'BI-PYRAMID', 'Draw to scale: 50 is 1/100 of 5000'], ['the same width', 'BI-PYRAMID', 'Bars are drawn to scale']] },
+
+    'BTL-4a': { k: 'text', q: 'Explain why only about 10% of biomass is transferred from one trophic level to the next.', marks: 3, lines: 4,
+      pts: [{ m: 'not all is eaten or absorbed; some egested as faeces', any: ['faeces|feces|egest|egested|undigested|absorbed|bones|eaten'], mis: 'BI-BIOLOSS' },
+        { m: 'glucose is used in respiration', any: ['respiration|respire|respired'], mis: 'BI-BIOLOSS', not: [['energy & made|make|produce|produced'], 'BI-MAKE', 'Energy is released, never made', 'always say'] },
+        { m: 'lost as carbon dioxide, water and urea', any: ['carbon_dioxide|co2|water|urea|urine'] }],
+      good: ['Not all the food is absorbed: some is egested as faeces. Glucose is used in respiration and lost as carbon dioxide and water. Water and urea are lost in urine.'],
+      bad: [['The animals are small.', 0], ['Some is lost in faeces.', 1]] },
+    'BTL-4b': { k: 'pick', q: 'Why do producers transfer only about 1% of the light energy they receive?', o: [['most light is reflected, misses chlorophyll, or is the wrong wavelength', true], ['plants make energy for themselves', 'BI-MAKE', 'Energy is never made; most light is just not absorbed']] },
+
+    'BTL-5a': { k: 'num', q: 'Biomass of rabbits is `200` g/m² and of stoats is `20` g/m². Calculate the efficiency of biomass transfer.', unit: '%', a: [10], w: { '1000': ['BI-EFF', 'Divided the wrong way: next level ÷ previous level'], '0.1': ['BI-EFF', 'Multiply by 100 for a percentage'], '180': ['BI-EFF', 'Found the loss, not the efficiency'] } },
+    'BTL-5b': { k: 'num', q: 'Grass `3000` g/m², rabbits `240` g/m². Calculate the efficiency of transfer.', unit: '%', a: [8], w: { '1250': ['BI-EFF', 'Divided the wrong way'], '0.08': ['BI-EFF', 'Multiply by 100'] } },
+    'BTL-5c': { k: 'pick', q: 'Efficiency of transfer is', o: [['biomass at the higher level ÷ biomass at the lower level × 100', true], ['biomass at the lower level ÷ biomass at the higher level × 100', 'BI-EFF', 'That would give over 100%']] },
+
+    'BTL-6a': { k: 'text', q: 'Explain why food chains rarely have more than five trophic levels.', marks: 2,
+      pts: [{ m: 'biomass is lost at each level', any: ['lost|lose|loss|10'], mis: 'BI-BIOLOSS' }, { m: 'too little left to support another level', any: ['little|enough|support|left|remaining'] }],
+      good: ['Biomass is lost at each level, so there is too little left to support another level.'],
+      bad: [['Animals run out of space.', 0], ['Biomass is lost at each level.', 1]] },
+    'BTL-6b': { k: 'pick', q: 'An apex predator is', o: [['a carnivore with no predators', true], ['a producer', 'BI-CONSUMER', 'It is at the top of the chain']] },
+  },
+  MIS: {
+    'BI-PYRAMID': { t: 'Draws or reads pyramids of biomass wrongly', check: 'BTL-3a',
+      clash: 'Which level has the most living mass, and where does it go?',
+      teach: ['Level 1 (producers) at the bottom', 'Each bar drawn to scale for its biomass', 'Biomass: mass of living material, as dry mass per m²'],
+      g: ['Which trophic level goes at the bottom of a pyramid?', 'producers', 'The producers, level 1.', 'producer|level 1|1|plants'] },
+    'BI-BIOLOSS': { t: 'Cannot name where biomass is lost', check: 'BTL-4b',
+      clash: 'A rabbit eats 100 g of grass. Name somewhere that grass ends up besides rabbit.',
+      teach: ['Not all eaten or absorbed: faeces', 'Respiration: glucose → carbon dioxide and water', 'Urine: water and urea', 'So only about 10% passes on; chains are short'],
+      g: ['About what percentage of biomass passes to the next level?', '10', 'About 10%.', '10%|ten'] },
+    'BI-EFF': { t: 'Calculates efficiency the wrong way', check: 'BTL-5c',
+      clash: 'Efficiency can never be over 100%. Which number goes on top?',
+      teach: ['Efficiency = higher level ÷ lower level × 100', '20 ÷ 200 × 100 = 10%'],
+      g: ['`50` g/m² above `500` g/m² below. What is the efficiency in %?', '10', '50 ÷ 500 × 100 = 10%.'] },
+  },
+};

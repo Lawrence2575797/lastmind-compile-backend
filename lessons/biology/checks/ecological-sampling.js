@@ -1,0 +1,60 @@
+// Check: Sampling with quadrats and transects
+module.exports = {
+  lesson: 'ecological-sampling',
+  plan: ['es.why', 'es.random', 'es.estimate', 'es.average', 'es.transect', 'es.cover'],
+  C: {
+    'es.why': { t: 'Abundance and distribution', main: 'BES-1a', spare: 'BES-1b', mis: 'BI-SAMPLE' },
+    'es.random': { t: 'Placing quadrats at random', main: 'BES-2a', spare: 'BES-2b', mis: 'BI-SAMPLE' },
+    'es.estimate': { t: 'Estimating a population', main: 'BES-3a', spare: 'BES-3b', mis: 'BI-QUADAREA' },
+    'es.average': { t: 'Mean, median and mode', main: 'BES-4a', spare: 'BES-4b', mis: 'BI-AVERAGE' },
+    'es.transect': { t: 'Transects (Required practical 9)', main: 'BES-5a', spare: 'BES-5b', mis: 'BI-SAMPLE' },
+    'es.cover': { t: 'Percentage cover and more quadrats', main: 'BES-6a', spare: 'BES-6b', mis: 'BI-SAMPLE' },
+  },
+  Q: {
+    'BES-1a': { k: 'pick', q: 'To find how a plant’s numbers change from a shady wood into a sunny field, use', o: [['a transect with quadrats at regular intervals', true], ['quadrats placed at random', 'BI-SAMPLE', 'Random quadrats estimate abundance; a transect shows distribution along a change']] },
+    'BES-1b': { k: 'pick', q: 'The distribution of a species is', o: [['where it is found', true], ['how many there are', 'BI-SAMPLE', 'That is abundance']] },
+
+    'BES-2a': { k: 'text', q: 'Explain why quadrats should be placed at random when estimating population size.', marks: 2,
+      pts: [{ m: 'to avoid bias', any: ['bias|biased|choose|choosing|chosen|fair'], mis: 'BI-SAMPLE' }, { m: 'so the sample represents the whole area', any: ['representative|represent|represents|whole|typical'] }],
+      good: ['To avoid bias in choosing where to sample, so the sample is representative of the whole area.'],
+      bad: [['It is quicker.', 0], ['To avoid bias.', 1]] },
+    'BES-2b': { k: 'text', q: 'Describe how to place quadrats at random in a field.', marks: 2,
+      pts: [{ m: 'two tape measures at right angles as axes', any: ['tape|tapes|axes|axis|grid|right_angle|angles'] }, { m: 'random numbers give the coordinates', any: ['random & number|numbers|coordinate|coordinates|generator'] }],
+      good: ['Lay two tape measures at right angles as axes, and use a random number generator to give coordinates for each quadrat.'],
+      bad: [['Throw it over your shoulder where it looks good.', 0], ['Use random coordinates.', 1]] },
+
+    'BES-3a': { k: 'num', q: 'A field is `20` m by `30` m. Quadrats of `0.5` m × `0.5` m have a mean of `3` dandelions each. Estimate the number of dandelions in the field.', a: [7200], w: { '3600': ['BI-QUADAREA', 'Used 0.5 m² for the quadrat: it is 0.5 × 0.5 = 0.25 m²'], '1800': ['BI-QUADAREA', 'Divide the mean by the quadrat area first'], '450': ['BI-QUADAREA', 'Multiplied by the quadrat area instead of dividing'] } },
+    'BES-3b': { k: 'num', q: 'Quadrats of area `0.25` m² have a mean of `2` plants. How many plants per m² is that?', unit: 'per m²', a: [8], w: { '0.5': ['BI-QUADAREA', 'Multiplied by 0.25 instead of dividing'] } },
+    'BES-3c': { k: 'pick', q: 'What is the area of a 50 cm × 50 cm quadrat in m²?', o: [['0.25 m²', true], ['2500 m²', 'BI-QUADAREA', '2500 is in cm²; in metres it is 0.5 × 0.5'], ['0.5 m²', 'BI-QUADAREA', 'Multiply both sides: 0.5 × 0.5']] },
+
+    'BES-4a': { k: 'num', q: 'Daisies in 7 quadrats: `2, 5, 3, 3, 8, 4, 3`. Find the mean.', a: [4], w: { '3': ['BI-AVERAGE', 'That is the median or mode'], '28': ['BI-AVERAGE', 'Divide the total by 7'] } },
+    'BES-4b': { k: 'num', q: 'Daisies in 7 quadrats: `2, 5, 3, 3, 8, 4, 3`. Find the median.', a: [3], w: { '4': ['BI-AVERAGE', 'That is the mean; put them in order and take the middle'] } },
+
+    'BES-5a': { k: 'text', q: 'Describe how to investigate how the distribution of a plant changes with distance from a tree.', marks: 4, lines: 5,
+      pts: [{ m: 'lay a tape as a transect from the tree', any: ['transect|tape|line'], mis: 'BI-SAMPLE' }, { m: 'place quadrats at regular intervals', any: ['regular|interval|intervals|every|each'] },
+        { m: 'count the plants or estimate percentage cover', any: ['count|number|cover|percentage'] }, { m: 'measure a factor such as light; repeat', any: ['light|meter|factor|repeat|repeats|ph|moisture'] }],
+      good: ['Lay a tape measure as a transect from the tree into open ground. Place a quadrat every 2 m. Count the plants or estimate percentage cover in each, and measure the light intensity at each quadrat. Repeat with more transects.'],
+      bad: [['Throw quadrats at random.', 0], ['Use a transect from the tree.', 1]] },
+    'BES-5b': { k: 'pick', q: 'Along a transect, quadrats are placed', o: [['at regular intervals', true], ['at random', 'BI-SAMPLE', 'Random placement is for estimating abundance']] },
+
+    'BES-6a': { k: 'text', q: 'Why do more quadrats give a better estimate?', marks: 1,
+      pts: [{ m: 'more representative; less effect of odd quadrats', any: ['representative|represent|anomaly|anomalies|anomalous|accurate|reliable|valid|average|chance'], mis: 'BI-SAMPLE' }],
+      good: ['The sample is more representative, reducing the effect of unusual quadrats.'],
+      bad: [['It takes longer.', 0]] },
+    'BES-6b': { k: 'pick', q: 'Why estimate percentage cover for grass?', o: [['individual plants are hard to count', true], ['grass does not grow in quadrats', 'BI-SAMPLE', 'It grows in clumps, so counting is impractical']] },
+  },
+  MIS: {
+    'BI-SAMPLE': { t: 'Mixes up random quadrats and transects', check: 'BES-5b',
+      clash: 'Do you want how many (abundance), or how numbers change across a gradient (distribution)?',
+      teach: ['Random quadrats (coordinates from random numbers): estimate abundance; avoid bias', 'Transect with quadrats at regular intervals: distribution along a change', 'More quadrats: more representative'],
+      g: ['Which method shows how distribution changes across a habitat?', 'transect', 'A transect.', 'a transect|line transect'] },
+    'BI-QUADAREA': { t: 'Gets the quadrat area or the scaling wrong', check: 'BES-3c',
+      clash: 'A 0.5 m square: how many fit along 1 m? So how many in 1 m²?',
+      teach: ['50 cm × 50 cm = 0.5 m × 0.5 m = 0.25 m²', 'Per m² = mean per quadrat ÷ quadrat area', 'Population = per m² × total area'],
+      g: ['Mean 3 per 0.25 m² quadrat. How many per m²?', '12', '3 ÷ 0.25 = 12.'] },
+    'BI-AVERAGE': { t: 'Mixes up mean, median and mode', check: 'BES-4b',
+      clash: 'One average adds and divides; one is the middle; one is the most common. Which is which?',
+      teach: ['Mean: add up, divide by how many', 'Median: middle value in order', 'Mode: most common value'],
+      g: ['2, 3, 3, 7. What is the mode?', '3', '3 appears most.'] },
+  },
+};

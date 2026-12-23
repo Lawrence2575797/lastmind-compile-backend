@@ -1,0 +1,62 @@
+// Check: Global warming and maintaining biodiversity
+module.exports = {
+  lesson: 'global-warming',
+  plan: ['gw.gases', 'gw.sources', 'gw.review', 'gw.effects', 'gw.maintain', 'gw.eval'],
+  C: {
+    'gw.gases': { t: 'The greenhouse gases', main: 'BGW-1a', spare: 'BGW-1b', mis: 'BI-GREENHOUSE' },
+    'gw.sources': { t: 'Where they come from', main: 'BGW-2a', spare: 'BGW-2b', mis: 'BI-GREENHOUSE' },
+    'gw.review': { t: 'Why the consensus is trusted', main: 'BGW-3a', spare: 'BGW-3b', mis: 'BI-GREENHOUSE' },
+    'gw.effects': { t: 'Biological consequences', main: 'BGW-4a', spare: 'BGW-4b', mis: 'BI-GWEFFECT' },
+    'gw.maintain': { t: 'Maintaining biodiversity', main: 'BGW-5a', spare: 'BGW-5b', mis: 'BI-BIODIV' },
+    'gw.eval': { t: 'Conflicting pressures', main: 'BGW-6a', spare: 'BGW-6b', mis: 'BI-BIODIV' },
+  },
+  Q: {
+    'BGW-1a': { k: 'text', q: 'Name the two gases whose increasing levels are contributing to global warming.', marks: 2,
+      pts: [{ m: 'carbon dioxide', any: ['carbon_dioxide|co2'], mis: 'BI-GREENHOUSE' }, { m: 'methane', any: ['methane'], mis: 'BI-GREENHOUSE' }],
+      good: ['Carbon dioxide and methane.'],
+      bad: [['Oxygen and nitrogen.', 0], ['Carbon dioxide.', 1]] },
+    'BGW-1b': { k: 'pick', q: 'How do greenhouse gases warm the atmosphere?', o: [['they absorb energy radiated from the Earth and re-radiate it', true], ['they make a hole that lets more sunlight in', 'BI-GREENHOUSE', 'That confuses it with the ozone layer']] },
+
+    'BGW-2a': { k: 'text', q: 'Give one source of carbon dioxide and one source of methane.', marks: 2, lines: 2,
+      pts: [{ m: 'carbon dioxide: burning fossil fuels, deforestation', any: ['fossil|fuel|fuels|burning|burn|combustion|deforestation|peat'] }, { m: 'methane: cattle, rice fields, landfill', any: ['cattle|cow|cows|rice|landfill|anaerobic'], mis: 'BI-GREENHOUSE' }],
+      good: ['Carbon dioxide from burning fossil fuels; methane from cattle.'],
+      bad: [['Both come from trees.', 0], ['Burning fossil fuels.', 1]] },
+    'BGW-2b': { k: 'pick', q: 'Which is a source of methane?', o: [['rice fields', true], ['photosynthesis', 'BI-GREENHOUSE', 'Photosynthesis removes carbon dioxide and gives oxygen']] },
+
+    'BGW-3a': { k: 'text', q: 'Why is the scientific consensus on global warming considered reliable?', marks: 2,
+      pts: [{ m: 'based on thousands of publications', any: ['thousand|thousands|many|lot|lots|systematic|publications|papers|studies'] }, { m: 'which are peer reviewed', any: ['peer|checked|check'] }],
+      good: ['It is based on systematic reviews of thousands of publications, which are peer reviewed by other scientists.'],
+      bad: [['Because it is hot.', 0], ['It is peer reviewed.', 1]] },
+    'BGW-3b': { k: 'pick', q: 'Peer review means', o: [['other scientists check the work before it is published', true], ['the public votes on the results', 'BI-GREENHOUSE', 'It is checking by other experts']] },
+
+    'BGW-4a': { k: 'text', q: 'Describe three biological consequences of global warming.', marks: 3, lines: 4,
+      pts: [{ m: 'habitat loss as low areas flood', any: ['habitat|habitats|flood|flooding|flooded'], mis: 'BI-GWEFFECT' }, { m: 'species distribution changes', any: ['distribution|move|moves|spread|range'] }, { m: 'migration patterns change', any: ['migration|migrate|migrating'] }, { m: 'biodiversity falls; extinction', any: ['biodiversity|extinct|extinction|die'] }],
+      good: ['Habitats are lost as low-lying areas flood. Species distribution changes as they move to suitable temperatures. Migration patterns change.'],
+      bad: [['It gets hotter.', 0], ['Habitats are flooded.', 1]] },
+    'BGW-4b': { k: 'pick', q: 'Which is a biological consequence of global warming?', o: [['species moving to cooler areas', true], ['more hot days', 'BI-GWEFFECT', 'Give the effect on living things, not just the weather']] },
+    'BGW-4c': { k: 'pick', q: 'Why do sea levels rise as the Earth warms?', o: [['ice melts and sea water expands', true], ['more rain falls on the sea', 'BI-GWEFFECT', 'Melting ice and thermal expansion raise sea level']] },
+
+    'BGW-5a': { k: 'text', q: 'Describe three ways in which biodiversity can be maintained.', marks: 3, lines: 4,
+      pts: [{ m: 'breeding programmes for endangered species', any: ['breed|breeding'], mis: 'BI-BIODIV' }, { m: 'protecting rare habitats', any: ['protect|protecting|protection|regenerate|regeneration|reserve|reserves'] },
+        { m: 'hedgerows and field margins', any: ['hedgerow|hedgerows|hedge|hedges|margin|margins'] }, { m: 'less deforestation', any: ['reduce|reducing|less|stop|stopping|fewer|limit & deforestation|felling|logging', 'replant|replanting|plant|planting & tree|trees|forest|forests'] }, { m: 'less carbon dioxide and recycling', any: ['recycle|recycling|landfill|carbon'] }],
+      good: ['Breeding programmes for endangered species, protecting rare habitats, and planting hedgerows around fields.'],
+      bad: [['Cutting down forests.', 0], ['Breeding programmes.', 1]] },
+    'BGW-5b': { k: 'pick', q: 'Why do hedgerows increase biodiversity on a farm?', o: [['they provide habitats and food for many species', true], ['they increase the crop yield', 'BI-BIODIV', 'They take land from crops; the gain is habitat']] },
+
+    'BGW-6a': { k: 'text', q: 'Give one benefit and one drawback of reintroducing hedgerows on a farm.', marks: 2, lines: 3,
+      pts: [{ m: 'benefit: habitats and food; more biodiversity', any: ['habitat|habitats|food|biodiversity|species|pollinator|pollinators|predator|predators'] }, { m: 'drawback: less land for crops; costs money', any: ['land|cost|costs|money|space|yield|expensive'] }],
+      good: ['They give habitats for many species, but they take land from crops.'],
+      bad: [['They look nice.', 0], ['They give habitats.', 1]] },
+    'BGW-6b': { k: 'pick', q: 'A conflict in reducing deforestation is', o: [['it affects jobs and income in poorer countries', true], ['it reduces biodiversity', 'BI-BIODIV', 'Reducing deforestation protects biodiversity']] },
+  },
+  MIS: {
+    'BI-GREENHOUSE': { t: 'Unsure which gases cause global warming or how', check: 'BGW-2b',
+      clash: 'Which gases come from burning fuel and from cattle?',
+      teach: ['Carbon dioxide: burning fossil fuels, deforestation, peat', 'Methane: cattle, rice fields, landfill', 'They absorb and re-radiate energy from the Earth', 'Consensus: thousands of peer-reviewed publications'],
+      g: ['Name one gas produced by cattle that adds to global warming.', 'methane', 'Methane.'] },
+    'BI-GWEFFECT': { t: 'Gives a weather change instead of a biological one', check: 'BGW-4b',
+      clash: 'The question is about living things. What happens to plants and animals?',
+      teach: ['Habitat loss (flooding)', 'Changes in species distribution', 'Changes in migration', 'Loss of biodiversity'],
+      g: ['As it warms, where might a species move to?', 'cooler', 'Somewhere cooler (or higher, or nearer the poles).', 'cooler areas|north|further north|higher|colder places|the poles|cooler places'] },
+  },
+};

@@ -1,0 +1,68 @@
+// Check: Electromagnets
+module.exports = {
+  lesson: 'electromagnets',
+  plan: ['peg.wire', 'peg.grip', 'peg.solenoid', 'peg.stronger', 'peg.electro', 'peg.relay', 'peg.bell'],
+  C: {
+    'peg.wire': { t: 'The field around a wire', main: 'PEG-1a', spare: 'PEG-1b', mis: 'PH-WIREFIELD' },
+    'peg.grip': { t: 'The right-hand grip rule', main: 'PEG-2a', spare: 'PEG-2b', mis: 'PH-WIREFIELD' },
+    'peg.solenoid': { t: 'The field of a solenoid', main: 'PEG-3a', spare: 'PEG-3b', mis: 'PH-SOLENOID' },
+    'peg.stronger': { t: 'Making it stronger', main: 'PEG-4a', spare: 'PEG-4b', mis: 'PH-SOLENOID' },
+    'peg.electro': { t: 'Why electromagnets are useful', main: 'PEG-5a', spare: 'PEG-5b', mis: 'PH-IRONCORE' },
+    'peg.relay': { t: 'The relay', main: 'PEG-6a', spare: 'PEG-6b', mis: 'PH-DEVICE' },
+    'peg.bell': { t: 'The electric bell', main: 'PEG-7a', spare: 'PEG-7b', mis: 'PH-DEVICE' },
+  },
+  Q: {
+    'PEG-1a': { k: 'pick', q: 'The magnetic field around a straight wire carrying a current is', o: [['circles centred on the wire', true], ['straight lines parallel to the wire', 'PH-WIREFIELD', 'The lines circle the wire'], ['only at the ends of the wire', 'PH-WIREFIELD', 'It is all along the wire']] },
+    'PEG-1b': { k: 'pick', q: 'The field around a wire is stronger', o: [['closer to the wire, and with a larger current', true], ['further from the wire', 'PH-WIREFIELD', 'It weakens with distance'], ['with a smaller current', 'PH-WIREFIELD', 'More current, stronger field']] },
+
+    'PEG-2a': { k: 'pick', q: 'In the right-hand grip rule, the thumb points', o: [['along the current', true], ['along the field', 'PH-WIREFIELD', 'The fingers curl with the field'], ['towards north', 'PH-WIREFIELD', 'The thumb shows current']] },
+    'PEG-2b': { k: 'pick', q: 'The current in a wire is reversed. The field around it', o: [['reverses direction', true], ['stays the same', 'PH-WIREFIELD', 'Reversing the current reverses the field'], ['disappears', 'PH-WIREFIELD', 'There is still a current, so still a field']] },
+
+    'PEG-3a': { k: 'text', q: 'Describe the magnetic field of a solenoid.', marks: 2,
+      pts: [{ m: 'inside it is strong and uniform', any: ['inside strong|uniform', 'uniform', 'parallel equally spaced'], mis: 'PH-SOLENOID' },
+        { m: 'outside it is the same shape as a bar magnet’s field', any: ['bar magnet', 'outside like|same'], mis: 'PH-SOLENOID' }],
+      good: ['Inside, the field is strong and uniform; outside, it is the same shape as a bar magnet’s field.'],
+      bad: [['It is circular.', 0], ['It is like a bar magnet outside.', 1]] },
+    'PEG-3b': { k: 'pick', q: 'A uniform field is shown by lines that are', o: [['parallel and equally spaced', true], ['curved and far apart', 'PH-FIELDLINES', 'Uniform means the same strength and direction everywhere'], ['crossing each other', 'PH-FIELDLINES', 'Field lines never cross']] },
+
+    'PEG-4a': { k: 'text', q: 'Give three ways to make a solenoid’s magnetic field stronger.', marks: 3,
+      pts: [{ m: 'increase the current', any: ['more|larger|bigger|increase current', 'current increase'], mis: 'PH-SOLENOID' },
+        { m: 'more turns on the same length', any: ['more turns|coils|loops', 'turns increase'], mis: 'PH-SOLENOID' },
+        { m: 'add an iron core', any: ['iron core', 'iron'], mis: 'PH-IRONCORE' }],
+      good: ['Increase the current, add more turns on the same length, and put an iron core inside.'],
+      bad: [['Make it bigger.', 0], ['More current and more turns.', 2]] },
+    'PEG-4b': { k: 'pick', q: 'An iron core makes a solenoid’s field stronger because', o: [['the iron becomes an induced magnet and adds its own field', true], ['iron carries more current', 'PH-IRONCORE', 'The core does not carry the current'], ['iron is a permanent magnet', 'PH-IRONCORE', 'Iron is an induced magnet, not permanent']] },
+
+    'PEG-5a': { k: 'pick', q: 'A scrap-yard crane uses an electromagnet, not a permanent magnet, because', o: [['it can be switched off to drop the metal', true], ['permanent magnets cannot lift steel', 'PH-IRONCORE', 'They can, but cannot let go'], ['electromagnets work without a current', 'PH-IRONCORE', 'It needs a current']] },
+    'PEG-5b': { k: 'pick', q: 'The core of an electromagnet is iron, not steel, because iron', o: [['loses its magnetism when the current stops', true], ['is a better conductor', 'PH-IRONCORE', 'It is about losing magnetism quickly'], ['stays magnetised', 'PH-IRONCORE', 'Steel stays magnetised; iron does not']] },
+
+    'PEG-6a': { k: 'text', q: 'Explain how a relay lets a small current switch on a large current.', marks: 3,
+      pts: [{ m: 'the small current magnetises the iron core (electromagnet)', any: ['core|coil magnetised|magnetic|electromagnet', 'magnetised|magnetises'], mis: 'PH-DEVICE' },
+        { m: 'which attracts the iron armature', any: ['attracts|pulls armature|arm|iron', 'attracts|pulls'], mis: 'PH-DEVICE' },
+        { m: 'the armature closes the contacts of the second circuit', any: ['closes|close|touch|join contacts', 'contacts', 'completes|closes second|circuit'], mis: 'PH-DEVICE' }],
+      good: ['The small current magnetises the iron core, which attracts the iron armature; the armature pivots and closes the contacts, so the large current flows in the second circuit.'],
+      bad: [['It switches the current.', 0], ['The core becomes magnetised and attracts the armature.', 2]] },
+    'PEG-6b': { k: 'pick', q: 'In a relay, when the coil current stops', o: [['the core loses its magnetism and a spring opens the contacts', true], ['the contacts stay closed', 'PH-IRONCORE', 'The iron core loses its magnetism'], ['the large current gets larger', 'PH-DEVICE', 'The second circuit is broken']] },
+
+    'PEG-7a': { k: 'pick', q: 'In an electric bell, the hammer moves away from the bell again because', o: [['moving the arm breaks the circuit, so the electromagnet switches off and a spring pulls it back', true], ['the bell pushes it back', 'PH-DEVICE', 'The circuit is broken at the contact'], ['the current reverses', 'PH-DEVICE', 'The current stops, not reverses']] },
+    'PEG-7b': { k: 'pick', q: 'An electric bell rings continuously because', o: [['the circuit is made and broken over and over', true], ['the electromagnet is always on', 'PH-DEVICE', 'It switches on and off repeatedly'], ['the hammer is a permanent magnet', 'PH-DEVICE', 'The arm is iron, attracted by the electromagnet']] },
+  },
+  MIS: {
+    'PH-WIREFIELD': { t: 'Gets the field around a wire wrong', check: 'PEG-1a',
+      clash: 'Compasses placed in a ring around a wire all turn. Do they point along the wire or around it?',
+      teach: ['Current in a wire makes circular field lines around it', 'Stronger with larger current and closer to the wire', 'Right-hand grip: thumb along current, fingers curl with the field'],
+      g: ['What shape are the field lines around a straight wire?', 'circles', 'Centred on the wire.', 'circular|circle|rings'] },
+    'PH-SOLENOID': { t: 'Unsure of a solenoid’s field or how to strengthen it', check: 'PEG-3b',
+      clash: 'Coil a wire: the fields of all the turns point the same way inside. What does that do?',
+      teach: ['Inside: strong and uniform; outside: like a bar magnet', 'Stronger: more current, more turns on the same length, iron core'],
+      g: ['Is the field inside a solenoid uniform or circular?', 'uniform', 'Parallel, equally spaced lines.', 'it is uniform'] },
+    'PH-IRONCORE': { t: 'Unsure why the core is iron', check: 'PEG-5b',
+      clash: 'If the core stayed magnetised, could a crane ever drop its load?',
+      teach: ['The iron core becomes an induced magnet and adds to the field', 'Iron loses its magnetism when the current stops', 'So electromagnets can be switched on and off'],
+      g: ['Iron or steel for an electromagnet core?', 'iron', 'It loses its magnetism when switched off.', 'soft iron'] },
+    'PH-DEVICE': { t: 'Cannot follow the chain in a relay or bell', check: 'PEG-6b',
+      clash: 'What is the first thing the current does, and what does that make happen next?',
+      teach: ['Current → core magnetised → attracts iron armature → contacts move', 'Current off → core loses magnetism → spring returns the armature', 'Bell: moving arm breaks the circuit, so it repeats'],
+      g: ['In a relay, what does the magnetised core attract?', 'armature', 'The iron armature.', 'the armature|iron armature|arm'] },
+  },
+};

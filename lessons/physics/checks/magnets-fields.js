@@ -1,0 +1,67 @@
+// Check: Magnets and magnetic fields
+module.exports = {
+  lesson: 'magnets-fields',
+  plan: ['pmf.poles', 'pmf.materials', 'pmf.induced', 'pmf.test', 'pmf.field', 'pmf.lines', 'pmf.compass'],
+  C: {
+    'pmf.poles': { t: 'Like poles repel, unlike attract', main: 'PMF-1a', spare: 'PMF-1b', mis: 'PH-POLES' },
+    'pmf.materials': { t: 'Magnetic materials', main: 'PMF-2a', spare: 'PMF-2b', mis: 'PH-MAGMAT' },
+    'pmf.induced': { t: 'Permanent and induced magnets', main: 'PMF-3a', spare: 'PMF-3b', mis: 'PH-INDUCED' },
+    'pmf.test': { t: 'Only repulsion proves a magnet', main: 'PMF-4a', spare: 'PMF-4b', mis: 'PH-INDUCED' },
+    'pmf.field': { t: 'What a magnetic field is', main: 'PMF-5a', spare: 'PMF-5b', mis: 'PH-FIELDLINES' },
+    'pmf.lines': { t: 'Field lines: direction and strength', main: 'PMF-6a', spare: 'PMF-6b', mis: 'PH-FIELDLINES' },
+    'pmf.compass': { t: 'Plotting with a compass; the Earth’s field', main: 'PMF-7a', spare: 'PMF-7b', mis: 'PH-FIELDLINES' },
+  },
+  Q: {
+    'PMF-1a': { k: 'pick', q: 'The north pole of one magnet is brought near the north pole of another. They', o: [['repel', true], ['attract', 'PH-POLES', 'Like poles repel'], ['have no effect on each other', 'PH-POLES', 'Two magnets exert forces on each other']] },
+    'PMF-1b': { k: 'pick', q: 'Where on a bar magnet are the magnetic forces strongest?', o: [['at the poles', true], ['in the middle', 'PH-POLES', 'The forces are strongest at the poles'], ['the same everywhere', 'PH-POLES', 'The poles are where the forces are strongest']] },
+
+    'PMF-2a': { k: 'pick', q: 'Which metal is a magnetic material?', o: [['nickel', true], ['copper', 'PH-MAGMAT', 'Only iron, steel, cobalt and nickel'], ['aluminium', 'PH-MAGMAT', 'Aluminium is not magnetic']] },
+    'PMF-2b': { k: 'pick', q: 'Which list contains only magnetic materials?', o: [['iron, steel, cobalt, nickel', true], ['iron, copper, steel', 'PH-MAGMAT', 'Copper is not magnetic'], ['all metals', 'PH-MAGMAT', 'Most metals are not magnetic']] },
+
+    'PMF-3a': { k: 'text', q: 'What is the difference between a permanent magnet and an induced magnet?', marks: 2,
+      pts: [{ m: 'a permanent magnet produces its own magnetic field', any: ['permanent own field', 'own field|magnetism', 'produces|makes own'], mis: 'PH-INDUCED' },
+        { m: 'an induced magnet only becomes a magnet when it is in a magnetic field', any: ['induced only|becomes magnet field', 'when placed|in field', 'loses magnetism|removed'], mis: 'PH-INDUCED' }],
+      good: ['A permanent magnet produces its own field; an induced magnet only becomes a magnet when it is placed in a magnetic field.'],
+      bad: [['A permanent magnet is stronger.', 0], ['A permanent magnet has its own field.', 1]] },
+    'PMF-3b': { k: 'pick', q: 'An iron nail is held near a magnet. The force between them is', o: [['always attraction', true], ['always repulsion', 'PH-INDUCED', 'The near end becomes the opposite pole'], ['attraction or repulsion, depending on the pole', 'PH-INDUCED', 'Induced magnetism always attracts']] },
+
+    'PMF-4a': { k: 'text', q: 'How can you test whether a metal bar is a permanent magnet?', marks: 2,
+      pts: [{ m: 'bring each end in turn near a known pole of a magnet', any: ['each|both end|ends', 'turn round|around', 'known pole|magnet'], mis: 'PH-INDUCED' },
+        { m: 'if one end is repelled it is a magnet (attraction proves nothing)', any: ['repel|repelled|repels|repulsion'], mis: 'PH-INDUCED', not: [['attracted|attracts it is magnet'], 'PH-INDUCED', 'Any magnetic material is attracted', 'say'] }],
+      good: ['Bring each end in turn near a known pole; if either end is repelled, the bar is a permanent magnet.'],
+      bad: [['See if it is attracted.', 0], ['Look for repulsion.', 1]] },
+    'PMF-4b': { k: 'pick', q: 'A bar is attracted by both poles of a magnet. It is', o: [['a magnetic material, but not a magnet', true], ['a permanent magnet', 'PH-INDUCED', 'A magnet would repel one of the poles'], ['not magnetic', 'PH-MAGMAT', 'It is attracted, so it is a magnetic material']] },
+
+    'PMF-5a': { k: 'pick', q: 'A magnetic field is', o: [['the region around a magnet where a force acts on another magnet or magnetic material', true], ['the lines drawn around a magnet', 'PH-FIELDLINES', 'The lines only show the field'], ['the space inside the magnet', 'PH-FIELDLINES', 'It is the region around it']] },
+    'PMF-5b': { k: 'pick', q: 'The direction of a magnetic field at a point is', o: [['the direction of the force on a north pole placed there', true], ['the direction of the force on a south pole', 'PH-FIELDLINES', 'It is defined by a north pole'], ['always towards the north pole', 'PH-FIELDLINES', 'Lines go from north to south']] },
+
+    'PMF-6a': { k: 'pick', q: 'Outside a bar magnet, field lines go', o: [['from the north pole to the south pole', true], ['from the south pole to the north pole', 'PH-FIELDLINES', 'They run N to S outside'], ['in straight lines away from both poles', 'PH-FIELDLINES', 'They loop from N to S']] },
+    'PMF-6b': { k: 'pick', q: 'On a field diagram, where the lines are closer together the field is', o: [['stronger', true], ['weaker', 'PH-FIELDLINES', 'Closer lines mean stronger field'], ['reversed', 'PH-FIELDLINES', 'Spacing shows strength, not direction']] },
+
+    'PMF-7a': { k: 'text', q: 'Describe how a plotting compass is used to draw a magnetic field line.', marks: 3,
+      pts: [{ m: 'place the compass near the north pole and mark where the needle points', any: ['near|by pole', 'mark|dot needle|tip|points', 'mark|dot'], mis: 'PH-FIELDLINES' },
+        { m: 'move the compass so its tail is on the last dot and mark again', any: ['move compass', 'tail last|previous dot', 'repeat|again'], mis: 'PH-FIELDLINES' },
+        { m: 'join the dots with a smooth curve (arrow N to S)', any: ['join|connect dots|points', 'smooth curve|line'], mis: 'PH-FIELDLINES' }],
+      good: ['Place the compass near the north pole and mark a dot at the needle’s tip, move the compass so the tail is on that dot and mark again, then join the dots with a smooth curve.'],
+      bad: [['Put a compass near it.', 0], ['Mark where the needle points, then move the compass.', 2]] },
+    'PMF-7b': { k: 'pick', q: 'Away from any magnet, a compass still points north. This is evidence that', o: [['the Earth has a magnetic field', true], ['compasses are induced magnets', 'PH-FIELDLINES', 'The needle is a small permanent magnet'], ['north is always attractive', 'PH-POLES', 'It lines up with the Earth’s field']] },
+  },
+  MIS: {
+    'PH-POLES': { t: 'Gets the pole rule wrong', check: 'PMF-1a',
+      clash: 'Two north poles pushed together: do they snap together or push apart?',
+      teach: ['Like poles repel; unlike poles attract', 'Forces are strongest at the poles'],
+      g: ['A north and a south pole: attract or repel?', 'attract', 'Unlike poles attract.', 'they attract|attraction'] },
+    'PH-MAGMAT': { t: 'Thinks all metals are magnetic', check: 'PMF-2a',
+      clash: 'Will a magnet pick up a copper coin or an aluminium can?',
+      teach: ['Magnetic materials: iron, steel, cobalt, nickel', 'Most metals, like copper and aluminium, are not'],
+      g: ['Is copper a magnetic material?', 'no', 'Only iron, steel, cobalt and nickel.', 'not|it is not'] },
+    'PH-INDUCED': { t: 'Thinks attraction proves something is a magnet', check: 'PMF-4b',
+      clash: 'A paper clip is attracted to a magnet. Is the paper clip a magnet?',
+      teach: ['Induced magnet: becomes a magnet only in a field; near end is the opposite pole', 'So induced magnetism always attracts', 'Only repulsion proves a permanent magnet'],
+      g: ['What must you observe to prove a bar is a magnet?', 'repulsion', 'Only two magnets repel.', 'repel|repels|it repels|repelled'] },
+    'PH-FIELDLINES': { t: 'Draws or reads field lines wrongly', check: 'PMF-6a',
+      clash: 'A tiny north pole is placed near a magnet’s north pole. Which way is it pushed?',
+      teach: ['Field direction: the force on a north pole, so N to S outside', 'Closer lines: stronger field; lines never cross', 'A compass lines up with the field; the Earth has a magnetic field'],
+      g: ['Outside a magnet, do field lines go N to S or S to N?', 'N to S', 'Away from north, towards south.', 'north to south|n-s|ns'] },
+  },
+};

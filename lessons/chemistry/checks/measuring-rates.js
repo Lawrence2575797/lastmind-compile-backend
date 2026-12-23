@@ -19,8 +19,8 @@ module.exports = {
     'KMR-2a': { k: 'pick', q: 'Marble chips react with acid in a flask on a balance. Why does the mass fall?', o: [['carbon dioxide escapes', true], ['the marble is destroyed', 'CHM-MASSCHANGE', 'Atoms are not destroyed'], ['the acid evaporates', 'CHM-RATE', 'The gas product leaves']] },
     'KMR-2b': { k: 'pick', q: 'Which apparatus measures the volume of gas given off?', o: [['a gas syringe', true], ['a thermometer', 'CHM-RATE', 'That measures temperature'], ['a pipette', 'CHM-RATE', 'Pipettes measure liquids']] },
 
-    'KMR-3a': { k: 'num', q: '`48` cm³ of gas forms in `60` s. Calculate the mean rate.', unit: 'cm³/s', a: [0.8], w: { '1.25': ['CHM-RATECALC', 'Divide the volume by the time'], '2880': ['CHM-RATECALC', 'Divide, do not multiply'] } },
-    'KMR-3b': { k: 'num', q: 'The mass of a flask falls by `1.2` g in `40` s. Calculate the mean rate.', unit: 'g/s', a: [0.03], w: { '33.3': ['CHM-RATECALC', 'mass ÷ time'], '48': ['CHM-RATECALC', 'Divide, do not multiply'] } },
+    'KMR-3a': { k: 'num', q: '`36` cm³ of gas forms in `45` s. Calculate the mean rate.', unit: 'cm³/s', a: [0.8], w: { '1.25': ['CHM-RATECALC', 'Divide the volume by the time'], '1620': ['CHM-RATECALC', 'Divide, do not multiply'] } },
+    'KMR-3b': { k: 'num', q: 'The mass of a flask falls by `0.90` g in `60` s. Calculate the mean rate.', unit: 'g/s', a: [0.015], w: { '66.7': ['CHM-RATECALC', 'mass ÷ time'], '54': ['CHM-RATECALC', 'Divide, do not multiply'] } },
 
     'KMR-4a': { k: 'pick', q: 'On a graph of gas volume against time, when is the reaction fastest?', o: [['at the start, where the curve is steepest', true], ['at the end, where the curve is flat', 'CHM-RATEGRAPH', 'Flat means it has stopped'], ['in the middle', 'CHM-RATEGRAPH', 'It is fastest where it is steepest']] },
     'KMR-4b': { k: 'text', q: 'Explain why the curve levels off.', marks: 1,
@@ -35,7 +35,7 @@ module.exports = {
     'KMR-6b': { k: 'pick', q: 'Why must the bung be replaced quickly after adding the magnesium?', o: [['so no gas escapes before it is measured', true], ['so the acid does not boil', 'CHM-RATE', 'It is to catch all the gas'], ['to stop the reaction', 'CHM-RATE', 'It is to catch all the gas']] },
 
     'KMR-7a': { k: 'pick', q: 'In the disappearing cross practical, why does the cross disappear?', o: [['a precipitate of sulfur forms and makes it cloudy', true], ['the solution turns blue', 'CHM-RATE', 'It goes cloudy'], ['the ink dissolves', 'CHM-RATE', 'A solid, sulfur, forms']] },
-    'KMR-7b': { k: 'num', q: 'The cross disappears after `25` s. Calculate 1 ÷ time as a measure of rate.', unit: 's⁻¹', a: [0.04], w: { '25': ['CHM-RATECALC', 'Rate is 1 ÷ time'], '0.4': ['CHM-RATECALC', '1 ÷ 25 = 0.04'] } },
+    'KMR-7b': { k: 'num', q: 'The cross disappears after `40` s. Calculate 1 ÷ time as a measure of rate.', unit: 's⁻¹', a: [0.025], w: { '40': ['CHM-RATECALC', 'Rate is 1 ÷ time'], '0.25': ['CHM-RATECALC', '1 ÷ 40 = 0.025'] } },
 
     'KMR-8a': { k: 'pick', q: 'Why should the thiosulfate reaction be done in a well-ventilated room?', o: [['sulfur dioxide is produced, which is toxic', true], ['hydrogen is produced', 'CHM-RATE', 'This reaction gives sulfur dioxide'], ['it gets very hot', 'CHM-RATE', 'It is the toxic gas']] },
     'KMR-8b': { k: 'pick', q: 'Why is a light sensor better than your eye for the disappearing cross?', o: [['it does not rely on judgement, so it is more reliable', true], ['it makes the reaction faster', 'CHM-RATE', 'It only measures'], ['it changes the concentration', 'CHM-RATE', 'It only measures']] },

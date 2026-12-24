@@ -57,7 +57,8 @@ function cleanPlan(raw: any): any {
     for (const c of COURSES) { const t = num(s.scratch && s.scratch[c], 1e14); if (t) out.set.scratch[c] = t; }   // when they chose to start a subject from its first lesson
   }
   if (w && typeof w === 'object' && DAY.test(w.start) && Array.isArray(w.items)) {
-    out.week = { start: w.start, load: num(w.load, 2000), at: num(w.at, 1e14), items: w.items.slice(0, 120).filter((x: any) => x && ['l', 'p'].includes(x.k) && COURSES.includes(x.s) && LESSON.test(x.id)).map((x: any) => ({ k: x.k, s: x.s, id: x.id })) };
+    out.week = { start: w.start, load: num(w.load, 2000), at: num(w.at, 1e14), items: w.items.slice(0, 120).filter((x: any) => x && ['l', 'p'].includes(x.k) && COURSES.includes(x.s) && LESSON.test(x.id)).map((x: any) => ({ k: x.k, s: x.s, id: x.id, ...(x.c ? { c: 1 } : {}) })) };
+    if (w.last && DAY.test(w.last.start)) out.week.last = { start: w.last.start, done: num(w.last.done, 200), all: num(w.last.all, 200) };   // how the week before went
   }
   for (const d of Object.keys(raw.log || {}).filter((d) => DAY.test(d)).sort().slice(-200)) {
     out.log[d] = {};

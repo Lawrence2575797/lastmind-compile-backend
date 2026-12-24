@@ -53,6 +53,8 @@ function cleanPlan(raw: any): any {
   if (s && typeof s === 'object' && Array.isArray(s.subjects)) {
     out.set = { subjects: COURSES.filter((c) => s.subjects.includes(c)), science: s.science === 'combined' ? 'combined' : 'separate', tier: s.tier === 'foundation' ? 'foundation' : 'higher', year: num(s.year, 2100), hours: num(s.hours, 14), days: [0, 1, 2, 3, 4, 5, 6].map((i) => !!(Array.isArray(s.days) && s.days[i])), start: DAY.test(s.start) ? s.start : '', over: {}, ready: s.ready === true, at: num(s.at, 1e14) };
     for (const d of Object.keys(s.over || {}).filter((d) => DAY.test(d)).sort().slice(-8)) out.set.over[d] = num(s.over[d], 14);
+    out.set.scratch = {};
+    for (const c of COURSES) { const t = num(s.scratch && s.scratch[c], 1e14); if (t) out.set.scratch[c] = t; }   // when they chose to start a subject from its first lesson
   }
   if (w && typeof w === 'object' && DAY.test(w.start) && Array.isArray(w.items)) {
     out.week = { start: w.start, load: num(w.load, 2000), at: num(w.at, 1e14), items: w.items.slice(0, 120).filter((x: any) => x && ['l', 'p'].includes(x.k) && COURSES.includes(x.s) && LESSON.test(x.id)).map((x: any) => ({ k: x.k, s: x.s, id: x.id })) };

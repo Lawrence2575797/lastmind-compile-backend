@@ -65,7 +65,7 @@ router.post('/sync/folders/delete', async (req: Request, res: Response) => {
 router.get('/sync/chats', async (req: Request, res: Response) => {
   try {
     // the home chat with LastMind is kept in the same table under the account's own id (routes/tutor.ts): it is not one of Cortex's chats
-    const chats = (await listUserChatSessions(req.userId as string)).filter((c) => c.chatId !== req.userId && c.chatId !== 'mastery');
+    const chats = (await listUserChatSessions(req.userId as string)).filter((c) => c.chatId !== req.userId && c.chatId !== 'mastery' && c.chatId !== 'plan');
     res.json({ chats });
   } catch (err) {
     console.error('Chat sync list failed:', err);

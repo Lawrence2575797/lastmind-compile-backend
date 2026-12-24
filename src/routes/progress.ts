@@ -41,4 +41,50 @@ router.put('/tutor/mastery', requireAuth, async (req: Request, res: Response) =>
   } catch (err) { console.error('mastery save failed:', err); res.status(500).json({ error: 'could not keep mastery' }); }
 });
 
+// The schedule (frontend assets/plan/plan.js): what the student chose, this week's lessons, and the minutes they have worked each day. Same table, under the id 'plan'.
+// { set: { subjects, science, tier, year, hours, days, start, over, ready, at }, week: { start, items, load, at }, log: { day: { device: minutes } }, times: { lesson: minutes } }
+const PLAN_ID = 'plan';
+const DAY = /^\d{4}-\d{2}-\d{2}$/, LESSON = /^[a-z0-9-]{1,60}$/, COURSES = ['maths', 'biology', 'chemistry', 'physics'];
+const num = (x: any, max: number) => (typeof x === 'number' && x >= 0 && x <= max ? Math.round(x * 100) / 100 : 0);
+function cleanPlan(raw: any): any {
+  const out: any = { log: {}, times: {} };
+  if (!raw || typeof raw !== 'object') return out;
+  const s = raw.set, w = raw.week;
+  if (s && typeof s === 'object' && Array.isArray(s.subjects)) {
+    out.set = { subjects: COURSES.filter((c) => s.subjects.includes(c)), science: s.science === 'combined' ? 'combined' : 'separate', tier: s.tier === 'foundation' ? 'foundation' : 'higher', year: num(s.year, 2100), hours: num(s.hours, 14), days: [0, 1, 2, 3, 4, 5, 6].map((i) => !!(Array.isArray(s.days) && s.days[i])), start: DAY.test(s.start) ? s.start : '', over: {}, ready: s.ready === true, at: num(s.at, 1e14) };
+    for (const d of Object.keys(s.over || {}).filter((d) => DAY.test(d)).sort().slice(-8)) out.set.over[d] = num(s.over[d], 14);
+  }
+  if (w && typeof w === 'object' && DAY.test(w.start) && Array.isArray(w.items)) {
+    out.week = { start: w.start, load: num(w.load, 2000), at: num(w.at, 1e14), items: w.items.slice(0, 120).filter((x: any) => x && ['l', 'p'].includes(x.k) && COURSES.includes(x.s) && LESSON.test(x.id)).map((x: any) => ({ k: x.k, s: x.s, id: x.id })) };
+  }
+  for (const d of Object.keys(raw.log || {}).filter((d) => DAY.test(d)).sort().slice(-200)) {
+    out.log[d] = {};
+    for (const dev of Object.keys(raw.log[d] || {}).slice(0, 8)) if (/^[a-z0-9]{1,12}$/.test(dev)) out.log[d][dev] = num(raw.log[d][dev], 1440);
+  }
+  for (const id of Object.keys(raw.times || {}).slice(0, 600)) if (LESSON.test(id)) out.times[id] = num(raw.times[id], 600);
+  return out;
+}
+// two devices: the newest choices and week, and for time the larger of the two copies, so nothing is counted twice or lost
+function mergePlan(a: any, b: any): any {
+  const newer = (x: any, y: any) => (!x ? y : !y ? x : y.at > x.at ? y : x);
+  const out: any = { set: newer(a.set, b.set), week: newer(a.week, b.week), log: { ...a.log }, times: { ...a.times } };
+  for (const d of Object.keys(b.log)) { out.log[d] = { ...(out.log[d] || {}) }; for (const dev of Object.keys(b.log[d])) out.log[d][dev] = Math.max(out.log[d][dev] || 0, b.log[d][dev]); }
+  for (const id of Object.keys(b.times)) out.times[id] = Math.max(out.times[id] || 0, b.times[id]);
+  return out;
+}
+// GET /tutor/plan -> { plan }
+router.get('/tutor/plan', requireAuth, async (req: Request, res: Response) => {
+  try { const row = await getUserChatSession(req.userId as string, PLAN_ID); res.json({ plan: cleanPlan(row && row.data) }); }
+  catch (err) { console.error('plan load failed:', err); res.status(500).json({ error: 'could not load the schedule' }); }
+});
+// PUT /tutor/plan { plan } -> { ok, plan }: merged with the account's copy
+router.put('/tutor/plan', requireAuth, async (req: Request, res: Response) => {
+  try {
+    const userId = req.userId as string, row = await getUserChatSession(userId, PLAN_ID);
+    const merged = cleanPlan(mergePlan(cleanPlan(row && row.data), cleanPlan(req.body?.plan)));
+    await upsertUserChatSession(userId, PLAN_ID, merged, new Date().toISOString());
+    res.json({ ok: true, plan: merged });
+  } catch (err) { console.error('plan save failed:', err); res.status(500).json({ error: 'could not keep the schedule' }); }
+});
+
 export default router;
